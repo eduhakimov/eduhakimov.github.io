@@ -33,6 +33,9 @@ COMMON = {
 
 # ---------------------------------------------------------------- index.html
 INDEX = {
+    "c.idn": "Adobe InDesign 22.0: from zero to pro",
+    "c.idn.m": "Software course · 15 lessons · 15 hands-on projects",
+    "c.idn.d": "From business cards to magazines, books, interactive PDF and EPUB — learn the latest InDesign with simulators and real projects.",
     "c.ml": "Introduction to machine learning",
     "c.ml.m": "University course · 15 lectures · 21 lab works",
     "c.ml.d": "Regression, classification, clustering and neural networks with in-browser Python and visual model simulators.",

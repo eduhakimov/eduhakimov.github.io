@@ -7,7 +7,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 S = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>'
 KURS = {
     "savodxonlik": '<rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8 20.5h8M12 16.5v4"/>',
-    "grafika": '<path d="M12 3 5 10l3.5 9h7L19 10z"/><circle cx="12" cy="11" r="1.6"/><path d="M12 3v6.4M8.5 19h7"/>',
+    "indesign": '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8v8M11 8h2.5a3 3 0 0 1 0 6H11z"/><path d="M8 7h0M15 17h1"/>',
+"grafika": '<path d="M12 3 5 10l3.5 9h7L19 10z"/><circle cx="12" cy="11" r="1.6"/><path d="M12 3v6.4M8.5 19h7"/>',
     "animatsiya": '<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 9h19M2.5 15h19M7 5v4M12 5v4M17 5v4M7 15v4M12 15v4M17 15v4"/>',
     "dasturlash": '<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
     "raqamli-texnologiyalar": '<path d="M3 21h18"/><rect x="5" y="11" width="3" height="7" rx=".6"/><rect x="10.5" y="6" width="3" height="12" rx=".6"/><rect x="16" y="13" width="3" height="5" rx=".6"/>',
