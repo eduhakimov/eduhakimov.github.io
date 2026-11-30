@@ -28,6 +28,9 @@ COMMON = {
 
 # ---------------------------------------------------------------- index.html
 INDEX = {
+    "c.vil": "Web 应用程序开发",
+    "c.vil.m": "大学课程 · 15 讲 · 21 次实训",
+    "c.vil.d": "从 HTML、CSS、JavaScript、Bootstrap 5.3 和 Tailwind 4 到 Node.js、Express 5、REST API、Postman 和 JWT：代码在浏览器中运行，自动测试检查作业。",
     "c.ml": "机器学习入门",
     "c.ml.m": "大学课程 · 15次讲座 · 21次实验",
     "c.ml.d": "回归、分类、聚类与神经网络，配有浏览器中的 Python 和可视化模型模拟器。",

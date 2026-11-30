@@ -33,6 +33,9 @@ COMMON = {
 
 # ---------------------------------------------------------------- index.html
 INDEX = {
+    "c.vil": "Web Application Programming",
+    "c.vil.m": "University course · 15 lectures · 21 labs",
+    "c.vil.d": "From HTML, CSS, JavaScript, Bootstrap 5.3 and Tailwind 4 to Node.js, Express 5, REST APIs, Postman and JWT: code runs in the browser, automatic tests check the tasks.",
     "c.ml": "Introduction to machine learning",
     "c.ml.m": "University course · 15 lectures · 21 lab works",
     "c.ml.d": "Regression, classification, clustering and neural networks with in-browser Python and visual model simulators.",
