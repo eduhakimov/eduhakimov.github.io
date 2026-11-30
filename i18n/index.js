@@ -139,7 +139,8 @@
 "idx.tn.courses": "Courses",
 "idx.tn.eng": "English",
 "idx.tn.papers": "Papers",
-"idx.tn.works": "Works"
+"idx.tn.works": "Works",
+"idx.tool.kurs": "Course"
 },
 "ru": {
 "idx.altnames": "Другие написания имени в публикациях: Hakimov / Xakimov / Khakimov Baxtiyor (Bahtiyor, Bakhtiyor) Muzaffar o'g'li; Hakimov B.M.",
@@ -280,7 +281,8 @@
 "idx.tn.courses": "Курсы",
 "idx.tn.eng": "Английский",
 "idx.tn.papers": "Статьи",
-"idx.tn.works": "Работы"
+"idx.tn.works": "Работы",
+"idx.tool.kurs": "Курс"
 },
 "uz": {
 "idx.altnames": "Nashrlarda ismning boshqa yozilishlari: Hakimov / Xakimov / Khakimov Baxtiyor (Bahtiyor, Bakhtiyor) Muzaffar o'g'li; Hakimov B.M.",
@@ -421,7 +423,8 @@
 "idx.tn.courses": "Darsliklar",
 "idx.tn.eng": "Ingliz tili",
 "idx.tn.papers": "Maqolalar",
-"idx.tn.works": "Ishlarim"
+"idx.tn.works": "Ishlarim",
+"idx.tool.kurs": "Darslik"
 },
 "zh": {
 "idx.altnames": "出版物中姓名的其他拼写：Hakimov / Xakimov / Khakimov Baxtiyor (Bahtiyor, Bakhtiyor) Muzaffar o'g'li；Hakimov B.M.",
@@ -562,6 +565,7 @@
 "idx.tn.courses": "课程",
 "idx.tn.eng": "英语",
 "idx.tn.papers": "论文",
-"idx.tn.works": "作品"
+"idx.tn.works": "作品",
+"idx.tool.kurs": "课程"
 }
 });

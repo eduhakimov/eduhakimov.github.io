@@ -127,6 +127,7 @@ INDEX = {
     "k.courses": "学习平台",
     "k.tools": "工具",
     "h.tools": "我使用的软件",
+    "tool.kurs": "课程",
     "k.links": "主页",
     "h.links": "学术主页与社交网络",
     "k.papers": "出版物",

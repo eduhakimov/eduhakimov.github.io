@@ -132,6 +132,7 @@ INDEX = {
     "k.courses": "Learning platform",
     "k.tools": "Toolkit",
     "h.tools": "Software I work with",
+    "tool.kurs": "Course",
     "k.links": "Profiles",
     "h.links": "Research profiles and networks",
     "k.papers": "Publications",

@@ -15,6 +15,8 @@ MAVZU = {  # Telegram guruh mavzulari (topic id)
     "ps": GURUH + "/5", "ai": GURUH + "/13", "ae": GURUH + "/15", "pr": GURUH + "/17", "cdr": GURUH + "/829",
     "wd": GURUH + "/1963", "xl": GURUH + "/1789", "pp": GURUH + "/2477",
 }
+# Dastur darsligi tayyor bo'lsa kartochka darslikka olib boradi; Telegram havolasi darslik ichida (sozlama.py: TELEGRAM).
+DARSLIK = {"id": "indesign/"}
 
 
 def yol(nom):
@@ -43,7 +45,9 @@ DASTUR = [  # (logo, nom, rang, telegram mavzu kaliti)
 tools = []
 for logo, nom, rang, k in DASTUR:
     ik = svg(logo, None if logo else MAX3D)
-    if k in MAVZU:  # guruhda shu dastur ishlari mavzusi bor
+    if k in DARSLIK:  # dastur darsligi bor
+        tools.append('<a class="tool tool-kurs" href="%s" style="--b:%s" title="%s"><i>%s</i>%s<em data-i18n="idx.tool.kurs">Darslik</em></a>' % (DARSLIK[k], rang, nom, ik, nom))
+    elif k in MAVZU:  # guruhda shu dastur ishlari mavzusi bor
         tools.append('<a class="tool" href="%s" style="--b:%s" title="Telegram: %s"><i>%s</i>%s<em>Telegram</em></a>' % (MAVZU[k], rang, nom, ik, nom))
     else:
         tools.append('<div class="tool" style="--b:%s"><i>%s</i>%s</div>' % (rang, ik, nom))

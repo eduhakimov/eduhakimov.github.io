@@ -115,6 +115,7 @@ a{color:var(--acct)}
 .tool{display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px 8px 16px;border:1px solid var(--line);border-radius:var(--r2);background:var(--card);font:600 12px/1.2 var(--fb);color:var(--mut);text-align:center;text-decoration:none;transition:.25s}
 .tool:hover{border-color:var(--b);color:var(--fg);transform:translateY(-3px);box-shadow:0 14px 30px -18px var(--b)}
 .tool em{margin-top:-6px;font:600 10px/1 var(--fb);font-style:normal;letter-spacing:.06em;color:#26A5E4;opacity:.85}
+.tool-kurs em{color:var(--b);opacity:1}.tool-kurs em::after{content:" →"}.tool-kurs{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--b) 45%,transparent)}
 .tool i{display:grid;place-items:center;width:46px;height:46px}.tool i svg{width:42px;height:42px;fill:var(--b)}
 
 /* profillar va tarmoqlar: brend belgisi + rang */
