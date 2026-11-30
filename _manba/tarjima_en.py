@@ -113,7 +113,7 @@ INDEX = {
     "c.mb": "Databases",
     "kn.mail": "Email",
     "c.soon": "Coming soon",
-    "c.soon.d": "Operating systems, Cloud computing, Data mining, Microcontrollers and more courses are in progress.",
+    "c.soon.d": "50+ more department courses are in progress: UI/UX design, Big Data, mobile apps, NLP, computer vision and more.",
     "tn.courses": "Courses",
     "tn.works": "Works",
     "tn.awards": "Awards",
