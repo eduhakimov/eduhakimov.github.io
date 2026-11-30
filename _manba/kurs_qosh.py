@@ -2,7 +2,8 @@
 """Bosh sahifaga yangi kurs kartochkasini qo'shadi (4 tilda), belgisini qo'yadi va i18n'ni yig'adi.
   python _manba/kurs_qosh.py kurslar.json [--boshiga]
 kurslar.json: [{"slug","key","uz":[nom,meta,tavsif],"en":[...],"ru":[...],"zh":[...],"til":"UZ"}]
---boshiga: kartochka "Interaktiv darsliklar" ro'yxatining eng boshiga qo'yiladi (aks holda oxiriga)."""
+--boshiga: kartochka "Interaktiv darsliklar" ro'yxatining eng boshiga qo'yiladi (aks holda oxiriga).
+Eslatma: DASTUR darsliklari (InDesign, Figma, ...) bu ro'yxatga QO'SHILMAYDI - ular faqat "Ishlaydigan dasturlarim" ikonlariga bog'lanadi (v2_ikonlar.py: DARSLIK)."""
 import io, json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
