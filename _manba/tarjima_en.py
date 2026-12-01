@@ -101,7 +101,7 @@ INDEX = {
     "c.tar.m": "University course · 15 lectures · 21 practical classes",
     "c.tar.d": "Network simulators, a Cisco-style console and in-browser Python: IP addressing, routing and services.",
     "e.lvx.m": "Testing and vocabulary platform",
-    "e.lvx.d": "English testing and vocabulary platform: a 24-day course, 2,200+ tests, placement test, transcription and pronunciation.",
+    "e.lvx.d": "English testing and vocabulary platform: a 25-day course, 2,200+ tests, placement test, transcription and pronunciation.",
     "k.eng": "English",
     "h.eng": "Let's learn English!",
     "eng.sub": "Interactive apps for grammar, tests and listening. All free and in the browser.",
@@ -412,7 +412,7 @@ ISHLAR = {
     qisqa="A platform that teaches English grammar in Uzbek, station by station: 14 lines, 43 lessons, 231 exercises."),
  "lingvix": dict(
     nom="Lingvix: testing and vocabulary platform",
-    qisqa="An English testing and vocabulary platform: a 24-day course, over 2,200 tests based on grammar and vocabulary books, a placement test, transcription and pronunciation.",
+    qisqa="An English testing and vocabulary platform: a 25-day course, over 2,200 tests based on grammar and vocabulary books, a placement test, transcription and pronunciation.",
     nima="A web platform for teaching English in groups. Students register, the teacher approves them and assigns tasks to groups. Students work in preparation and submission modes, while the teacher keeps track of results and attendance.",
     imkon=["Three roles: super admin, teacher, student. Permissions are granted separately.",
            "Preparation and submission modes, with a locked test screen.",
