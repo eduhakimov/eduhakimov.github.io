@@ -16,7 +16,7 @@ MAVZU = {  # Telegram guruh mavzulari (topic id)
     "wd": GURUH + "/1963", "xl": GURUH + "/1789", "pp": GURUH + "/2477",
 }
 # Dastur darsligi tayyor bo'lsa kartochka darslikka olib boradi; Telegram havolasi darslik ichida (sozlama.py: TELEGRAM).
-DARSLIK = {"id": "indesign/"}
+DARSLIK = {"id": "indesign/", "fg": "figma/"}
 
 
 def yol(nom):
