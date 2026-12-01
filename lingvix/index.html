@@ -1089,6 +1089,12 @@ img, video, canvas, svg{ max-width:100%; }
   #app.exam-fit .topbar .logo{ width:1.9rem; height:1.9rem; }
 }
 /* platforma bo'ylab qidiruv */
+.q-bar{ position:fixed; z-index:41; left:50%; transform:translateX(-50%); bottom:calc(var(--q-nav,0px) + 12px + env(safe-area-inset-bottom,0px)); width:min(560px, calc(100% - 24px)); display:flex; align-items:center; gap:10px; padding:12px 16px; border-radius:999px; border:1px solid var(--border-hi); background:var(--card-bg); color:inherit; font:600 .92rem var(--font-body); cursor:pointer; box-shadow:0 8px 26px rgba(0,0,0,.28); text-align:left; }
+.q-bar[hidden]{ display:none; }
+.q-bar span{ flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; opacity:.72; }
+.q-bar kbd{ border:1px solid var(--border); border-radius:6px; padding:1px 8px; font:600 .78rem var(--font-mono); opacity:.7; }
+@media (hover:none){ .q-bar kbd{ display:none; } }
+body.q-has-bar #app{ padding-bottom:76px; }
 .q-over{ position:fixed; inset:0; z-index:9999; background:rgba(5,8,20,.72); display:flex; justify-content:center; align-items:flex-start; padding:6vh 12px 12px; }
 .q-box{ width:min(680px,100%); max-height:86vh; overflow:auto; background:var(--card-bg); border:1px solid var(--border-hi); border-radius:var(--radius-lg); padding:0 14px 14px; }
 .q-top{ position:sticky; top:0; display:flex; gap:8px; padding:14px 0 10px; background:var(--card-bg); }
@@ -1961,7 +1967,6 @@ function topbarHtml(){
     <div class="brand" onclick="goHome()"><div class="logo">Lx</div><h1>${t('appName')}</h1></div>
     <nav class="top-nav">${navItems().map(it=>`<div class="tnav-item ${it.active?'active':''}" onclick="${it.action}">${ic(it.icon)}<span>${it.label}</span></div>`).join('')}</nav>
     <div class="top-actions">${xpBadge()}
-      <div class="icon-btn" onclick="qOpen()" title="${t('searchPlaceholder')} (/)" role="button" aria-label="${t('searchPlaceholder')}">${ic('search')}</div>
       <div class="icon-btn" onclick="openStats()">${ic('barChart')}</div>
       <div class="icon-btn" onclick="openSettings()">${ic('gear')}</div>
     </div>
@@ -4402,6 +4407,7 @@ function dictResultsHtml(){
   return ids.map(i=>`<div class="lib-row dict-row" onclick="openWord(${i})"><span class="lib-en">${escapeHtml(LEX.w[i][0])} ${ipaHtml(LEX.w[i][0], false)}</span><span class="lib-uz">${escapeHtml(LEX.w[i][1])}</span></div>`).join('');
 }
 /* ============== PLATFORMA BO'YLAB QIDIRUV (kitob, bo'lim, test, so'z) ============== */
+const Q_HIDE = new Set(['exam','cards','pretest','exit-confirm']);
 const qNorm = s => String(s||'').toLowerCase().replace(/[’‘ʻʼ`]/g,"'").trim();
 function qResults(raw){
   const q = qNorm(raw);
@@ -4434,7 +4440,7 @@ function qResults(raw){
 function qInput(v){ const el = document.getElementById('q-results'); if(el) el.innerHTML = qResults(v); }
 function qClose(){ const el = document.getElementById('q-over'); if(el) el.remove(); document.body.style.overflow=''; }
 function qOpen(){
-  if(LX_LISTEN || document.getElementById('q-over') || state.screen==='exam') return;
+  if(LX_LISTEN || document.getElementById('q-over') || Q_HIDE.has(state.screen)) return;
   const el = document.createElement('div'); el.id = 'q-over'; el.className = 'q-over';
   el.innerHTML = `<div class="q-box" role="dialog" aria-modal="true"><div class="q-top"><input id="q-in" class="text-input" type="search" autocomplete="off" placeholder="${L({uz:"Qidirish: so'z, kitob, test…",ru:'Поиск: слово, книга, тест…',en:'Search: word, book, test…'})}" oninput="qInput(this.value)"><button type="button" class="btn btn-ghost" onclick="qClose()">${L({uz:'Yopish',ru:'Закрыть',en:'Close'})}</button></div><div id="q-results">${qResults('')}</div></div>`;
   el.addEventListener('click', e=>{ if(e.target===el) qClose(); });
@@ -4456,6 +4462,24 @@ document.addEventListener('keydown', e=>{
   if((e.key==='/' && !typing && !e.ctrlKey && !e.metaKey) || ((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='k')){ e.preventDefault(); qOpen(); }
 });
 window.qOpen = qOpen; window.qClose = qClose; window.qInput = qInput; window.qGo = qGo;
+
+/* pastdagi doimiy qidiruv qatori: test sozlamalari va test jarayonidan boshqa hamma joyda */
+function qBar(){
+  if(LX_LISTEN) return;
+  let b = document.getElementById('q-bar');
+  const hide = Q_HIDE.has(state.screen) || !!state.settingsOpen;
+  if(!b){ b = document.createElement('button'); b.id = 'q-bar'; b.type = 'button'; b.className = 'q-bar'; b.onclick = qOpen; document.body.appendChild(b); }
+  const text = L({uz:"Qidirish: so'z, kitob, bo'lim, test…",ru:'Поиск: слово, книга, раздел, тест…',en:'Search: word, book, part, test…'});
+  const html = ic('search') + '<span>' + text + '</span><kbd>/</kbd>';
+  if(b.dataset.t !== text){ b.dataset.t = text; b.innerHTML = html; }
+  b.hidden = hide;
+  document.body.classList.toggle('q-has-bar', !hide);
+  const nav = document.querySelector('.bottom-nav');
+  b.style.setProperty('--q-nav', (nav && nav.offsetParent !== null || nav && getComputedStyle(nav).display !== 'none') ? nav.getBoundingClientRect().height + 'px' : '0px');
+}
+new MutationObserver(()=>qBar()).observe(document.getElementById('app'), {childList:true});
+window.addEventListener('resize', ()=>qBar());
+setTimeout(qBar, 0);
 </script>
 <script>
 /* ============== LISTENING BOOK MODULE ============== */
