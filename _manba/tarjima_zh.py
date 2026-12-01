@@ -28,6 +28,9 @@ COMMON = {
 
 # ---------------------------------------------------------------- index.html
 INDEX = {
+    "c.ueg": "游戏开发技术：Unreal Engine",
+    "c.ueg.m": "大学课程 · 15 讲 · 21 次实验",
+    "c.ueg.d": "在 Unreal Engine 5 中学习场景、材质、光照、蓝图、AI 与打包：通过节点模拟器和分步实验制作一个迷你游戏。",
     "c.vil": "Web 应用程序开发",
     "c.vil.m": "大学课程 · 15 讲 · 21 次实训",
     "c.vil.d": "从 HTML、CSS、JavaScript、Bootstrap 5.3 和 Tailwind 4 到 Node.js、Express 5、REST API、Postman 和 JWT：代码在浏览器中运行，自动测试检查作业。",

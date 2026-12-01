@@ -33,6 +33,9 @@ COMMON = {
 
 # ---------------------------------------------------------------- index.html
 INDEX = {
+    "c.ueg": "Game Development Technologies: Unreal Engine",
+    "c.ueg.m": "University course · 15 lectures · 21 lab works",
+    "c.ueg.d": "Scenes, materials, lighting, Blueprint, AI and packaging in Unreal Engine 5: a mini-game is built with node simulators and step-by-step lab works.",
     "c.vil": "Web Application Programming",
     "c.vil.m": "University course · 15 lectures · 21 labs",
     "c.vil.d": "From HTML, CSS, JavaScript, Bootstrap 5.3 and Tailwind 4 to Node.js, Express 5, REST APIs, Postman and JWT: code runs in the browser, automatic tests check the tasks.",
