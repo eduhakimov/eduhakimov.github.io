@@ -151,10 +151,12 @@ ISHLAR = [
       havola="d-Qiyos-Jadval.html",
       qisqa="Antiplagiat va sun'iy intellekt detektori hisobotlaridagi parchalarni qirqib, Word hujjatdagi qiyosiy jadvalga joylaydigan Windows dasturi.",
       teg=["Windows"]),
- dict(bolim="dastur", slug="oracle-integratsiya", nom="Oracle integratsiya ishlari", turi="ochiq",
-      havola=GH+"oracle-integratsiya", repo=GH+"oracle-integratsiya",
+ dict(bolim="dastur", slug="oracle-integratsiya", nom="Oracle integratsiya ishlari", turi="yopiq",
       qisqa="Oracle ma'lumotlar bazasi bilan veb-sayt interfeysini integratsiyalash (Lingvix test platformasi misolida): hisobot, taqdimot, kodlar.",
-      teg=["Oracle", "SQL", "Veb"]),
+      teg=[],
+      nima="Oracle ma'lumotlar bazasini veb-sayt interfeysi bilan bog'lash bo'yicha amaliy ish.",
+      imkon=[], tushuncha=[],
+      holat="Bajarilgan.", sabab="mualliflik guvohnomasi rasmiylashtirilmoqda"),
 
  # ---------------- 2026-11-26 Telegram tahlilidan qo'shilganlar
  dict(bolim="talim", slug="test-markazi", nom="Test markazi", turi="ochiq",

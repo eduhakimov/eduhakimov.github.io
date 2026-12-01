@@ -513,7 +513,11 @@ ISHLAR = {
     qisqa="一款 Windows 程序：从反抄袭和 AI 检测报告中截取片段，并放入 Word 文档中的对比表格。"),
  "oracle-integratsiya": dict(
     nom="Oracle 集成工作",
-    qisqa="将网站界面与 Oracle 数据库集成（以 Lingvix 测试平台为例）：报告、演示文稿、代码。"),
+    qisqa="将网站界面与 Oracle 数据库集成（以 Lingvix 测试平台为例）：报告、演示文稿、代码。",
+    nima="将 Oracle 数据库与网站界面连接的实践工作。",
+    imkon=[], tushuncha=[],
+    holat="已完成。",
+    sabab="著作权证书正在办理中"),
  "test-markazi": dict(
     nom="测试中心",
     qisqa="数据库、IT 基础、网络安全、电子学与电路设计的在线测试，设有练习和考试模式。"),

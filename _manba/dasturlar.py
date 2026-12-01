@@ -2369,3 +2369,34 @@ DASTURLAR = [
                "zh": "安装器结束时返回的数值，程序据此判断为成功、需要重启或出错。"}),
          ]),
 ]
+
+
+# ---------------------------------------------------------------------------
+# Mualliflik guvohnomasi olingan dasturlar. Faqat shu ro'yxatdagilar saytda to'liq
+# (yuklab olish, GitHub, skrinshot, imkoniyatlar) ko'rsatiladi; qolganlari faqat tavsif.
+# Guvohnoma olingach slug'ni shu yerga yozing va reposini public qiling.
+GUVOHNOMALI = set()
+
+import re as _re
+_TEX = _re.compile(r"Python|PySide|PyQt|pikepdf|pypdfium|PDFium|Pillow|FFmpeg|ffmpeg|SQLite|Qt\b|\.NET|C#|"
+                   r"Office Open XML|OpenXML|API|JSON|WinAPI|PowerShell|WMI|Tkinter|NumPy|OpenCV|Whisper|"
+                   r"AES|DPAPI|psutil|pywin32|win32|Win32|Inno Setup|PyInstaller|Nuitka")
+
+
+def _sodda(matn):
+    """Texnik tafsilot (kutubxona, format, texnologiya) yozilgan gaplarni olib tashlaydi."""
+    gaplar = [g for g in _re.split(r"(?<=[.!?。])\s*", matn) if g.strip()]
+    qol = [g for g in gaplar if not _TEX.search(g)]
+    return " ".join(qol) if qol else ""
+
+
+def _tavsif(d):
+    t = dict(d, ochiq=False, rasmlar=[], imkon=[], tushuncha=[], teg=[])
+    nima = {l: _sodda(v) for l, v in d["nima"].items()}
+    if not all(nima.values()):
+        nima = dict(d["qisqa"])
+    t["nima"] = nima
+    return t
+
+
+DASTURLAR = [d if d["slug"] in GUVOHNOMALI else _tavsif(d) for d in DASTURLAR]

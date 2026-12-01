@@ -526,7 +526,11 @@ ISHLAR = {
     qisqa="A Windows program that crops excerpts from anti-plagiarism and AI-detector reports and places them into a comparison table in a Word document."),
  "oracle-integratsiya": dict(
     nom="Oracle integration work",
-    qisqa="Integrating a website interface with an Oracle database (using the Lingvix test platform as an example): report, presentation, code."),
+    qisqa="Integrating a website interface with an Oracle database (using the Lingvix test platform as an example): report, presentation, code.",
+    nima="A practical work on connecting an Oracle database with a website interface.",
+    imkon=[], tushuncha=[],
+    holat="Completed.",
+    sabab="the copyright certificate is being registered"),
  "test-markazi": dict(
     nom="Test centre",
     qisqa="Online tests with practice and exam modes in databases, IT fundamentals, cybersecurity, and electronics and circuit design."),
