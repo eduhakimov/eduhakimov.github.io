@@ -1088,6 +1088,12 @@ img, video, canvas, svg{ max-width:100%; }
   #app.exam-fit .topbar{ margin-bottom:0.5rem; }
   #app.exam-fit .topbar .logo{ width:1.9rem; height:1.9rem; }
 }
+/* platforma bo'ylab qidiruv */
+.q-over{ position:fixed; inset:0; z-index:9999; background:rgba(5,8,20,.72); display:flex; justify-content:center; align-items:flex-start; padding:6vh 12px 12px; }
+.q-box{ width:min(680px,100%); max-height:86vh; overflow:auto; background:var(--card-bg); border:1px solid var(--border-hi); border-radius:var(--radius-lg); padding:0 14px 14px; }
+.q-top{ position:sticky; top:0; display:flex; gap:8px; padding:14px 0 10px; background:var(--card-bg); }
+.q-top .text-input{ flex:1; min-width:0; }
+.q-h{ margin:14px 4px 4px; font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; opacity:.65; }
 </style>
 </head>
 <body>
@@ -1955,6 +1961,7 @@ function topbarHtml(){
     <div class="brand" onclick="goHome()"><div class="logo">Lx</div><h1>${t('appName')}</h1></div>
     <nav class="top-nav">${navItems().map(it=>`<div class="tnav-item ${it.active?'active':''}" onclick="${it.action}">${ic(it.icon)}<span>${it.label}</span></div>`).join('')}</nav>
     <div class="top-actions">${xpBadge()}
+      <div class="icon-btn" onclick="qOpen()" title="${t('searchPlaceholder')} (/)" role="button" aria-label="${t('searchPlaceholder')}">${ic('search')}</div>
       <div class="icon-btn" onclick="openStats()">${ic('barChart')}</div>
       <div class="icon-btn" onclick="openSettings()">${ic('gear')}</div>
     </div>
@@ -4394,6 +4401,61 @@ function dictResultsHtml(){
   if(!ids.length) return `<div class="lib-empty">${L({uz:'Topilmadi.',ru:'Не найдено.',en:'Nothing found.'})}</div>`;
   return ids.map(i=>`<div class="lib-row dict-row" onclick="openWord(${i})"><span class="lib-en">${escapeHtml(LEX.w[i][0])} ${ipaHtml(LEX.w[i][0], false)}</span><span class="lib-uz">${escapeHtml(LEX.w[i][1])}</span></div>`).join('');
 }
+/* ============== PLATFORMA BO'YLAB QIDIRUV (kitob, bo'lim, test, so'z) ============== */
+const qNorm = s => String(s||'').toLowerCase().replace(/[’‘ʻʼ`]/g,"'").trim();
+function qResults(raw){
+  const q = qNorm(raw);
+  if(q.length < 2) return `<div class="lib-empty">${L({uz:"Kamida 2 ta harf yozing: kitob, bo'lim, test yoki so'z.",ru:'Введите минимум 2 буквы: книга, раздел, тест или слово.',en:'Type at least 2 letters: book, part, test or word.'})}</div>`;
+  const has = s => qNorm(s).includes(q);
+  const books = [], parts = [], tests = [], seenB = new Set(), seenP = new Set();
+  DATA.forEach((x,i)=>{
+    if(x.combo) return;
+    const part = x.part || '-';
+    if(!seenB.has(x.book)){ seenB.add(x.book); if(has(x.book)) books.push(x.book); }
+    const pk = x.book+'::'+part;
+    if(!seenP.has(pk)){ seenP.add(pk); if(part!=='-' && (has(partName(x.book,part)) || has(part))) parts.push([x.book,part,i]); }
+    if(tests.length < 40 && (has(x.label) || has(x.book+' '+x.label))) tests.push(i);
+  });
+  let words = [];
+  if(LEX){
+    const a = [], b = [];
+    LEX.w.forEach((w,i)=>{ const e = qNorm(dictCore(w[0])), u = qNorm(lexNormUz(w[1]));
+      if(e.startsWith(q) || u.startsWith(q)) a.push(i); else if(e.includes(q) || u.includes(q)) b.push(i); });
+    words = a.sort((x,y)=>dictCore(LEX.w[x][0]).length-dictCore(LEX.w[y][0]).length).concat(b).slice(0,40);
+  }
+  const row = (go, a, b) => `<div class="lib-row dict-row" role="button" tabindex="0" onclick="${go}" onkeydown="if(event.key==='Enter')this.click()"><span class="lib-en">${a}</span><span class="lib-uz">${b}</span></div>`;
+  const group = (title, rows) => rows.length ? `<h4 class="q-h">${title}</h4>${rows.join('')}` : '';
+  const html = group(L({uz:"So'zlar",ru:'Слова',en:'Words'}), words.map(i=>row(`qGo('word',${i})`, escapeHtml(LEX.w[i][0]), escapeHtml(LEX.w[i][1]))))
+    + group(L({uz:'Kitoblar',ru:'Книги',en:'Books'}), books.map(b=>row(`qGo('book',${DATA.findIndex(x=>x.book===b)})`, escapeHtml(b), '')))
+    + group(L({uz:"Bo'limlar",ru:'Разделы',en:'Parts'}), parts.slice(0,30).map(p=>row(`qGo('part',${p[2]})`, escapeHtml(partName(p[0],p[1])), escapeHtml(p[0]))))
+    + group(L({uz:'Testlar',ru:'Тесты',en:'Tests'}), tests.map(i=>row(`qGo('test',${i})`, escapeHtml(DATA[i].label), escapeHtml(DATA[i].book))));
+  return html || `<div class="lib-empty">${L({uz:'Topilmadi.',ru:'Не найдено.',en:'Nothing found.'})}</div>`;
+}
+function qInput(v){ const el = document.getElementById('q-results'); if(el) el.innerHTML = qResults(v); }
+function qClose(){ const el = document.getElementById('q-over'); if(el) el.remove(); document.body.style.overflow=''; }
+function qOpen(){
+  if(LX_LISTEN || document.getElementById('q-over') || state.screen==='exam') return;
+  const el = document.createElement('div'); el.id = 'q-over'; el.className = 'q-over';
+  el.innerHTML = `<div class="q-box" role="dialog" aria-modal="true"><div class="q-top"><input id="q-in" class="text-input" type="search" autocomplete="off" placeholder="${L({uz:"Qidirish: so'z, kitob, test…",ru:'Поиск: слово, книга, тест…',en:'Search: word, book, test…'})}" oninput="qInput(this.value)"><button type="button" class="btn btn-ghost" onclick="qClose()">${L({uz:'Yopish',ru:'Закрыть',en:'Close'})}</button></div><div id="q-results">${qResults('')}</div></div>`;
+  el.addEventListener('click', e=>{ if(e.target===el) qClose(); });
+  document.body.appendChild(el); document.body.style.overflow='hidden';
+  document.getElementById('q-in').focus();
+}
+function qGo(kind, i){
+  qClose();
+  if(kind==='word') return openWord(i);
+  const x = DATA[i]; if(!x) return;
+  if(kind==='book') return openBook(x.book);
+  openPart(x.book, x.part || '-');
+  if(kind==='test' && testsInPart(x.book, x.part || '-').length > 12){ state.search = x.label; render(); }
+  window.scrollTo(0,0);
+}
+document.addEventListener('keydown', e=>{
+  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target||{}).tagName||'') || (e.target||{}).isContentEditable;
+  if(e.key==='Escape' && document.getElementById('q-over')) return qClose();
+  if((e.key==='/' && !typing && !e.ctrlKey && !e.metaKey) || ((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='k')){ e.preventDefault(); qOpen(); }
+});
+window.qOpen = qOpen; window.qClose = qClose; window.qInput = qInput; window.qGo = qGo;
 </script>
 <script>
 /* ============== LISTENING BOOK MODULE ============== */
