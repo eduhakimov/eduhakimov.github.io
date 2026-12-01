@@ -471,13 +471,9 @@ ISHLAR = {
     sabab="dissertation work, closed until the defence"),
  "adu-binolari-3d": dict(
     nom="ASU buildings: CAD drawings and 3D models",
-    qisqa="Organised drawings, CAD files and interactive 3D models of the teaching buildings and dormitories of Andijan State University.",
-    nima="A collection of documents on the university buildings: CAD files have been produced from the original drawings, along with colour and monochrome drawings and 3D models that can be rotated in the browser. There is also the university's overall master plan and its 3D model.",
-    imkon=["Teaching buildings (1800, 1600, 1000, 500, ARM) and student dormitories.",
-           "For each building: original drawings, DXF/PDF/PNG drawings, a 3D model (HTML, GLB, OBJ) and real photographs.",
-           "A master plan based on topographic and satellite data."],
-    tushuncha=[("From 2D to 3D", "A volumetric model is built automatically from the wall and room lines of the floor plans."),
-               ("Offline 3D viewer", "Each building model opens in a single HTML file; no server is required.")],
+    qisqa="A project on drawings and 3D models of the buildings of Andijan State University.",
+    nima="A project to digitise the buildings of Andijan State University: drawings and 3D models of the buildings are being prepared.",
+    imkon=[], tushuncha=[],
     holat="Work in progress.",
     sabab="the university's building drawings are not distributed publicly"),
  "ovozla": dict(

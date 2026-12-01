@@ -95,14 +95,10 @@ ISHLAR = [
                  ("Avtomatik sinov", "After Effects 2027 da 419 ta avtomatik tekshiruvdan o'tgan.")],
       holat="2.3 versiya. Ilmiy maqolalarda yoritilgan.", sabab="dissertatsiya ishi, himoyagacha yopiq"),
  dict(bolim="grafika", slug="adu-binolari-3d", nom="ADU binolari: CAD chizmalar va 3D modellar", turi="yopiq",
-      qisqa="Andijon davlat universiteti o'quv binolari va turar joylarining tartiblangan chizmalari, CAD fayllari va interaktiv 3D modellari.",
-      teg=["Python", "JavaScript", "CAD", "3D"],
-      nima="Universitet binolari bo'yicha hujjatlar to'plami: asl chizmalardan CAD fayllar, rangli va rangsiz chizmalar hamda brauzerda aylantirib ko'riladigan 3D modellar yasalgan. Universitetning umumiy gen plani va 3D modeli ham bor.",
-      imkon=["O'quv binolari (1800, 1600, 1000, 500, ARM) va talabalar turar joylari.",
-             "Har bir bino uchun: asl chizmalar, DXF/PDF/PNG chizmalar, 3D model (HTML, GLB, OBJ), haqiqiy rasmlar.",
-             "Topografik va sputnik asosidagi gen plan."],
-      tushuncha=[("2D dan 3D ga", "Qavat rejalaridagi devor va xonalar chiziqlaridan avtomatik ravishda hajmli model quriladi."),
-                 ("Internetsiz 3D ko'ruvchi", "Har bir bino modeli bitta HTML faylda ochiladi, server talab qilinmaydi.")],
+      qisqa="Andijon davlat universiteti binolarining chizmalari va 3D modellari bo'yicha loyiha.",
+      teg=[],
+      nima="Andijon davlat universiteti binolarini raqamlashtirish bo'yicha loyiha: binolarning chizmalari va 3D modellari tayyorlanmoqda.",
+      imkon=[], tushuncha=[],
       holat="Ish davom etmoqda.", sabab="universitet binolari chizmalari ochiq tarqatilmaydi"),
 
  # ---------------- O'yinlar
@@ -152,9 +148,9 @@ ISHLAR = [
 
  # ---------------- Dasturlar va amaliy loyihalar
  dict(bolim="dastur", slug="qiyos-jadval", nom="Qiyos Jadval", turi="ochiq",
-      havola=GH+"Qiyos-Jadval", repo=GH+"Qiyos-Jadval",
+      havola="d-Qiyos-Jadval.html",
       qisqa="Antiplagiat va sun'iy intellekt detektori hisobotlaridagi parchalarni qirqib, Word hujjatdagi qiyosiy jadvalga joylaydigan Windows dasturi.",
-      teg=["Python", "PySide6", "Windows"]),
+      teg=["Windows"]),
  dict(bolim="dastur", slug="oracle-integratsiya", nom="Oracle integratsiya ishlari", turi="ochiq",
       havola=GH+"oracle-integratsiya", repo=GH+"oracle-integratsiya",
       qisqa="Oracle ma'lumotlar bazasi bilan veb-sayt interfeysini integratsiyalash (Lingvix test platformasi misolida): hisobot, taqdimot, kodlar.",
@@ -460,10 +456,10 @@ for i in ISHLAR:
           + teglar(i["teg"], L) + "\n")
     s += L.el("h2", "p.h.nima", "Bu nima", S("p.h.nima")) + L.el("p", "p.nima", i["nima"], {l: tt[l]["nima"] for l in TL}) + "\n"
     assert all(len(tt[l]["imkon"]) == len(i["imkon"]) and len(tt[l]["tushuncha"]) == len(i["tushuncha"]) for l in TL), sl
-    s += (L.el("h2", "p.h.imkon", "Imkoniyatlari", S("p.h.imkon")) + '<ul>'
+    if i["imkon"]: s += (L.el("h2", "p.h.imkon", "Imkoniyatlari", S("p.h.imkon")) + '<ul>'
           + "".join(L.el("li", f"p.imkon.{k}", x, {l: tt[l]["imkon"][k] for l in TL}) for k, x in enumerate(i["imkon"]))
           + "</ul>\n")
-    s += (L.el("h2", "p.h.tush", "Asosiy tushunchalar", S("p.h.tush")) + '<dl>'
+    if i["tushuncha"]: s += (L.el("h2", "p.h.tush", "Asosiy tushunchalar", S("p.h.tush")) + '<dl>'
           + "".join(L.el("dt", f"p.t.{k}.a", a, {l: tt[l]["tushuncha"][k][0] for l in TL})
                     + L.el("dd", f"p.t.{k}.b", b, {l: tt[l]["tushuncha"][k][1] for l in TL})
                     for k, (a, b) in enumerate(i["tushuncha"]))

@@ -175,7 +175,8 @@ def sahifalar(OUT, g):
         if d.get("kerak"):
             html += (_el(L, "h2", "dst.h.kerak")
                      + L.el("p", "d.kerak", d["kerak"]["uz"], {l: d["kerak"][l] for l in LANGS}) + "\n")
-        html += (L.el("h2", "p.h.imkon", "Imkoniyatlari", g["S"]("p.h.imkon")) + "<ul>"
+        if d.get("imkon"):
+            html += (L.el("h2", "p.h.imkon", "Imkoniyatlari", g["S"]("p.h.imkon")) + "<ul>"
                  + "".join(L.el("li", "p.imkon.%d" % k, x["uz"], {l: x[l] for l in LANGS})
                            for k, x in enumerate(d["imkon"])) + "</ul>\n")
         if d.get("tushuncha"):
