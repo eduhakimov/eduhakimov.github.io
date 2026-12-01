@@ -246,6 +246,10 @@ ISHLAR = [
       holat="Ishlatilmoqda.", sabab="talabalarning shaxsiy ma'lumotlari"),
 ]
 
+# Saytda ko'rsatilmaydigan ishlar (Lingvix'ning avvalgi versiyalari; faqat Lingvix qoladi)
+YASHIRIN = {"test-master", "master-vocabulary"}
+ISHLAR = [i for i in ISHLAR if i["slug"] not in YASHIRIN]
+
 BOLIMLAR = [("talim", "Ta'lim platformalari va kurslar"),
             ("metodik", "O'quv-metodik ishlar"),
             ("grafika", "Animatsiya, grafika va 3D"),
