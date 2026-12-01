@@ -104,3 +104,11 @@
   s.setAttribute("data-goatcounter", "https://eduhakimov.goatcounter.com/count");
   document.head.appendChild(s);
 })();
+
+/* Sayt bo'ylab qidiruv (pastdagi qator) */
+(function () {
+  if (window.__qidiruvYuk) { return; } window.__qidiruvYuk = 1;
+  var s = document.createElement("script");
+  s.src = "/qidiruv/qidiruv.js"; s.defer = true;
+  document.head.appendChild(s);
+})();
