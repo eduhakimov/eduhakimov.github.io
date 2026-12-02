@@ -73,7 +73,7 @@
       ".sq-top{position:sticky;top:0;display:flex;gap:8px;padding:16px 0 10px;background:#17171c}.sq-top input{flex:1;min-width:0;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:#0f0f13;color:inherit;font:inherit}.sq-top button{border-radius:12px;border:1px solid rgba(255,255,255,.2);background:transparent;color:inherit;font:600 14px system-ui,sans-serif;padding:0 14px;cursor:pointer}" +
       ".sq-res h4{margin:16px 4px 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#ff9d66}.sq-res p{opacity:.7;margin:14px 4px}.sq-res a{display:block;padding:9px 10px;border-radius:10px;color:inherit;text-decoration:none}.sq-res a:hover,.sq-res a:focus-visible{background:rgba(255,138,76,.14)}.sq-res b{display:block;font-weight:600}.sq-res small{display:block;opacity:.6;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}";
     document.head.appendChild(st);
-    var joy = document.querySelector("header .tr, header.top .wrap");
+    var joy = document.querySelector("header .tr") || document.querySelector("header.top .wrap");
     bar = document.createElement("button"); bar.type = "button";
     bar.innerHTML = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' aria-hidden='true'><circle cx='11' cy='11' r='7'/><path d='m21 21-4.3-4.3'/></svg><span></span><kbd>/</kbd>";
     bar.addEventListener("click", och);
