@@ -6,8 +6,23 @@
   try { if (window.top !== window.self) { return; } } catch (e) { return; }
   var H = location.hostname, P = location.pathname.replace(/index\.html$/, "");
   var UY = "https://eduhakimov.github.io/";
-  // asosiy sahifaning o'zida kerak emas
-  if (H === "eduhakimov.github.io" && (P === "/" || P === "")) { return; }
+  var ASOSIY = H === "eduhakimov.github.io" && (P === "/" || P === "");
+  /* Kirishlar soni (GoatCounter ochiq hisoblagichi): sahifa oxirida kichik yozuv. Ruxsat berilmagan bo'lsa, ko'rinmaydi. */
+  function hisob() {
+    if (document.getElementById("eh-hisob") || !window.fetch) { return; }
+    var API = "https://eduhakimov.goatcounter.com/counter/";
+    function ol(y) { return fetch(API + y + ".json").then(function (r) { if (!r.ok) { throw 0; } return r.json(); }).then(function (d) { return d.count; }); }
+    Promise.all([ol(encodeURIComponent(ASOSIY ? "/" : location.pathname)), ol("TOTAL")]).then(function (v) {
+      var L = { uz: ["Sahifa ko'rilishi", "Barcha saytlar"], en: ["Page views", "All sites"], ru: ["Просмотров страницы", "Все сайты"], zh: ["本页浏览", "全站"] }[til()];
+      var d = document.createElement("div"); d.id = "eh-hisob";
+      d.style.cssText = "text-align:center;font:12px/1.4 system-ui,sans-serif;opacity:.6;padding:10px 12px 70px";
+      d.textContent = L[0] + ": " + v[0] + " · " + L[1] + ": " + v[1];
+      document.body.appendChild(d);
+    }).catch(function () { });
+  }
+  if (document.readyState === "complete") { setTimeout(hisob, 1200); } else { window.addEventListener("load", function () { setTimeout(hisob, 1200); }); }
+  // asosiy sahifaning o'zida uy tugmasi kerak emas
+  if (ASOSIY) { return; }
   var M = {
     uz: ["Bosh sahifa", "Muallif sayti: eduhakimov.github.io"],
     en: ["Home", "Author's site: eduhakimov.github.io"],
