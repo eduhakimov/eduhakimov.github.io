@@ -112,3 +112,5 @@
   s.src = "/qidiruv/qidiruv.js"; s.defer = true;
   document.head.appendChild(s);
 })();
+
+(function(){var s=document.createElement("script");s.src="/eh-uy.js";s.defer=true;document.head.appendChild(s);})(); /* eh-uy */
