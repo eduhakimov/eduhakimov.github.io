@@ -35,7 +35,7 @@ ISHLAR = [
       teg=["HTML", "JavaScript", "Ingliz tili"]),
  dict(bolim="talim", slug="lingvix", nom="Lingvix: test va lug'at platformasi", turi="ochiq",
       havola="https://eduhakimov.github.io/lingvix/", repo=GH+"eduhakimov.github.io",
-      qisqa="Ingliz tili test va lug'at platformasi: 25 kunlik kurs, grammatika va lug'at kitoblari bo'yicha 2200 dan ortiq test, daraja aniqlash, transkripsiya va talaffuz.",
+      qisqa="Ingliz tili test va lug'at platformasi: 26 kunlik kurs, grammatika va lug'at kitoblari bo'yicha 2200 dan ortiq test, daraja aniqlash, transkripsiya va talaffuz.",
       teg=["HTML", "JavaScript", "Ingliz tili", "Oflayn"],
       nima="Guruhlarda ingliz tili o'qitish uchun veb-platforma. Talaba ro'yxatdan o'tadi, o'qituvchi tasdiqlaydi va guruhlarga vazifa beradi. Talabalar tayyorlanish va topshirish rejimlarida ishlaydi, o'qituvchi natijalar va yo'qlamani yuritadi.",
       imkon=["Uch rol: super admin, o'qituvchi, talaba. Ruxsatlar alohida beriladi.",
