@@ -58,22 +58,31 @@
     document.body.appendChild(over); document.documentElement.style.overflow = "hidden";
     over.querySelector("input").focus(); chiz(); yukla();
   }
-  function yozuvlar() { var T = M[til()]; bar.querySelector("span").textContent = T.qator; bar.setAttribute("aria-label", T.qator); }
+  function yozuvlar() { var T = M[til()]; bar.querySelector("span").textContent = T.qator.split(":")[0].split("：")[0].replace(/…$/, ""); bar.setAttribute("aria-label", T.qator); }
   function qur() {
     var st = document.createElement("style");
     st.textContent =
+      ".sq-hbtn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;margin-right:10px;border-radius:999px;border:1px solid var(--line,rgba(255,255,255,.2));background:var(--surface,rgba(255,255,255,.06));color:inherit;font:600 14px/1 system-ui,sans-serif;cursor:pointer;white-space:nowrap}" +
+      ".sq-hbtn:hover,.sq-hbtn:focus-visible{border-color:#ff8a4c}.sq-hbtn svg{width:17px;height:17px;flex:none}.sq-hbtn kbd{border:1px solid rgba(127,127,127,.4);border-radius:6px;padding:1px 7px;font:600 11px monospace;opacity:.7}" +
+      "@media (max-width:900px){.sq-hbtn span{display:none}.sq-hbtn{padding:0 11px}.sq-hbtn kbd{display:none}}" +
       ".sq-bar{position:fixed;z-index:900;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));width:min(560px,calc(100% - 28px));display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;border:1px solid rgba(255,138,76,.55);background:#17171c;color:#f2efe9;font:600 15px/1.2 system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35);text-align:left}" +
       ".sq-bar svg{width:18px;height:18px;flex:none}.sq-bar span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.78}.sq-bar kbd{border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:1px 8px;font:600 12px monospace;opacity:.7}" +
-      "@media (hover:none){.sq-bar kbd{display:none}}body{padding-bottom:78px}" +
+      "@media (hover:none){.sq-bar kbd,.sq-hbtn kbd{display:none}}" +
       ".sq-over{position:fixed;inset:0;z-index:100000;background:rgba(6,6,10,.76);display:flex;justify-content:center;align-items:flex-start;padding:6vh 12px 12px}" +
       ".sq-box{width:min(720px,100%);max-height:86vh;overflow:auto;background:#17171c;color:#f2efe9;border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:0 16px 16px;font:15px/1.45 system-ui,sans-serif}" +
       ".sq-top{position:sticky;top:0;display:flex;gap:8px;padding:16px 0 10px;background:#17171c}.sq-top input{flex:1;min-width:0;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:#0f0f13;color:inherit;font:inherit}.sq-top button{border-radius:12px;border:1px solid rgba(255,255,255,.2);background:transparent;color:inherit;font:600 14px system-ui,sans-serif;padding:0 14px;cursor:pointer}" +
       ".sq-res h4{margin:16px 4px 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#ff9d66}.sq-res p{opacity:.7;margin:14px 4px}.sq-res a{display:block;padding:9px 10px;border-radius:10px;color:inherit;text-decoration:none}.sq-res a:hover,.sq-res a:focus-visible{background:rgba(255,138,76,.14)}.sq-res b{display:block;font-weight:600}.sq-res small{display:block;opacity:.6;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}";
     document.head.appendChild(st);
-    bar = document.createElement("button"); bar.type = "button"; bar.className = "sq-bar";
+    var joy = document.querySelector("header .tr, header.top .wrap");
+    bar = document.createElement("button"); bar.type = "button";
     bar.innerHTML = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' aria-hidden='true'><circle cx='11' cy='11' r='7'/><path d='m21 21-4.3-4.3'/></svg><span></span><kbd>/</kbd>";
     bar.addEventListener("click", och);
-    document.body.appendChild(bar); yozuvlar();
+    if (joy) {   // sarlavhada, til tugmalaridan oldin: sahifa bilan birga yurmaydi, hech narsani to'smaydi
+      bar.className = "sq-hbtn"; joy.insertBefore(bar, joy.firstChild);
+    } else {     // sarlavhasi yo'q sahifa: pastdagi qator
+      bar.className = "sq-bar"; document.body.appendChild(bar); document.body.style.paddingBottom = "78px";
+    }
+    yozuvlar();
     new MutationObserver(yozuvlar).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
     document.addEventListener("keydown", function (e) {
       var t = e.target || {}, yozyapti = /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || "") || t.isContentEditable;
