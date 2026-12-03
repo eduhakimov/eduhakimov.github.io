@@ -69,6 +69,8 @@ def main():
     with open(manba, encoding="utf-8") as f:
         s = f.read()
     s = himoyala(qoshimchalar(s), NOM, URL)
+    if 'name="description"' not in s[:20000]:
+        s = s.replace("</title>", '</title><meta name="description" content="Lingvix: bepul ingliz tili platformasi. So\'z yodlash, lug\'at, grammatika va test mashqlari. Muallif: Hakimov B.M.">', 1)
     bosh, tana, oxir = s.rpartition("</body>")
     s = bosh + SAYT_SKRIPTLARI + tana + oxir
     with open(os.path.join(ROOT, "lingvix", "index.html"), "w", encoding="utf-8", newline="\n") as f:

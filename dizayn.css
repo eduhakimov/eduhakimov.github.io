@@ -323,3 +323,23 @@ a{color:var(--acct)}
 }
 
 /* ===RANGLAR_OXIRI=== */
+
+/* tor telefon ekrani: yuqori qator (logo, qidiruv, til, rang, mavzu) sig'sin */
+@media (max-width: 480px) {
+  .top .wrap { gap: 8px; padding-left: 10px; padding-right: 10px; }
+  .top .tr { gap: 4px; }
+  .top .tr .sq-hbtn { width: 34px !important; min-width: 0 !important; padding: 0 !important; justify-content: center; }
+  .top .tr .rang > button, .top .tr .tema { width: 34px; height: 34px; }
+  .top .i18n-sw button { padding-left: 6px !important; padding-right: 6px !important; min-width: 0 !important; }
+}
+@media (max-width: 359px) {
+  .top .logo { display: none; }
+}
+/* 1081–1360 px: menyu to'liq ko'rinadigan, lekin tor oynada yuqori qator toshmasin */
+@media (min-width: 1081px) and (max-width: 1360px) {
+  .top .wrap { gap: 10px; }
+  .top .tr { gap: 6px; }
+}
+@media (min-width: 1081px) and (max-width: 1340px) {
+  .top .logo span { display: none; }
+}

@@ -154,6 +154,8 @@ def main():
     i = html.lower().rfind("</body>")
     tahlil = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "listening_tahlil.html"), encoding="utf-8").read()
     html = html[:i] + MANBA_YOZUV + tahlil + html[i:]
+    if 'name="description"' not in html[:20000]:
+        html = html.replace("</title>", '</title><meta name="description" content="Lingvix Listening: ingliz tilida tinglab tushunish testlari, A1 dan boshlab darajalar bo\'yicha. Muallif: Hakimov B.M.">', 1)
     yoz(os.path.join(CHIQ, "index.html"), html)
     yoz(os.path.join(CHIQ, "LICENSE.txt"), litsenziya(NOM, URL, UCHINCHI))
     tavsif = ("Ingliz tilida tinglab tushunish mashqlari: Pre-A1 dan B2 gacha darajalar, audio, savollar, "
