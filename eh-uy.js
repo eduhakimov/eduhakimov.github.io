@@ -85,3 +85,27 @@
   }
   if (document.body) { qur(); } else { document.addEventListener("DOMContentLoaded", qur); }
 })();
+
+/* Qidiruvdan kelganda (?top=so'z) o'sha joyni topib, ajratib ko'rsatadi. (c) Hakimov B.M. */
+(function () {
+  if (window.__ehTop) { return; } window.__ehTop = 1;
+  var q = new URLSearchParams(location.search).get("top"); if (!q) { return; }
+  function norm(t) { return String(t).toLowerCase().replace(/[’‘ʻʼ`´]/g, "'"); }
+  var ws = norm(q).split(/\s+/).filter(Boolean), urinish = 0;
+  function qidir(w) {
+    var it = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
+    while ((n = it.nextNode())) {
+      var p = n.parentElement; if (!p || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.tagName) || !p.getClientRects().length) { continue; }
+      var k = norm(n.nodeValue).indexOf(w); if (k >= 0) { return [n, k]; }
+    }
+  }
+  function yur() {
+    var r = qidir(ws.join(" ")) || qidir(ws[0]);
+    if (!r) { if (++urinish < 15) { setTimeout(yur, 400); } return; }
+    var g = document.createRange(); g.setStart(r[0], r[1]); g.setEnd(r[0], Math.min(r[0].nodeValue.length, r[1] + (qidir(ws.join(" ")) ? ws.join(" ").length : ws[0].length)));
+    var m = document.createElement("mark"); m.style.cssText = "background:#ffd166;color:#111;border-radius:3px;box-shadow:0 0 0 4px rgba(255,209,102,.45)";
+    g.surroundContents(m); m.scrollIntoView({ block: "center" });
+    setTimeout(function () { m.scrollIntoView({ block: "center" }); }, 700);
+  }
+  if (document.readyState === "complete") { setTimeout(yur, 300); } else { window.addEventListener("load", function () { setTimeout(yur, 300); }); }
+})();

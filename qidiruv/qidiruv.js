@@ -9,7 +9,8 @@
     ru: { qator: "Поиск: учебники, уроки, проекты…", yop: "Закрыть", kam: "Введите минимум 2 буквы.", yuk: "Загрузка…", yoq: "Ничего не найдено.", xato: "Не удалось загрузить указатель.", g: ["Учебники", "Уроки", "Проекты"] },
     zh: { qator: "搜索：课程、课时、项目…", yop: "关闭", kam: "请至少输入 2 个字符。", yuk: "加载中…", yoq: "没有结果。", xato: "无法加载索引。", g: ["课程", "课时", "项目"] }
   };
-  var data = {}, bar, over;
+  var data = {}, matn = {}, bar, over, kut;
+  var ICH = { uz: "matn ichida", en: "found in the text", ru: "найдено в тексте", zh: "" };
   function til() {
     var m = location.search.match(/[?&]lang=(uz|en|ru|zh)/i), l = m && m[1];
     if (!l) { try { l = localStorage.getItem("eduhakimov.lang"); } catch (e) { } }
@@ -22,10 +23,15 @@
     if (q.length < 2) { out.innerHTML = "<p>" + T.kam + "</p>"; return; }
     if (!data[l]) { out.innerHTML = "<p>" + T.yuk + "</p>"; return; }
     var sozlar = q.split(/\s+/), topildi = [[], [], []];
-    data[l].forEach(function (y) {
+    var X = matn[l], ichda = sozlar.map(function (w) { return X ? izla(X, w) : null; });
+    var royxat = data[l];
+    if (X) { var bor = {}; royxat.forEach(function (y) { bor[y[3]] = 1; }); royxat = royxat.concat(X.p.filter(function (y) { return !bor[y[3]]; })); }
+    royxat.forEach(function (y) {
       var nom = norm(y[1]), hammasi = nom + " " + norm(y[2]);
-      if (!sozlar.every(function (w) { return hammasi.indexOf(w) >= 0; })) { return; }
+      var faqatMatn = false;
+      if (!sozlar.every(function (w, i) { if (hammasi.indexOf(w) >= 0) { return true; } faqatMatn = true; return !!(ichda[i] && ichda[i][y[3]]); })) { return; }
       var ball = nom.indexOf(q) === 0 ? 3 : nom.indexOf(q) >= 0 ? 2 : sozlar.every(function (w) { return nom.indexOf(w) >= 0; }) ? 1 : 0;
+      if (faqatMatn) { ball = -1; }
       topildi[y[0]].push([ball, y]);
     });
     var h = "";
@@ -34,13 +40,77 @@
       r.sort(function (a, b) { return b[0] - a[0]; });
       h += "<h4>" + T.g[g] + " · " + r.length + "</h4>" + r.slice(0, g === 1 ? 40 : 15).map(function (x) {
         var y = x[1], tash = /^https?:/.test(y[3]);
-        return "<a href='" + qochir(y[3]) + "'" + (tash ? " target='_blank' rel='noopener'" : "") + "><b>" + qochir(y[1]) + "</b><small>" + qochir(y[2]) + "</small></a>";
+        return "<a data-m='" + (x[0] < 0 ? 1 : 0) + "' href='" + qochir(y[3]) + "'" + (tash ? " target='_blank' rel='noopener'" : "") + "><b>" + qochir(y[1]) + "</b><small>" + qochir(y[2]) + (x[0] < 0 && ICH[l] ? " · " + ICH[l] : "") + "</small></a>";
       }).join("");
     });
     out.innerHTML = h || "<p>" + T.yoq + "</p>";
+    joyla(out, sozlar, l);
+  }
+  // so'z (boshlanishi bo'yicha) qaysi sahifalar ichida uchraydi
+  function izla(X, w) {
+    var topildi = {};
+    w = w.replace(/^[^0-9a-zÀ-ɏЀ-ӿ]+|[^0-9a-zÀ-ɏЀ-ӿ']+$/g, "");
+    if (w.length < 3) { return null; }
+    X.k = X.k || Object.keys(X.w);
+    X.k.forEach(function (k) {
+      if (k.lastIndexOf(w, 0) !== 0) { return; }
+      var v = X.w[k], n = 0;
+      if (v === "*") { X.u.forEach(function (u) { topildi[u] = 1; }); return; }
+      v.split(",").forEach(function (d) { n += parseInt(d, 36); topildi[X.u[n]] = 1; });
+    });
+    return topildi;
+  }
+  function yuklaMatn(l) {
+    if (l === "zh" || matn[l] !== undefined) { return; }
+    matn[l] = null;
+    fetch(asos + "matn-" + l + ".json").then(function (r) { if (!r.ok) { throw 0; } return r.json(); })
+      .then(function (d) { matn[l] = d; if (over) { chiz(); } })
+      .catch(function () { delete matn[l]; });
+  }
+  // matndan topilgan natijaga: turi, mavzusi, parcha va o'sha joyga olib boruvchi havola
+  var TUR = { uz: { mavzu: "Mavzu", matn: "Matn", jadval: "Jadval", royxat: "Ro‘yxat", inter: "Interaktiv ma’lumot" }, en: { mavzu: "Topic", matn: "Text", jadval: "Table", royxat: "List", inter: "Interactive data" }, ru: { mavzu: "Тема", matn: "Текст", jadval: "Таблица", royxat: "Список", inter: "Интерактивные данные" } };
+  var sahifalar = {};
+  function ol(url) {
+    if (!sahifalar[url]) { sahifalar[url] = fetch(url).then(function (r) { if (!r.ok) { throw 0; } return r.text(); }).then(function (t) { return new DOMParser().parseFromString(t, "text/html"); }); }
+    return sahifalar[url];
+  }
+  function top_(d, ws) {
+    var els = d.body.querySelectorAll("h1,h2,h3,h4,p,li,td,th,dt,dd,figcaption,summary,blockquote,div"), sar = "", bolim = null;
+    function bormi(t) { var n = norm(t); return ws.every(function (w) { return n.indexOf(w) >= 0; }); }
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i], tg = e.tagName;
+      if (tg === "DIV" && e.children.length) { continue; }
+      var t = (e.textContent || "").replace(/\s+/g, " ").trim();
+      if (/^H[1-4]$/.test(tg)) { sar = t; var s_ = e.closest("[id]"); bolim = s_ ? s_.id : null; }
+      if (t && t.length < 1500 && bormi(t)) { return { tur: /^H/.test(tg) ? "mavzu" : /^T[DH]$/.test(tg) ? "jadval" : tg === "LI" ? "royxat" : "matn", matn: t, sar: sar, id: bolim }; }
+    }
+    var sc = d.querySelectorAll("script:not([src])");
+    for (var j = 0; j < sc.length; j++) {
+      var q = sc[j].textContent, n = norm(q), k = n.indexOf(ws[0]);
+      if (k >= 0) { return { tur: "inter", matn: q.slice(Math.max(0, k - 60), k + 100).replace(/&nbsp;|\\n|\b[a-z_]+["']?\s*:/gi, " ").replace(/<[^>]*>/g, " ").replace(/["\[\]{}`\\]+/g, " "), sar: "", id: null }; }
+    }
+  }
+  function parcha(t, w) {
+    var k = norm(t).indexOf(w); if (k < 0) { return qochir(t.slice(0, 140)); }
+    var a = Math.max(0, k - 60), b = k + w.length;
+    return (a ? "…" : "") + qochir(t.slice(a, k)) + "<mark>" + qochir(t.slice(k, b)) + "</mark>" + qochir(t.slice(b, b + 90)) + (t.length > b + 90 ? "…" : "");
+  }
+  function joyla(out, ws, l) {
+    var N = TUR[l]; if (!N) { return; }
+    [].slice.call(out.querySelectorAll("a[href^='/']"), 0, 10).forEach(function (a) {
+      var url = a.getAttribute("href");
+      ol(url).then(function (d) {
+        var r = top_(d, ws) || top_(d, [ws[0]]); if (!r || !a.isConnected) { return; }
+        var em = document.createElement("em");
+        em.innerHTML = "<i>" + N[r.tur] + "</i> " + (r.sar && r.tur !== "mavzu" ? "<u>" + qochir(r.sar.slice(0, 70)) + "</u> — " : "") + parcha(r.matn, ws[0]);
+        a.appendChild(em);
+        a.href = url.split("#")[0] + (url.indexOf("?") < 0 ? "?" : "&") + "top=" + encodeURIComponent(ws.join(" ")) + (r.id ? "#" + encodeURIComponent(r.id) : "");
+      }).catch(function () { });
+    });
   }
   function yukla() {
     var l = til();
+    yuklaMatn(l);
     if (data[l]) { return; }
     fetch(asos + l + ".json").then(function (r) { if (!r.ok) { throw 0; } return r.json(); })
       .then(function (d) { data[l] = d; if (over) { chiz(); } })
@@ -54,7 +124,7 @@
     over.innerHTML = "<div class='sq-box' role='dialog' aria-modal='true'><div class='sq-top'><input type='search' autocomplete='off' placeholder='" + T.qator + "' aria-label='" + T.qator + "'><button type='button'>" + T.yop + "</button></div><div class='sq-res'></div></div>";
     over.addEventListener("click", function (e) { if (e.target === over) { yop(); } });
     over.querySelector("button").addEventListener("click", yop);
-    over.querySelector("input").addEventListener("input", chiz);
+    over.querySelector("input").addEventListener("input", function () { clearTimeout(kut); kut = setTimeout(chiz, 160); });
     document.body.appendChild(over); document.documentElement.style.overflow = "hidden";
     over.querySelector("input").focus(); chiz(); yukla();
   }
@@ -71,6 +141,7 @@
       ".sq-over{position:fixed;inset:0;z-index:100000;background:rgba(6,6,10,.76);display:flex;justify-content:center;align-items:flex-start;padding:6vh 12px 12px}" +
       ".sq-box{width:min(720px,100%);max-height:86vh;overflow:auto;background:#17171c;color:#f2efe9;border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:0 16px 16px;font:15px/1.45 system-ui,sans-serif}" +
       ".sq-top{position:sticky;top:0;display:flex;gap:8px;padding:16px 0 10px;background:#17171c}.sq-top input{flex:1;min-width:0;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:#0f0f13;color:inherit;font:inherit}.sq-top button{border-radius:12px;border:1px solid rgba(255,255,255,.2);background:transparent;color:inherit;font:600 14px system-ui,sans-serif;padding:0 14px;cursor:pointer}" +
+      ".sq-res em{display:block;font-style:normal;font-size:13px;opacity:.85;margin-top:3px}.sq-res em i{font-style:normal;font-size:11px;font-weight:700;border:1px solid rgba(255,157,102,.6);color:#ff9d66;border-radius:6px;padding:0 6px;margin-right:6px}.sq-res em u{text-decoration:none;font-weight:600}.sq-res mark{background:#ffd166;color:#111;border-radius:3px;padding:0 2px}" +
       ".sq-res h4{margin:16px 4px 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#ff9d66}.sq-res p{opacity:.7;margin:14px 4px}.sq-res a{display:block;padding:9px 10px;border-radius:10px;color:inherit;text-decoration:none}.sq-res a:hover,.sq-res a:focus-visible{background:rgba(255,138,76,.14)}.sq-res b{display:block;font-weight:600}.sq-res small{display:block;opacity:.6;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}";
     document.head.appendChild(st);
     var joy = document.querySelector("header .tr") || document.querySelector("header.top .wrap");
