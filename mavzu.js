@@ -53,7 +53,7 @@
   'use strict';
   var KEY = 'eduhakimov.rang', root = document.documentElement;
   var R = [['', '#ff5b1f', 'Olovrang'], ['kok', '#2563eb', "Ko'k"], ['yashil', '#059669', 'Yashil'], ['binafsha', '#7c3aed', 'Binafsha'],
-           ['qizil', '#dc2626', 'Qizil'], ['oltin', '#d97706', 'Oltin'], ['pushti', '#db2777', 'Pushti']];
+           ['oltin', '#d97706', 'Oltin'], ['pushti', '#db2777', 'Pushti']];
   function qoy(r) { if (r) { root.setAttribute('data-rang', r); } else { root.removeAttribute('data-rang'); } }
   try { qoy(localStorage.getItem(KEY) || ''); } catch (e) { /* saqlanmagan */ }
   function t(k, d) { return (window.I18N && window.I18N.t) ? window.I18N.t(k, null, d) : d; }
