@@ -27,6 +27,7 @@ MANBALAR = [
     "Enterprise Grammar 1-4 (Virginia Evans, Jenny Dooley; Express Publishing)",
     "4000 Essential English Words (Paul Nation; Compass Publishing)",
     "IELTS vocabulary and reading vocabulary books",
+    "Cambridge English Thematic IELTS Reading Words (tests 1-100)",
     "Test Master Book 1-4 test collections",
 ]
 

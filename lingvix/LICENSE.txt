@@ -48,7 +48,7 @@ ENGLISH (governing text)
 
 4. Third-party components. The following components are not owned by the
    copyright holder and remain under their own licenses and copyrights:
-  - Exercise content based on: Destination A1+, B1, B2 (Malcolm Mann, Steve Taylore-Knowles; Macmillan Education); Test Your Vocabulary 1-3 (Peter Watcyn-Jones; Penguin / Pearson Longman); Enterprise Grammar 1-4 (Virginia Evans, Jenny Dooley; Express Publishing); 4000 Essential English Words (Paul Nation; Compass Publishing); IELTS vocabulary and reading vocabulary books; Test Master Book 1-4 test collections - copyright of their respective authors and publishers; used for free, non-commercial education.
+  - Exercise content based on: Destination A1+, B1, B2 (Malcolm Mann, Steve Taylore-Knowles; Macmillan Education); Test Your Vocabulary 1-3 (Peter Watcyn-Jones; Penguin / Pearson Longman); Enterprise Grammar 1-4 (Virginia Evans, Jenny Dooley; Express Publishing); 4000 Essential English Words (Paul Nation; Compass Publishing); IELTS vocabulary and reading vocabulary books; Cambridge English Thematic IELTS Reading Words (tests 1-100); Test Master Book 1-4 test collections - copyright of their respective authors and publishers; used for free, non-commercial education.
   - Google Fonts loaded from fonts.googleapis.com - SIL Open Font License 1.1, (c) their respective designers.
    Nothing in this notice restricts any rights granted by those licenses.
 
