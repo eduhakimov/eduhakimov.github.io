@@ -109,3 +109,191 @@
   }
   if (document.readyState === "complete") { setTimeout(yur, 300); } else { window.addEventListener("load", function () { setTimeout(yur, 300); }); }
 })();
+
+/* Umumiy ko'rinish va til: bitta tanlov hamma saytga ta'sir qiladi. (c) Hakimov B.M.
+   Hech narsa tanlanmagan bo'lsa, sahifaga tegilmaydi. Kalitlar: eduhakimov.theme (light|dark), eduhakimov.rang,
+   eduhakimov.korinish (JSON: col, rad, fon, rf), eduhakimov.lang (uz|en|ru|zh). */
+(function () {
+  "use strict";
+  if (window.__ehKor) { return; } window.__ehKor = 1;
+  try { if (window.top !== window.self) { return; } } catch (e) { return; }
+  if (/^\/lingvix/.test(location.pathname)) { return; }   // Lingvix ilovalarining o'z paneli bor
+  var root = document.documentElement, TILLAR = ["uz", "en", "ru", "zh"];
+  var K = { mavzu: "eduhakimov.theme", rang: "eduhakimov.rang", kor: "eduhakimov.korinish", til: "eduhakimov.lang", darslik: "eduhakimov:til" };
+  function ol(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
+  function qoy(k, v) { try { if (v) { localStorage.setItem(k, v); } else { localStorage.removeItem(k); } } catch (e) { } }
+  function kor() { try { return JSON.parse(ol(K.kor)) || {}; } catch (e) { return {}; } }
+  function korQoy(k, v) { var o = kor(); if (v) { o[k] = v; } else { delete o[k]; } var s = JSON.stringify(o); qoy(K.kor, s === "{}" ? "" : s); }
+  function asosiy() { return !!document.querySelector("link[href*='dizayn.css']"); }
+
+  /* ---------- Mavzu, rang, burchak, orqa fon, shrift ---------- */
+  // [yorug' a, yorug' b, qorong'i a, qorong'i b]
+  var R = { olov: ["#ff5b1f", "#ff8b3d", "#ff6a2b", "#ff9a4d"], kok: ["#2563eb", "#3b82f6", "#3b82f6", "#60a5fa"], yashil: ["#059669", "#10b981", "#10b981", "#34d399"],
+    binafsha: ["#7c3aed", "#8b5cf6", "#8b5cf6", "#a78bfa"], qizil: ["#dc2626", "#ef4444", "#ef4444", "#f87171"], oltin: ["#d97706", "#f59e0b", "#f59e0b", "#fbbf24"], pushti: ["#db2777", "#ec4899", "#ec4899", "#f472b6"] };
+  var F = { literata: ["Literata", "Literata:opsz,wght@7..72,400;7..72,600"], merri: ["Merriweather", "Merriweather:wght@400;700"], lora: ["Lora", "Lora:wght@400;600"],
+    atk: ["Atkinson Hyperlegible", "Atkinson+Hyperlegible:wght@400;700"], lexend: ["Lexend", "Lexend:wght@400;600"], sans: ["Manrope", "Manrope:wght@400;600;700"] };
+  function rgb(h) { var n = parseInt(h.slice(1), 16); return (n >> 16) + "," + ((n >> 8) & 255) + "," + (n & 255); }
+  function ranglar(sel, a, b) {
+    return sel + "," + sel + " body{--accent:" + a + "!important;--accent-2:" + b + "!important;--accent-rgb:" + rgb(a) + "!important;--acc:" + a + "!important;--acc2:" + b +
+      "!important;--acct:" + a + "!important;--glow:rgba(" + rgb(a) + ",.2)!important}";
+  }
+  var asl = root.getAttribute("data-theme");               // saytning o'z holati (standartga qaytish uchun)
+  function mavzuBor() { return asosiy() || asl === "light" || asl === "dark"; }
+  var uslub = document.createElement("style"); uslub.id = "eh-korinish";
+  function qolla() {
+    var t = ol(K.mavzu), k = kor(), r = ol(K.rang), css = "";
+    if (mavzuBor()) {
+      var kerak = (t === "light" || t === "dark") ? t : (asosiy() ? null : asl);
+      if (root.getAttribute("data-theme") !== kerak) { if (kerak) { root.setAttribute("data-theme", kerak); } else { root.removeAttribute("data-theme"); } }
+    }
+    var s = "html[data-eh-rang]", qora = s + "[data-theme=dark]";
+    if (k.col && /^#[0-9a-f]{6}$/i.test(k.col)) { css += ranglar(s, k.col, "color-mix(in srgb," + k.col + " 70%,#fff)"); }
+    else if (R[r] && !(asosiy() && r !== "olov")) { var p = R[r]; css += ranglar(s, p[0], p[1]) + ranglar(qora, p[2], p[3]); }
+    if (css) { root.setAttribute("data-eh-rang", "1"); } else { root.removeAttribute("data-eh-rang"); }
+    if (asosiy()) { if (R[r]) { root.setAttribute("data-rang", r); } else { root.removeAttribute("data-rang"); } }
+    if (k.rad) {
+      var q = k.rad === "yumaloq" ? ["22px", "16px"] : k.rad === "orta" ? ["10px", "8px"] : ["0px", "0px"];
+      css += "html,html body{--radius:" + q[0] + "!important;--radius-sm:" + q[1] + "!important;--r:" + q[0] + "!important;--r2:" + q[1] + "!important}";
+    }
+    if (k.fon) {
+      css += "html body{background-image:none!important}html body::before,html body::after{display:none!important}";
+      if (k.fon === "nuqta") { css += "html body{background-image:radial-gradient(rgba(127,127,127,.28) 1px,transparent 1.4px)!important;background-size:22px 22px!important;background-attachment:fixed!important}"; }
+    }
+    if (F[k.rf]) {
+      var f = "'" + F[k.rf][0] + "',Georgia,serif";
+      css += "html,html body{--f-body:" + f + "!important;--fb:" + f + "!important}";
+      if (!document.getElementById("eh-f-" + k.rf)) {
+        var l = document.createElement("link"); l.id = "eh-f-" + k.rf; l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=" + F[k.rf][1] + "&display=swap"; document.head.appendChild(l);
+      }
+    }
+    if (uslub.textContent !== css) { uslub.textContent = css; }
+    if (css && !uslub.parentNode) { document.head.appendChild(uslub); }
+  }
+  // saytning o'z kun/tun tugmasi bosilsa: umumiy tanlov bo'lsa, u ham yangilanadi
+  new MutationObserver(function () {
+    var v = root.getAttribute("data-theme"), t = ol(K.mavzu);
+    if (!t) { asl = v; } else if ((v === "light" || v === "dark") && v !== t) { qoy(K.mavzu, v); belgila(); }
+  }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+  // asosiy saytning o'z rang tanlagichi bosilsa, "o'z rangim" bekor bo'ladi
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".rang-p button")) { korQoy("col", ""); setTimeout(function () { qolla(); belgila(); }, 0); } }, true);
+  qolla();
+  window.addEventListener("storage", function (e) { if (e.key === K.mavzu || e.key === K.rang || e.key === K.kor || e.key === null) { qolla(); belgila(); } });
+
+  /* ---------- Til ---------- */
+  function sahifaTili() { var l = (root.getAttribute("lang") || "").slice(0, 2).toLowerCase(); return TILLAR.indexOf(l) >= 0 ? l : "uz"; }
+  function havola(l) { return document.querySelector(".ks-panel .ks-til:not(.ks-dt) a[hreflang='" + l + "']"); }   // darsliklarning til tugmalari
+  function boshqaTil(l) {   // shu sahifaning boshqa tildagi nusxasiga o'tish
+    var a = havola(l); if (!a || l === sahifaTili()) { return false; }
+    var u = new URL(a.getAttribute("href"), location.href); u.search = location.search; u.hash = location.hash;
+    if (u.pathname === location.pathname) { return false; }
+    // tarjimasi yo'q sahifada 404 ga olib bormaslik uchun avval borligi tekshiriladi
+    fetch(u.href, { method: "HEAD" }).then(function (r) { if (r.ok) { location.replace(u.href); } else { yoz(); } }).catch(function () { });
+    return true;
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest(".ks-panel .ks-til a[hreflang]") : null;
+    if (a) { qoy(K.til, a.getAttribute("hreflang")); qoy(K.darslik, a.getAttribute("hreflang")); }
+  }, true);
+  function tilMosla() {
+    var l = ol(K.til);
+    if (!l && TILLAR.indexOf(ol(K.darslik)) >= 0) { l = ol(K.darslik); qoy(K.til, l); }   // darslikda avval tanlangan til
+    if (TILLAR.indexOf(l) < 0) { return; }
+    qoy(K.darslik, l);
+    boshqaTil(l);
+  }
+  function tilTanla(l) {
+    qoy(K.til, l); qoy(K.darslik, l);
+    if (asosiy()) { var u = new URL(location.href); u.searchParams.delete("lang"); if (u.href === location.href) { location.reload(); } else { location.replace(u.href); } return; }
+    if (!l || !boshqaTil(l)) { yoz(); }
+  }
+
+  /* ---------- Panel ---------- */
+  var L = {
+    uz: { nom: "Ko'rinish va til", til: "Til", mavzu: "Mavzu", rang: "Rang", oz: "O'z rangim", rad: "Burchaklar", fon: "Orqa fon", rf: "Matn shrifti", std: "Standart", light: "Kunduzgi", dark: "Tungi",
+      olov: "Olovrang", kok: "Ko'k", yashil: "Yashil", binafsha: "Binafsha", qizil: "Qizil", oltin: "Oltin", pushti: "Pushti", yumaloq: "Yumaloq", orta: "O'rtacha", tugri: "To'g'ri", toza: "Toza", nuqta: "Nuqta",
+      qayt: "Hammasini standartga qaytarish", izoh: "Tanlov hamma saytlarda amal qiladi.", tilyoq: "Bu sahifaning tarjimasi yo'q. Tanlangan til boshqa saytlarda qo'llanadi.", mavzuyoq: "Bu sahifada kun/tun rejimi yo'q." },
+    en: { nom: "Appearance and language", til: "Language", mavzu: "Theme", rang: "Colour", oz: "Custom colour", rad: "Corners", fon: "Background", rf: "Text font", std: "Default", light: "Light", dark: "Dark",
+      olov: "Orange", kok: "Blue", yashil: "Green", binafsha: "Violet", qizil: "Red", oltin: "Gold", pushti: "Pink", yumaloq: "Round", orta: "Medium", tugri: "Square", toza: "Plain", nuqta: "Dots",
+      qayt: "Reset everything to default", izoh: "Your choice applies to all sites.", tilyoq: "This page has no translation. The language applies on other sites.", mavzuyoq: "This page has no light/dark mode." },
+    ru: { nom: "Вид и язык", til: "Язык", mavzu: "Тема", rang: "Цвет", oz: "Свой цвет", rad: "Углы", fon: "Фон", rf: "Шрифт текста", std: "Стандарт", light: "Дневная", dark: "Ночная",
+      olov: "Оранжевый", kok: "Синий", yashil: "Зелёный", binafsha: "Фиолетовый", qizil: "Красный", oltin: "Золотой", pushti: "Розовый", yumaloq: "Круглые", orta: "Средние", tugri: "Прямые", toza: "Чистый", nuqta: "Точки",
+      qayt: "Вернуть всё по умолчанию", izoh: "Выбор действует на всех сайтах.", tilyoq: "У этой страницы нет перевода. Язык применяется на других сайтах.", mavzuyoq: "На этой странице нет дневной и ночной темы." },
+    zh: { nom: "外观与语言", til: "语言", mavzu: "主题", rang: "颜色", oz: "自定义颜色", rad: "圆角", fon: "背景", rf: "正文字体", std: "默认", light: "浅色", dark: "深色",
+      olov: "橙色", kok: "蓝色", yashil: "绿色", binafsha: "紫色", qizil: "红色", oltin: "金色", pushti: "粉色", yumaloq: "大圆角", orta: "中等", tugri: "直角", toza: "纯色", nuqta: "点阵",
+      qayt: "全部恢复默认", izoh: "您的选择适用于所有网站。", tilyoq: "本页没有译文。所选语言将用于其他网站。", mavzuyoq: "本页没有浅色/深色模式。" }
+  };
+  var tugma, panel;
+  function T() { var l = ol(K.til); return L[l] || L[sahifaTili()]; }
+  function guruh(nom, kalit, qiymatlar) {
+    return "<div class='g'><b>" + nom + "</b><div>" + qiymatlar.map(function (v) {
+      return "<button type='button' data-k='" + kalit + "' data-v='" + v[0] + "'" + (v[2] ? " style='--c:" + v[2] + "' class='d' aria-label='" + v[1] + "' title='" + v[1] + "'>" : ">" + v[1]) + "</button>";
+    }).join("") + "</div></div>";
+  }
+  function yoz() {
+    if (!panel) { return; }
+    var t = T(), tilBor = asosiy() || !!havola("uz");
+    tugma.setAttribute("aria-label", t.nom); tugma.title = t.nom;
+    panel.setAttribute("aria-label", t.nom);
+    panel.innerHTML = "<p>" + t.izoh + "</p>" +
+      guruh(t.til, "til", [["", t.std], ["uz", "UZ"], ["en", "EN"], ["ru", "RU"], ["zh", "中文"]]) + (tilBor ? "" : "<p>" + t.tilyoq + "</p>") +
+      guruh(t.mavzu, "mavzu", [["", t.std], ["light", t.light], ["dark", t.dark]]) + (mavzuBor() ? "" : "<p>" + t.mavzuyoq + "</p>") +
+      guruh(t.rang, "rang", [["", t.std]].concat(Object.keys(R).map(function (r) { return [r, t[r], R[r][0]]; }))) +
+      "<div class='g'><b>" + t.oz + "</b><div><input type='color' aria-label='" + t.oz + "' value='" + (kor().col || "#ff5b1f") + "'></div></div>" +
+      guruh(t.rad, "rad", [["", t.std], ["yumaloq", t.yumaloq], ["orta", t.orta], ["tugri", t.tugri]]) +
+      guruh(t.fon, "fon", [["", t.std], ["toza", t.toza], ["nuqta", t.nuqta]]) +
+      guruh(t.rf, "rf", [["", t.std]].concat(Object.keys(F).map(function (f) { return [f, F[f][0]]; }))) +
+      "<button type='button' class='q' data-k='qayt'>" + t.qayt + "</button>";
+    panel.querySelector("input").addEventListener("change", function () { korQoy("col", this.value); qolla(); belgila(); });
+    belgila();
+  }
+  function belgila() {
+    if (!panel) { return; }
+    var k = kor(), bor = { til: ol(K.til), mavzu: ol(K.mavzu), rang: k.col ? null : ol(K.rang), rad: k.rad || "", fon: k.fon || "", rf: k.rf || "" };
+    [].forEach.call(panel.querySelectorAll("button[data-v]"), function (b) { b.setAttribute("aria-pressed", bor[b.getAttribute("data-k")] === b.getAttribute("data-v") ? "true" : "false"); });
+  }
+  function bos(e) {
+    e.stopPropagation();
+    var b = e.target.closest("button[data-k]"); if (!b) { return; }
+    var k = b.getAttribute("data-k"), v = b.getAttribute("data-v") || "";
+    if (k === "til") { belgila(); tilTanla(v); belgila(); return; }
+    if (k === "mavzu") { qoy(K.mavzu, v); }
+    else if (k === "rang") { qoy(K.rang, v); korQoy("col", ""); }
+    else if (k === "qayt") { [K.mavzu, K.rang, K.kor].forEach(function (x) { qoy(x, ""); }); qolla(); tilTanla(""); yoz(); return; }
+    else { korQoy(k, v); }
+    qolla(); belgila();
+  }
+  function qur() {
+    var st = document.createElement("style");
+    st.textContent =
+      "#eh-kor{position:fixed;left:14px;z-index:2147483000;width:40px;height:40px;padding:0;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(20,22,26,.78);color:#fff;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.28)}" +
+      "#eh-kor:hover,#eh-kor:focus-visible{border-color:#ff8a4c;outline:none}#eh-kor svg{width:19px;height:19px;vertical-align:middle}" +
+      "#eh-kp{position:fixed;left:14px;z-index:2147483002;width:min(330px,calc(100vw - 28px));overflow:auto;box-sizing:border-box;padding:14px;border-radius:16px;border:1px solid rgba(255,255,255,.18);background:#16181d;color:#f2f3f5;font:13px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.45);text-align:left}" +
+      "#eh-kp[hidden]{display:none}#eh-kp p{margin:0 0 10px;opacity:.7;font-size:12px}#eh-kp .g{margin:0 0 10px}#eh-kp .g b{display:block;margin:0 0 5px;font-size:12px;opacity:.8}#eh-kp .g div{display:flex;flex-wrap:wrap;gap:5px}" +
+      "#eh-kp button{font:inherit;color:inherit;cursor:pointer;margin:0;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:transparent}" +
+      "#eh-kp button[aria-pressed=true]{border-color:#ff8a4c;background:rgba(255,138,76,.22)}" +
+      "#eh-kp button.d{width:28px;height:28px;padding:0;border-radius:999px;background:var(--c);border:2px solid transparent}#eh-kp button.d[aria-pressed=true]{background:var(--c);border-color:#fff}" +
+      "#eh-kp input{width:52px;height:30px;padding:0;border:0;background:none;cursor:pointer}#eh-kp .q{width:100%}" +
+      "@media print{#eh-kor,#eh-kp{display:none!important}}";
+    document.head.appendChild(st);
+    tugma = document.createElement("button"); tugma.type = "button"; tugma.id = "eh-kor"; tugma.setAttribute("aria-expanded", "false");
+    tugma.innerHTML = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' aria-hidden='true'><path d='M4 7h10M18 7h2M4 17h2M10 17h10'/><circle cx='16' cy='7' r='2'/><circle cx='8' cy='17' r='2'/></svg>";
+    panel = document.createElement("div"); panel.id = "eh-kp"; panel.hidden = true; panel.setAttribute("role", "dialog");
+    document.body.appendChild(tugma); document.body.appendChild(panel);
+    function joy() {   // "Bosh sahifa" tugmasining ustida turadi
+      var uy = document.getElementById("eh-uy"), p = 14;
+      if (uy) { p = Math.round(innerHeight - uy.getBoundingClientRect().top) + 8; }
+      tugma.style.bottom = p + "px"; panel.style.bottom = (p + 48) + "px"; panel.style.maxHeight = "calc(100vh - " + (p + 62) + "px)";
+    }
+    function yop(o) { panel.hidden = !o; tugma.setAttribute("aria-expanded", o ? "true" : "false"); if (o) { yoz(); joy(); } }
+    tugma.addEventListener("click", function (e) { e.stopPropagation(); yop(panel.hidden); });
+    panel.addEventListener("click", bos);
+    panel.addEventListener("keydown", function (e) { e.stopPropagation(); if (e.key === "Escape") { yop(false); tugma.focus(); } });
+    document.addEventListener("click", function () { yop(false); });
+    window.addEventListener("resize", joy);
+    [700, 1200, 2400].forEach(function (ms) { setTimeout(joy, ms); });
+    document.addEventListener("click", function () { setTimeout(joy, 500); }, true);
+    yoz(); joy(); tilMosla();
+  }
+  function boshla() { setTimeout(qur, 0); }
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", boshla); } else { boshla(); }
+})();
