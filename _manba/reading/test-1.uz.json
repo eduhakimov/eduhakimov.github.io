@@ -1,0 +1,27 @@
+{
+ "sarlavha": "Shamolni tutish",
+ "abzas": {
+  "A": "Elektr konditsionerlar paydo bo'lishidan ancha oldin dunyoning issiq va quruq hududlarida yashagan odamlar uylarini salqin saqlashning boshqa yo'llarini topishi kerak edi. Eng nafis yechimlardan biri shamoltutgich bo'lgan: bu bino tomidan ko'tarilib turadigan va harakatdagi havoni pastdagi xonalarga yo'naltiradigan minora. Shamoltutgichlar Eronda, Fors ko'rfazi atrofidagi mamlakatlarda va Shimoliy Afrikaning ayrim qismlarida asrlar davomida qo'llangan. Cho'l chekkasida joylashgan Eronning Yazd shahri ayniqsa shu minoralari bilan mashhur.",
+  "B": "Asosiy g'oya sodda. Yerdan bir necha metr balandda shamol odatda tor ko'chadagiga qaraganda tezroq esadi va changi kamroq bo'ladi. Shuning uchun tepasiga yaqin joyda tirqishi bor minora shu tozaroq va tezroq havoni yig'a oladi. Ichkarida tik devorlar minorani alohida kanallarga bo'ladi. Havo shamolga qaragan tomonga urilganda pastga yo'naladi. Ayni paytda minoraning qarama-qarshi tomonidagi past bosim issiq havoni uydan yuqoriga tortib chiqaradi. Shamol yo'nalishi tez-tez o'zgaradigan joylarda quruvchilar to'rt, hatto sakkiz tomonida tirqishi bor minoralar qurgan.",
+  "C": "Shamoltutgichlar shamol deyarli bo'lmaganda ham ishlashi mumkin. Kunduzi quyosh minoraning yuqori qismini qizdiradi. Ichidagi iliq havo ko'tarilib chiqib ketadi, soya hovli yoki yerto'ladan esa salqinroq havo binoga tortiladi. Kechasi jarayon teskarisiga o'zgarishi mumkin: salqin tungi havo uyga tushib, devorlar haroratini pasaytiradi. Ko'pincha qalin xom g'ishtdan qurilgan bu devorlar issiqlikni sekin yutadi, shu sabab xonalar ertasi kunning ancha qismigacha nisbatan salqin qoladi.",
+  "D": "Eng samarali tizimlarning ba'zilari minorani suv bilan birlashtirgan. Eronning ayrim joylarida qanot (korez) deb ataladigan yerosti kanallari suvni uzoqdagi tepaliklardan shahar va ekin yerlariga olib kelgan. Uyga kirayotgan havoni yashash xonalariga yetmasidan oldin shu suv ustidan o'tkazish mumkin edi. Suvning bir qismi bug'langanda havodan issiqlikni olgan va havo sezilarli darajada salqinroq hamda namroq bo'lgan. Shu tarzda sovitilgan yerto'lalar oziq-ovqat saqlashga ham, yozning eng jazirama soatlarida dam olishga ham ishlatilgan.",
+  "E": "Minoralar faqat amaliy ahamiyatga ega emas edi. Ularning balandligi va bezagi egasi bo'lgan oilaning boyligini ko'rsatishi mumkin edi, baland va nozik ishlangan shamoltutgich esa faxr manbai bo'lgan. Saqlanib qolgan eng baland namunalardan biri Yazddagi Davlatobod bog'ida bo'lib, o'ttiz metrdan oshadi. Shunga qaramay, bu yechimning kamchiliklari ham bor edi. Ochiq shaxtalardan qum, hasharotlar va mayda qushlar kirishi mumkin edi. Salqinlik miqdori ob-havoga ham kuchli bog'liq bo'lib, havo allaqachon nam bo'lgan joylarda bug'lanish ancha kam naf beradi.",
+  "F": "Yigirmanchi asrda elektr sovitish keng tarqalgach, ko'plab shamoltutgichlar berkitib tashlandi yoki qarovsiz qoldi. Biroq so'nggi o'n yilliklarda me'morlar ularga yana e'tibor qarata boshladi, asosan konditsioner ko'p energiya sarflagani uchun. Zamonaviy variantlari maktablar, ofislar va jamoat binolarida, jumladan Buyuk Britaniya kabi mo'tadil iqlimli mamlakatlarda ham uchraydi. Ularning ko'pida ichki harorat va havo sifatiga qarab kichik qopqoqlarni avtomatik ochib-yopadigan datchiklar bor. Birlashgan Arab Amirliklaridagi Masdar shahrida baland zamonaviy shamol minorasi shabadani jamoat maydoniga yo'naltiradi.",
+  "G": "Hech kim shamoltutgich har qanday vaziyatda mexanik sovitishning o'rnini bosa oladi demaydi. Nam dengizbo'yi shahridagi odam gavjum ofisga, ehtimol, baribir mashinalar kerak bo'ladi. Ammo mos sharoitda puxta loyihalangan minora o'sha mashinalar ishlashi kerak bo'lgan soatlar sonini kamaytirishi mumkin. Ko'plab loyihachilar Yazdning eski ustalaridan oladigan saboq shuki, qulaylik elektr yoqilishidan ancha oldin binoning shaklidan boshlanishi mumkin."
+ },
+ "izoh": {
+  "1": "A abzas: Erondan tashqari Fors ko'rfazi atrofi va Shimoliy Afrikada ham qo'llangan.",
+  "2": "B abzas: yerdan balandda havo tezroq va changi kamroq.",
+  "3": "C abzas: shamol deyarli bo'lmaganda ham ishlashi mumkin.",
+  "4": "D abzas: qanotlar suv tashigani aytilgan, birinchilari nima uchun qurilgani aytilmagan.",
+  "5": "E abzas: balandligi va bezagi oila boyligini ko'rsatishi mumkin edi.",
+  "6": "F abzas: o'rnatish narxi haqida ma'lumot yo'q.",
+  "7": "B abzas: tik devorlar minorani kanallarga bo'ladi.",
+  "8": "C abzas: devorlar xom g'ishtdan.",
+  "9": "D abzas: suvning bir qismi bug'langan.",
+  "10": "D abzas: yerto'lalarda oziq-ovqat saqlangan.",
+  "11": "E abzas: qum, hasharotlar va mayda qushlar kirgan.",
+  "12": "F abzas: konditsioner ko'p energiya sarflaydi.",
+  "13": "F abzas: datchiklar qopqoqlarni boshqaradi."
+ }
+}

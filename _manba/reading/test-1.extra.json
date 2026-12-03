@@ -1,0 +1,35 @@
+{
+"lugat": {
+"elegant":"nafis, o'ylab topilgan","windcatcher":"shamoltutgich minora","guides":"yo'naltiradi","edge":"chekka","dust":"chang","narrow":"tor","collect":"yig'moq","vertical":"tik, vertikal","separate":"alohida","forced":"majburan yo'naltirilgan","pressure":"bosim","opposite":"qarama-qarshi","direction":"yo'nalish","hardly":"deyarli ... emas","shaded":"soyali","courtyard":"hovli","basement":"yerto'la","reverse":"teskarisiga o'zgarmoq","absorb":"yutmoq, singdirmoq","relatively":"nisbatan","effective":"samarali","combined":"birlashtirgan","distant":"uzoqdagi","evaporated":"bug'landi","noticeably":"sezilarli darajada","humid":"nam (havo)","storing":"saqlash","wealth":"boylik","pride":"faxr","surviving":"saqlanib qolgan","drawbacks":"kamchiliklar","damp":"zax, nam","decay":"yemirilmoq","decades":"o'n yilliklar","consumes":"sarflaydi","mild":"mo'tadil","flaps":"kichik qopqoqlar","breeze":"shabada","replace":"o'rnini bosmoq","suitable":"mos","reduce":"kamaytirmoq"
+},
+"dalil": {
+"1":"Windcatchers have been used for centuries in Iran, in the countries around the Persian Gulf and in parts of North Africa.",
+"2":"Wind usually blows faster and carries less dust a few metres above the ground than it does in a narrow street.",
+"3":"Windcatchers can also work when there is hardly any wind.",
+"4":"underground channels called qanats carried water from distant hills to towns and farmland.",
+"5":"Their height and decoration could show the wealth of the family that owned them",
+"6":"Modern versions appear on schools, offices and public buildings",
+"7":"vertical walls divide the tower into separate channels",
+"8":"often made of thick mud brick, absorb heat slowly",
+"9":"As some of the water evaporated, it took heat from the air",
+"10":"Basements cooled in this way were used for storing food",
+"11":"Open shafts could let in sand, insects and small birds.",
+"12":"mainly because air conditioning consumes large amounts of energy",
+"13":"Many of these have sensors that open and close small flaps automatically"
+},
+"maslahat": {
+"1":"\"only\" kabi cheklovchi so'zga e'tibor bering. Matnda boshqa joylar ham sanalganmi?",
+"2":"\"dust\" so'zini qidiring va balandlik bilan ko'chani solishtiring.",
+"3":"Savoldagi \"almost no wind\" matnda boshqacha aytilgan: sinonimini toping.",
+"4":"\"first\" va \"in order to\": matn maqsadni aytadimi yoki faqat vazifani?",
+"5":"\"rich\" so'zining sinonimini oila haqidagi abzasdan qidiring.",
+"6":"Narx haqida biror raqam yoki solishtirish bormi?",
+"7":"B abzasda minora ichi tasvirlangan. Ko'plikdagi otni kuting.",
+"8":"\"mud\" so'zidan keyin keladigan materialni toping.",
+"9":"Suvga nima bo'ladi? O'tgan zamondagi fe'l kerak.",
+"10":"\"store\" fe'li atrofini o'qing.",
+"11":"Uchlik sanoqdagi yetishmayotgan a'zoni toping.",
+"12":"\"consumes\" nimani sarflaydi?",
+"13":"Qopqoqlarni nima ochib-yopadi? Ko'plikdagi ot."
+}
+}

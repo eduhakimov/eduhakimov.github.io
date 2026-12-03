@@ -108,6 +108,8 @@ INDEX = {
     "k.eng": "English",
     "h.eng": "Let's learn English!",
     "eng.sub": "Interactive apps for grammar, tests and listening. All free and in the browser.",
+    "e.rd.m": 'Reading · passage, 13 questions, glossary',
+    "e.rd.d": 'A reading test with practice and exam modes, Uzbek translation, pronunciation, evidence highlighting and vocabulary flashcards.',
     "e.metro.m": "Grammar · 14 lines · 43 lessons · 231 exercises",
     "e.metro.d": "Learn English grammar station by station along a metro map.",
     "tn.eng": "English",
@@ -438,6 +440,9 @@ ISHLAR = {
                ("Offline work with large media", "The audio files are embedded in the app, so no internet connection is needed once it has been downloaded.")],
     holat="Finished apps are available.",
     sabab="copyright on the audio materials"),
+ "lingvix-reading": dict(
+    nom='Lingvix Reading',
+    qisqa='An English reading comprehension test with an original passage, Uzbek translation, hints, evidence highlighting and vocabulary flashcards.'),
  "test-master": dict(
     nom="Test Master",
     qisqa="The early version of Lingvix: a single-file platform for taking English tests and seeing the result immediately.",
