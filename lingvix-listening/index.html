@@ -3728,5 +3728,138 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 <script data-goatcounter="https://eduhakimov.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="/eh-uy.js" defer></script>
+<!-- lsn-tahlil -->
+<style>
+.lxa{margin:1rem 0;display:grid;gap:.8rem}
+.lxa-boss,.lxa-card{border:1px solid var(--card-border,#2a3d55);background:var(--surface,#14243a);border-radius:1rem;padding:.9rem 1rem}
+.lxa-boss{background:linear-gradient(135deg,rgba(64,150,255,.22),rgba(45,212,191,.16))}
+.lxa-h{display:flex;gap:.7rem;align-items:center}.lxa-em{font-size:2rem;line-height:1}
+.lxa-h b{display:block}.lxa-q{opacity:.7;font-size:.8rem}
+.lxa-slogan{font-weight:800;font-size:1.02rem;margin:.55rem 0 .3rem}
+.lxa-card p{margin:.3rem 0;font-size:.9rem;line-height:1.5}
+.lxa-ans{display:flex;gap:.5rem;flex-wrap:wrap;margin:.4rem 0;font-weight:700;font-size:.9rem}
+.lxa-ans span{padding:.15rem .6rem;border-radius:.5rem}.lxa-bad{background:rgba(255,100,90,.18)}.lxa-ok{background:rgba(60,210,130,.2)}
+.lxa details{margin-top:.5rem}.lxa summary{cursor:pointer;font-weight:700;font-size:.9rem}
+.lxa-ev{font-size:.86rem;line-height:1.55;padding:.5rem .7rem;margin-top:.4rem;border-radius:.6rem;background:rgba(127,160,200,.12)}
+.lxa-ev p{margin:.2rem 0}.lxa mark{background:#ffd866;color:#1f2622;border-radius:.2rem;padding:0 .15rem}
+.lxa audio{width:100%;margin-top:.5rem}
+.lxa button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--card-border,#2a3d55);background:rgba(127,160,200,.14);border-radius:.6rem;padding:.4rem .75rem;margin:.35rem .35rem 0 0}
+.lxa button.y{background:#1f9d63;color:#fff}.lxa button.n{background:#c8473e;color:#fff}
+</style>
+<script>
+(function () {
+  var H = {
+    abc:['🦊','Ayyor Tulki','Birinchi eshitganingga ishonma!','Uchala variant ham audioda aytiladi. Tulki birinchisini ko\'zingga tiqadi.','"But, actually, no" eshitildimi, quloqni ding qil: javob odatda shundan keyin.'],
+    match:['🧩','Chalkash Jumboq','Ishlatdingmi? O\'chir!','Variantlar tartibsiz keladi, bitta xato qolganini ham surib yuboradi.','Boshlanishidan oldin ro\'yxatni o\'qi. Bittasi o\'tib ketsa, qo\'yib yubor va keyingisini ushla.'],
+    time:['⏰','Soat Sehrgari','PAST: o\'tdi. TO: hali bor.','Quarter past nine = 9:15, quarter to nine = 8:45. Sehrgar vaqtni oxirida o\'zgartiradi.','Hamma vaqtni yoz, oxirgi kelishilganini qoldir.'],
+    num:['👯','Egizak Raqamlar','TEEN cho\'ziladi, TY qisqa uziladi.','thirTEEN va THIRty egizakdek: farqi faqat urg\'u va oxirgi n.','Urg\'u oxirida bo\'lsa -teen, boshida bo\'lsa -ty.'],
+    money:['💰','Chegirma Qopqoni','Birinchi narx yem bo\'lishi mumkin.','Eski narx, chegirma va yangi narx ketma-ket aytiladi.','Savol kimning va qaysi narxini so\'rayotganini oldindan belgila.'],
+    date:['🎭','Kunlar Niqobi','Tuesday: "tyuz". Thursday: tilni tishla, "thörz".','O\'xshash kunlar va rad etilgan sanalar chalg\'itadi.','Rad etilgan kunni darrov o\'chir. Kun va oy bosh harf bilan.'],
+    spell:['👻','Harf Ruhi','A = ey, E = i, I = ay.','G va J, M va N ham ruhning sevimli hiylasi.','Harflarni eshitgan zahoti yoz, so\'zni taxmin qilma. "Double L" = LL.'],
+    phrase:['🔗','Uzilgan Zanjir','Bo\'g\'in tushsa, ball tushadi.','Birikmaning bir bo\'lagi eshitilmay qoladi.','Oldindan chamala: bu yerga nechta so\'z kerak?'],
+    word:['🐝','Mayda S arisi','Kichik S, katta ball.','Birlik/ko\'plik, bitta harf yoki sinonim aldaydi.','Yozib bo\'lgach 3 soniya: harflar to\'g\'rimi, -s kerakmi?']
+  };
+  /* ovozli mini-mashq: [aytiladigan gap, variantlar, to'g'ri indeks] */
+  var M = {
+    num:[['thirteen',['13','30'],0],['forty',['14','40'],1],['fifty',['15','50'],1],['sixteen',['16','60'],0],['eighty',['18','80'],1]],
+    time:[['quarter to nine',['8:45','9:15'],0],['quarter past six',['5:45','6:15'],1],['half past two',['2:30','1:30'],0],['ten to five',['5:10','4:50'],1]],
+    date:[['Thursday',['Tuesday','Thursday'],1],['Tuesday',['Tuesday','Thursday'],0],['June',['June','July'],0],['July',['June','July'],1]],
+    spell:[['A',['A','E','I'],0],['E',['A','E','I'],1],['I',['A','E','I'],2],['G',['G','J'],0],['J',['G','J'],1]],
+    money:[['It was twenty pounds, but now it is only fifteen.',['£20','£15'],1],['Adults pay nine pounds. Children pay four.',['bola: £9','bola: £4'],1]],
+    abc:[['Let\'s meet at seven. Oh no, actually eight is better.',['7','8'],1],['I wanted the red bag, but I bought the blue one.',['red','blue'],1],['We could walk, but it\'s raining, so we\'ll take the bus.',['walk','bus'],1]],
+    match:[['The kitchen was going to be white, but we painted it yellow.',['white','yellow'],1]],
+    word:[['books',['book','books'],1],['car',['car','cars'],0],['shops',['shop','shops'],1]],
+    phrase:[['next to the post office',['the post office','next to the post office'],1]]
+  };
+  var book, aud;
+  function data(id){var e=document.getElementById(id);return e?JSON.parse(e.textContent):null}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function find(p,n){
+    var it=(p.items||[]).filter(function(x){return String(x.n)===n})[0];
+    if(it) return {n:n,t:it.t,a:it.s||it.k||'',L:it.L};
+    var a=(p.answers||{})[n]; if(a==null) return null;
+    var l=/^[A-H]$/.test(a); return {n:n,t:l?'o':'w',a:a,L:l?'ABC':null};
+  }
+  function kind(q,sc){
+    if(q.t==='o') return q.L&&q.L.length>3?'match':'abc';
+    var a=q.a.toLowerCase();
+    if(/[£$€]|pound|pence|dollar/.test(a)) return 'money';
+    if(/\d[.:]\d\d|o'clock|quarter|half past/.test(a)) return 'time';
+    if(/monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march\b|april|june|july|august|september|october|november|december/.test(a)) return 'date';
+    if(/\d/.test(a)) return 'num';
+    if(/^[A-Z][a-z]+$/.test(q.a.trim())&&/\b[A-Z](\s*[-–]\s*[A-Z]){2,}/.test(sc.replace(/<[^>]+>/g,' '))) return 'spell';
+    return q.a.split('/')[0].trim().indexOf(' ')>0?'phrase':'word';
+  }
+  function evidence(q,sc){
+    var d=new DOMParser().parseFromString(sc,'text/html');
+    var ps=[].map.call(d.querySelectorAll('p,li,tr'),function(e){return e.textContent.replace(/\s+/g,' ').trim()}).filter(Boolean);
+    var lines=null,r=null,i,j;
+    if(q.t==='w'){
+      q.a.split('/').some(function(v){
+        v=v.replace(/\([^)]*\)/g,'').trim(); if(!v) return false;
+        var s='(?<![A-Za-z0-9])'+v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![A-Za-z0-9])', t=new RegExp(s,'i');
+        for(i=0;i<ps.length;i++) if(t.test(ps[i])){lines=ps.slice(Math.max(0,i-1),i+1);r=new RegExp(s,'gi');return true}
+        return false;
+      });
+    } else {
+      var head=function(n){return new RegExp('^'+n+'(?![\\d.:])\\s*\\D')};
+      for(i=0;i<ps.length&&!head(q.n).test(ps[i]);i++);
+      if(i<ps.length){for(j=i+1;j<ps.length&&!head(+q.n+1).test(ps[j]);j++);
+        if(j-i<=16){lines=ps.slice(i,j);r=/\b(but|actually|instead|sorry|however|although|no)\b/gi}}
+    }
+    return lines?lines.map(function(l){return '<p>'+esc(l).replace(r,'<mark>$&</mark>')+'</p>'}).join(''):'';
+  }
+  function build(){
+    var chips=[].slice.call(document.querySelectorAll('#app .lsn-wrong > div'));
+    if(!chips.length||document.querySelector('.lxa')) return;
+    var lv=document.querySelector('[data-l="level"][data-v]'), tn=document.querySelector('[data-l="test"][data-v]');
+    if(!lv||!tn) return;
+    book=book||data('lsn-book'); aud=aud||data('lsn-aud')||{};
+    var L=book.levels.filter(function(l){return l.id===lv.dataset.v})[0]; if(!L) return;
+    var T=L.tests.filter(function(t){return String(t.n)===tn.dataset.v})[0]; if(!T) return;
+    var cards=[],count={},seen={};
+    chips.forEach(function(c){
+      var m=c.textContent.replace(/\s+/g,' ').trim().match(/^P(\d+)·(\d+)\.\s*(.*?)\s*→\s*(.*)$/); if(!m||seen[m[1]+'.'+m[2]]) return; seen[m[1]+'.'+m[2]]=1;
+      var p=T.parts.filter(function(x){return String(x.no)===m[1]})[0]; if(!p) return;
+      var q=find(p,m[2]); if(!q) return;
+      var k=kind(q,p.script||''), h=H[k], ev=evidence(q,p.script||''); count[k]=(count[k]||0)+1;
+      var src=p.audio?(aud[p.audio]||'')+'audio/'+encodeURIComponent(p.audio)+'.mp3':'';
+      cards.push('<div class="lxa-card"><div class="lxa-h"><span class="lxa-em">'+h[0]+'</span><div><b>'+h[1]+'</b><span class="lxa-q">Part '+m[1]+' · '+m[2]+'-savol</span></div></div>'
+        +'<div class="lxa-slogan">“'+h[2]+'”</div><div class="lxa-ans"><span class="lxa-bad">Siz: '+esc(!m[3]||m[3]==='–'?"javob yo'q":m[3])+'</span><span class="lxa-ok">To\'g\'ri: '+esc(m[4])+'</span></div>'
+        +'<p><b>Tuzoq:</b> '+h[3]+'</p><p><b>Qurol:</b> '+h[4]+'</p>'
+        +(ev?'<details><summary>🔎 Javob yashiringan joy</summary><div class="lxa-ev">'+ev+'</div></details>':'')
+        +(src?'<button data-lxa="au" data-src="'+esc(src)+'">🐢 Sekin qayta tinglash</button>':'')
+        +(M[k]?'<button data-lxa="game" data-k="'+k+'">🎮 30 soniyalik mashq</button>':'')+'<div class="lxa-slot"></div></div>');
+    });
+    if(!cards.length) return;
+    var top=Object.keys(count).sort(function(a,b){return count[b]-count[a]})[0], h=H[top];
+    var box=document.createElement('div'); box.className='lxa';
+    box.innerHTML='<div class="lxa-boss"><div class="lxa-h"><span class="lxa-em">'+h[0]+'</span><div><span class="lxa-q">Bugungi bosh raqibingiz</span><b>'+h[1]+' · '+count[top]+' ta xato</b></div></div><div class="lxa-slogan">“'+h[2]+'”</div><p class="lxa-q">Har kartada: tuzoq, qurol, javob joyi va mashq. Avval sekin tinglang, keyin transkriptni oching, oxirida ovoz chiqarib takrorlang.</p></div>'+cards.join('');
+    var host=document.querySelector('#app .lsn-wrong').parentElement;
+    host.parentElement.insertBefore(box,host.nextSibling);
+  }
+  function say(t){if(!window.speechSynthesis) return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u)}
+  function round(slot,k){
+    var it=M[k][Math.floor(Math.random()*M[k].length)];
+    slot.innerHTML='<div class="lxa-ev"><p><b>Eshiting va tanlang</b></p><button data-lxa="say">🔊 Eshitish</button><br>'+it[1].map(function(o,i){return '<button data-lxa="opt" data-ok="'+(i===it[2]?1:0)+'">'+esc(o)+'</button>'}).join('')+'<p class="lxa-r" aria-live="polite">'+(window.speechSynthesis?'':'Brauzeringiz ovozni qo\'llamaydi: '+esc(it[0]))+'</p></div>';
+    slot.dataset.say=it[0];slot.dataset.k=k;say(it[0]);
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-lxa]'); if(!b) return;
+    var card=b.closest('.lxa-card'), slot=card.querySelector('.lxa-slot'), a=b.dataset.lxa;
+    if(a==='game') round(slot,b.dataset.k);
+    else if(a==='say') say(slot.dataset.say);
+    else if(a==='opt'){var ok=b.dataset.ok==='1';b.className=ok?'y':'n';var r=slot.querySelector('.lxa-r');
+      r.innerHTML=ok?'🎉 Tutdingiz! <button data-lxa="next">Yana biri</button>':'Deyarli! Yana bir tinglang.'}
+    else if(a==='next') round(slot,slot.dataset.k);
+    else if(a==='au'){var au=document.createElement('audio');au.controls=true;au.src=b.dataset.src;b.replaceWith(au);au.playbackRate=au.defaultPlaybackRate=.8;au.play().catch(function(){})}
+  });
+  var wait;
+  function start(){var app=document.getElementById('app'); if(!app) return;
+    new MutationObserver(function(){clearTimeout(wait);wait=setTimeout(build,150)}).observe(app,{childList:true,subtree:true})}
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
+})();
+</script>
+<!-- /lsn-tahlil -->
 </body>
 </html>

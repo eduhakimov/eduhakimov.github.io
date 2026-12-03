@@ -152,7 +152,8 @@ def main():
     html = html.replace(AUDIO_URL_ESKI, AUDIO_URL_YANGI)
     html = himoyala(html, NOM, URL)
     i = html.lower().rfind("</body>")
-    html = html[:i] + MANBA_YOZUV + html[i:]
+    tahlil = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "listening_tahlil.html"), encoding="utf-8").read()
+    html = html[:i] + MANBA_YOZUV + tahlil + html[i:]
     yoz(os.path.join(CHIQ, "index.html"), html)
     yoz(os.path.join(CHIQ, "LICENSE.txt"), litsenziya(NOM, URL, UCHINCHI))
     tavsif = ("Ingliz tilida tinglab tushunish mashqlari: Pre-A1 dan B2 gacha darajalar, audio, savollar, "
