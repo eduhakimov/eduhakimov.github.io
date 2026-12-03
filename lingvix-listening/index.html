@@ -3795,6 +3795,7 @@ document.addEventListener("DOMContentLoaded", function () {
   /* sarlavhadagi ko'rinadigan til tugmasi; tanlov butun sayt bilan umumiy */
   function pick(l){try{localStorage.setItem('eduhakimov.lang',l)}catch(e){} window.setLang(l)}
   function bar(){
+    if(document.documentElement.lang!==lang()) document.documentElement.lang=lang(); /* "Bosh sahifa" tugmasi ham shu tilda */
     var a=document.querySelector('#app .top-actions');
     if(a&&!a.querySelector('.lxa-lang')){var d=document.createElement('div');d.className='lxa-lang';
       d.innerHTML=['uz','ru','en'].map(function(l){return '<button data-lx-lang="'+l+'" aria-pressed="'+(l===lang())+'">'+l.toUpperCase()+'</button>'}).join('');a.insertBefore(d,a.firstChild)}
