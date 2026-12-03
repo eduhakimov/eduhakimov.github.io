@@ -59,7 +59,7 @@ ISHLAR = [
                  ("Katta media bilan oflayn ishlash", "Audio fayllar ilova ichiga joylangan, shuning uchun ilova yuklab olingach internet kerak bo'lmaydi.")],
       holat="Tayyor ilovalar mavjud.", sabab="audio materiallar mualliflik huquqi"),
  dict(bolim="talim", slug="lingvix-reading", nom="Lingvix Reading", turi="ochiq",
-      havola="https://eduhakimov.github.io/lingvix-reading/", repo=GH+"eduhakimov.github.io",
+      havola="https://eduhakimov.github.io/lingvix-reading/", repo=GH+"ielts-reading-arxiv",
       qisqa="Ingliz tilida o'qib tushunish testi: mualliflik matni, o'zbekcha tarjima, maslahatlar, dalil gapni ko'rsatish va so'z kartochkalari.",
       teg=["HTML", "JavaScript", "Ingliz tili"]),
  dict(bolim="talim", slug="test-master", nom="Test Master", turi="yopiq",

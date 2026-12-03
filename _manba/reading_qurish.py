@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Lingvix Reading (CD uslubi) sahifasini quradi: _manba/reading/test-1.md + .uz.json -> lingvix-reading/index.html
+"""Lingvix Reading (CD uslubi) sahifasini quradi: _manba/reading/test-1.md + .uz.json -> lingvix-reading/eski/index.html (zaxira; yangi sahifa ielts-reading-arxiv/resurs.html dan)
 
     python -X utf8 _manba/reading_qurish.py
 """
@@ -46,6 +46,6 @@ DATA = json.dumps({"k": kalit, "i": uz["izoh"], "p": joy, "l": x["lugat"], "d": 
 SAHIFA = io.open(os.path.join(M, "reading", "shablon.html"), encoding="utf-8").read()
 for k, v in (("__TEMALAR__", io.open(os.path.join(M, "reading", "lingvix-temalar.css"), encoding="utf-8").read()), ("__SARLAVHA__", e(sarlavha)), ("__UZSARLAVHA__", e(uz["sarlavha"])), ("__MATN__", matn), ("__SAVOL__", "".join(q)), ("__QOSHIMCHA__", io.open(os.path.join(M, "reading", "qoshimcha.js"), encoding="utf-8").read()), ("__DATA__", DATA)):
     SAHIFA = SAHIFA.replace(k, v)
-os.makedirs(os.path.join(R, "lingvix-reading"), exist_ok=True)
-io.open(os.path.join(R, "lingvix-reading", "index.html"), "w", encoding="utf-8", newline="\n").write(SAHIFA)
+os.makedirs(os.path.join(R, "lingvix-reading", "eski"), exist_ok=True)
+io.open(os.path.join(R, "lingvix-reading", "eski", "index.html"), "w", encoding="utf-8", newline="\n").write(SAHIFA)
 print("tayyor:", len(SAHIFA), "belgi; savollar:", len(kalit))
