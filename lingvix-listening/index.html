@@ -3733,7 +3733,7 @@ document.addEventListener("DOMContentLoaded", function () {
 .lxa{margin:1rem 0;display:grid;gap:.8rem}
 .lxa-boss,.lxa-card{border:1px solid var(--card-border,#2a3d55);background:var(--surface,#14243a);border-radius:1rem;padding:.9rem 1rem}
 .lxa-boss{background:linear-gradient(135deg,rgba(64,150,255,.22),rgba(45,212,191,.16))}
-.lxa-h{display:flex;gap:.7rem;align-items:center}.lxa-em{font-size:2rem;line-height:1}
+.lxa-h{display:flex;gap:.7rem;align-items:center}.lxa-em{flex:none;min-width:2.9rem;height:2.9rem;padding:0 .35rem;display:grid;place-items:center;border-radius:.8rem;font:800 .85rem/1 var(--font-mono,monospace);background:var(--primary,#3b82f6);color:#fff}
 .lxa-h b{display:block}.lxa-q{opacity:.7;font-size:.8rem}
 .lxa-slogan{font-weight:800;font-size:1.02rem;margin:.55rem 0 .3rem}
 .lxa-card p{margin:.3rem 0;font-size:.9rem;line-height:1.5}
@@ -3744,21 +3744,65 @@ document.addEventListener("DOMContentLoaded", function () {
 .lxa-ev p{margin:.2rem 0}.lxa mark{background:#ffd866;color:#1f2622;border-radius:.2rem;padding:0 .15rem}
 .lxa audio{width:100%;margin-top:.5rem}
 .lxa button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--card-border,#2a3d55);background:rgba(127,160,200,.14);border-radius:.6rem;padding:.4rem .75rem;margin:.35rem .35rem 0 0}
+.lxa-lang{display:flex;gap:.15rem}.lxa-lang button{font:700 .72rem/1 var(--font-mono,monospace);color:inherit;cursor:pointer;background:transparent;border:1px solid var(--card-border,#2a3d55);border-radius:.45rem;padding:.4rem .45rem}.lxa-lang button[aria-pressed=true]{background:var(--primary,#3b82f6);border-color:transparent;color:#fff}
 .lxa button.y{background:#1f9d63;color:#fff}.lxa button.n{background:#c8473e;color:#fff}
 </style>
 <script>
 (function () {
   var H = {
-    abc:['🦊','Ayyor Tulki','Birinchi eshitganingga ishonma!','Uchala variant ham audioda aytiladi. Tulki birinchisini ko\'zingga tiqadi.','"But, actually, no" eshitildimi, quloqni ding qil: javob odatda shundan keyin.'],
-    match:['🧩','Chalkash Jumboq','Ishlatdingmi? O\'chir!','Variantlar tartibsiz keladi, bitta xato qolganini ham surib yuboradi.','Boshlanishidan oldin ro\'yxatni o\'qi. Bittasi o\'tib ketsa, qo\'yib yubor va keyingisini ushla.'],
-    time:['⏰','Soat Sehrgari','PAST: o\'tdi. TO: hali bor.','Quarter past nine = 9:15, quarter to nine = 8:45. Sehrgar vaqtni oxirida o\'zgartiradi.','Hamma vaqtni yoz, oxirgi kelishilganini qoldir.'],
-    num:['👯','Egizak Raqamlar','TEEN cho\'ziladi, TY qisqa uziladi.','thirTEEN va THIRty egizakdek: farqi faqat urg\'u va oxirgi n.','Urg\'u oxirida bo\'lsa -teen, boshida bo\'lsa -ty.'],
-    money:['💰','Chegirma Qopqoni','Birinchi narx yem bo\'lishi mumkin.','Eski narx, chegirma va yangi narx ketma-ket aytiladi.','Savol kimning va qaysi narxini so\'rayotganini oldindan belgila.'],
-    date:['🎭','Kunlar Niqobi','Tuesday: "tyuz". Thursday: tilni tishla, "thörz".','O\'xshash kunlar va rad etilgan sanalar chalg\'itadi.','Rad etilgan kunni darrov o\'chir. Kun va oy bosh harf bilan.'],
-    spell:['👻','Harf Ruhi','A = ey, E = i, I = ay.','G va J, M va N ham ruhning sevimli hiylasi.','Harflarni eshitgan zahoti yoz, so\'zni taxmin qilma. "Double L" = LL.'],
-    phrase:['🔗','Uzilgan Zanjir','Bo\'g\'in tushsa, ball tushadi.','Birikmaning bir bo\'lagi eshitilmay qoladi.','Oldindan chamala: bu yerga nechta so\'z kerak?'],
-    word:['🐝','Mayda S arisi','Kichik S, katta ball.','Birlik/ko\'plik, bitta harf yoki sinonim aldaydi.','Yozib bo\'lgach 3 soniya: harflar to\'g\'rimi, -s kerakmi?']
+    abc:['ABC','Ayyor Tulki','Birinchi eshitganingga ishonma!','Uchala variant ham audioda aytiladi. Tulki birinchisini ko\'zingga tiqadi.','"But, actually, no" eshitildimi, quloqni ding qil: javob odatda shundan keyin.'],
+    match:['A–H','Chalkash Jumboq','Ishlatdingmi? O\'chir!','Variantlar tartibsiz keladi, bitta xato qolganini ham surib yuboradi.','Boshlanishidan oldin ro\'yxatni o\'qi. Bittasi o\'tib ketsa, qo\'yib yubor va keyingisini ushla.'],
+    time:['9:15','Soat Sehrgari','PAST: o\'tdi. TO: hali bor.','Quarter past nine = 9:15, quarter to nine = 8:45. Sehrgar vaqtni oxirida o\'zgartiradi.','Hamma vaqtni yoz, oxirgi kelishilganini qoldir.'],
+    num:['13','Egizak Raqamlar','TEEN cho\'ziladi, TY qisqa uziladi.','thirTEEN va THIRty egizakdek: farqi faqat urg\'u va oxirgi n.','Urg\'u oxirida bo\'lsa -teen, boshida bo\'lsa -ty.'],
+    money:['£','Chegirma Qopqoni','Birinchi narx yem bo\'lishi mumkin.','Eski narx, chegirma va yangi narx ketma-ket aytiladi.','Savol kimning va qaysi narxini so\'rayotganini oldindan belgila.'],
+    date:['Mon','Kunlar Niqobi','Tuesday: "tyuz". Thursday: tilni tishla, "thörz".','O\'xshash kunlar va rad etilgan sanalar chalg\'itadi.','Rad etilgan kunni darrov o\'chir. Kun va oy bosh harf bilan.'],
+    spell:['A·E','Harf Ruhi','A = ey, E = i, I = ay.','G va J, M va N ham ruhning sevimli hiylasi.','Harflarni eshitgan zahoti yoz, so\'zni taxmin qilma. "Double L" = LL.'],
+    phrase:['…','Uzilgan Zanjir','Bo\'g\'in tushsa, ball tushadi.','Birikmaning bir bo\'lagi eshitilmay qoladi.','Oldindan chamala: bu yerga nechta so\'z kerak?'],
+    word:['-s','Mayda S arisi','Kichik S, katta ball.','Birlik/ko\'plik, bitta harf yoki sinonim aldaydi.','Yozib bo\'lgach 3 soniya: harflar to\'g\'rimi, -s kerakmi?']
   };
+  var HR={
+    abc:['ABC','Хитрый Лис','Не верь первому услышанному!','В записи звучат все три варианта. Лис подсовывает первый.','Услышал "but, actually, no" — уши торчком: ответ обычно после этого.'],
+    match:['A–H','Путаный Пазл','Использовал? Вычеркни!','Варианты идут вразнобой, одна ошибка тянет за собой другие.','До начала прочитай список. Пропустил один пункт — отпусти и лови следующий.'],
+    time:['9:15','Чародей Часов','PAST — уже прошло, TO — ещё осталось.','Quarter past nine = 9:15, quarter to nine = 8:45. Чародей меняет время в конце.','Записывай все времена, оставь последнее согласованное.'],
+    num:['13','Числа-близнецы','TEEN тянется, TY обрывается.','thirTEEN и THIRty похожи: разница в ударении и конечном n.','Ударение в конце — это -teen, в начале — -ty.'],
+    money:['£','Ловушка Скидок','Первая цена может быть приманкой.','Подряд звучат старая цена, скидка и новая.','Заранее отметь, чью и какую цену спрашивают.'],
+    date:['Mon','Маска Дней','Tuesday — «тьюз», Thursday — язык между зубами.','Похожие дни и отменённые даты сбивают с толку.','Отменённый день сразу вычёркивай. Дни и месяцы — с большой буквы.'],
+    spell:['A·E','Дух Букв','A = эй, E = и, I = ай.','G и J, M и N — любимые фокусы духа.','Пиши буквы сразу, не угадывай слово. "Double L" = LL.'],
+    phrase:['…','Порванная Цепь','Выпало звено — пропал балл.','Часть выражения теряется на слух.','Прикинь заранее: сколько слов сюда нужно?'],
+    word:['-s','Пчёлка S','Маленькая S — большой балл.','Число, одна буква или синоним обманывают.','Дописал — 3 секунды на проверку: буквы верны, нужна ли -s?']
+  };
+  var HE={
+    abc:['ABC','Sly Fox','Never trust the first thing you hear!','All three options are mentioned.','After "but, actually, no" comes the real answer.'],
+    match:['A–H','Tangled Puzzle','Used it? Cross it out!','Options come out of order.','Read the list first; if you miss one, move on.'],
+    time:['9:15','Clock Wizard','PAST is gone, TO is still to come.','Quarter past nine = 9:15, quarter to nine = 8:45.','Note every time, keep the last agreed one.'],
+    num:['13','Number Twins','TEEN is long, TY is short.','thirTEEN and THIRty sound alike.','Stress at the end means -teen.'],
+    money:['£','Discount Trap','The first price may be bait.','Old price, discount and new price come together.','Mark whose price is asked.'],
+    date:['Mon','Masked Days','Tuesday or Thursday? Check the tongue!','Rejected days distract you.','Cross out rejected dates; capitalise days and months.'],
+    spell:['A·E','Letter Ghost','A, E, I: three favourite tricks.','G/J and M/N get mixed up.','Write letters as you hear them.'],
+    phrase:['…','Broken Chain','Lose a link, lose the mark.','Part of the phrase slips away.','Predict how many words fit.'],
+    word:['-s','The Little S','Small S, big mark.','Plurals, spelling and synonyms mislead.','Spend 3 seconds checking spelling and -s.']
+  };
+  var TX={
+    uz:{part:'Part',q:'-savol',you:'Siz: ',none:"javob yo'q",ok:"To'g'ri: ",trap:'Tuzoq',tool:'Qurol',where:'Javob yashiringan joy',slow:'Sekin qayta tinglash',game:'30 soniyalik mashq',boss:'Bugungi bosh raqibingiz',err:' ta xato',how:'Har kartada: tuzoq, qurol, javob joyi va mashq. Avval sekin tinglang, keyin transkriptni oching, oxirida ovoz chiqarib takrorlang.',pick:'Eshiting va tanlang',play:'Eshitish',win:'Tutdingiz!',next:'Yana biri',miss:'Deyarli! Yana bir tinglang.',novoice:"Brauzeringiz ovozni qo'llamaydi: ",src:'Testlar va audio: '},
+    ru:{part:'Part',q:'-й вопрос',you:'Вы: ',none:'нет ответа',ok:'Верно: ',trap:'Ловушка',tool:'Оружие',where:'Где спрятан ответ',slow:'Переслушать медленно',game:'Тренировка на 30 секунд',boss:'Ваш главный соперник сегодня',err:' ошибок',how:'В каждой карточке: ловушка, оружие, место ответа и тренировка. Сначала переслушайте медленно, потом откройте транскрипт и повторите вслух.',pick:'Послушайте и выберите',play:'Слушать',win:'Поймали!',next:'Ещё раз',miss:'Почти! Послушайте ещё раз.',novoice:'Браузер не поддерживает озвучку: ',src:'Тесты и аудио: '},
+    en:{part:'Part',q:'',you:'You: ',none:'no answer',ok:'Correct: ',trap:'Trap',tool:'Weapon',where:'Where the answer hides',slow:'Replay slowly',game:'30-second drill',boss:"Today's main rival",err:' mistakes',how:'Each card: the trap, the weapon, the place and a drill.',pick:'Listen and choose',play:'Play',win:'Got it!',next:'Another',miss:'Almost! Listen again.',novoice:'No speech support: ',src:'Tests and audio: '}
+  };
+  function lang(){var l=typeof settings!=='undefined'&&settings.lang;return TX[l]?l:'uz'}
+  function X(){return TX[lang()]}
+  function hero(k){return (lang()==='ru'?HR:lang()==='en'?HE:H)[k]}
+  /* sarlavhadagi ko'rinadigan til tugmasi; tanlov butun sayt bilan umumiy */
+  function pick(l){try{localStorage.setItem('eduhakimov.lang',l)}catch(e){} window.setLang(l)}
+  function bar(){
+    var a=document.querySelector('#app .top-actions');
+    if(a&&!a.querySelector('.lxa-lang')){var d=document.createElement('div');d.className='lxa-lang';
+      d.innerHTML=['uz','ru','en'].map(function(l){return '<button data-lx-lang="'+l+'" aria-pressed="'+(l===lang())+'">'+l.toUpperCase()+'</button>'}).join('');a.insertBefore(d,a.firstChild)}
+    var m=document.querySelector('.lsn-manba'), t=X().src+'englishpracticetest.net'; if(m&&m.textContent!==t) m.textContent=t;
+  }
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-lx-lang]'); if(b) pick(b.dataset.lxLang)});
+  var synced=false;
+  function sync(){if(synced||typeof settings==='undefined'||!document.querySelector('#app .top-actions')) return;synced=true;
+    var g='';try{g=localStorage.getItem('eduhakimov.lang')||''}catch(e){} if(TX[g]&&g!==settings.lang) window.setLang(g)}
+
   /* ovozli mini-mashq: [aytiladigan gap, variantlar, to'g'ri indeks] */
   var M = {
     num:[['thirteen',['13','30'],0],['forty',['14','40'],1],['fifty',['15','50'],1],['sixteen',['16','60'],0],['eighty',['18','80'],1]],
@@ -3822,26 +3866,26 @@ document.addEventListener("DOMContentLoaded", function () {
       var m=c.textContent.replace(/\s+/g,' ').trim().match(/^P(\d+)·(\d+)\.\s*(.*?)\s*→\s*(.*)$/); if(!m||seen[m[1]+'.'+m[2]]) return; seen[m[1]+'.'+m[2]]=1;
       var p=T.parts.filter(function(x){return String(x.no)===m[1]})[0]; if(!p) return;
       var q=find(p,m[2]); if(!q) return;
-      var k=kind(q,p.script||''), h=H[k], ev=evidence(q,p.script||''); count[k]=(count[k]||0)+1;
+      var k=kind(q,p.script||''), h=hero(k), ev=evidence(q,p.script||''); count[k]=(count[k]||0)+1;
       var src=p.audio?(aud[p.audio]||'')+'audio/'+encodeURIComponent(p.audio)+'.mp3':'';
-      cards.push('<div class="lxa-card"><div class="lxa-h"><span class="lxa-em">'+h[0]+'</span><div><b>'+h[1]+'</b><span class="lxa-q">Part '+m[1]+' · '+m[2]+'-savol</span></div></div>'
-        +'<div class="lxa-slogan">“'+h[2]+'”</div><div class="lxa-ans"><span class="lxa-bad">Siz: '+esc(!m[3]||m[3]==='–'?"javob yo'q":m[3])+'</span><span class="lxa-ok">To\'g\'ri: '+esc(m[4])+'</span></div>'
-        +'<p><b>Tuzoq:</b> '+h[3]+'</p><p><b>Qurol:</b> '+h[4]+'</p>'
-        +(ev?'<details><summary>🔎 Javob yashiringan joy</summary><div class="lxa-ev">'+ev+'</div></details>':'')
-        +(src?'<button data-lxa="au" data-src="'+esc(src)+'">🐢 Sekin qayta tinglash</button>':'')
-        +(M[k]?'<button data-lxa="game" data-k="'+k+'">🎮 30 soniyalik mashq</button>':'')+'<div class="lxa-slot"></div></div>');
+      cards.push('<div class="lxa-card"><div class="lxa-h"><span class="lxa-em">'+h[0]+'</span><div><b>'+h[1]+'</b><span class="lxa-q">Part '+m[1]+' · '+m[2]+X().q+'</span></div></div>'
+        +'<div class="lxa-slogan">“'+h[2]+'”</div><div class="lxa-ans"><span class="lxa-bad">'+X().you+esc(!m[3]||m[3]==='–'?X().none:m[3])+'</span><span class="lxa-ok">'+X().ok+esc(m[4])+'</span></div>'
+        +'<p><b>'+X().trap+':</b> '+h[3]+'</p><p><b>'+X().tool+':</b> '+h[4]+'</p>'
+        +(ev?'<details><summary>'+X().where+'</summary><div class="lxa-ev">'+ev+'</div></details>':'')
+        +(src?'<button data-lxa="au" data-src="'+esc(src)+'">'+X().slow+'</button>':'')
+        +(M[k]?'<button data-lxa="game" data-k="'+k+'">'+X().game+'</button>':'')+'<div class="lxa-slot"></div></div>');
     });
     if(!cards.length) return;
-    var top=Object.keys(count).sort(function(a,b){return count[b]-count[a]})[0], h=H[top];
+    var top=Object.keys(count).sort(function(a,b){return count[b]-count[a]})[0], h=hero(top);
     var box=document.createElement('div'); box.className='lxa';
-    box.innerHTML='<div class="lxa-boss"><div class="lxa-h"><span class="lxa-em">'+h[0]+'</span><div><span class="lxa-q">Bugungi bosh raqibingiz</span><b>'+h[1]+' · '+count[top]+' ta xato</b></div></div><div class="lxa-slogan">“'+h[2]+'”</div><p class="lxa-q">Har kartada: tuzoq, qurol, javob joyi va mashq. Avval sekin tinglang, keyin transkriptni oching, oxirida ovoz chiqarib takrorlang.</p></div>'+cards.join('');
+    box.innerHTML='<div class="lxa-boss"><div class="lxa-h"><span class="lxa-em">'+h[0]+'</span><div><span class="lxa-q">'+X().boss+'</span><b>'+h[1]+' · '+count[top]+X().err+'</b></div></div><div class="lxa-slogan">“'+h[2]+'”</div><p class="lxa-q">'+X().how+'</p></div>'+cards.join('');
     var host=document.querySelector('#app .lsn-wrong').parentElement;
     host.parentElement.insertBefore(box,host.nextSibling);
   }
   function say(t){if(!window.speechSynthesis) return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u)}
   function round(slot,k){
     var it=M[k][Math.floor(Math.random()*M[k].length)];
-    slot.innerHTML='<div class="lxa-ev"><p><b>Eshiting va tanlang</b></p><button data-lxa="say">🔊 Eshitish</button><br>'+it[1].map(function(o,i){return '<button data-lxa="opt" data-ok="'+(i===it[2]?1:0)+'">'+esc(o)+'</button>'}).join('')+'<p class="lxa-r" aria-live="polite">'+(window.speechSynthesis?'':'Brauzeringiz ovozni qo\'llamaydi: '+esc(it[0]))+'</p></div>';
+    slot.innerHTML='<div class="lxa-ev"><p><b>'+X().pick+'</b></p><button data-lxa="say">'+X().play+'</button><br>'+it[1].map(function(o,i){return '<button data-lxa="opt" data-ok="'+(i===it[2]?1:0)+'">'+esc(o)+'</button>'}).join('')+'<p class="lxa-r" aria-live="polite">'+(window.speechSynthesis?'':X().novoice+esc(it[0]))+'</p></div>';
     slot.dataset.say=it[0];slot.dataset.k=k;say(it[0]);
   }
   document.addEventListener('click',function(e){
@@ -3850,13 +3894,13 @@ document.addEventListener("DOMContentLoaded", function () {
     if(a==='game') round(slot,b.dataset.k);
     else if(a==='say') say(slot.dataset.say);
     else if(a==='opt'){var ok=b.dataset.ok==='1';b.className=ok?'y':'n';var r=slot.querySelector('.lxa-r');
-      r.innerHTML=ok?'🎉 Tutdingiz! <button data-lxa="next">Yana biri</button>':'Deyarli! Yana bir tinglang.'}
+      r.innerHTML=ok?X().win+' <button data-lxa="next">'+X().next+'</button>':X().miss}
     else if(a==='next') round(slot,slot.dataset.k);
     else if(a==='au'){var au=document.createElement('audio');au.controls=true;au.src=b.dataset.src;b.replaceWith(au);au.playbackRate=au.defaultPlaybackRate=.8;au.play().catch(function(){})}
   });
   var wait;
   function start(){var app=document.getElementById('app'); if(!app) return;
-    new MutationObserver(function(){clearTimeout(wait);wait=setTimeout(build,150)}).observe(app,{childList:true,subtree:true})}
+    new MutationObserver(function(){clearTimeout(wait);wait=setTimeout(function(){sync();bar();build()},150)}).observe(app,{childList:true,subtree:true});setTimeout(function(){sync();bar()},400)}
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
 })();
 </script>
