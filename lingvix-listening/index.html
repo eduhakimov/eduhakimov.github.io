@@ -666,6 +666,11 @@ body.has-bottomnav #app{ padding-bottom: calc(5.2rem + env(safe-area-inset-botto
 .lsn-opts{ display:flex; flex-wrap:wrap; gap:0.4rem; margin:0.5rem 0 0 2.15rem; }
 .lsn-opts.col{ flex-direction:column; }
 .lsn-inq{ margin:0.15rem 0 0.9rem; }
+.lsn-ichida{ display:inline-block; vertical-align:baseline; margin:0.2rem 0.25rem; max-width:100%; }
+.lsn-ichida .lsn-gap{ width:13rem; max-width:100%; }
+.lsn-r3 img{ display:block; width:100%; height:auto; }
+.lsn-r3 .lsn-opts{ display:grid; grid-template-columns:repeat(3,1fr); gap:0.6rem; margin:0.4rem 0 0; }
+.lsn-r3 .lsn-o{ justify-content:center; width:100%; min-width:0; }
 .lsn-ask{ font-weight:700; margin-top:0.55rem; } .lsn-inq .lsn-ask{ display:none; }
 .lsn-inq .lsn-opts.col .lsn-o span:last-child{ flex:1; }
 .lsn-o{ display:flex; align-items:center; gap:0.55rem; text-align:left; font:inherit; font-size:0.94rem; color:#1f2622; background:#fff; border:1.5px solid #d9d1bd; border-radius:0.55rem; padding:0.42rem 0.75rem; cursor:pointer; transition:.12s; }
@@ -3264,8 +3269,8 @@ const LSN = (function(){
     if(pi===0){
       body = p.questions.map(q=>`<div class="lsn-task" data-task="${q.n}">
         <div class="qline"><span class="qn">${q.n}</span><span>${esc(q.stem)}</span></div>
-        <img src="${img(q.img)}" alt="${q.n}" loading="lazy">
-        ${optBtns(p,q.n,['A','B','C'],null,'big')}${fb(p,q.n)}
+        ${V.level==='B1' && V.test===1 ? `<div class="lsn-r3"><img src="${img(q.img).replace(/\.webp$/,'-q.webp')}" alt="${q.n}" loading="lazy">${optBtns(p,q.n,['A','B','C'],null,'big')}</div>`
+          : `<img src="${img(q.img)}" alt="${q.n}" loading="lazy">${optBtns(p,q.n,['A','B','C'],null,'big')}`}${fb(p,q.n)}
         ${tsBtn('q'+q.n)}
         <div class="lsn-ts" data-ts="q${q.n}" ${sess.mode==='follow'&&!sess.done?'':'hidden'}>${p.qscripts[String(q.n)]||''}</div></div>`).join('');
     } else if(pi===1){
@@ -3391,6 +3396,15 @@ const LSN = (function(){
       at.push(k); from = k;
     }
     const blank = e => e && e.tagName==='P' && /…|_{3,}|\.{5,}/.test(e.textContent);
+    /* namuna: B2 Test 01 */
+    const namuna = V.level==='B2' && V.test===1;
+    let umumiy = null;
+    if(namuna && p.kind==='matching'){
+      // tanlov matnlari yuqorida alohida ro'yxat bo'lib turmaydi: har savolning tagidagi tugmalarga ko'chadi
+      const L = p.items[0].L || '', found = {};
+      els.slice(0, at[0]).forEach(e=>{ const m = e.tagName==='P' && txt(e).match(/^([A-H])\s+(\S[\s\S]*)$/); if(m && L.includes(m[1])) found[m[1]] = {e, x:m[2]}; });
+      if([...L].every(l=>found[l])){ umumiy = [...L].map(l=>found[l].x); [...L].forEach(l=>found[l].e.remove()); }
+    }
     for(let j=p.items.length-1;j>=0;j--){
       const it = p.items[j], k = at[j];
       const next = at.find(x=>x>k), block = els.slice(k, next===undefined ? els.length : next);
@@ -3403,6 +3417,22 @@ const LSN = (function(){
       }
       const row = document.createElement('div'); row.className = 'lsn-inq';
       if(opts) it._tx = opts.map(o=>o.x);
+      if(umumiy) it._tx = umumiy;
+      // namuna: yozma javob maydoni gapdagi nuqtalar o'rniga qo'yiladi
+      if(namuna && it.t==='w'){
+        const uya = [anchor, block[1]].find(e=>blank(e));
+        const w = uya && document.createTreeWalker(uya, NodeFilter.SHOW_TEXT);
+        let tugun = null;
+        while(w && w.nextNode()) if(/[…_]{2,}|\.{5,}/.test(w.currentNode.data)){ tugun = w.currentNode; break; }
+        if(tugun){
+          const m = tugun.data.match(/[…_.]{2,}/), qolgan = tugun.splitText(m.index);
+          qolgan.data = qolgan.data.slice(m[0].length);
+          row.innerHTML = sRow(pi,it);
+          const joy = document.createElement('span'); joy.className = 'lsn-ichida';
+          joy.append(...row.querySelector('.lsn-arow > div').childNodes);
+          tugun.after(joy); continue;
+        }
+      }
       row.innerHTML = it.t==='w' ? sRow(pi,it) : sOpts(sk(pi,it.n),it)+sFb(sk(pi,it.n),it);
       if(opts){ opts[0].e.before(row); opts.forEach(o=>o.e.remove()); continue; }
       if(it.t==='w'){ if(!blank(anchor) && blank(block[1])) anchor = block[1]; }
