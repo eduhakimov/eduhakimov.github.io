@@ -51,6 +51,8 @@ MANBA_YOZUV = r"""
 .lsn-manba{position:fixed;right:8px;bottom:6px;z-index:2147483000;font:11px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;
   color:#fff;background:rgba(20,22,26,.55);padding:3px 8px;border-radius:999px;text-decoration:none;opacity:.7}
 .lsn-manba:hover,.lsn-manba:focus{opacity:1;text-decoration:underline}
+/* oq "qog'oz" ustidagi sarlavhalar (javoblar varaqasi, javoblar kaliti) to'q rangda */
+.lsn-asheet .lsn-sect,.lsn-key .lsn-sect{color:#1f2622}
 </style>
 <script>
 document.addEventListener("DOMContentLoaded", function () {
