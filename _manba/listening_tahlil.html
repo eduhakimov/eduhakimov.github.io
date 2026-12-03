@@ -15,6 +15,7 @@
 .lxa audio{width:100%;margin-top:.5rem}
 .lxa button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--card-border,#2a3d55);background:rgba(127,160,200,.14);border-radius:.6rem;padding:.4rem .75rem;margin:.35rem .35rem 0 0}
 .lxa-lang{display:flex;gap:.15rem}.lxa-lang button{font:700 .72rem/1 var(--font-mono,monospace);color:inherit;cursor:pointer;background:transparent;border:1px solid var(--card-border,#2a3d55);border-radius:.45rem;padding:.4rem .45rem}.lxa-lang button[aria-pressed=true]{background:var(--primary,#3b82f6);border-color:transparent;color:#fff}
+.lsn-arow.lxa-inline{max-width:40rem;margin:0 auto .9rem;border:0;padding:0}.lsn-arow.lxa-inline .qn{display:none}.lsn-arow.lxa-inline .lsn-opts{display:grid;grid-template-columns:repeat(var(--n,3),1fr);justify-items:center;gap:.4rem;margin:0}.lsn-arow.lxa-inline .lsn-opts button{min-width:4.5rem;min-height:2.6rem;justify-content:center}.lsn-arow.lxa-inline .lsn-fb{text-align:center}.lsn-pic.lxa-tap{cursor:pointer}
 .lxa button.y{background:#1f9d63;color:#fff}.lxa button.n{background:#c8473e;color:#fff}
 </style>
 <script>
@@ -168,9 +169,24 @@
     else if(a==='next') round(slot,slot.dataset.k);
     else if(a==='au'){var au=document.createElement('audio');au.controls=true;au.src=b.dataset.src;b.replaceWith(au);au.playbackRate=au.defaultPlaybackRate=.8;au.play().catch(function(){})}
   });
+  /* rasmli savollar: javob tugmalari o'sha rasmning tagiga ko'chadi, rasmning o'zini bosib ham belgilanadi */
+  function inline(){
+    [].forEach.call(document.querySelectorAll('#app .lsn-asheet .lsn-arow'),function(row){
+      var o=row.querySelector('.lsn-opts[data-q]'); if(!o) return;
+      var b=o.querySelectorAll('button[data-v]'); if(b.length<2||b.length>3) return;
+      var sheet=row.closest('.lsn-asheet'), n=o.dataset.q.split('.')[1], head=new RegExp('^\s*'+n+'(?![\d.:])');
+      var h=[].filter.call(sheet.parentElement.children,function(e){return e.classList.contains('lsn-html')&&head.test(e.textContent)})[0];
+      var img=h&&h.nextElementSibling; if(!img||!img.classList.contains('lsn-pic')) return;
+      var nx=img.nextElementSibling; if(nx&&nx.classList.contains('lsn-pic')) return;
+      row.classList.add('lxa-inline'); o.style.setProperty('--n',b.length); img.after(row);
+      img.classList.add('lxa-tap');
+      img.addEventListener('click',function(e){var r=img.getBoundingClientRect(), i=Math.min(b.length-1,Math.floor((e.clientX-r.left)/r.width*b.length)); var t=row.querySelectorAll('button[data-v]')[i]; if(t) t.click()});
+      if(!sheet.querySelector('.lsn-arow')) sheet.style.display='none';
+    });
+  }
   var wait;
   function start(){var app=document.getElementById('app'); if(!app) return;
-    new MutationObserver(function(){clearTimeout(wait);wait=setTimeout(function(){sync();bar();build()},150)}).observe(app,{childList:true,subtree:true});setTimeout(function(){sync();bar()},400)}
+    new MutationObserver(function(){clearTimeout(wait);wait=setTimeout(function(){sync();bar();inline();build()},150)}).observe(app,{childList:true,subtree:true});setTimeout(function(){sync();bar();inline()},400)}
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
 })();
 </script>
