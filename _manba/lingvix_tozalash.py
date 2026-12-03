@@ -34,9 +34,18 @@ MANBA_UZ = ("Lingvix bepul va notijorat o'quv platformasi. Mashqlar quyidagi kit
             "ularning mualliflik huquqi muallif va nashriyotlarga tegishli:\\n• " + "\\n• ".join(MANBALAR) +
             "\\nUstoz ro'yxatlari, o'zbekcha tarjimalar, lug'at, transkripsiya va platforma kodi: "
             "© 2026 Hakimov B.M.")
+MANBA_RU = ("Lingvix — бесплатная некоммерческая учебная платформа. Упражнения составлены на основе этих книг; "
+            "авторские права на них принадлежат авторам и издательствам:\\n• " + "\\n• ".join(MANBALAR) +
+            "\\nСписки учителя, узбекские переводы, словарь, транскрипция и код платформы: © 2026 Hakimov B.M. "
+            "Русские переводы слов и заданий в основном машинные.")
 MANBA_EN = ("Lingvix is a free, non-commercial learning platform. Exercises are based on these books; "
             "their copyright belongs to the authors and publishers: " + "; ".join(MANBALAR) +
             ". Teacher lists, Uzbek translations, dictionary, IPA and platform code: (c) 2026 Hakimov B.M.")
+
+
+# bosh saytning statistika va "Bosh sahifa" tugmasi skriptlari
+SAYT_SKRIPTLARI = ('<script data-goatcounter="https://eduhakimov.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n'
+                   '<script src="/eh-uy.js" defer></script>\n')
 
 
 def almashtir(s, eski, yangi):
@@ -51,7 +60,7 @@ def qoshimchalar(s):
     j = s.find("\n];", i)
     if i < 0 or j < 0:
         raise SystemExit("GUIDE topilmadi")
-    band = ('\n  {t:{uz:"Manbalar",ru:"Источники",en:"Sources"}, p:{uz:"%s",en:"%s"}},' % (MANBA_UZ, MANBA_EN))
+    band = ('\n  {t:{uz:"Manbalar",ru:"Источники",en:"Sources"}, p:{uz:"%s",ru:"%s",en:"%s"}},' % (MANBA_UZ, MANBA_RU, MANBA_EN))
     return s[:j] + band + s[j:]
 
 
@@ -60,6 +69,8 @@ def main():
     with open(manba, encoding="utf-8") as f:
         s = f.read()
     s = himoyala(qoshimchalar(s), NOM, URL)
+    bosh, tana, oxir = s.rpartition("</body>")
+    s = bosh + SAYT_SKRIPTLARI + tana + oxir
     with open(os.path.join(ROOT, "lingvix", "index.html"), "w", encoding="utf-8", newline="\n") as f:
         f.write(s)
     uchinchi = ["Exercise content based on: " + "; ".join(MANBALAR) +
