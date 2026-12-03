@@ -17,6 +17,8 @@
 <meta name="format-detection" content="telephone=no">
 <title>Lingvix Listening</title><meta name="description" content="Lingvix Listening: ingliz tilida tinglab tushunish testlari, A1 dan boshlab darajalar bo'yicha. Muallif: Hakimov B.M.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<script>(function(){var t='';try{t=localStorage.getItem('eduhakimov.theme')||''}catch(e){}var d=t==='dark'||(t!=='light'&&window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches);var r=document.documentElement;r.setAttribute('data-theme','sayt');r.setAttribute('data-rejim',d?'dark':'light')})()</script>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;}
@@ -725,6 +727,47 @@ html[data-varaq="mavzu"] .lsn-tbtn.on{ background:var(--surface-hi); color:var(-
 .lsn-r3 .lsn-opts{ display:grid; grid-template-columns:repeat(3,1fr); gap:0.6rem; margin:0.4rem 0 0; }
 .lsn-r3 .lsn-o{ justify-content:center; width:100%; min-width:0; }
 .lsn-ask{ font-weight:700; margin-top:0.55rem; } .lsn-inq .lsn-ask{ display:none; }
+/* ---- umumiy ko'rinish: asosiy sayt dizayni; kalitlar va qiymatlar eh-uy.js bilan bir xil ---- */
+html[data-theme="sayt"]{
+  --acc:#c2410c; --acc2:#ff5b1f;
+  --surface: rgba(19,19,19,.04); --surface-hi: rgba(19,19,19,.08);
+  --border: rgba(19,19,19,.10); --border-hi: rgba(19,19,19,.22);
+  --text:#131313; --text-dim:#5d5a55; --text-dim2:#85817a;
+  --primary:var(--acc); --primary-deep:color-mix(in srgb,var(--acc) 78%,#000); --primary-glow:color-mix(in srgb,var(--acc) 30%,transparent);
+  --teal:var(--acc2); --teal-deep:color-mix(in srgb,var(--acc2) 76%,#000); --coral:#be123c; --gold:#b45309;
+  --card-bg:#fff; --card-border: rgba(19,19,19,.10);
+  --header-logo-a:var(--acc); --header-logo-b:var(--acc2);
+  --asos:#f4f2ee; --bg-grad: linear-gradient(var(--asos),var(--asos)); color-scheme:light;
+  --font-body:Manrope,system-ui,sans-serif; --font-display:Unbounded,Manrope,system-ui,sans-serif;
+  --radius-lg:20px; --radius-md:14px; --radius-sm:11px;
+}
+html[data-theme="sayt"][data-rejim="dark"]{
+  --acc:#ff6a2b; --acc2:#ff9a4d;
+  --surface: rgba(255,255,255,.045); --surface-hi: rgba(255,255,255,.09);
+  --border: rgba(255,255,255,.08); --border-hi: rgba(255,255,255,.20);
+  --text:#f3f1ed; --text-dim:#a9a59b; --text-dim2:#7d7a72;
+  --coral:#fb7185; --gold:#fbbf24;
+  --card-bg:#141418; --card-border: rgba(255,255,255,.10);
+  --asos:#0a0a0c; color-scheme:dark;
+}
+html[data-theme="sayt"] .brand h1{ font-size:1rem; }
+/* tor ekran: sarlavha qatori sig'ishi uchun XP belgisi yashiriladi, oraliqlar zichlanadi */
+@media (max-width:520px){ html[data-theme="sayt"] .brand h1{ font-size:.78rem; } html[data-theme="sayt"] .topbar .xp-badge{ display:none; } html[data-theme="sayt"] .topbar, html[data-theme="sayt"] .topbar .top-actions{ gap:.35rem; } }
+html[data-rad="yumaloq"]{ --radius-lg:22px; --radius-md:16px; --radius-sm:16px; }
+html[data-rad="orta"]{ --radius-lg:10px; --radius-md:8px; --radius-sm:8px; }
+html[data-rad="tugri"]{ --radius-lg:0px; --radius-md:0px; --radius-sm:0px; }
+html[data-rad] :is(.lsn-paper,.lsn-paper::before,.lsn-o,.lsn-o .bx,.btn,.icon-btn,.panel,.seg-btn,.lang-btn,.lx-code,.lx-topics button,.lsn-pp,.lsn-tab,.lsn-sb,.lsn-tbtn){ border-radius:var(--radius-sm) !important; }
+html[data-rad="yumaloq"] :is(.lsn-paper,.panel){ border-radius:var(--radius-lg) !important; }
+html[data-rf] :is(.lsn-paper,.lsn-paper .lsn-o,.lsn-ts){ font-family:var(--lx-rf) !important; }
+.lx-pal{ display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; }
+.lx-pal button{ width:2rem; height:2rem; padding:0; border-radius:50%; border:2px solid transparent; background:var(--c); cursor:pointer; }
+.lx-pal button[aria-pressed="true"]{ border-color:var(--text); box-shadow:inset 0 0 0 2px var(--card-bg); }
+.lx-rang{ width:3rem; height:2rem; border:1px solid var(--border-hi); border-radius:.4rem; background:none; padding:2px; cursor:pointer; }
+.lx-fonlar{ display:grid; grid-template-columns:repeat(3,1fr); gap:.4rem; }
+.lx-fonlar button{ display:flex; flex-direction:column; gap:.3rem; padding:.3rem; font:600 .72rem var(--font-body); color:var(--text-dim); background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-sm); cursor:pointer; }
+.lx-fonlar button[aria-pressed="true"]{ border-color:var(--primary); color:var(--text); }
+.lx-fonlar i{ display:block; height:2.4rem; border-radius:6px; background-color:var(--asos); border:1px solid var(--border); }
+.lx-seg{ flex-wrap:wrap; }
 .lsn-inq .lsn-opts.col .lsn-o span:last-child{ flex:1; }
 .lsn-o{ display:flex; align-items:center; gap:0.55rem; text-align:left; font:inherit; font-size:0.94rem; color:#1f2622; background:#fff; border:1.5px solid #d9d1bd; border-radius:0.55rem; padding:0.42rem 0.75rem; cursor:pointer; transition:.12s; }
 .lsn-o .bx{ width:1.45rem; height:1.45rem; border-radius:0.35rem; border:1.5px solid #8f8873; display:flex; align-items:center; justify-content:center; font-family:Arial, sans-serif; font-weight:800; font-size:0.78rem; flex-shrink:0; }
@@ -1303,7 +1346,91 @@ async function loadSettings(){
   rebuildData();
 }
 async function saveSettings(){ await storeSet('settings:global', settings); applyTheme(); }
+/* ----- Listening ko'rinishi: butun sayt bilan umumiy -----
+   Kun/tun, rang, orqa fon, burchak va shrift saytning umumiy kalitlarida (eduhakimov.theme, eduhakimov.rang,
+   eduhakimov.korinish: col, rad, fon, rf). Qiymatlar eh-uy.js bilan bir xil: u yerda o'zgarsa, shu yerda ham.
+   lsn:korinish: faqat Listening'ga xos sozlama (avto). settings:global Lingvix bilan umumiy, mavzu unga yozilmaydi.
+   Avvalgi maxsus tanlagichlar: _arxiv/listening-korinish-2026-12-04/QAYTARISH.md */
+const LXR = { olov:[{uz:'Olovrang',ru:'Оранжевый',en:'Orange'},'#ff5b1f','#ff8b3d','#ff6a2b','#ff9a4d'], kok:[{uz:"Ko'k",ru:'Синий',en:'Blue'},'#2563eb','#3b82f6','#3b82f6','#60a5fa'], yashil:[{uz:'Yashil',ru:'Зелёный',en:'Green'},'#059669','#10b981','#10b981','#34d399'], binafsha:[{uz:'Binafsha',ru:'Фиолетовый',en:'Violet'},'#7c3aed','#8b5cf6','#8b5cf6','#a78bfa'], oltin:[{uz:'Oltin',ru:'Золотой',en:'Gold'},'#d97706','#f59e0b','#f59e0b','#fbbf24'], pushti:[{uz:'Pushti',ru:'Розовый',en:'Pink'},'#db2777','#ec4899','#ec4899','#f472b6'] };
+const LXR_ESKI = { qizil:[null,'#dc2626','#ef4444','#ef4444','#f87171'] };   // tanlovdan olingan, lekin avval saqlangan bo'lsa qo'llanadi
+const LXF = { literata:['Literata','Literata:opsz,wght@7..72,400;7..72,600'], merri:['Merriweather','Merriweather:wght@400;700'], lora:['Lora','Lora:wght@400;600'], atk:['Atkinson Hyperlegible','Atkinson+Hyperlegible:wght@400;700'], lexend:['Lexend','Lexend:wght@400;600'], sans:['Manrope','Manrope:wght@400;600;700'] };
+const LXA = 'var(--acc,#ff5b1f)', LXCH = 'rgba(127,127,127,.09)';
+const lxNur = (x,y,o,rang,f) => `radial-gradient(${o} at ${x} ${y},color-mix(in srgb,${rang||LXA} ${f}%,transparent),transparent 62%)`;
+const lxTor = q => `linear-gradient(${LXCH} 1px,transparent 1px) 0 0/${q} ${q},linear-gradient(90deg,${LXCH} 1px,transparent 1px) 0 0/${q} ${q}`;
+const LXFON = {
+  aura: [{uz:'Aura',ru:'Аура',en:'Aura'}, [lxNur('85%','-10%','900px 600px','',22), lxNur('-10%','40%','700px 500px','',18), lxTor('64px')].join()],
+  tong: [{uz:'Tong',ru:'Заря',en:'Dawn'}, [`linear-gradient(180deg,color-mix(in srgb,${LXA} 24%,transparent),transparent 58%)`, lxNur('50%','108%','1100px 460px','',16)].join()],
+  shafaq: [{uz:'Shafaq',ru:'Сияние',en:'Aurora'}, [lxNur('8%','6%','720px 520px','',24), lxNur('94%','30%','640px 540px',`color-mix(in srgb,${LXA} 45%,#3b82f6)`,22), lxNur('40%','104%','820px 520px',`color-mix(in srgb,${LXA} 50%,#ec4899)`,20)].join()],
+  katak: [{uz:'Katak',ru:'Сетка',en:'Grid'}, [lxTor('28px'), lxNur('50%','-12%','900px 420px','',14)].join()],
+  nuqta: [{uz:'Nuqta',ru:'Точки',en:'Dots'}, ['radial-gradient(rgba(127,127,127,.3) 1px,transparent 1.4px) 0 0/22px 22px', lxNur('88%','-8%','760px 480px','',14)].join()],
+  toza: [{uz:'Toza',ru:'Чистый',en:'Plain'}, 'none']
+};
+const lxOl = k => { try{ return localStorage.getItem(k) || ''; }catch(e){ return ''; } };
+const lxQoy = (k,v) => { try{ v ? localStorage.setItem(k,v) : localStorage.removeItem(k); }catch(e){} };
+const lxJson = k => { try{ return JSON.parse(lxOl(k)) || {}; }catch(e){ return {}; } };
+function lxJsonQoy(kalit,k,v){ const o = lxJson(kalit); if(v) o[k]=v; else delete o[k]; const s = JSON.stringify(o); lxQoy(kalit, s==='{}'?'':s); }
+const lxTizim = window.matchMedia ? matchMedia('(prefers-color-scheme:dark)') : { matches:false };
+const lxTun = () => { const t = lxOl('eduhakimov.theme'); return t==='dark' || (t!=='light' && lxTizim.matches); };
+const lxCol = () => { const c = lxJson('eduhakimov.korinish').col; return /^#[0-9a-f]{6}$/i.test(c||'') ? c : ''; };
+const lxRangNomi = () => { const r = lxOl('eduhakimov.rang'); return LXR[r] || LXR_ESKI[r] ? r : ''; };
+function lxShrift(k){ const f = LXF[k]; if(!document.querySelector(`link[data-lxf="${k}"]`)){ const l = document.createElement('link'); l.rel='stylesheet'; l.dataset.lxf=k; l.href='https://fonts.googleapis.com/css2?family='+f[1]+'&display=swap'; document.head.appendChild(l); } return `'${f[0]}',Georgia,serif`; }
+function lxKorinish(){
+  const r = document.documentElement, k = lxJson('eduhakimov.korinish'), d = lxTun(), col = lxCol(), nom = lxRangNomi();
+  const put = (n,v) => v ? r.style.setProperty(n,v) : r.style.removeProperty(n);
+  const attr = (n,v) => v ? r.setAttribute(n,v) : r.removeAttribute(n);
+  r.setAttribute('data-theme','sayt'); r.setAttribute('data-rejim', d?'dark':'light');
+  let a = '', b = '';
+  if(col){ a = col; b = `color-mix(in srgb,${col} 70%,#fff)`; }
+  else if(nom){ const p = LXR[nom] || LXR_ESKI[nom]; a = p[d?3:1]; b = p[d?4:2]; }
+  put('--acc', a); put('--acc2', b);
+  attr('data-rad', ['yumaloq','orta','tugri'].includes(k.rad) ? k.rad : '');
+  const rf = LXF[k.rf] ? lxShrift(k.rf) : '';
+  attr('data-rf', rf ? k.rf : ''); put('--lx-rf', rf); put('--font-body', rf);
+  let st = document.getElementById('lx-fon');
+  if(!st){ st = document.createElement('style'); st.id = 'lx-fon'; document.head.appendChild(st); }
+  const css = `html[data-theme="sayt"] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:${(LXFON[k.fon]||LXFON.aura)[1]}}`;
+  if(st.textContent !== css) st.textContent = css;
+  const m = document.querySelector('meta[name=theme-color]'); if(m) m.setAttribute('content', d?'#0a0a0c':'#f4f2ee');
+}
+async function lxYangila(){ const p = document.querySelector('.panel'), y = p ? p.scrollTop : 0; applyTheme(); await render(); const q = document.querySelector('.panel'); if(q) q.scrollTop = y; }
+function lxRejim(v){ lxQoy('eduhakimov.theme', v); lxYangila(); }
+function lxRang(v){ lxQoy('eduhakimov.rang', v); lxJsonQoy('eduhakimov.korinish','col',''); lxYangila(); }
+function lxK(k,v){ lxJsonQoy(k==='avto'?'lsn:korinish':'eduhakimov.korinish', k, v); lxYangila(); }
+function lxQayt(){ ['eduhakimov.theme','eduhakimov.rang','eduhakimov.korinish'].forEach(k=>lxQoy(k,'')); lxYangila(); }
+function lxZaxira(){ const o={}; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(/^(testmaster:(lsn|xp)|lsn:)/.test(k)) o[k]=localStorage.getItem(k); }
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'})); a.download='listening-natijalar.json'; document.body.appendChild(a); a.click(); a.remove(); }
+function lxTiklash(inp){ const f=inp.files&&inp.files[0]; if(!f) return; f.text().then(t=>{ const o=JSON.parse(t); Object.keys(o).forEach(k=>{ if(/^(testmaster:(lsn|xp)|lsn:)/.test(k)) localStorage.setItem(k,String(o[k])); }); location.reload(); }).catch(()=>alert(L({uz:"Fayl o'qilmadi",ru:'Файл не прочитан',en:'Could not read the file'}))); }
+function lxPanel(){
+  const k = lxJson('eduhakimov.korinish'), col = lxCol(), rang = col ? null : (lxRangNomi() || 'olov'), fon = LXFON[k.fon] ? k.fon : 'aura';
+  const seg = (list,cur,fn) => `<div class="seg-row lx-seg">${list.map(([v,n])=>`<div class="seg-btn ${cur===v?'active':''}" onclick="${fn(v)}">${typeof n==='string'?n:L(n)}</div>`).join('')}</div>`;
+  const g = (nom, ichi) => `<div class="setting-group"><div class="setting-label">${L(nom)}</div>${ichi}</div>`;
+  const q = n => v => `lxK('${n}','${v}')`, std = {uz:'Standart',ru:'Стандарт',en:'Default'};
+  return g({uz:'Kun va tun',ru:'День и ночь',en:'Day and night'}, seg([['',{uz:'Avto',ru:'Авто',en:'Auto'}],['light',{uz:'Kunduzgi',ru:'Дневная',en:'Light'}],['dark',{uz:'Tungi',ru:'Ночная',en:'Dark'}]], lxOl('eduhakimov.theme'), v=>`lxRejim('${v}')`))
+   + g({uz:'Tematik rang',ru:'Тема цвета',en:'Theme colour'}, `<div class="lx-pal">${Object.entries(LXR).map(([n,p])=>`<button type="button" style="--c:${p[1]}" aria-pressed="${rang===n}" aria-label="${L(p[0])}" title="${L(p[0])}" onclick="lxRang('${n}')"></button>`).join('')}<input type="color" class="lx-rang" aria-label="${L({uz:"O'z rangim",ru:'Свой цвет',en:'Custom colour'})}" title="${L({uz:"O'z rangim",ru:'Свой цвет',en:'Custom colour'})}" value="${col||'#ff5b1f'}" onchange="lxK('col',this.value)"></div>`)
+   + g({uz:'Orqa fon',ru:'Фон',en:'Background'}, `<div class="lx-fonlar">${Object.entries(LXFON).map(([n,f])=>`<button type="button" aria-pressed="${fon===n}" onclick="lxK('fon','${n}')"><i style="background-image:${f[1].replace(/\d+px \d+px at/g,'90px 60px at').replace(/(64|28)px (64|28)px/g,'14px 14px').replace(/22px 22px/g,'9px 9px').replace(/"/g,"'")}"></i>${L(f[0])}</button>`).join('')}</div>`)
+   + g({uz:'Burchaklar',ru:'Углы',en:'Corners'}, seg([['',std],['yumaloq',{uz:'Yumaloq',ru:'Круглые',en:'Round'}],['orta',{uz:"O'rtacha",ru:'Средние',en:'Medium'}],['tugri',{uz:"To'g'ri",ru:'Прямые',en:'Square'}]], k.rad||'', q('rad')))
+   + g({uz:'Matn shrifti',ru:'Шрифт текста',en:'Text font'}, seg([['',std]].concat(Object.entries(LXF).map(([n,f])=>[n,f[0]])), k.rf||'', q('rf')))
+   + `<div class="setting-group"><button type="button" class="btn btn-ghost btn-block" onclick="lxQayt()">${L({uz:'Standartga qaytarish',ru:'Вернуть по умолчанию',en:'Reset to default'})}</button><div class="data-summary">${L({uz:'Tanlov hamma saytlarda amal qiladi.',ru:'Выбор действует на всех сайтах.',en:'Your choice applies to all sites.'})}</div></div>`
+   + g({uz:"Keyingi savolga o'tish",ru:'Переход к следующему',en:'Move to next question'}, seg([['',{uz:"Qo'lda",ru:'Вручную',en:'Manual'}],['1',{uz:'Avto',ru:'Авто',en:'Auto'}]], lxJson('lsn:korinish').avto||'', q('avto')));
+}
+function lxMalumot(){ return `<div class="setting-group"><div class="setting-label">${L({uz:"Natijalar zaxirasi",ru:'Резервная копия',en:'Backup'})}</div>
+  <button class="btn btn-ghost btn-block" onclick="lxZaxira()">${L({uz:'Zaxira faylga saqlash',ru:'Сохранить в файл',en:'Save to file'})}</button>
+  <label class="btn btn-ghost btn-block" style="margin-top:.4rem">${L({uz:'Fayldan tiklash',ru:'Восстановить из файла',en:'Restore from file'})}<input type="file" accept=".json" hidden onchange="lxTiklash(this)"></label></div>`; }
+function lxTunTugma(){ const d = lxTun(); const n = L(d?{uz:"Kunduzgi rejim",ru:'Дневной режим',en:'Light mode'}:{uz:'Tungi rejim',ru:'Ночной режим',en:'Dark mode'});
+  return `<button type="button" class="icon-btn lx-ortga" onclick="lxRejim('${d?'light':'dark'}')" aria-label="${n}" title="${n}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>':'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'}</svg></button>`; }
+if(window.LX_APP === 'listening'){
+  Object.assign(window, { lxK, lxRejim, lxRang, lxQayt, lxZaxira, lxTiklash });
+  window.addEventListener('storage', e=>{ if(e.key==='eduhakimov.lang'){ applyTheme(); render(); return; } if(e.key===null || /^(eduhakimov\.(theme|rang|korinish)|lsn:korinish)$/.test(e.key)){ if(state.settingsOpen) lxYangila(); else { applyTheme(); const t = document.querySelector('#app .top-actions .lx-ortga'); if(t) t.outerHTML = lxTunTugma(); } } });
+  if(lxTizim.addEventListener) lxTizim.addEventListener('change', ()=>{ if(!lxOl('eduhakimov.theme')) lxYangila(); });
+  /* avto o'tish: javob tanlangach keyingi savol ko'rinadigan joyga suriladi */
+  document.addEventListener('click', e=>{ const o = e.target.closest && e.target.closest('.lsn-inq .lsn-o, .lsn-task .lsn-o'); if(!o || !lxJson('lsn:korinish').avto) return;
+    const tur = o.closest('.lsn-inq') ? '.lsn-inq' : '.lsn-task', i = [...document.querySelectorAll(tur)].indexOf(o.closest(tur));
+    setTimeout(()=>{ const n = document.querySelectorAll(tur)[i+1]; if(n) n.scrollIntoView({behavior:'smooth', block:'center'}); }, 450);
+  }, true);
+}
+function lxTil(){ const l = lxOl('eduhakimov.lang'); if(window.LX_APP==='listening' && ['uz','ru','en'].includes(l)) settings.lang = l; }
 function applyTheme(){
+  lxTil();
   document.documentElement.setAttribute('data-theme', settings.theme);
   try{ const th = THEMES.find(x=>x.id===settings.theme) || THEMES[0];
        const m=document.querySelector('meta[name=theme-color]'); if(m) m.setAttribute('content',th.bg);
@@ -1312,6 +1439,7 @@ function applyTheme(){
   document.documentElement.setAttribute('data-varaq', settings.sheet || 'mavzu');
   document.documentElement.setAttribute('data-oraliq', settings.leading || 'norm');
   document.documentElement.style.fontSize = Math.round(16*settings.fontScale/100)+'px';
+  if(window.LX_APP === 'listening') lxKorinish();
 }
 async function loadXP(){ totalXP = (await storeGet('xp:total')) || 0; }
 async function addXP(n){ totalXP += n; await storeSet('xp:total', totalXP); }
@@ -1545,7 +1673,7 @@ function topbarHtml(){
   if(LX_LISTEN) return `<div class="topbar">
     <button type="button" class="icon-btn lx-ortga" onclick="lxOrtga()" aria-label="${L({uz:'Ortga',ru:'Назад',en:'Back'})}" title="${L({uz:'Ortga',ru:'Назад',en:'Back'})}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
     <div class="brand" onclick="goHome()"><div class="logo lx-ear">${LSN.icon()}</div><h1>Lingvix <span>Listening</span></h1></div>
-    <div class="top-actions">${xpBadge()}<div class="icon-btn" onclick="openSettings()">${ic('gear')}</div></div>
+    <div class="top-actions">${xpBadge()}${lxTunTugma()}<div class="icon-btn" onclick="openSettings()">${ic('gear')}</div></div>
   </div>`;
   return `<div class="topbar">
     <div class="brand" onclick="goHome()"><div class="logo">Lx</div><h1>${t('appName')}</h1></div>
@@ -1594,7 +1722,7 @@ window.openSettings=openSettings; window.closeSettings=closeSettings;
 
 async function setTheme(id){ settings.theme=id; await saveSettings(); render(); }
 async function setFontFamily(id){ settings.fontFamily=id; await saveSettings(); render(); }
-async function setLang(l){ settings.lang=l; await saveSettings(); render(); }
+async function setLang(l){ settings.lang=l; if(LX_LISTEN) lxQoy('eduhakimov.lang', l); await saveSettings(); render(); }
 async function stepFont(delta){ settings.fontScale = Math.min(150, Math.max(75, settings.fontScale+delta)); await saveSettings(); render(); }
 async function quickFont(v){ settings.fontScale = v; await saveSettings(); render(); }
 window.setTheme=setTheme; window.setFontFamily=setFontFamily; window.setLang=setLang; window.stepFont=stepFont; window.quickFont=quickFont;
@@ -2290,14 +2418,14 @@ function renderSettingsPanel(){
   return `<div class="panel-backdrop" onclick="if(event.target===this) closeSettings()">
     <div class="panel">
       <h3>${t('settings')} <span class="close" onclick="closeSettings()">${ic('x')}</span></h3>
-      <div class="setting-group">
+      ${LX_LISTEN ? lxPanel() : `<div class="setting-group">
         <div class="setting-label">${t('theme')}</div>
         <div class="swatch-row">${themeSw}</div>
-      </div>
-      <div class="setting-group">
+      </div>`}
+      ${LX_LISTEN ? '' : `<div class="setting-group">
         <div class="setting-label">${t('fontFamily')}</div>
         <div class="seg-row">${fontBtns}</div>
-      </div>
+      </div>`}
       <div class="setting-group">
         <div class="setting-label">${t('fontSize')} (${settings.fontScale}%)</div>
         <div class="inline-row">
@@ -2324,7 +2452,7 @@ function renderSettingsPanel(){
         <div class="setting-label">${L(nom)}</div>
         <div class="seg-row">${v.map(([id,n])=>`<div class="seg-btn ${(settings[k]||v[0][0])===id?'active':''}" onclick="lxSozla('${k}','${id}')">${L(n)}</div>`).join('')}</div>
       </div>`).join('')}
-      ${LX_LISTEN ? '' : `<div class="setting-group">
+      ${LX_LISTEN ? lxMalumot() : `<div class="setting-group">
         <div class="setting-label">${t('dataSection')}</div>
         <div class="data-summary">${DATA.length} ${t('tests_count')}, ${DATA.reduce((s,x)=>s+x.questions.length,0)} ${t('questions_count')}</div>
         <button class="btn btn-ghost btn-block" onclick="closeSettings(); openDataScreen();">${ic('edit')} ${t('dataNav')} →</button>
@@ -3615,7 +3743,7 @@ const LSN = (function(){
     const src = p.audio;
     const seek = document.getElementById('lsnSeek');
     if(curSrc !== src){
-      stop(); curSrc = src;
+      try{ audio.pause(); }catch(e){} curSrc = src;
       try{ audio.src = audioUrl(src); }catch(e){}
       audio.playbackRate = rate;
     }
