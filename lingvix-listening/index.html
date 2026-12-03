@@ -665,6 +665,59 @@ body.has-bottomnav #app{ padding-bottom: calc(5.2rem + env(safe-area-inset-botto
 .lsn-task img{ display:block; width:100%; max-width:40rem; margin:0.6rem auto 0.2rem; background:#fff; border-radius:0.2rem; }
 .lsn-opts{ display:flex; flex-wrap:wrap; gap:0.4rem; margin:0.5rem 0 0 2.15rem; }
 .lsn-opts.col{ flex-direction:column; }
+html[data-theme="ilmiy"]{
+  --bg-grad: radial-gradient(circle at 90% 0%, rgba(255,107,44,0.14), transparent 45%), linear-gradient(160deg, #0B0B0D, #0E0E11 60%, #141114);
+  --surface: rgba(255,255,255,0.045); --surface-hi: rgba(255,255,255,0.09);
+  --border: rgba(255,255,255,0.10); --border-hi: rgba(255,255,255,0.22);
+  --text:#F2F1ED; --text-dim:#A8A6A0; --text-dim2:#7C7A75;
+  --primary:#FF6B2C; --primary-deep:#E5531A; --primary-glow: rgba(255,107,44,0.40);
+  --teal:#31E0C4; --teal-deep:#16B79E; --coral:#FF6E85; --gold:#FFB547;
+  --card-bg:#151417; --card-border: rgba(255,255,255,0.12);
+  --header-logo-a:#FF6B2C; --header-logo-b:#FFB547;
+}
+html[data-theme="paper"]{
+  --bg-grad: linear-gradient(160deg, #F6EFE3, #F1E8D8);
+  --surface: rgba(80,55,25,0.05); --surface-hi: rgba(80,55,25,0.10);
+  --border: rgba(80,55,25,0.14); --border-hi: rgba(80,55,25,0.30);
+  --text:#33281B; --text-dim:#6E5E48; --text-dim2:#907F66;
+  --primary:#B5702F; --primary-deep:#935718; --primary-glow: rgba(181,112,47,0.30);
+  --teal:#1F8A74; --teal-deep:#146B59; --coral:#C0483C; --gold:#B7861E;
+  --card-bg:#FFFAF0; --card-border: rgba(80,55,25,0.16);
+  --header-logo-a:#B5702F; --header-logo-b:#D9A441;
+}
+.lx-ortga{ flex-shrink:0; color:var(--text); cursor:pointer; font:inherit; }
+.lx-ortga svg{ width:1.15rem; height:1.15rem; }
+.lx-ortga + .brand{ margin-right:auto; }
+html[data-oraliq="keng"] .lsn-paper{ line-height:1.85; }
+html[data-oraliq="keng"] .lsn-html, html[data-oraliq="keng"] .lsn-html p, html[data-oraliq="keng"] .lsn-intro, html[data-oraliq="keng"] .lsn-task .qline{ line-height:1.9; }
+html[data-varaq="mavzu"] .lsn-paper{ background:var(--card-bg); color:var(--text); border:1px solid var(--card-border) }
+html[data-varaq="mavzu"] .lsn-paper::before{ display:none }
+html[data-varaq="mavzu"] .lsn-ph{ border-bottom-color:var(--border-hi) }
+html[data-varaq="mavzu"] .lsn-ph .l2, html[data-varaq="mavzu"] .lsn-tsbar{ color:var(--text-dim) }
+html[data-varaq="mavzu"] .lsn-intro{ color:var(--text) }
+html[data-varaq="mavzu"] .lsn-task, html[data-varaq="mavzu"] .lsn-arow, html[data-varaq="mavzu"] .lsn-yn td{ border-top-color:var(--border) }
+html[data-varaq="mavzu"] .lsn-o{ background:var(--surface); color:var(--text); border-color:var(--border) }
+html[data-varaq="mavzu"] .lsn-o .bx{ border-color:var(--border-hi) }
+html[data-varaq="mavzu"] .lsn-o:hover{ border-color:var(--border-hi) }
+html[data-varaq="mavzu"] .lsn-o.sel{ border-color:var(--primary); background:var(--surface-hi) }
+html[data-varaq="mavzu"] .lsn-o.sel .bx{ background:var(--primary); border-color:var(--primary); color:#fff }
+html[data-varaq="mavzu"] .lsn-o.ok{ border-color:#3fae6c; background:rgba(63,174,108,.18) }
+html[data-varaq="mavzu"] .lsn-o.ok .bx{ background:#2e7d4f; border-color:#2e7d4f }
+html[data-varaq="mavzu"] .lsn-o.bad{ border-color:#d4584a; background:rgba(212,88,74,.18) }
+html[data-varaq="mavzu"] .lsn-o.bad .bx{ background:#b23b2e; border-color:#b23b2e }
+html[data-varaq="mavzu"] .lsn-gap{ background:var(--surface-hi); color:var(--text); border-bottom-color:var(--primary) }
+html[data-varaq="mavzu"] .lsn-gap:focus{ outline-color:var(--primary) }
+html[data-varaq="mavzu"] .lsn-gap.ok{ background:rgba(63,174,108,.18); border-bottom-color:#3fae6c }
+html[data-varaq="mavzu"] .lsn-gap.bad{ background:rgba(212,88,74,.18); border-bottom-color:#d4584a }
+html[data-varaq="mavzu"] .lsn-gapgo{ background:transparent; color:var(--primary); border-color:var(--primary) }
+html[data-varaq="mavzu"] .lsn-notes, html[data-varaq="mavzu"] .lsn-notes .gn, html[data-varaq="mavzu"] .lsn-html td{ border-color:var(--border-hi) }
+html[data-varaq="mavzu"] .lsn-ts{ background:var(--surface); color:var(--text); border-left-color:var(--gold) }
+html[data-varaq="mavzu"] .lsn-ts .lsn-cur{ background:var(--primary-glow); box-shadow:0 0 0 .15rem var(--primary-glow) }
+html[data-varaq="mavzu"] .lsn-fb.r{ color:#4cc27c }
+html[data-varaq="mavzu"] .lsn-fb.w{ color:#e8695b }
+html[data-varaq="mavzu"] .lsn-html [style*='color']{ color:inherit !important }
+html[data-varaq="mavzu"] .lsn-tbtn{ background:var(--surface); color:var(--text-dim); border-color:var(--border); }
+html[data-varaq="mavzu"] .lsn-tbtn.on{ background:var(--surface-hi); color:var(--text); border-color:var(--primary); }
 .lsn-inq{ margin:0.15rem 0 0.9rem; }
 .lsn-ichida{ display:inline-block; vertical-align:baseline; margin:0.2rem 0.25rem; max-width:100%; }
 .lsn-ichida .lsn-gap{ width:13rem; max-width:100%; }
@@ -1104,6 +1157,7 @@ function t(key){ const l = I18N[settings.lang] || I18N.uz; return l[key] || I18N
 
 /* bg = page colour (also the phone status bar), sw = accent; light themes set light:true */
 const THEMES = [
+  {id:'ilmiy', bg:'#0B0B0D', sw:'#FF6B2C'}, {id:'paper', bg:'#F6EFE3', sw:'#B5702F', light:true},
   {id:'ocean', bg:'#071626', sw:'#4EA8FF'}, {id:'night', bg:'#150F30', sw:'#8B7CFF'}, {id:'forest', bg:'#0B1F19', sw:'#3FCB82'},
   {id:'rose', bg:'#1E0E1A', sw:'#FF6FA8'}, {id:'amber', bg:'#15120C', sw:'#FFB547'}, {id:'graphite', bg:'#131417', sw:'#7CC4FF'},
   {id:'midnight', bg:'#000000', sw:'#00E5BE'}, {id:'sky', bg:'#F7F9FD', sw:'#2F6FED', light:true}, {id:'lavender', bg:'#F8F6FF', sw:'#7C5CFF', light:true}
@@ -1196,7 +1250,7 @@ function partName(book, part){ const m = PART_META[book] && PART_META[book][part
 const TIME_PRESETS = { total: {fast:15, std:25, relaxed:40}, perQ: {fast:15, std:30, relaxed:45} };
 const MIN_TOTAL_TIME = 60;
 
-let settings = { lang:'uz', theme:'ocean', fontFamily:'nunito', fontScale:100 };
+let settings = { lang:'uz', theme:'ilmiy', fontFamily:'nunito', fontScale:100, sheet:'mavzu', leading:'norm' };
 let totalXP = 0;
 
 let state = {
@@ -1255,6 +1309,8 @@ function applyTheme(){
        const m=document.querySelector('meta[name=theme-color]'); if(m) m.setAttribute('content',th.bg);
        const sb=document.querySelector('meta[name=apple-mobile-web-app-status-bar-style]'); if(sb) sb.setAttribute('content', th.light?'default':'black'); }catch(e){}
   document.documentElement.setAttribute('data-font', settings.fontFamily);
+  document.documentElement.setAttribute('data-varaq', settings.sheet || 'mavzu');
+  document.documentElement.setAttribute('data-oraliq', settings.leading || 'norm');
   document.documentElement.style.fontSize = Math.round(16*settings.fontScale/100)+'px';
 }
 async function loadXP(){ totalXP = (await storeGet('xp:total')) || 0; }
@@ -1487,6 +1543,7 @@ function setLayoutMode(fit){
 function xpBadge(){ return `<div class="xp-badge">${ic('star')} ${totalXP} XP</div>`; }
 function topbarHtml(){
   if(LX_LISTEN) return `<div class="topbar">
+    <button type="button" class="icon-btn lx-ortga" onclick="lxOrtga()" aria-label="${L({uz:'Ortga',ru:'Назад',en:'Back'})}" title="${L({uz:'Ortga',ru:'Назад',en:'Back'})}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
     <div class="brand" onclick="goHome()"><div class="logo lx-ear">${LSN.icon()}</div><h1>Lingvix <span>Listening</span></h1></div>
     <div class="top-actions">${xpBadge()}<div class="icon-btn" onclick="openSettings()">${ic('gear')}</div></div>
   </div>`;
@@ -2262,6 +2319,11 @@ function renderSettingsPanel(){
           <div class="lang-btn ${settings.lang==='en'?'active':''}" onclick="setLang('en')">English</div>
         </div>
       </div>
+      ${!LX_LISTEN ? '' : [['sheet', {uz:'Test varag\'i',ru:'Лист теста',en:'Test sheet'}, [['mavzu',{uz:'Mavzuga mos',ru:'Под тему',en:'Match theme'}],['oq',{uz:'Oq qog\'oz',ru:'Белый лист',en:'White paper'}]]],
+        ['leading', {uz:'Qator oralig\'i',ru:'Интервал строк',en:'Line spacing'}, [['norm',{uz:'Oddiy',ru:'Обычный',en:'Normal'}],['keng',{uz:'Keng',ru:'Широкий',en:'Wide'}]]]].map(([k,nom,v])=>`<div class="setting-group">
+        <div class="setting-label">${L(nom)}</div>
+        <div class="seg-row">${v.map(([id,n])=>`<div class="seg-btn ${(settings[k]||v[0][0])===id?'active':''}" onclick="lxSozla('${k}','${id}')">${L(n)}</div>`).join('')}</div>
+      </div>`).join('')}
       ${LX_LISTEN ? '' : `<div class="setting-group">
         <div class="setting-label">${t('dataSection')}</div>
         <div class="data-summary">${DATA.length} ${t('tests_count')}, ${DATA.reduce((s,x)=>s+x.questions.length,0)} ${t('questions_count')}</div>
@@ -2270,6 +2332,10 @@ function renderSettingsPanel(){
     </div>
   </div>`;
 }
+async function lxSozla(k,v){ settings[k]=v; await saveSettings(); applyTheme(); render(); }
+window.lxSozla = lxSozla;
+function lxOrtga(){ if(history.state && history.state.lx>0) history.back(); else location.href='/'; }
+window.lxOrtga = lxOrtga;
 function setImportBook(b){ state.importTargetBook = b; state.importTargetPart='-'; render(); }
 window.setImportBook = setImportBook;
 
@@ -3269,7 +3335,7 @@ const LSN = (function(){
     if(pi===0){
       body = p.questions.map(q=>`<div class="lsn-task" data-task="${q.n}">
         <div class="qline"><span class="qn">${q.n}</span><span>${esc(q.stem)}</span></div>
-        ${V.level==='B1' && V.test===1 ? `<div class="lsn-r3"><img src="${img(q.img).replace(/\.webp$/,'-q.webp')}" alt="${q.n}" loading="lazy">${optBtns(p,q.n,['A','B','C'],null,'big')}</div>`
+        ${V.level==='B1' ? `<div class="lsn-r3"><img src="${img(q.img).replace(/\.webp$/,'-q.webp')}" alt="${q.n}" loading="lazy">${optBtns(p,q.n,['A','B','C'],null,'big')}</div>`
           : `<img src="${img(q.img)}" alt="${q.n}" loading="lazy">${optBtns(p,q.n,['A','B','C'],null,'big')}`}${fb(p,q.n)}
         ${tsBtn('q'+q.n)}
         <div class="lsn-ts" data-ts="q${q.n}" ${sess.mode==='follow'&&!sess.done?'':'hidden'}>${p.qscripts[String(q.n)]||''}</div></div>`).join('');
