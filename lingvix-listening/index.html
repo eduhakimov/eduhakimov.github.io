@@ -3664,7 +3664,7 @@ const LSN = (function(){
     if(e.target && e.target.dataset && e.target.dataset.l==='follow'){ follow = e.target.checked; if(!follow){ const o=root.querySelector('.lsn-cur'); if(o) o.classList.remove('lsn-cur'); } }
   });
 
-  return { load, open, render: renderView, stop, homeCard, icon: () => I.head };
+  return { load, open, render: renderView, stop, homeCard, icon: () => I.head, nav: () => ({view:V.view, level:V.level, test:V.test, part:V.part}), setNav: x => Object.assign(V, x) };
 })();
 
 if(state.screen==='home' && !LX_LISTEN) render();
@@ -3776,6 +3776,7 @@ document.addEventListener("DOMContentLoaded", function () {
 })();
 </script>
 <script data-goatcounter="https://eduhakimov.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="/lx-orqaga.js"></script>
 <script src="/eh-uy.js" defer></script>
 <!-- lsn-tahlil -->
 <style>
