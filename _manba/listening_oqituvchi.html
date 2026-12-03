@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Lingvix Listening · O'qituvchi</title>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#16222f;--dim:#5b6b7e;--line:#dde5ef;--acc:#1b6fd0;--soft:#eaf3fd;--ok:#167a4a;--oksoft:#e6f6ee;--bad:#b3372f;--badsoft:#fdecea;--warn:#8a5a00;--warnsoft:#fff5dc}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1420;--card:#142031;--ink:#e9f0f9;--dim:#9db0c6;--line:#26384e;--acc:#63aeff;--soft:#173050;--ok:#62d69b;--oksoft:#12362a;--bad:#ff8d83;--badsoft:#3c1f22;--warn:#ffd277;--warnsoft:#3a2f16}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,"Segoe UI",sans-serif}
+main{max-width:920px;margin:auto;padding:18px 14px 80px}h1{font-size:1.35rem;margin:0}h2{font-size:1.05rem;margin:0}.dim{color:var(--dim)}
+button,select,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+button{cursor:pointer}button.on{background:var(--acc);border-color:var(--acc);color:#fff}button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.nums button{min-width:46px;padding:6px 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:14px}
+.tag{background:var(--soft);color:var(--acc);border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:600}
+audio{width:100%;margin-top:10px}
+.q{display:grid;grid-template-columns:34px 1fr;gap:10px;border-top:1px solid var(--line);padding:11px 0}.q>b{color:var(--dim)}
+.ans{display:inline-block;background:var(--oksoft);color:var(--ok);font-weight:700;border-radius:8px;padding:2px 12px}
+.q input{width:min(240px,100%);margin-right:8px}
+.tip{margin-top:6px;font-size:.9rem}.tip i{font-style:normal;font-weight:700}
+.ev{margin-top:6px;background:var(--soft);border-radius:8px;padding:8px 10px;font-size:.88rem}.ev p{margin:2px 0}mark{background:var(--warnsoft);color:var(--warn);font-weight:700;border-radius:3px;padding:0 2px}
+.res{font-weight:700}.res.ok{color:var(--ok)}.res.bad{color:var(--bad)}
+details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-weight:600}.sc,.key{overflow-x:auto}.key{background:var(--oksoft);border-radius:8px;padding:4px 12px;margin-top:10px}
+img{max-width:100%;background:#fff;border-radius:8px;margin-top:8px}
+.plan{background:var(--warnsoft);color:var(--ink);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:.92rem}
+.score{font-size:1.6rem;font-weight:800}
+@media print{.noprint,audio,details{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<main>
+<h1>Lingvix Listening <span class="tag">O'qituvchi</span></h1>
+<div id="msg" class="card">Yuklanmoqda…</div>
+<div id="app" hidden>
+  <div class="row noprint" id="lv"></div>
+  <div class="row nums noprint" id="tn"></div>
+  <div class="row noprint">
+    <button id="mKey" class="on">Kalit va tahlil</button><button id="mChk">O'quvchini tekshirish</button>
+    <button id="print">Chop etish</button>
+  </div>
+  <div id="out"></div>
+</div>
+</main>
+<script>
+const IV="__IV__", DATA="__DATA__";
+const $=i=>document.getElementById(i);
+const hex=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let D, st={l:0,t:0,m:'key'}, ans={};
+
+async function open_(){
+  const m=location.hash.match(/k=([0-9a-f]{64})/);
+  let k=m&&m[1];
+  try{ if(k) localStorage.setItem('lxT',k); else k=localStorage.getItem('lxT'); }catch(e){}
+  if(!k) throw 0;
+  const key=await crypto.subtle.importKey('raw',hex(k),'AES-CBC',false,['decrypt']);
+  const bin=Uint8Array.from(atob(DATA),c=>c.charCodeAt(0));
+  const gz=await crypto.subtle.decrypt({name:'AES-CBC',iv:hex(IV)},key,bin);
+  D=JSON.parse(await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+  if(m) history.replaceState(null,'',location.pathname);
+}
+
+/* ---------- javob variantlari va tekshirish ---------- */
+const norm=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/[.,!?;"]+(?=\s|$)/g,'').replace(/\s+/g,' ').trim().replace(/^(the|a|an) /,'');
+function variants(a){
+  const out=new Set();
+  for(const v of String(a).split('/')){
+    const s=v.trim(); if(!s) continue;
+    out.add(norm(s.replace(/\([^)]*\)/g,' ')));
+    out.add(norm(s.replace(/[()]/g,'')));
+  }
+  out.delete(''); return [...out];
+}
+const right=(q,v)=>q.t==='o'?norm(v)===norm(q.a):variants(q.a).includes(norm(v));
+
+/* ---------- savol turi: qayerda xato qilinadi va qanday tuzatiladi ---------- */
+const TYPES={
+ abc:['Variant tanlash','Uchala variant ham audioda eshitiladi; birinchi eshitilgan so\'zga ilinib qolinadi.','Birinchi tinglashda belgilamang. "but, actually, no, instead" dan keyingi gapni kuting, ikkinchi tinglashda qolgan variantlar nega noto\'g\'riligini ayting.'],
+ match:['Moslashtirish','Variant tartib bilan kelmaydi; bitta xato keyingilarini ham suradi.','Tinglashdan oldin ro\'yxatni o\'qing, ishlatilgan harfni o\'chiring, o\'tib ketgan savolni tashlab keyingisiga o\'ting.'],
+ time:['Vaqt','quarter past / quarter to, 15 va 50 adashtiriladi; avval aytilgan vaqt keyin o\'zgartiriladi.','Eshitilgan barcha vaqtlarni yozib boring, oxirgi tasdiqlanganini qoldiring. 5 daqiqa vaqt diktanti qiling.'],
+ num:['Raqam','13/30, 15/50 adashtiriladi; "double", "oh" tushib qoladi; bir nechta raqam aytiladi.','Urg\'uga qarang: thirTEEN va THIRty. Har kuni 10 ta raqam diktanti.'],
+ money:['Narx','Eski va yangi narx yoki chegirma aytiladi.','Savol qaysi narxni so\'rayotganini (kim uchun, qachon) tinglashdan oldin belgilang.'],
+ date:['Kun yoki oy','Tuesday/Thursday adashtiriladi; imlo va bosh harf xatosi.','Kun va oylarni yozib mashq qiling; bir nechta kun aytilsa, rad etilganini o\'chiring.'],
+ spell:['Ism yoki joy nomi','Harflab aytilganda A/E/I, G/J, M/N adashadi; "double" bitta yoziladi.','Alifbo diktanti: juftlab 10 tadan ism harflab ayting va yozdiring.'],
+ phrase:['So\'z birikmasi','Birikmaning bir qismi tushib qoladi yoki so\'z chegarasi oshib ketadi.','Bo\'sh joy oldidagi va keyingi so\'zni o\'qib, qancha so\'z sig\'ishini oldindan chamalang.'],
+ word:['Bitta so\'z','Imlo, birlik/ko\'plik yoki sinonim: savoldagi so\'z audioda boshqacha aytiladi.','Tinglashdan oldin so\'z turkumini va sinonimlarni taxmin qiling; yozgach -s qo\'shimchasini tekshiring.'],
+ self:['Chizish yoki bo\'yash','Rang yoki joy predlogi (next to, behind, under) adashtiriladi.','Rasmni oldindan inglizcha tasvirlating; predloglarni harakat bilan mashq qiling.']
+};
+function type(q,sc){
+  if(q.t==='s') return 'self';
+  if(q.t==='o') return (q.L&&q.L.length>3)?'match':'abc';
+  const a=q.a.toLowerCase();
+  if(/[£$€]|pound|pence|dollar/.test(a)) return 'money';
+  if(/\d[.:]\d\d|o'clock|quarter|half past|\b[ap]\.?m\b/.test(a)) return 'time';
+  if(/monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march\b|april|june|july|august|september|october|november|december/.test(a)) return 'date';
+  if(/\d/.test(a)) return 'num';
+  if(/^[A-Z][a-z]+$/.test(q.a.trim()) && /\b[A-Z](\s*[-–]\s*[A-Z]){2,}/.test(sc.replace(/<[^>]+>/g,' '))) return 'spell';
+  return variants(q.a)[0]?.includes(' ')?'phrase':'word';
+}
+
+/* ---------- transkriptdan dalil ---------- */
+function paras(sc){const d=document.createElement('div');d.innerHTML=sc;return [...d.querySelectorAll('p,li,tr')].map(e=>e.textContent.replace(/\s+/g,' ').trim()).filter(Boolean)}
+const rx=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const TURN=/\b(but|actually|instead|sorry|however|although|not|no)\b/i;
+function evidence(q,ps){
+  if(q.t==='w'){
+    const vs=variants(q.a).sort((a,b)=>b.length-a.length);
+    for(const v of vs){
+      const r=new RegExp('(^|[^a-z0-9])('+rx(v)+')(?![a-z0-9])','i');
+      const i=ps.findIndex(p=>r.test(p));
+      if(i>=0) return {lines:ps.slice(Math.max(0,i-1),i+1), r:new RegExp('(?<![a-z0-9])('+rx(v)+')(?![a-z0-9])','ig')};
+    }
+    return null;
+  }
+  const head=n=>new RegExp('^'+n+'(?![\\d.:])\\s*\\D');
+  const i=ps.findIndex(p=>head(q.n).test(p)); if(i<0) return null;
+  let j=i+1; while(j<ps.length && !head(+q.n+1).test(ps[j])) j++;
+  if(j-i>16) return null;
+  return {lines:ps.slice(i,j), r:new RegExp(TURN.source,'ig')};
+}
+function evHtml(e){return e?'<div class="ev">'+e.lines.map(l=>'<p>'+esc(l).replace(e.r,'<mark>$&</mark>')+'</p>').join('')+'</div>':''}
+
+function analysis(q,p,ps,full){
+  const t=TYPES[type(q,p.sc)], e=evidence(q,ps);
+  const turn=e&&q.t==='o'&&e.lines.some(l=>TURN.test(l));
+  return '<div class="tip"><span class="tag">'+t[0]+'</span><br><i>Xato qayerda:</i> '+t[1]+'<br><i>Qanday tuzatiladi:</i> '+t[2]+(turn?'<br><i>Diqqat:</i> shu savolda burilish so\'zlari bor (belgilangan).':'')+'</div>'
+    +(e?(full?'<details><summary>Audiodagi joyi</summary>'+evHtml(e)+'</details>':evHtml(e)):'');
+}
+
+/* ---------- ko'rinish ---------- */
+const cur=()=>D[st.l].t[st.t];
+const label=t=>(t.topic?t.topic+' · ':'')+'Test '+String(t.num).padStart(2,'0');
+function nav(){
+  $('lv').innerHTML=D.map((l,i)=>'<button data-l="'+i+'" class="'+(i===st.l?'on':'')+'">'+l.id+' · '+esc(l.name)+'</button>').join('');
+  const ts=D[st.l].t, topics=[...new Set(ts.map(t=>t.topic))];
+  $('tn').innerHTML=(topics.length>1?'<select id="sel">'+ts.map((t,i)=>'<option value="'+i+'"'+(i===st.t?' selected':'')+'>'+esc(label(t))+'</option>').join('')+'</select>'
+    :ts.map((t,i)=>'<button data-t="'+i+'" class="'+(i===st.t?'on':'')+'">'+t.num+'</button>').join(''));
+  $('mKey').className=st.m==='key'?'on':''; $('mChk').className=st.m==='chk'?'on':'';
+}
+function render(){
+  nav(); const T=cur(), chk=st.m==='chk';
+  let h='<div class="card"><h2>'+esc(D[st.l].id+' · '+label(T))+'</h2>'+(chk?'<div class="dim">O\'quvchining javoblarini kiriting va pastdagi "Tekshirish" tugmasini bosing. Hech narsa saqlanmaydi va yuborilmaydi.</div>':'')+'</div>';
+  T.p.forEach((p,pi)=>{
+    const ps=paras(p.sc);
+    h+='<section class="card"><h2>Part '+p.no+' <span class="dim">'+esc(p.kind.replace(/-/g,' '))+'</span></h2>'
+      +(p.au?'<audio controls preload="none" src="'+esc(p.au)+'"></audio>':'');
+    p.q.forEach((q,qi)=>{
+      const id=pi+'.'+qi;
+      h+='<div class="q"><b>'+esc(q.n)+'</b><div>'+(q.s?'<div>'+esc(q.s)+'</div>':'');
+      if(chk && q.t!=='s') h+='<input data-a="'+id+'" aria-label="'+esc(q.n)+'-savol javobi" value="'+esc(ans[id]||'')+'" autocomplete="off" placeholder="'+(q.t==='o'?'harf':'javob')+'"><span id="r'+pi+'_'+qi+'"></span><div id="x'+pi+'_'+qi+'"></div>';
+      else if(!chk) h+=(q.t==='s'?'<span class="dim">O\'qituvchi tekshiradi (kalitga qarang)</span>':'<span class="ans">'+esc(q.a)+(q.v&&q.v[q.a]?' · '+esc(q.v[q.a]):'')+'</span>')+analysis(q,p,ps,true);
+      h+='</div></div>';
+    });
+    if(!chk){
+      if(p.key||p.ki.length) h+='<div class="key">'+p.key+p.ki.map(u=>'<img loading="lazy" alt="Javob kaliti rasmi" src="'+esc(u)+'">').join('')+'</div>';
+      if(p.sc) h+='<details><summary>To\'liq transkript</summary><div class="sc">'+p.sc+'</div></details>';
+    }
+    h+='</section>';
+  });
+  if(chk) h+='<div class="row noprint"><button class="on" id="go">Tekshirish</button><button id="clr">Tozalash</button></div><div id="sum"></div>';
+  $('out').innerHTML=h;
+}
+function check(){
+  let ok=0,all=0; const rows=[], weak={};
+  cur().p.forEach((p,pi)=>{
+    const ps=paras(p.sc); let po=0,pa=0;
+    p.q.forEach((q,qi)=>{
+      if(q.t==='s') return; pa++;
+      const v=(ans[pi+'.'+qi]||'').trim(), good=v&&right(q,v), r=$('r'+pi+'_'+qi), x=$('x'+pi+'_'+qi);
+      if(good){po++; r.innerHTML='<span class="res ok">✓ To\'g\'ri</span>'; x.innerHTML=''}
+      else{const k=type(q,p.sc); weak[k]=(weak[k]||0)+1;
+        r.innerHTML='<span class="res bad">✗ '+(v?'Xato':'Javob yo\'q')+'</span> <span class="ans">'+esc(q.a)+'</span>'; x.innerHTML=analysis(q,p,ps,false)}
+    });
+    ok+=po; all+=pa; if(pa) rows.push('Part '+p.no+': <b>'+po+'/'+pa+'</b>');
+  });
+  const top=Object.entries(weak).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  $('sum').innerHTML='<div class="card"><div class="score">'+ok+' / '+all+(all?' · '+Math.round(ok/all*100)+'%':'')+'</div><div class="row">'+rows.join(' · ')+'</div>'
+    +(top.length?'<div class="plan"><b>Keyingi mashg\'ulot rejasi</b><ol>'+top.map(([k,n])=>'<li><b>'+TYPES[k][0]+'</b> ('+n+' ta xato): '+TYPES[k][2]+'</li>').join('')+'</ol>Tartib: xato joyni transkriptsiz qayta tinglash → transkript bilan tinglash → ovoz chiqarib takrorlash (shadowing).</div>':'')+'</div>';
+  $('sum').scrollIntoView({behavior:'smooth'});
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.l){st.l=+b.dataset.l;st.t=0;ans={};render()}
+  else if(b.dataset.t){st.t=+b.dataset.t;ans={};render()}
+  else if(b.id==='mKey'){st.m='key';render()}
+  else if(b.id==='mChk'){st.m='chk';render()}
+  else if(b.id==='go') check();
+  else if(b.id==='clr'){ans={};render()}
+  else if(b.id==='print') window.print();
+});
+document.addEventListener('input',e=>{if(e.target.dataset.a) ans[e.target.dataset.a]=e.target.value});
+document.addEventListener('change',e=>{if(e.target.id==='sel'){st.t=+e.target.value;ans={};render()}});
+document.addEventListener('play',e=>document.querySelectorAll('audio').forEach(a=>a!==e.target&&a.pause()),true);
+open_().then(()=>{$('msg').hidden=true;$('app').hidden=false;render()})
+  .catch(()=>{$('msg').textContent="Bu sahifa faqat o'qituvchilar uchun. To'liq havola orqali kiring."});
+</script>
+</body>
+</html>
