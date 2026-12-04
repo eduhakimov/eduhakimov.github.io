@@ -38,7 +38,7 @@
     if (document.getElementById("eh-uy")) { return; }
     var st = document.createElement("style");
     st.textContent =
-      ".eh-mualliflik{display:none!important}" +   // eski "© 2026 ... Bosh sahifa" yozuvi o'rniga
+      ".eh-mualliflik,.ks-mual a{display:none!important}" +   // eski "© 2026 ... Bosh sahifa" yozuvi o'rniga
       "#eh-uy{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2147483000;box-sizing:border-box;display:inline-flex;align-items:center;gap:0;height:40px;min-width:40px;padding:0;border-radius:999px;" +
       "border:1px solid rgba(255,255,255,.28);background:rgba(20,22,26,.78);color:#fff;text-decoration:none;font:600 13px/1 system-ui,-apple-system,'Segoe UI',sans-serif;" +
       "box-shadow:0 4px 16px rgba(0,0,0,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);overflow:hidden;transition:bottom .2s,background .2s,border-color .2s;-webkit-tap-highlight-color:transparent}" +
@@ -124,7 +124,11 @@
   var YORUG = /^(paper|sky|lavender)$/;
   function sozlama() { try { return ILOVA && typeof settings === "object" ? settings : null; } catch (e) { return null; } }
   var root = document.documentElement, TILLAR = ["uz", "en", "ru", "zh"];
-  var K = { mavzu: "eduhakimov.theme", rang: "eduhakimov.rang", kor: "eduhakimov.korinish", til: "eduhakimov.lang", darslik: "eduhakimov:til" };
+  var K = { mavzu: "eduhakimov.theme", rang: "eduhakimov.rang", kor: "eduhakimov.korinish", til: "eduhakimov.lang", darslik: "eduhakimov:til", oz: "eduhakimov.oz" };
+  var APP = (location.pathname.match(/^\/([^\/]+)\//) || [])[1] || "";
+  // ilova ichida o'z mavzusi tanlangan bo'lsa, shu ilovada umumiy palitra qo'llanmaydi (umumiy kun/tun qayta tanlanguncha)
+  function ozMavzu() { try { return (JSON.parse(ol(K.oz)) || {})[APP] === 1; } catch (e) { return false; } }
+  function ozQoy(v) { var o = {}; if (v) { try { o = JSON.parse(ol(K.oz)) || {}; } catch (e) { } o[APP] = 1; } var j = JSON.stringify(o); qoy(K.oz, j === "{}" ? "" : j); }
   function ol(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
   function qoy(k, v) { try { if (v) { localStorage.setItem(k, v); } else { localStorage.removeItem(k); } } catch (e) { } }
   function kor() { try { return JSON.parse(ol(K.kor)) || {}; } catch (e) { return {}; } }
@@ -158,8 +162,8 @@
     var o = uslub.disabled; if (uslub.sheet) { uslub.disabled = true; }
     var a = getComputedStyle(root), g = getComputedStyle(document.body);
     function bor(n) { return n.some(function (v) { return (g.getPropertyValue(v) || a.getPropertyValue(v)).trim() !== ""; }); }
-    var x = { mavzu: mavzuBor(), rang: bor(["--accent", "--acc", "--primary"]), rad: bor(["--radius", "--r", "--r-lg"]), rf: ILOVA || bor(["--f-body", "--fb", "--font"]) || /serif|sans|mono|["']/i.test(g.getPropertyValue("--body")),
-      fon: !ILOVA };
+    var x = { mavzu: mavzuBor(), rang: bor(["--accent", "--acc", "--primary"]), rad: bor(["--radius", "--r", "--r-lg", "--radius-lg"]), rf: ILOVA || bor(["--f-body", "--fb", "--font"]) || /serif|sans|mono|["']/i.test(g.getPropertyValue("--body")),
+      fon: true };
     // sayt ranglari faqat fon va matn rangi juft bo'lsa olinadi, aks holda matn ko'rinmay qolishi mumkin
     x.rangli = [["--card", "--fg"], ["--card", "--ink"], ["--bg-2", "--text"], ["--card-bg", "--text"]].some(function (j) { return bor([j[0]]) && bor([j[1]]); });
     if (uslub.sheet) { uslub.disabled = o; }
@@ -180,7 +184,7 @@
     }
     return !!oila;
   }
-  var A = "var(--acc,var(--accent,#ff5b1f))", CH = "rgba(127,127,127,.09)";
+  var A = "var(--acc,var(--accent,var(--primary,#ff5b1f)))", CH = "rgba(127,127,127,.09)";
   function nur(x, y, o, rang, f) { return "radial-gradient(" + o + " at " + x + " " + y + ",color-mix(in srgb," + (rang || A) + " " + f + "%,transparent),transparent 62%)"; }
   function tor(q) { return "linear-gradient(" + CH + " 1px,transparent 1px) 0 0/" + q + " " + q + ",linear-gradient(90deg," + CH + " 1px,transparent 1px) 0 0/" + q + " " + q; }
   var FON = {
@@ -220,6 +224,36 @@
     if (!FON[k.fon]) { css += fonCss(s, "aura"); }
     return css;
   }
+  /* Ilovalar (Lingvix, Grammatika Metro): o'z dizayni standart bo'lib qoladi; umumiy kun/tun tanlansa, asosiy sayt palitrasi beriladi. */
+  var iOila;
+  function ilovaOila() {
+    if (iOila === undefined && document.body) {
+      var o = uslub.disabled; if (uslub.sheet) { uslub.disabled = true; }
+      var g = getComputedStyle(document.body);
+      var bor = function (n) { return n.every(function (v) { return g.getPropertyValue(v).trim() !== ""; }); };
+      iOila = ILOVA ? "lx" : bor(["--bg", "--card", "--soft", "--ink", "--mut", "--rule"]) ? "metro" : null;
+      if (uslub.sheet) { uslub.disabled = o; }
+    }
+    return iOila || null;
+  }
+  function ilovaCss(io, t, k, r) {
+    var s = "html[data-eh-ilova]", tun = t === "dark", css;
+    function v(m) { return s + "," + s + " body{" + m.split(";").map(function (x) { return x + "!important"; }).join(";") + "}"; }
+    if (io === "lx") {
+      css = v(tun ? "--bg-grad:linear-gradient(#0a0a0c,#0a0a0c);--surface:rgba(255,255,255,.045);--surface-hi:rgba(255,255,255,.09);--border:rgba(255,255,255,.10);--border-hi:rgba(255,255,255,.22);--text:#f3f1ed;--text-dim:#9d998f;--text-dim2:#6b675f;--card-bg:#141418;--card-border:rgba(255,255,255,.12)"
+        : "--bg-grad:linear-gradient(#f4f2ee,#f4f2ee);--surface:rgba(19,19,19,.045);--surface-hi:rgba(19,19,19,.09);--border:rgba(19,19,19,.12);--border-hi:rgba(19,19,19,.28);--text:#131313;--text-dim:#5d5a55;--text-dim2:#8a867f;--card-bg:#ffffff;--card-border:rgba(19,19,19,.14)");
+      if (!k.col && !R[r]) { css += ranglar(s, R.olov[tun ? 2 : 0], R.olov[tun ? 3 : 1]); }
+    } else {
+      css = v(tun ? "--bg:#0a0a0c;--card:#141418;--soft:#1d1d23;--ink:#f3f1ed;--mut:#9d998f;--rule:rgba(255,255,255,.14)"
+        : "--bg:#f4f2ee;--card:#ffffff;--soft:#ebe8e2;--ink:#131313;--mut:#5d5a55;--rule:rgba(19,19,19,.16)");
+      if (!k.col && !R[r]) { css += v("--acc:" + (tun ? "#f3f1ed" : "#131313")); }
+    }
+    return css;
+  }
+  // ilovalarda fon rangi body'ning o'zida qoladi, naqsh uning ustidagi qatlamga chiziladi
+  function qatlam(n) {
+    return n === "toza" ? "" : "html body::before{content:''!important;display:block!important;position:fixed!important;inset:0!important;z-index:-1!important;pointer-events:none!important;background:" + FON[n] + "!important}";
+  }
   var qoygan = null;
   function qolla() {
     var t = ol(K.mavzu), k = kor(), r = ol(K.rang), css = "";
@@ -236,6 +270,8 @@
       }
     }
     if (darslik()) { root.setAttribute("data-eh-bir", "1"); css += birXil(k, r); }
+    var io = darslik() || asosiy() ? null : ilovaOila(), ibir = !!io && (t === "light" || t === "dark") && !(ILOVA && ozMavzu());
+    if (ibir) { root.setAttribute("data-eh-ilova", t); css += ilovaCss(io, t, k, r); } else { root.removeAttribute("data-eh-ilova"); }
     var s = "html[data-eh-rang]", qora = s + "[data-theme=dark]";
     if (k.col && /^#[0-9a-f]{6}$/i.test(k.col)) { css += ranglar(s, k.col, "color-mix(in srgb," + k.col + " 70%,#fff)"); }
     else if (R[r] && !(asosiy() && r !== "olov")) {
@@ -246,12 +282,14 @@
     if (asosiy()) { if (R[r]) { root.setAttribute("data-rang", r); } else { root.removeAttribute("data-rang"); } }
     if (k.rad) {
       var q = k.rad === "yumaloq" ? ["22px", "16px"] : k.rad === "orta" ? ["10px", "8px"] : ["0px", "0px"];
-      css += "html,html body{--r-lg:" + q[0] + "!important;--r-md:" + q[1] + "!important;--r-sm:" + q[1] + "!important;--radius:" + q[0] + "!important;--radius-sm:" + q[1] + "!important;--r:" + q[0] + "!important;--r2:" + q[1] + "!important}";
+      css += "html,html body{--r-lg:" + q[0] + "!important;--r-md:" + q[1] + "!important;--r-sm:" + q[1] + "!important;--radius:" + q[0] + "!important;--radius-sm:" + q[1] + "!important;--r:" + q[0] + "!important;--r2:" + q[1] + "!important;--radius-lg:" + q[0] + "!important;--radius-md:" + q[1] + "!important}";
     }
-    if (FON[k.fon] && !ILOVA) { css += fonCss("html", k.fon); }   // ilovalarda fon rangining o'zi shu qatlamda: tegilmaydi
+    if (ILOVA) { if (FON[k.fon] || ibir) { css += qatlam(FON[k.fon] ? k.fon : "aura"); } }
+    else if (FON[k.fon]) { css += fonCss("html", k.fon); }
+    else if (ibir) { css += fonCss("html", "aura"); }
     if (F[k.rf]) {
       var f = "'" + F[k.rf][0] + "',Georgia,serif";
-      css += "html,html body{--font:" + f + "!important;--f-body:" + f + "!important;--fb:" + f + "!important;--body:" + f + "!important" + (ILOVA ? ";font-family:" + f + "!important" : "") + "}";
+      css += "html,html body{--font:" + f + "!important;--f-body:" + f + "!important;--fb:" + f + "!important;--body:" + f + "!important;--font-body:" + f + "!important" + (ILOVA ? ";font-family:" + f + "!important" : "") + "}";
       if (!document.getElementById("eh-f-" + k.rf)) {
         var l = document.createElement("link"); l.id = "eh-f-" + k.rf; l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=" + F[k.rf][1] + "&display=swap"; document.head.appendChild(l);
       }
@@ -267,18 +305,18 @@
     var v = root.getAttribute("data-theme"), t = ol(K.mavzu);
     if (v === qoygan) { return; }
     var qolda = Date.now() - bosildi < 1000;   // saytning o'z tugmasi: tanlov hamma saytga yoziladi
-    if (!t && !qolda) { asl = v; } else if ((v === "light" || v === "dark") && v !== t && (qolda || t)) { qoy(K.mavzu, v); qolla(); belgila(); }
+    if (!t && !qolda) { asl = v; } else if ((v === "light" || v === "dark") && v !== t && (qolda || t)) { qoy(K.mavzu, v); ozQoy(0); qolla(); belgila(); }
   }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
   // asosiy saytning o'z rang tanlagichi bosilsa, "o'z rangim" bekor bo'ladi
   document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".rang-p button")) { korQoy("col", ""); setTimeout(function () { qolla(); belgila(); }, 0); } }, true);
   // ilova ichida mavzu tanlansa, umumiy kun/tun tanlovi ham shunga moslanadi
   document.addEventListener("click", function (e) {
     if (!ILOVA || !e.target.closest || !e.target.closest(".swatch-item,.swatch")) { return; }
-    setTimeout(function () { var o = sozlama(); if (o && ol(K.mavzu)) { qoy(K.mavzu, YORUG.test(o.theme) ? "light" : "dark"); qolla(); belgila(); } }, 150);
+    setTimeout(function () { var o = sozlama(); if (o && ol(K.mavzu)) { qoy(K.mavzu, YORUG.test(o.theme) ? "light" : "dark"); ozQoy(1); qolla(); belgila(); } }, 150);
   }, true);
   qolla();
   if (tizim && tizim.addEventListener) { tizim.addEventListener("change", function () { qolla(); }); }
-  window.addEventListener("storage", function (e) { if (e.key === K.mavzu || e.key === K.rang || e.key === K.kor || e.key === null) { qolla(); belgila(); } });
+  window.addEventListener("storage", function (e) { if (e.key === K.mavzu || e.key === K.rang || e.key === K.kor || e.key === K.oz || e.key === null) { qolla(); belgila(); } });
 
   /* ---------- Til ---------- */
   function sahifaTili() { var l = (root.getAttribute("lang") || "").slice(0, 2).toLowerCase(); return TILLAR.indexOf(l) >= 0 ? l : "uz"; }
@@ -359,16 +397,16 @@
   }
   function belgila() {
     if (!panel) { return; }
-    var k = kor(), bir = darslik() || asosiy(), bor = { mavzu: ol(K.mavzu), rang: k.col ? null : (ol(K.rang) || (bir ? "olov" : "")), rad: k.rad || "", fon: k.fon || (bir ? "aura" : ""), rf: k.rf || "" };
+    var k = kor(), bir = darslik() || asosiy() || root.hasAttribute("data-eh-ilova"), bor = { mavzu: ol(K.mavzu), rang: k.col ? null : (ol(K.rang) || (bir ? "olov" : "")), rad: k.rad || "", fon: k.fon || (bir ? "aura" : ""), rf: k.rf || "" };
     [].forEach.call(panel.querySelectorAll("button[data-v]"), function (b) { b.setAttribute("aria-pressed", bor[b.getAttribute("data-k")] === b.getAttribute("data-v") ? "true" : "false"); });
   }
   function bos(e) {
     e.stopPropagation();
     var b = e.target.closest("button[data-k]"); if (!b) { return; }
     var k = b.getAttribute("data-k"), v = b.getAttribute("data-v") || "";
-    if (k === "mavzu") { qoy(K.mavzu, v); }
+    if (k === "mavzu") { qoy(K.mavzu, v); ozQoy(0); }
     else if (k === "rang") { qoy(K.rang, v); korQoy("col", ""); }
-    else if (k === "qayt") { [K.mavzu, K.rang, K.kor].forEach(function (x) { qoy(x, ""); }); qolla(); yoz(); return; }
+    else if (k === "qayt") { [K.mavzu, K.rang, K.kor, K.oz].forEach(function (x) { qoy(x, ""); }); qolla(); yoz(); return; }
     else { korQoy(k, v); }
     qolla(); belgila();
   }
@@ -391,6 +429,7 @@
       "#eh-kp button.d[aria-pressed=true]{background:var(--c);border-color:currentColor}" +
       "#eh-kp .g div.f{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#eh-kp .f button{display:flex;flex-direction:column;gap:4px;align-items:stretch;padding:4px;font-size:11.5px;text-align:center}#eh-kp .f i{display:block;height:38px;border-radius:6px;border:1px solid rgba(127,127,127,.25)}" +
       "#eh-kp .g b{text-transform:uppercase;letter-spacing:.06em;font-size:11px}#eh-kp button:focus-visible{outline:2px solid currentColor;outline-offset:2px}" +
+      ".ks-panel .ks-til a[aria-current]{background:var(--acc,var(--accent,#1f5fa8))!important;color:var(--acc-ink,#fff)!important}" +
       "@media print{#eh-kor,#eh-kp{display:none!important}}";
     document.head.appendChild(st);
     tugma = document.createElement("button"); tugma.type = "button"; tugma.id = "eh-kor"; tugma.setAttribute("aria-expanded", "false");
