@@ -175,7 +175,7 @@
       var o = uslub.disabled; if (uslub.sheet) { uslub.disabled = true; }
       var g = getComputedStyle(document.body);
       var bor = function (n) { return n.every(function (v) { return g.getPropertyValue(v).trim() !== ""; }); };
-      oila = bor(["--bg", "--text", "--surface", "--accent"]) ? "fan" : bor(["--bg", "--bg2", "--ink", "--glass"]) ? "savod" : null;   // savod: savodxonlik darslari
+      oila = bor(["--bg", "--text", "--surface", "--accent"]) ? "fan" : bor(["--bg", "--bg2", "--ink", "--glass"]) ? "savod" : bor(["--bg", "--fg", "--mut", "--acc", "--line", "--card"]) ? "mund" : null;   // savod: savodxonlik darslari
       if (uslub.sheet) { uslub.disabled = o; }
     }
     return !!oila;
@@ -216,7 +216,12 @@
       if (!k.rad) { css += v(s, "--r-lg:20px;--r-md:14px;--r-sm:11px"); }
       if (!F[k.rf]) { css += v(s, "--font:Manrope,system-ui,sans-serif;--display:Unbounded,Manrope,system-ui,sans-serif"); }
     }
-    css += s + " body{background-color:var(--bg)!important;color:var(--" + (oila === "savod" ? "ink" : "text") + ")}";
+    if (oila === "mund") {   // kurs mundarijasi sahifasi (--fg, --card, --line): asosiy sayt ranglari va shrifti
+      css += v(s, "--fg:#131313;--mut:#5d5a55;--line:rgba(19,19,19,.12);--card:#ffffff") + v(d, "--fg:#f3f1ed;--mut:#9d998f;--line:rgba(255,255,255,.10);--card:#141418");
+      if (!k.col && !R[r]) { css += v(s, "--acc:#c2410c") + v(d, "--acc:#ff6a2b"); }
+      if (!F[k.rf]) { css += s + " body{font-family:Manrope,system-ui,sans-serif!important}" + s + " h1," + s + " h2," + s + " h3{font-family:Unbounded,Manrope,system-ui,sans-serif!important;letter-spacing:-.01em}"; }
+    }
+    css += s + " body{background-color:var(--bg)!important;color:var(--" + (oila === "savod" ? "ink" : oila === "mund" ? "fg" : "text") + ")}";
     if (!FON[k.fon]) { css += fonCss(s, "aura"); }
     return css;
   }
@@ -245,10 +250,11 @@
     } else {
       css = v(tun ? "--bg:#0a0a0c;--card:#141418;--soft:#1d1d23;--ink:#f3f1ed;--mut:#9d998f;--rule:rgba(255,255,255,.14)"
         : "--bg:#f4f2ee;--card:#ffffff;--soft:#ebe8e2;--ink:#131313;--mut:#5d5a55;--rule:rgba(19,19,19,.16)");
-      if (!k.col && !R[r]) { css += v("--acc:" + (tun ? "#f3f1ed" : "#131313")); }
-      if (!F[k.rf]) { css += v("--body:Manrope,system-ui,sans-serif"); }
+      if (!k.col && !R[r]) { css += v("--acc:" + (tun ? "#ff6a2b" : "#ff5b1f")); }
+      css += v("--onacc:" + (tun ? "#140a05" : "#ffffff"));
+      if (!F[k.rf]) { css += v("--body:Manrope,system-ui,sans-serif;--disp:Unbounded,Manrope,system-ui,sans-serif"); }
     }
-    if (!F[k.rf] && !document.getElementById("eh-f-bir")) { var l = document.createElement("link"); l.id = "eh-f-bir"; l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap"; document.head.appendChild(l); }
+    if (!F[k.rf] && !document.getElementById("eh-f-bir")) { var l = document.createElement("link"); l.id = "eh-f-bir"; l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700&display=swap"; document.head.appendChild(l); }
     return css;
   }
   // ilovalarda fon rangi body'ning o'zida qoladi, naqsh uning ustidagi qatlamga chiziladi
@@ -300,6 +306,14 @@
     }
     if (uslub.textContent !== css) { uslub.textContent = css; }
     if (css && !uslub.parentNode) { document.head.appendChild(uslub); }
+    // keyingi ochilish uchun saqlanadi: eh-erta.js uni sahifa chizilishidan oldin qo'yadi (eski rang chaqnamaydi)
+    if (ibir) {
+      try {
+        var at = {}; ["data-theme", "data-eh-ilova", "data-eh-rang"].forEach(function (n) { at[n] = root.getAttribute(n); });
+        localStorage.setItem("eh.erta:" + (location.pathname.split("/")[1] || ""), JSON.stringify({ s: [t, r, ol(K.kor), tizim && tizim.matches ? 1 : 0].join("|"), c: css, a: at }));
+      } catch (e) {}
+    }
+    var erta = document.getElementById("eh-erta"); if (erta) { erta.parentNode.removeChild(erta); }
   }
   // saytning o'z kun/tun tugmasi bosilsa: umumiy tanlov bo'lsa, u ham yangilanadi
   var bosildi = 0;   // foydalanuvchi oxirgi marta bosgan payt
