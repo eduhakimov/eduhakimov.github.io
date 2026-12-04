@@ -281,7 +281,7 @@ function applyTheme() {
   put('--acc', a); put('--acc2', b); put('--on', lum(a) + lum(b) > 1.3 ? '#140a05' : '#fff');
   put('--g', S.flat ? a : null); put('--fs', (S.fs || 17) + 'px'); document.documentElement.dataset.fon = S.fon || '';
   const rad = { 1: ['12px', '9px', '10px'], 2: ['4px', '3px', '4px'] }[S.rad] || [];
-  put('--r', rad[0]); put('--r2', rad[1]); put('--rb', rad[2]); put('--rf', fontUse(S.rf));
+  put('--r', rad[0]); put('--r2', rad[1]); put('--rb', rad[2]); put('--rf', fontUse(S.rf)); put('--fb', S.rf && S.rf !== 'sans' ? fontCss(S.rf) : null);
   put('--im', S.imc === 'ink' ? 'var(--ink)' : /^#/.test(S.imc || '') ? S.imc : null);
 }
 /* Umumiy ko'rinish (eduhakimov.korinish: col, rad, fon, rf): asosiy saytda tanlangani shu yerda ham amal qiladi, shu yerda o'zgartirilgani hamma saytga yoziladi */
