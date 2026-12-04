@@ -1,14 +1,32 @@
-/* Erta ko'rinish: sahifa chizilishidan oldin oxirgi umumiy ko'rinishni qo'yadi, shunda eski rang chaqnab ko'rinmaydi.
-   <head> ichida, defer'siz ulanadi. To'liq ish eh-uy.js da; bu fayl faqat u saqlab qo'ygan uslubni qaytaradi. (c) Hakimov B.M. */
+/* Erta ko'rinish: sahifa chizilishidan oldin umumiy ko'rinishni qo'yadi, shunda eski rang chaqnab ko'rinmaydi.
+   <head> ichida, defer'siz ulanadi. To'liq ish eh-uy.js da: bu fayl u saqlab qo'ygan uslubni qaytaradi,
+   saqlangani bo'lmasa (birinchi ochilish yoki tanlov boshqa saytda o'zgargan) asosiy ranglarni o'zi qo'yadi. (c) Hakimov B.M. */
 (function () {
   try {
-    var L = localStorage, j = JSON.parse(L.getItem("eh.erta:" + (location.pathname.split("/")[1] || "")) || "null");
-    if (!j) { return; }
-    var tun = window.matchMedia && window.matchMedia("(prefers-color-scheme:dark)").matches;
-    var s = [L.getItem("eduhakimov.theme") || "", L.getItem("eduhakimov.rang") || "", L.getItem("eduhakimov.korinish") || "", tun ? 1 : 0].join("|");
-    if (j.s !== s) { return; }   // tanlov boshqa saytda o'zgargan: eh-uy.js yangisini qo'yadi
-    var r = document.documentElement, k;
-    for (k in j.a) { if (j.a[k] != null) { r.setAttribute(k, j.a[k]); } }
-    var u = document.createElement("style"); u.id = "eh-erta"; u.textContent = j.c; document.head.appendChild(u);
+    var L = localStorage, seg = location.pathname.split("/")[1] || "", r = document.documentElement, k, css = "";
+    var mavzu = L.getItem("eduhakimov.theme") || "", rang = L.getItem("eduhakimov.rang") || "", kor = L.getItem("eduhakimov.korinish") || "";
+    var tizim = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme:dark)").matches);
+    var j = JSON.parse(L.getItem("eh.erta:" + seg) || "null");
+    if (j && j.s === [mavzu, rang, kor, tizim ? 1 : 0].join("|")) {
+      for (k in j.a) { if (j.a[k] != null) { r.setAttribute(k, j.a[k]); } }
+      css = j.c;
+    } else {
+      var tun = mavzu === "dark" || (mavzu !== "light" && tizim), s = "html[data-eh-ilova],html[data-eh-ilova] body{";
+      var col = ""; try { col = (JSON.parse(kor) || {}).col || ""; } catch (e) {}
+      var a = /^#[0-9a-f]{6}$/i.test(col) ? col : rang && rang !== "olov" ? "" : tun ? "#ff6a2b" : "#ff5b1f", b = tun ? "#ff9a4d" : "#ff8b3d";
+      function v(m) { return s + m.split(";").map(function (x) { return x + "!important"; }).join(";") + "}"; }
+      if (seg === "lingvix" || seg === "test-master") {
+        css = v(tun ? "--bg-grad:linear-gradient(#0a0a0c,#0a0a0c);--surface:rgba(255,255,255,.045);--surface-hi:rgba(255,255,255,.09);--border:rgba(255,255,255,.10);--border-hi:rgba(255,255,255,.22);--text:#f3f1ed;--text-dim:#9d998f;--text-dim2:#6b675f;--card-bg:#141418;--card-border:rgba(255,255,255,.12)"
+          : "--bg-grad:linear-gradient(#f4f2ee,#f4f2ee);--surface:rgba(19,19,19,.045);--surface-hi:rgba(19,19,19,.09);--border:rgba(19,19,19,.12);--border-hi:rgba(19,19,19,.28);--text:#131313;--text-dim:#5d5a55;--text-dim2:#8a867f;--card-bg:#ffffff;--card-border:rgba(19,19,19,.14)");
+        if (a) { css += v("--primary:" + a + ";--primary-deep:color-mix(in srgb," + a + " 78%,#000);--teal:" + b + ";--teal-deep:color-mix(in srgb," + b + " 76%,#000);--header-logo-a:" + a + ";--header-logo-b:" + b + ";--accent:" + a + ";--acc:" + a); }
+      } else if (seg === "grammatika-metro") {
+        css = v(tun ? "--bg:#0a0a0c;--card:#141418;--soft:#1d1d23;--ink:#f3f1ed;--mut:#9d998f;--rule:rgba(255,255,255,.14);--onacc:#140a05"
+          : "--bg:#f4f2ee;--card:#ffffff;--soft:#ebe8e2;--ink:#131313;--mut:#5d5a55;--rule:rgba(19,19,19,.16);--onacc:#ffffff");
+        if (a) { css += v("--acc:" + a); }
+        r.setAttribute("data-theme", tun ? "dark" : "light");
+      } else { return; }
+      r.setAttribute("data-eh-ilova", tun ? "dark" : "light");
+    }
+    var u = document.createElement("style"); u.id = "eh-erta"; u.textContent = css; document.head.appendChild(u);
   } catch (e) {}
 })();
