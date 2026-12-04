@@ -119,16 +119,12 @@
   "use strict";
   if (window.__ehKor) { return; } window.__ehKor = 1;
   try { if (window.top !== window.self) { return; } } catch (e) { return; }
-  if (/\/lingvix-(listening|reading)\//.test(location.pathname)) { return; }   // bu ikkisining o'z paneli bor
+  var OZI = /\/lingvix-(listening|reading)\//.test(location.pathname);   // bu ikkisi tanlovni o'zi qo'llaydi: bu yerdan faqat panel va xabar (eh-korinish)
   var ILOVA = /\/(test-master|lingvix)\//.test(location.pathname);   // test ilovalari: mavzu va til o'z sozlamasida saqlanadi
   var YORUG = /^(paper|sky|lavender)$/;
   function sozlama() { try { return ILOVA && typeof settings === "object" ? settings : null; } catch (e) { return null; } }
   var root = document.documentElement, TILLAR = ["uz", "en", "ru", "zh"];
   var K = { mavzu: "eduhakimov.theme", rang: "eduhakimov.rang", kor: "eduhakimov.korinish", til: "eduhakimov.lang", darslik: "eduhakimov:til", oz: "eduhakimov.oz" };
-  var APP = (location.pathname.match(/^\/([^\/]+)\//) || [])[1] || "";
-  // ilova ichida o'z mavzusi tanlangan bo'lsa, shu ilovada umumiy palitra qo'llanmaydi (umumiy kun/tun qayta tanlanguncha)
-  function ozMavzu() { try { return (JSON.parse(ol(K.oz)) || {})[APP] === 1; } catch (e) { return false; } }
-  function ozQoy(v) { var o = {}; if (v) { try { o = JSON.parse(ol(K.oz)) || {}; } catch (e) { } o[APP] = 1; } var j = JSON.stringify(o); qoy(K.oz, j === "{}" ? "" : j); }
   function ol(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
   function qoy(k, v) { try { if (v) { localStorage.setItem(k, v); } else { localStorage.removeItem(k); } } catch (e) { } }
   function kor() { try { return JSON.parse(ol(K.kor)) || {}; } catch (e) { return {}; } }
@@ -156,13 +152,13 @@
       try { return [].some.call(sh.cssRules, function (r) { return re.test(r.cssText); }); } catch (e) { return false; }
     });
   }
-  function mavzuBor() { return ILOVA || asosiy() || asl === "light" || asl === "dark" || uslubdaMavzu(); }
+  function mavzuBor() { return OZI || ILOVA || asosiy() || asl === "light" || asl === "dark" || uslubdaMavzu(); }
   // sahifada qaysi sozlamalar ishlaydi: panelda faqat shular ko'rsatiladi
   function imkon() {
     var o = uslub.disabled; if (uslub.sheet) { uslub.disabled = true; }
     var a = getComputedStyle(root), g = getComputedStyle(document.body);
     function bor(n) { return n.some(function (v) { return (g.getPropertyValue(v) || a.getPropertyValue(v)).trim() !== ""; }); }
-    var x = { mavzu: mavzuBor(), rang: bor(["--accent", "--acc", "--primary"]), rad: bor(["--radius", "--r", "--r-lg", "--radius-lg"]), rf: ILOVA || bor(["--f-body", "--fb", "--font"]) || /serif|sans|mono|["']/i.test(g.getPropertyValue("--body")),
+    var x = OZI ? { mavzu: true, rang: true, rad: true, rf: true, fon: true } : { mavzu: mavzuBor(), rang: bor(["--accent", "--acc", "--primary"]), rad: bor(["--radius", "--r", "--r-lg", "--radius-lg"]), rf: ILOVA || bor(["--f-body", "--fb", "--font"]) || /serif|sans|mono|["']/i.test(g.getPropertyValue("--body")),
       fon: true };
     // sayt ranglari faqat fon va matn rangi juft bo'lsa olinadi, aks holda matn ko'rinmay qolishi mumkin
     x.rangli = [["--card", "--fg"], ["--card", "--ink"], ["--bg-2", "--text"], ["--card-bg", "--text"]].some(function (j) { return bor([j[0]]) && bor([j[1]]); });
@@ -243,11 +239,16 @@
       css = v(tun ? "--bg-grad:linear-gradient(#0a0a0c,#0a0a0c);--surface:rgba(255,255,255,.045);--surface-hi:rgba(255,255,255,.09);--border:rgba(255,255,255,.10);--border-hi:rgba(255,255,255,.22);--text:#f3f1ed;--text-dim:#9d998f;--text-dim2:#6b675f;--card-bg:#141418;--card-border:rgba(255,255,255,.12)"
         : "--bg-grad:linear-gradient(#f4f2ee,#f4f2ee);--surface:rgba(19,19,19,.045);--surface-hi:rgba(19,19,19,.09);--border:rgba(19,19,19,.12);--border-hi:rgba(19,19,19,.28);--text:#131313;--text-dim:#5d5a55;--text-dim2:#8a867f;--card-bg:#ffffff;--card-border:rgba(19,19,19,.14)");
       if (!k.col && !R[r]) { css += ranglar(s, R.olov[tun ? 2 : 0], R.olov[tun ? 3 : 1]); }
+      if (!F[k.rf]) {
+        css += v("--font-body:Manrope,system-ui,sans-serif;--font-display:Manrope,system-ui,sans-serif");
+      }
     } else {
       css = v(tun ? "--bg:#0a0a0c;--card:#141418;--soft:#1d1d23;--ink:#f3f1ed;--mut:#9d998f;--rule:rgba(255,255,255,.14)"
         : "--bg:#f4f2ee;--card:#ffffff;--soft:#ebe8e2;--ink:#131313;--mut:#5d5a55;--rule:rgba(19,19,19,.16)");
       if (!k.col && !R[r]) { css += v("--acc:" + (tun ? "#f3f1ed" : "#131313")); }
+      if (!F[k.rf]) { css += v("--body:Manrope,system-ui,sans-serif"); }
     }
+    if (!F[k.rf] && !document.getElementById("eh-f-bir")) { var l = document.createElement("link"); l.id = "eh-f-bir"; l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap"; document.head.appendChild(l); }
     return css;
   }
   // ilovalarda fon rangi body'ning o'zida qoladi, naqsh uning ustidagi qatlamga chiziladi
@@ -257,12 +258,14 @@
   var qoygan = null;
   function qolla() {
     var t = ol(K.mavzu), k = kor(), r = ol(K.rang), css = "";
+    if (OZI) { window.dispatchEvent(new Event("eh-korinish")); return; }
+    var io = darslik() || asosiy() ? null : ilovaOila(), te = (t === "light" || t === "dark") ? t : (tizim && tizim.matches ? "dark" : "light");
     if (ILOVA) {   // ilovaning o'z mavzusi o'zgartirilmaydi: yorug'ligi mos kelmasa, ustidan mosi qo'yiladi
       var o = sozlama(), oz = o ? o.theme : asl;
-      var m = (t === "light" || t === "dark") && YORUG.test(oz) !== (t === "light") ? (t === "dark" ? (/test-master/.test(location.pathname) ? "night" : "ocean") : (/test-master/.test(location.pathname) ? "paper" : "sky")) : oz;
+      var m = YORUG.test(oz) !== (te === "light") ? (te === "dark" ? (/test-master/.test(location.pathname) ? "night" : "ocean") : (/test-master/.test(location.pathname) ? "paper" : "sky")) : oz;
       if (m && root.getAttribute("data-theme") !== m) { root.setAttribute("data-theme", m); }
     } else if (mavzuBor()) {
-      var kerak = (t === "light" || t === "dark") ? t : (asosiy() ? null : darslik() ? (tizim && tizim.matches ? "dark" : "light") : asl);
+      var kerak = (t === "light" || t === "dark") ? t : (asosiy() ? null : darslik() || io ? te : asl);
       qoygan = kerak;
       if (root.getAttribute("data-theme") !== kerak) {
         if (kerak) { root.setAttribute("data-theme", kerak); } else { root.removeAttribute("data-theme"); }
@@ -270,12 +273,13 @@
       }
     }
     if (darslik()) { root.setAttribute("data-eh-bir", "1"); css += birXil(k, r); }
-    var io = darslik() || asosiy() ? null : ilovaOila(), ibir = !!io && (t === "light" || t === "dark") && !(ILOVA && ozMavzu());
-    if (ibir) { root.setAttribute("data-eh-ilova", t); css += ilovaCss(io, t, k, r); } else { root.removeAttribute("data-eh-ilova"); }
+    var ibir = !!io;
+    if (ibir) { root.setAttribute("data-eh-ilova", te); css += ilovaCss(io, te, k, r); } else { root.removeAttribute("data-eh-ilova"); }
     var s = "html[data-eh-rang]", qora = s + "[data-theme=dark]";
     if (k.col && /^#[0-9a-f]{6}$/i.test(k.col)) { css += ranglar(s, k.col, "color-mix(in srgb," + k.col + " 70%,#fff)"); }
     else if (R[r] && !(asosiy() && r !== "olov")) {
-      var p = R[r]; css += ranglar(s, p[0], p[1]) + ranglar(qora, p[2], p[3]);
+      var p = R[r], tn = te === "dark";
+      css += ILOVA ? ranglar(s, p[tn ? 2 : 0], p[tn ? 3 : 1]) : ranglar(s, p[0], p[1]) + ranglar(qora, p[2], p[3]);
       if (!ILOVA && asl === null) { css += "@media (prefers-color-scheme:dark){" + ranglar(s + ":not([data-theme=light])", p[2], p[3]) + "}"; }
     }
     if (k.col || R[r]) { root.setAttribute("data-eh-rang", "1"); } else { root.removeAttribute("data-eh-rang"); }
@@ -301,18 +305,19 @@
   var bosildi = 0;   // foydalanuvchi oxirgi marta bosgan payt
   ["click", "keydown"].forEach(function (n) { document.addEventListener(n, function () { bosildi = Date.now(); }, true); });
   new MutationObserver(function () {
+    if (OZI) { return; }
     if (ILOVA) { qolla(); return; }
     var v = root.getAttribute("data-theme"), t = ol(K.mavzu);
     if (v === qoygan) { return; }
     var qolda = Date.now() - bosildi < 1000;   // saytning o'z tugmasi: tanlov hamma saytga yoziladi
-    if (!t && !qolda) { asl = v; } else if ((v === "light" || v === "dark") && v !== t && (qolda || t)) { qoy(K.mavzu, v); ozQoy(0); qolla(); belgila(); }
+    if (!t && !qolda) { asl = v; } else if ((v === "light" || v === "dark") && v !== t && (qolda || t)) { qoy(K.mavzu, v); qolla(); belgila(); }
   }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
   // asosiy saytning o'z rang tanlagichi bosilsa, "o'z rangim" bekor bo'ladi
   document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".rang-p button")) { korQoy("col", ""); setTimeout(function () { qolla(); belgila(); }, 0); } }, true);
   // ilova ichida mavzu tanlansa, umumiy kun/tun tanlovi ham shunga moslanadi
   document.addEventListener("click", function (e) {
     if (!ILOVA || !e.target.closest || !e.target.closest(".swatch-item,.swatch")) { return; }
-    setTimeout(function () { var o = sozlama(); if (o && ol(K.mavzu)) { qoy(K.mavzu, YORUG.test(o.theme) ? "light" : "dark"); ozQoy(1); qolla(); belgila(); } }, 150);
+    setTimeout(function () { var o = sozlama(); if (o && ol(K.mavzu)) { qoy(K.mavzu, YORUG.test(o.theme) ? "light" : "dark"); qolla(); belgila(); } }, 150);
   }, true);
   qolla();
   if (tizim && tizim.addEventListener) { tizim.addEventListener("change", function () { qolla(); }); }
@@ -340,7 +345,8 @@
     qoy(K.darslik, l);
     boshqaTil(l);
   }
-  function ilovaTil(l) {   // ilovaning o'z til almashtirgichi orqali (tarjimasi: uz, ru, en)
+  function ilovaTil(l) {
+    if (OZI) { return; }   // ilovaning o'z til almashtirgichi orqali (tarjimasi: uz, ru, en)
     var o = sozlama();
     if (o && /^(uz|ru|en)$/.test(l) && o.lang !== l && typeof setLang === "function") { setLang(l); }
     if (o) { root.setAttribute("lang", o.lang); }
@@ -397,14 +403,14 @@
   }
   function belgila() {
     if (!panel) { return; }
-    var k = kor(), bir = darslik() || asosiy() || root.hasAttribute("data-eh-ilova"), bor = { mavzu: ol(K.mavzu), rang: k.col ? null : (ol(K.rang) || (bir ? "olov" : "")), rad: k.rad || "", fon: k.fon || (bir ? "aura" : ""), rf: k.rf || "" };
+    var k = kor(), bir = OZI || darslik() || asosiy() || root.hasAttribute("data-eh-ilova"), bor = { mavzu: ol(K.mavzu), rang: k.col ? null : (ol(K.rang) || (bir ? "olov" : "")), rad: k.rad || "", fon: k.fon || (bir ? "aura" : ""), rf: k.rf || "" };
     [].forEach.call(panel.querySelectorAll("button[data-v]"), function (b) { b.setAttribute("aria-pressed", bor[b.getAttribute("data-k")] === b.getAttribute("data-v") ? "true" : "false"); });
   }
   function bos(e) {
     e.stopPropagation();
     var b = e.target.closest("button[data-k]"); if (!b) { return; }
     var k = b.getAttribute("data-k"), v = b.getAttribute("data-v") || "";
-    if (k === "mavzu") { qoy(K.mavzu, v); ozQoy(0); }
+    if (k === "mavzu") { qoy(K.mavzu, v); }
     else if (k === "rang") { qoy(K.rang, v); korQoy("col", ""); }
     else if (k === "qayt") { [K.mavzu, K.rang, K.kor, K.oz].forEach(function (x) { qoy(x, ""); }); qolla(); yoz(); return; }
     else { korQoy(k, v); }

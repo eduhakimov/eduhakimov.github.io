@@ -241,7 +241,7 @@ const app = $('app'), pop = $('pop'), tabs = $('tabs'), tool = $('tool'), toastE
 const KEY = 'reading-arxiv-v2', FULL = { tr: true, syn: true };
 let S = {}; try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
 for (const k of ['t', 'words', 'days', 'hl', 'px', 'note']) S[k] = S[k] || {};
-const save = () => { try { korBerish(); } catch (e) {} try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 function el(tag, attrs, ...kids) {
   const e = document.createElement(tag);
   for (const k in attrs || {}) { if (k.startsWith('on')) e[k] = attrs[k]; else if (attrs[k] != null && attrs[k] !== false) e.setAttribute(k, attrs[k]); }
@@ -289,26 +289,19 @@ const korOl = () => { try { return JSON.parse(localStorage.getItem('eduhakimov.k
 const korYoz = o => { try { const j = JSON.stringify(o); j === '{}' ? localStorage.removeItem('eduhakimov.korinish') : localStorage.setItem('eduhakimov.korinish', j); } catch (e) {} };
 const RADN = ['yumaloq', 'orta', 'tugri'], FONN = ['tong', 'shafaq', 'katak', 'nuqta', 'toza'];
 const och = h => '#' + [1, 3, 5].map(i => Math.round(parseInt(h.slice(i, i + 2), 16) * .7 + 76.5).toString(16).padStart(2, '0')).join('');
-let korIz = {}, korPre = '';
-const korHolat = () => ({ col: S.col ? S.col[0] : '', rad: S.rad ? RADN[S.rad] : '', fon: S.fon || '', rf: S.rf || '' });
+/* ko'rinish to'liq umumiy tanlovdan olinadi: bu yerda alohida sozlama yo'q */
 function korOlish() {
   const k = korOl(), t = saytdan('eduhakimov.theme'), r = saytdan('eduhakimov.rang');
-  if (t === 'light' || t === 'dark') S.theme = t;
-  if (PRESETS[r]) S.pre = r; else if (r === 'olov') S.pre = 'sayt';
-  if (/^#[0-9a-f]{6}$/i.test(k.col || '')) S.col = [k.col, och(k.col)]; else if (r) delete S.col;
-  if (RADN.includes(k.rad)) S.rad = RADN.indexOf(k.rad);
-  if (k.fon === 'aura') S.fon = ''; else if (FONN.includes(k.fon)) S.fon = k.fon;
-  if (FONTS[k.rf] && k.rf) S.rf = k.rf;
-  korIz = korHolat(); korPre = S.pre || 'sayt';
-}
-function korBerish() {
-  const h = korHolat(), k = korOl(); let ozg = false;
-  for (const n in h) if (h[n] !== korIz[n]) { ozg = true; const v = n === 'rad' && !h.rad ? 'yumaloq' : n === 'fon' && !h.fon ? 'aura' : h[n]; if (v) k[n] = v; else delete k[n]; }
-  if (ozg) { korYoz(k); korIz = h; }
-  if ((S.pre || 'sayt') !== korPre) { korPre = S.pre || 'sayt'; saytga('eduhakimov.rang', korPre === 'sayt' ? '' : korPre); }
+  S.theme = t === 'light' || t === 'dark' ? t : '';
+  S.pre = PRESETS[r] ? r : 'sayt';
+  if (/^#[0-9a-f]{6}$/i.test(k.col || '')) S.col = [k.col, och(k.col)]; else delete S.col;
+  S.rad = Math.max(0, RADN.indexOf(k.rad)); S.fon = FONN.includes(k.fon) ? k.fon : ''; S.rf = k.rf && FONTS[k.rf] ? k.rf : '';
+  delete S.flat; delete S.imc;
 }
 korOlish();
-addEventListener('storage', e => { if (e.key === null || /^eduhakimov\.(theme|rang|korinish)$/.test(e.key)) { const eski = S.theme; korOlish(); if (!saytdan('eduhakimov.theme')) S.theme = eski; applyTheme(); if (typeof temaIco === 'function') temaIco(); } });
+const korYangi = () => { korOlish(); applyTheme(); };
+addEventListener('eh-korinish', korYangi);
+addEventListener('storage', e => { if (e.key === null || /^eduhakimov\.(theme|rang|korinish)$/.test(e.key)) korYangi(); });
 mq.addEventListener('change', applyTheme); applyTheme();
 const IC = { ff: '<path d="M5 6l6 6-6 6M13 6l6 6-6 6"/>', cur: '<path d="M6 4l13 8-6 1.5L10 20z"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
@@ -361,8 +354,8 @@ function search() {
   wrap.append(el('div', null, el('div', { class: 'row', style: 'flex-wrap:nowrap' }, inp, ico('x', 'Yopish', () => wrap.remove())), res));
   document.body.append(wrap); inp.oninput(); inp.focus();
 }
-$('qid').innerHTML = svg('find') + '<span>Qidirish</span><kbd>/</kbd>'; $('rang').innerHTML = svg('pal'); $('tema').replaceWith(themeSwitch()); mq.addEventListener('change', temaIco);
-$('qid').onclick = search; $('rang').onclick = e => palette(e.currentTarget); 
+$('qid').innerHTML = svg('find') + '<span>Qidirish</span><kbd>/</kbd>'; $('rang').remove(); $('tema').remove(); mq.addEventListener('change', temaIco);
+$('qid').onclick = search; 
 addEventListener('keydown', e => { if (e.key === '/' && !guardOn && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) { e.preventDefault(); search(); } });
 $('logo').onclick = () => go('');
 
@@ -1097,7 +1090,7 @@ function run(t, s) {
     const grp = (...x) => el('div', { class: 'grp' }, x);
     ws.append(el('div', { class: 'wbar' }, btn('✕', quit, 'x'), el('h2', null, label(t)), el('div', { class: 'wtime' }, clock, live),
       grp(exam ? [] : btn('Pauza', pause), btn('Qaydlar', notes)), grp(btn('A−', () => size(-1)), btn('A+', () => size(1))),
-      mini ? '' : [grp(bAll), autoSwitch()], themeSwitch(), ico('pal', 'Rang tanlash', e => palette(e.currentTarget)), btn('Yakunlash', ask, 'main')), nav, main, veil);
+      mini ? '' : [grp(bAll), autoSwitch()], btn('Yakunlash', ask, 'main')), nav, main, veil);
     app.className = 'wide'; document.body.classList.add('work'); app.append(ws);
     /* vaqt qayerga ketayotgani: kursor yoki barmoq qaysi qismda bo'lsa, o'sha hisoblanadi */
     zone = psg ? 'read' : 'ques';
@@ -1270,21 +1263,9 @@ function settings() {
   const setCol = (i, v) => { const c = colors().slice(); c[i] = v; S.col = c; save(); applyTheme(); };
   const seg = (list, cur, set) => el('div', { class: 'seg' }, list.map(([v, n]) => btn(n, () => { set(v); re(); }, cur === v ? 'on' : '')));
   const row = (name, ...kids) => el('div', { class: 'srow' }, el('b', null, name), el('div', { class: 'row' }, ...kids));
-  app.append(el('div', { class: 'box' }, el('h3', null, 'Ranglar'),
-      row('Mavzu', seg([['', 'Avto'], ['light', 'Kunduzgi'], ['dark', 'Tungi']], S.theme || '', v => { S.theme = v; })),
-      row("Rang to'plami", el('div', { class: 'pal' }, Object.entries(PRESETS).map(([k, p]) => el('button', { type: 'button', class: 'sm' + (!S.col && (S.pre || 'sayt') === k ? ' on' : ''), onclick: () => { S.pre = k; delete S.col; re(); } },
-        el('i', { style: 'background:linear-gradient(135deg,' + p[isDark() ? 3 : 1] + ' 50%,' + p[isDark() ? 4 : 2] + ' 50%)' }), p[0])))),
-      row("O'z rangim", el('input', { type: 'color', 'aria-label': 'Asosiy rang', value: a, oninput: e => setCol(0, e.target.value) }), el('input', { type: 'color', 'aria-label': 'Ikkinchi rang', value: b, oninput: e => setCol(1, e.target.value) }),
-        S.col ? btn("To'plamga qaytish", () => { delete S.col; re(); }, 'sm') : ''),
-      row('Tugmalar', seg([[0, 'Gradient'], [1, 'Bir xil rang']], S.flat ? 1 : 0, v => { S.flat = v; })),
-      row('Rasmlar rangi', seg([['', 'Mavzu rangi'], ['ink', 'Matn rangi']], /^#/.test(S.imc || '') ? '#' : S.imc || '', v => { S.imc = v; }), el('input', { type: 'color', 'aria-label': 'Rasm rangi', value: /^#/.test(S.imc || '') ? S.imc : a, oninput: e => { S.imc = e.target.value; save(); applyTheme(); } })),
-      row('Namuna', btn('Asosiy tugma', null, 'main'), btn('Tanlangan', null, 'on'), el('mark', null, 'belgilangan matn'))),
-    el('div', { class: 'box' }, el('h3', null, "Ko'rinish"),
-      row('Burchaklar', seg([[0, 'Yumaloq'], [1, "O'rtacha"], [2, "To'g'ri"]], S.rad || 0, v => { S.rad = v; })),
-      row('Orqa fon', seg([['', 'Aura'], ['tong', 'Tong'], ['shafaq', 'Shafaq'], ['katak', 'Katak'], ['nuqta', 'Nuqta'], ['toza', 'Toza']], S.fon || '', v => { S.fon = v; })),
+  app.append(el('div', { class: 'box' }, el('h3', null, "O'qish"),
       row("Matn o'lchami", seg([[15, 'Kichik'], [17, "O'rta"], [19, 'Katta'], [22, 'Juda katta']].concat([15, 17, 19, 22].includes(S.fs || 17) ? [] : [[S.fs, S.fs + ' px']]), S.fs || 17, v => { S.fs = v; })),
       row('Talaffuz', seg([[1, "So'z ochilganda o'qiydi"], [0, 'Faqat tugma bosilganda']], S.say === 0 ? 0 : 1, v => { S.say = v; })),
-      row('Matn shrifti', fontPick(re)),
       el('p', { class: 'reader', style: 'margin:10px 0 0' }, 'Reading is a conversation between the text and your attention.')),
     el('div', { class: 'box' }, el('h3', null, "Ma'lumotlar"), el('p', { class: 't' }, "Natijalar, belgilar, qaydlar va so'zlar faqat shu brauzerda saqlanadi."),
       el('div', { class: 'row' }, btn('Zaxira faylga saqlash', () => { const l = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })), download: 'reading-natijalar.json' }); document.body.append(l); l.click(); l.remove(); }, 'sm'),

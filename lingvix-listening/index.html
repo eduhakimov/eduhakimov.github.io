@@ -1405,13 +1405,7 @@ function lxPanel(){
   const seg = (list,cur,fn) => `<div class="seg-row lx-seg">${list.map(([v,n])=>`<div class="seg-btn ${cur===v?'active':''}" onclick="${fn(v)}">${typeof n==='string'?n:L(n)}</div>`).join('')}</div>`;
   const g = (nom, ichi) => `<div class="setting-group"><div class="setting-label">${L(nom)}</div>${ichi}</div>`;
   const q = n => v => `lxK('${n}','${v}')`, std = {uz:'Standart',ru:'Стандарт',en:'Default'};
-  return g({uz:'Kun va tun',ru:'День и ночь',en:'Day and night'}, seg([['',{uz:'Avto',ru:'Авто',en:'Auto'}],['light',{uz:'Kunduzgi',ru:'Дневная',en:'Light'}],['dark',{uz:'Tungi',ru:'Ночная',en:'Dark'}]], lxOl('eduhakimov.theme'), v=>`lxRejim('${v}')`))
-   + g({uz:'Tematik rang',ru:'Тема цвета',en:'Theme colour'}, `<div class="lx-pal">${Object.entries(LXR).map(([n,p])=>`<button type="button" style="--c:${p[1]}" aria-pressed="${rang===n}" aria-label="${L(p[0])}" title="${L(p[0])}" onclick="lxRang('${n}')"></button>`).join('')}<input type="color" class="lx-rang" aria-label="${L({uz:"O'z rangim",ru:'Свой цвет',en:'Custom colour'})}" title="${L({uz:"O'z rangim",ru:'Свой цвет',en:'Custom colour'})}" value="${col||'#ff5b1f'}" onchange="lxK('col',this.value)"></div>`)
-   + g({uz:'Orqa fon',ru:'Фон',en:'Background'}, `<div class="lx-fonlar">${Object.entries(LXFON).map(([n,f])=>`<button type="button" aria-pressed="${fon===n}" onclick="lxK('fon','${n}')"><i style="background-image:${f[1].replace(/\d+px \d+px at/g,'90px 60px at').replace(/(64|28)px (64|28)px/g,'14px 14px').replace(/22px 22px/g,'9px 9px').replace(/"/g,"'")}"></i>${L(f[0])}</button>`).join('')}</div>`)
-   + g({uz:'Burchaklar',ru:'Углы',en:'Corners'}, seg([['',std],['yumaloq',{uz:'Yumaloq',ru:'Круглые',en:'Round'}],['orta',{uz:"O'rtacha",ru:'Средние',en:'Medium'}],['tugri',{uz:"To'g'ri",ru:'Прямые',en:'Square'}]], k.rad||'', q('rad')))
-   + g({uz:'Matn shrifti',ru:'Шрифт текста',en:'Text font'}, seg([['',std]].concat(Object.entries(LXF).map(([n,f])=>[n,f[0]])), k.rf||'', q('rf')))
-   + `<div class="setting-group"><button type="button" class="btn btn-ghost btn-block" onclick="lxQayt()">${L({uz:'Standartga qaytarish',ru:'Вернуть по умолчанию',en:'Reset to default'})}</button><div class="data-summary">${L({uz:'Tanlov hamma saytlarda amal qiladi.',ru:'Выбор действует на всех сайтах.',en:'Your choice applies to all sites.'})}</div></div>`
-   + g({uz:"Keyingi savolga o'tish",ru:'Переход к следующему',en:'Move to next question'}, seg([['',{uz:"Qo'lda",ru:'Вручную',en:'Manual'}],['1',{uz:'Avto',ru:'Авто',en:'Auto'}]], lxJson('lsn:korinish').avto||'', q('avto')));
+  return g({uz:"Keyingi savolga o'tish",ru:'Переход к следующему',en:'Move to next question'}, seg([['',{uz:"Qo'lda",ru:'Вручную',en:'Manual'}],['1',{uz:'Avto',ru:'Авто',en:'Auto'}]], lxJson('lsn:korinish').avto||'', q('avto')));
 }
 function lxMalumot(){ return `<div class="setting-group"><div class="setting-label">${L({uz:"Natijalar zaxirasi",ru:'Резервная копия',en:'Backup'})}</div>
   <button class="btn btn-ghost btn-block" onclick="lxZaxira()">${L({uz:'Zaxira faylga saqlash',ru:'Сохранить в файл',en:'Save to file'})}</button>
@@ -1420,6 +1414,7 @@ function lxTunTugma(){ const d = lxTun(); const n = L(d?{uz:"Kunduzgi rejim",ru:
   return `<button type="button" class="icon-btn lx-ortga" onclick="lxRejim('${d?'light':'dark'}')" aria-label="${n}" title="${n}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>':'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'}</svg></button>`; }
 if(window.LX_APP === 'listening'){
   Object.assign(window, { lxK, lxRejim, lxRang, lxQayt, lxZaxira, lxTiklash });
+  window.addEventListener('eh-korinish', ()=>{ applyTheme(); });   // umumiy paneldagi tanlov
   window.addEventListener('storage', e=>{ if(e.key==='eduhakimov.lang'){ applyTheme(); render(); return; } if(e.key===null || /^(eduhakimov\.(theme|rang|korinish)|lsn:korinish)$/.test(e.key)){ if(state.settingsOpen) lxYangila(); else { applyTheme(); const t = document.querySelector('#app .top-actions .lx-ortga'); if(t) t.outerHTML = lxTunTugma(); } } });
   if(lxTizim.addEventListener) lxTizim.addEventListener('change', ()=>{ if(!lxOl('eduhakimov.theme')) lxYangila(); });
   /* avto o'tish: javob tanlangach keyingi savol ko'rinadigan joyga suriladi */
@@ -1673,7 +1668,7 @@ function topbarHtml(){
   if(LX_LISTEN) return `<div class="topbar">
     <button type="button" class="icon-btn lx-ortga" onclick="lxOrtga()" aria-label="${L({uz:'Ortga',ru:'Назад',en:'Back'})}" title="${L({uz:'Ortga',ru:'Назад',en:'Back'})}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
     <div class="brand" onclick="goHome()"><div class="logo lx-ear">${LSN.icon()}</div><h1>Lingvix <span>Listening</span></h1></div>
-    <div class="top-actions">${xpBadge()}${lxTunTugma()}<div class="icon-btn" onclick="openSettings()">${ic('gear')}</div></div>
+    <div class="top-actions">${xpBadge()}<div class="icon-btn" onclick="openSettings()">${ic('gear')}</div></div>
   </div>`;
   return `<div class="topbar">
     <div class="brand" onclick="goHome()"><div class="logo">Lx</div><h1>${t('appName')}</h1></div>
