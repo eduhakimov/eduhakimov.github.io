@@ -3132,10 +3132,7 @@ async function migrateStorage(){
 window.addEventListener('DOMContentLoaded', async function init(){ await Promise.all([loadBuiltinData(), LSN.load()]); await loadSettings(); await migrateStorage();
   if(LX_LISTEN){ document.body.classList.add('lx-listen'); state.screen = 'lsn'; }
   render(); });
-/* App mode: offline cache + ask the OS to keep progress data permanently */
-if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){
-  window.addEventListener('load', ()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); });
-}
+/* App mode: ask the OS to keep progress data permanently */
 try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
 
 </script>
@@ -3896,6 +3893,10 @@ if(state.screen==='home' && !LX_LISTEN) render();
 .lsn-manba:hover,.lsn-manba:focus{opacity:1;text-decoration:underline}
 /* oq "qog'oz" ustidagi sarlavhalar (javoblar varaqasi, javoblar kaliti) to'q rangda */
 .lsn-asheet .lsn-sect,.lsn-key .lsn-sect{color:#1f2622}
+</style>
+<style>
+/* Sozlamalar varag'i ochiq paytda suzuvchi tugmalar va manba yorlig'i uning ustini to'smaydi */
+body:has(.panel-backdrop) #eh-kor, body:has(.panel-backdrop) #eh-uy, body:has(.panel-backdrop) .lsn-manba { display: none !important; }
 </style>
 <script>
 document.addEventListener("DOMContentLoaded", function () {

@@ -13,7 +13,11 @@
     } else {
       var tun = mavzu === "dark" || (mavzu !== "light" && tizim), s = "html[data-eh-ilova],html[data-eh-ilova] body{";
       var col = ""; try { col = (JSON.parse(kor) || {}).col || ""; } catch (e) {}
-      var a = /^#[0-9a-f]{6}$/i.test(col) ? col : rang && rang !== "olov" ? "" : tun ? "#ff6a2b" : "#ff5b1f", b = tun ? "#ff9a4d" : "#ff8b3d";
+      // [yorug' a, yorug' b, qorong'i a, qorong'i b]; eh-uy.js dagi R bilan bir xil: u yerda o'zgarsa, shu yerda ham
+      var R = { olov: ["#ff5b1f", "#ff8b3d", "#ff6a2b", "#ff9a4d"], kok: ["#2563eb", "#3b82f6", "#3b82f6", "#60a5fa"], yashil: ["#059669", "#10b981", "#10b981", "#34d399"],
+        binafsha: ["#7c3aed", "#8b5cf6", "#8b5cf6", "#a78bfa"], qizil: ["#dc2626", "#ef4444", "#ef4444", "#f87171"], oltin: ["#d97706", "#f59e0b", "#f59e0b", "#fbbf24"], pushti: ["#db2777", "#ec4899", "#ec4899", "#f472b6"] };
+      var p = R[rang || "olov"], ozi = /^#[0-9a-f]{6}$/i.test(col);
+      var a = ozi ? col : p ? p[tun ? 2 : 0] : "", b = ozi ? "color-mix(in srgb," + col + " 70%,#fff)" : p ? p[tun ? 3 : 1] : "";
       function v(m) { return s + m.split(";").map(function (x) { return x + "!important"; }).join(";") + "}"; }
       if (seg === "lingvix" || seg === "test-master") {
         css = v(tun ? "--bg-grad:linear-gradient(#0a0a0c,#0a0a0c);--surface:rgba(255,255,255,.045);--surface-hi:rgba(255,255,255,.09);--border:rgba(255,255,255,.10);--border-hi:rgba(255,255,255,.22);--text:#f3f1ed;--text-dim:#9d998f;--text-dim2:#6b675f;--card-bg:#141418;--card-border:rgba(255,255,255,.12)"
