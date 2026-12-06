@@ -49,6 +49,7 @@ ENGLISH (governing text)
 4. Third-party components. The following components are not owned by the
    copyright holder and remain under their own licenses and copyrights:
   - Listening tests, audioscripts, images and audio recordings: englishpracticetest.net (https://www.englishpracticetest.net/) - copyright of their respective owners; used here for free, non-commercial education with attribution.
+  - "B1 Preliminary (PET)" level (Day 32-45): test pages are scans from the Cambridge English B1 Preliminary (PET) practice-test books (Cambridge University Press & Assessment; Collins ELT), compiled by Olimjon Shokirov; the audio recordings come from public YouTube channels (Minh Anh Foreign Language Center, Lop Hoc Thay Mol, ESOL PET Practice) and are in the repository https://github.com/eduhakimov/lingvix-listening-b1-pet - copyright of their respective owners; used here for free, non-commercial education. Owners may ask for removal at any time (see contact below) and the materials will be taken down.
   - Google Fonts loaded from fonts.googleapis.com - SIL Open Font License 1.1, (c) their respective designers.
    Nothing in this notice restricts any rights granted by those licenses.
 
