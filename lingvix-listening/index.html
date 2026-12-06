@@ -1411,13 +1411,63 @@ function lxPanel(){
   const q = n => v => `lxK('${n}','${v}')`, std = {uz:'Standart',ru:'Стандарт',en:'Default'};
   return g({uz:"Keyingi savolga o'tish",ru:'Переход к следующему',en:'Move to next question'}, seg([['',{uz:"Qo'lda",ru:'Вручную',en:'Manual'}],['1',{uz:'Avto',ru:'Авто',en:'Auto'}]], lxJson('lsn:korinish').avto||'', q('avto')));
 }
+/* Natijalarni havola orqali saqlash/tiklash: brauzer xotirasi tozalansa ham, havola bilan boshqa qurilmada ham tiklanadi */
+const LX_RE = /^(testmaster:(lsn|xp)|lsn:)/;
+const lxB64 = u8 => { let s=''; u8.forEach(b=>s+=String.fromCharCode(b)); return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); };
+const lxUnB64 = s => { s=s.replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4) s+='='; const b=atob(s), u=new Uint8Array(b.length); for(let i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u; };
+async function lxPipe(u8, S){ const r = new Response(new Blob([u8]).stream().pipeThrough(new S('gzip'))); return new Uint8Array(await r.arrayBuffer()); }
+async function lxKodla(o){
+  const u8 = new TextEncoder().encode(JSON.stringify(o));
+  if(typeof CompressionStream==='function'){ try{ return 'g.'+lxB64(await lxPipe(u8, CompressionStream)); }catch(e){} }
+  return 'p.'+lxB64(u8);
+}
+async function lxYech(c){
+  const k = c.slice(0,2), u8 = lxUnB64(c.slice(2));
+  const b = k==='g.' ? await lxPipe(u8, DecompressionStream) : u8;
+  return JSON.parse(new TextDecoder().decode(b));
+}
+function lxYig(){ const o={}; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(LX_RE.test(k)) o[k]=localStorage.getItem(k); } return o; }
+/* ikki to'plamni birlashtirish: hech narsa pasaymaydi (yuqori ball, tugatilgan sessiya, ko'p javob, katta XP saqlanadi) */
+function lxBirlash(yangi){
+  let n=0;
+  Object.keys(yangi).forEach(k=>{
+    if(!LX_RE.test(k)) return;
+    const v=String(yangi[k]), eski=localStorage.getItem(k);
+    let olish = eski===null;
+    if(!olish){ try{
+      const a=JSON.parse(eski), b=JSON.parse(v);
+      if(/:best:/.test(k)) olish = (b&&b.score||0) > (a&&a.score||0);
+      else if(/:sess:/.test(k)) olish = (b&&b.done&&!(a&&a.done)) || (!!b&&!!a&&!!b.done===!!a.done && Object.keys(b.a||{}).length > Object.keys(a.a||{}).length);
+      else if(/:xp:total$/.test(k)) olish = Number(b) > Number(a);
+    }catch(e){} }
+    if(olish){ localStorage.setItem(k,v); n++; }
+  });
+  return n;
+}
+async function lxHavola(){
+  const kod = await lxKodla(lxYig()), url = location.origin+location.pathname+'#r='+kod;
+  try{ await navigator.clipboard.writeText(url); alert(L({uz:"Havola nusxalandi. Uni Telegram 'Saqlangan xabarlar'ga yoki yozuvlar ilovasiga qo'ying. Natijalar yo'qolsa yoki boshqa qurilmada kerak bo'lsa, shu havolani oching.",ru:'Ссылка скопирована. Сохраните её в «Избранное» Telegram или в заметки. Если результаты пропадут или понадобятся на другом устройстве, откройте эту ссылку.',en:'Link copied. Keep it in Telegram Saved Messages or notes. Open it if results are lost or on another device.'})); }
+  catch(e){ prompt(L({uz:'Havolani nusxalang:',ru:'Скопируйте ссылку:',en:'Copy the link:'}), url); }
+}
+async function lxHavoladan(){
+  const m = /^#r=([gp]\.[A-Za-z0-9_-]+)$/.exec(location.hash||''); if(!m) return;
+  try{
+    const o = await lxYech(m[1]);
+    history.replaceState(null,'',location.pathname+location.search);
+    const bs = Object.keys(o).filter(k=>/:best:/.test(k)).length;
+    if(!confirm(L({uz:`Havolada ${bs} ta test natijasi bor. Hozirgi natijalarga qo'shilsinmi? (Hech narsa pasaymaydi.)`,ru:`В ссылке результатов тестов: ${bs}. Добавить к текущим? (Ничего не ухудшится.)`,en:`The link holds results for ${bs} tests. Merge into current results? (Nothing gets lowered.)`}))) return;
+    lxBirlash(o); location.reload();
+  }catch(e){ alert(L({uz:"Havola o'qilmadi (to'liq nusxalanmagan bo'lishi mumkin)",ru:'Ссылка не прочитана (возможно, скопирована не полностью)',en:'Could not read the link (it may be incomplete)'})); }
+}
+window.addEventListener('load', ()=>setTimeout(lxHavoladan, 300));
 function lxMalumot(){ return `<div class="setting-group"><div class="setting-label">${L({uz:"Natijalar zaxirasi",ru:'Резервная копия',en:'Backup'})}</div>
-  <button class="btn btn-ghost btn-block" onclick="lxZaxira()">${L({uz:'Zaxira faylga saqlash',ru:'Сохранить в файл',en:'Save to file'})}</button>
+  <button class="btn btn-ghost btn-block" onclick="lxHavola()">${L({uz:"Havola olish (yo'qolmasligi uchun)",ru:'Получить ссылку (чтобы не потерять)',en:'Get a link (so nothing is lost)'})}</button>
+  <button class="btn btn-ghost btn-block" style="margin-top:.4rem" onclick="lxZaxira()">${L({uz:'Zaxira faylga saqlash',ru:'Сохранить в файл',en:'Save to file'})}</button>
   <label class="btn btn-ghost btn-block" style="margin-top:.4rem">${L({uz:'Fayldan tiklash',ru:'Восстановить из файла',en:'Restore from file'})}<input type="file" accept=".json" hidden onchange="lxTiklash(this)"></label></div>`; }
 function lxTunTugma(){ const d = lxTun(); const n = L(d?{uz:"Kunduzgi rejim",ru:'Дневной режим',en:'Light mode'}:{uz:'Tungi rejim',ru:'Ночной режим',en:'Dark mode'});
   return `<button type="button" class="icon-btn lx-ortga" onclick="lxRejim('${d?'light':'dark'}')" aria-label="${n}" title="${n}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>':'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'}</svg></button>`; }
 if(window.LX_APP === 'listening'){
-  Object.assign(window, { lxK, lxRejim, lxRang, lxQayt, lxZaxira, lxTiklash });
+  Object.assign(window, { lxK, lxRejim, lxRang, lxQayt, lxZaxira, lxTiklash, lxHavola });
   window.addEventListener('eh-korinish', ()=>{ applyTheme(); });   // umumiy paneldagi tanlov
   window.addEventListener('storage', e=>{ if(e.key==='eduhakimov.lang'){ applyTheme(); render(); return; } if(e.key===null || /^(eduhakimov\.(theme|rang|korinish)|lsn:korinish)$/.test(e.key)){ if(state.settingsOpen) lxYangila(); else { applyTheme(); const t = document.querySelector('#app .top-actions .lx-ortga'); if(t) t.outerHTML = lxTunTugma(); } } });
   if(lxTizim.addEventListener) lxTizim.addEventListener('change', ()=>{ if(!lxOl('eduhakimov.theme')) lxYangila(); });
