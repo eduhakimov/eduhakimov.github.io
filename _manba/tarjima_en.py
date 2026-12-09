@@ -151,7 +151,7 @@ INDEX = {
     "desc": "Scientific papers by Hakimov Bahtiyorjon Muzaffar o'g'li (Hakimov B.M., Andijan State University): computer graphics, After Effects animation, UI/UX design, SUMO GUI.",
     "sub": "Andijan State University named after Zahiriddin Muhammad Babur · Computer Systems and Their Software (master's programme)<br>\n"
            "Computer graphics · Automation of 2D character animation (After Effects) · UI/UX design · SUMO GUI traffic simulation",
-    "nav.works": "All my projects · 25 projects and 40 applications",
+    "nav.works": "All my projects · 24 projects and 40 applications",
     "nav.awards": "Achievements · 45 international certificates",
     "nav.adu": "ASU faculty page",
     "altnames": "Other spellings of the name in publications: Hakimov / Xakimov / Khakimov Baxtiyor (Bahtiyor, Bakhtiyor) Muzaffar o'g'li; Hakimov B.M.",

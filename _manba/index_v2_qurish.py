@@ -58,7 +58,7 @@ out = head + """<script>try{var t=localStorage.getItem('eduhakimov.theme');if(t=
 <section class="stats">
 <div><b>47</b><span data-i18n="idx.st.papers">Ilmiy maqola va tezis</span></div>
 <div><b>7</b><span data-i18n="idx.st.courses">Interaktiv darslik</span></div>
-<div><b>25<em>+</em></b><span data-i18n="idx.st.projects">Loyiha va 40 ta dastur</span></div>
+<div><b>24</b><span data-i18n="idx.st.projects">Loyiha va 40 ta dastur</span></div>
 <div><b>45</b><span data-i18n="idx.st.certs">Xalqaro sertifikat</span></div>
 </section>
 
