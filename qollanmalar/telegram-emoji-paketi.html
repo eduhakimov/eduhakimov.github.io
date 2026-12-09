@@ -1,0 +1,282 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Logo va rasmlardan Telegram emoji paketi yasash – qadamma-qadam qo'llanma | Hakimov B.M.</title>
+<meta name="description" content="Bir nechta yuzta fayldan Telegram uchun maxsus emoji paketlarini qanday yasash mumkin: rasmni tayyorlash, fonini olib tashlash, oq/qora/rangli variantlar, @Stickers bot orqali yuklash va havola olish. Brauzerda ishlaydigan bepul tayyorlagich bilan.">
+<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o'g'li">
+<link rel="canonical" href="https://eduhakimov.github.io/qollanmalar/telegram-emoji-paketi.html">
+<meta property="og:title" content="Telegram emoji paketi yasash – qadamma-qadam qo'llanma"><meta property="og:description" content="Fayllardan 200 talik emoji paketlarigacha: to'liq jarayon va brauzerda ishlaydigan bepul tayyorlagich."><meta property="og:url" content="https://eduhakimov.github.io/qollanmalar/telegram-emoji-paketi.html"><meta property="og:image" content="https://eduhakimov.github.io/photo.jpg">
+<script>try{var t=localStorage.getItem('eduhakimov.theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);var r=localStorage.getItem('eduhakimov.rang');if(r)document.documentElement.setAttribute('data-rang',r)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap"><link rel="stylesheet" href="../dizayn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Logo va rasmlardan Telegram emoji paketi yasash","description":"Fayllarni 100x100 PNG ga tayyorlash va @Stickers bot orqali emoji paketi sifatida e'lon qilish.","inLanguage":"uz","author":{"@type":"Person","name":"Bahtiyorjon Hakimov","url":"https://eduhakimov.github.io/"},"step":[{"@type":"HowToStep","name":"Fayllarni yig'ish"},{"@type":"HowToStep","name":"100x100 PNG ga tayyorlash"},{"@type":"HowToStep","name":"@Stickers botda /newemojipack"},{"@type":"HowToStep","name":"Har bir faylni 'fayl' sifatida yuborish"},{"@type":"HowToStep","name":"/publish va havola olish"}]}</script>
+<style>
+.w{max-width:860px;margin:0 auto;padding:44px 20px 72px}
+nav.bk a{display:inline-block;margin:0 8px 8px 0;padding:8px 15px;border:1px solid var(--line2);border-radius:999px;color:var(--fg);text-decoration:none;font:600 13.5px/1.2 var(--fb);background:var(--card);transition:.2s}
+nav.bk a:hover{border-color:var(--acc);color:var(--acct)}
+.tag{display:inline-block;font:700 10.5px/1 var(--fb);letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--acct);margin-top:6px}
+h1{margin:14px 0 12px;font:800 clamp(28px,4.4vw,46px)/1.05 var(--fd);letter-spacing:-.03em}
+h1 em{font-style:normal;background:linear-gradient(100deg,var(--acc) 10%,var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);font-size:17px;line-height:1.65;margin:0 0 22px}
+h2{margin:52px 0 14px;font:700 clamp(20px,2.4vw,27px)/1.15 var(--fd);letter-spacing:-.02em}
+p,li{line-height:1.7;font-size:16px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 8px}.meta span{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 13px;font-size:13.5px;color:var(--mut)}.meta b{color:var(--fg)}
+.box{border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:var(--r2);padding:14px 18px;background:var(--card);font-size:14.5px;line-height:1.65;color:var(--mut);margin:22px 0}
+.box b{color:var(--fg)}.box.w2{border-left-color:#e0a000}
+ol.st{list-style:none;counter-reset:s;padding:0;margin:0}
+ol.st>li{counter-increment:s;position:relative;padding:0 0 30px 62px;margin:0}
+ol.st>li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font:700 16px/1 var(--fd);box-shadow:0 8px 20px -8px var(--acc)}
+ol.st>li::after{content:"";position:absolute;left:20px;top:48px;bottom:6px;width:2px;background:var(--line2)}
+ol.st>li:last-child::after{display:none}
+ol.st h3{margin:6px 0 8px;font:700 19px/1.25 var(--fd);letter-spacing:-.01em}
+ol.st p{margin:0 0 10px}
+code,.k{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(--card2);border:1px solid var(--line);border-radius:7px;padding:1px 7px;color:var(--acct);white-space:nowrap}
+pre{background:var(--card2);border:1px solid var(--line);border-radius:var(--r2);padding:14px 16px;overflow:auto;font:13px/1.55 ui-monospace,Consolas,monospace;color:var(--fg)}
+figure{margin:16px 0 6px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:14px;box-shadow:var(--shadow)}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:13px;color:var(--mut);margin-top:8px;text-align:center}
+.s-t{fill:var(--fg);font:700 13px var(--fb)}.s-m{fill:var(--mut);font:500 11.5px var(--fb)}.s-a{stroke:var(--acc);stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.s-b{fill:var(--card2);stroke:var(--line2);stroke-width:1.4}.s-ac{fill:var(--acc)}.s-ck{fill:var(--card2)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:10px 0}th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left}th{color:var(--mut);font-weight:600;font-size:13px}
+details{border:1px solid var(--line);border-radius:var(--r2);background:var(--card);padding:12px 16px;margin:10px 0}summary{cursor:pointer;font-weight:700}
+details p{margin:10px 0 0;color:var(--mut)}
+
+/* tayyorlagich */
+.mk{border:1px solid var(--line2);border-radius:var(--r);background:linear-gradient(160deg,var(--card),var(--card2));padding:20px;box-shadow:var(--shadow);margin:18px 0}
+.drop{border:2px dashed var(--line2);border-radius:var(--r2);padding:30px 16px;text-align:center;color:var(--mut);cursor:pointer;transition:.2s;background:var(--bg2)}
+.drop:hover,.drop.on{border-color:var(--acc);color:var(--fg);background:var(--glow)}
+.drop b{display:block;font:700 16px var(--fd);color:var(--fg);margin-bottom:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:16px 0}
+.opts fieldset{border:1px solid var(--line);border-radius:var(--r2);padding:10px 14px;margin:0}
+.opts legend{font:700 12px var(--fb);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:0 6px}
+.opts label{display:flex;align-items:center;gap:8px;font-size:14px;margin:6px 0;cursor:pointer}
+.opts select,.opts input[type=range]{width:100%;font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line2);border-radius:9px;padding:7px}
+.opts input[type=checkbox]{accent-color:var(--acc);width:17px;height:17px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bt{font:700 14px var(--fb);border-radius:999px;padding:11px 20px;border:1px solid var(--line2);background:var(--card);color:var(--fg);cursor:pointer;transition:.2s}
+.bt:hover:not(:disabled){border-color:var(--acc)}.bt:disabled{opacity:.45;cursor:not-allowed}
+.bt.p{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent;color:#fff;box-shadow:0 10px 26px -10px var(--acc)}
+#stat{font-size:13.5px;color:var(--mut)}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;margin-top:16px;max-height:420px;overflow:auto}
+.res div{position:relative;aspect-ratio:1;border-radius:12px;border:1px solid var(--line);background:conic-gradient(#8883 25%,#fff0 0 50%,#8883 0 75%,#fff0 0) 0 0/14px 14px}
+.res img{width:100%;height:100%;object-fit:contain;display:block;border-radius:12px}
+.res i{position:absolute;left:4px;bottom:4px;font:700 9px var(--fb);font-style:normal;padding:2px 5px;border-radius:6px;background:#000a;color:#fff}
+.priv{font-size:13px;color:var(--mut);margin:12px 0 0}
+footer.pg{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+@media(max-width:560px){ol.st>li{padding-left:54px}ol.st>li::before{width:38px;height:38px}ol.st>li::after{left:18px}}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><i>BH</i><span>Bahtiyorjon Hakimov</span></a><div class="tr"><div data-i18n-sw></div><button class="tema" type="button" data-tema aria-label="Qorong'i rejim"><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></div></header>
+<main class="w">
+<nav class="bk"><a href="./">← Barcha qo'llanmalar</a><a href="../">Bosh sahifa</a></nav>
+<span class="tag">Qo'llanma · Telegram</span>
+<h1>Fayllardan <em>Telegram emoji paketi</em> yasash</h1>
+<p class="lead">Sizda yuzlab logo yoki rasm bor. Ularni Telegram'da oddiy emoji kabi ishlatadigan qilib, 200 talik paketlarga joylash mumkin. Pastda butun jarayon ketma-ket yozilgan, oxirida esa fayllarni bir bosishda tayyorlab beradigan bepul asbob bor.</p>
+<div class="meta"><span>⏱ <b>Vaqt:</b> tayyorlash 5 daqiqa, yuklash paket boshiga 20–40 daqiqa</span><span>🧰 <b>Kerak:</b> Telegram va brauzer</span><span>💸 <b>Narxi:</b> bepul</span></div>
+
+<div class="box"><b>Muhim:</b> faqat o'zingizga tegishli yoki ishlatishga ruxsat berilgan logo va rasmlardan foydalaning. Brendlar logotiplari mualliflik va savdo belgisi huquqi bilan himoyalangan bo'lishi mumkin. Telegram'da paketni yaratish uchun Premium shart emas, lekin paketdagi emojilarni xabarda yozish uchun odatda Telegram Premium kerak bo'ladi (Premiumsiz foydalanuvchilar ularni ko'ra oladi).</div>
+
+<figure>
+<svg viewBox="0 0 680 150" role="img" aria-label="Umumiy jarayon: fayllar, tayyorlash, bot, havola">
+<g><rect class="s-b" x="8" y="30" width="136" height="90" rx="16"/><text class="s-t" x="76" y="70" text-anchor="middle">1. Fayllar</text><text class="s-m" x="76" y="90" text-anchor="middle">PNG · JPG · SVG</text></g>
+<path class="s-a" d="M150 75h26m-8-8 8 8-8 8"/>
+<g><rect class="s-b" x="182" y="30" width="136" height="90" rx="16"/><text class="s-t" x="250" y="70" text-anchor="middle">2. Tayyorlash</text><text class="s-m" x="250" y="90" text-anchor="middle">100×100 · shaffof fon</text></g>
+<path class="s-a" d="M324 75h26m-8-8 8 8-8 8"/>
+<g><rect class="s-b" x="356" y="30" width="136" height="90" rx="16"/><text class="s-t" x="424" y="70" text-anchor="middle">3. @Stickers</text><text class="s-m" x="424" y="90" text-anchor="middle">fayllarni yuborish</text></g>
+<path class="s-a" d="M498 75h26m-8-8 8 8-8 8"/>
+<g><rect x="530" y="30" width="142" height="90" rx="16" fill="var(--glow)" stroke="var(--acc)" stroke-width="1.6"/><text class="s-t" x="601" y="70" text-anchor="middle">4. Havola</text><text class="s-m" x="601" y="90" text-anchor="middle">t.me/addemoji/…</text></g>
+</svg>
+<figcaption>1-rasm. Butun jarayon to'rt bosqichdan iborat.</figcaption></figure>
+
+<h2>Telegram emoji uchun talablar</h2>
+<table>
+<tr><th>Turi</th><th>Format</th><th>O'lcham</th><th>Izoh</th></tr>
+<tr><td>Oddiy (static) emoji</td><td>PNG yoki WEBP</td><td>100×100 piksel</td><td>Fon shaffof bo'lishi kerak</td></tr>
+<tr><td>Harakatli (video) emoji</td><td>WEBM (VP9)</td><td>100×100 piksel</td><td>Ko'pi bilan 3 soniya, taxminan 256 KB gacha</td></tr>
+<tr><td>Bitta paketda</td><td colspan="3">200 tagacha emoji. Ko'p bo'lsa, ikkinchi, uchinchi paket ochiladi.</td></tr>
+</table>
+
+<h2>Qadamma-qadam</h2>
+<ol class="st">
+<li><h3>Fayllarni yig'ing</h3>
+<p>Bitta papkaga hamma logo yoki rasmlarni joylang. Qanchalik katta va sifatli bo'lsa, shunchalik yaxshi: emoji kichkina bo'lgani uchun, asl fayldan kichraytirilganda tiniq chiqadi. Eng yaxshi natija beradigan manba: shaffof fonli PNG yoki SVG. Oq fonli rasmlarni ham olish mumkin, fonini keyingi qadamda olib tashlaymiz.</p>
+<p>Nomlari tartibli bo'lsa, keyin paketda ham tartibli turadi (masalan, <code>logo-001.png</code>).</p></li>
+
+<li><h3>Fayllarni 100×100 ga tayyorlang</h3>
+<p>Quyidagi asbobga fayllarni tashlang. U har bir rasmni 100×100 piksel kvadratga sig'diradi, oq fonni shaffof qiladi va xohlagan variantlarda saqlaydi. Hammasi sizning brauzeringizda bajariladi, fayllar hech qayerga yuborilmaydi.</p>
+<p>Variantlar: <b>rangli</b> (o'z rangida), <b>oq siluet</b> (qorong'i mavzu uchun) va <b>qora siluet</b> (yorug' mavzu uchun). Bir xil logoni 3 xil variantda qilsangiz, foydalanuvchi o'z mavzusiga mosini tanlaydi.</p>
+
+<div class="mk" id="tool">
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Fayllarni tanlash"><b>Fayllarni shu yerga tashlang</b>yoki bosib tanlang (PNG, JPG, WEBP, SVG)<input id="fi" type="file" accept="image/*" multiple hidden></div>
+<div class="opts">
+<fieldset><legend>Variantlar</legend>
+<label><input type="checkbox" id="v-c" checked> Rangli</label>
+<label><input type="checkbox" id="v-w"> Oq siluet</label>
+<label><input type="checkbox" id="v-b"> Qora siluet</label></fieldset>
+<fieldset><legend>Oq fon</legend>
+<select id="bg"><option value="auto" selected>Avtomatik aniqlash</option><option value="on">Har doim olib tashlash</option><option value="off">Tegmaslik</option></select></fieldset>
+<fieldset><legend>Chetdan bo'sh joy: <span id="padv">6</span>%</legend><input type="range" id="pad" min="0" max="20" value="6"></fieldset>
+</div>
+<div class="row"><button class="bt p" id="go" disabled>Tayyorlash</button><button class="bt" id="dl" disabled>ZIP yuklab olish</button><button class="bt" id="clr" disabled>Tozalash</button><span id="stat">Fayl tanlanmagan</span></div>
+<div class="res" id="res" aria-live="polite"></div>
+<p class="priv">200 tadan ko'p natija chiqsa, ZIP ichida avtomatik <code>-1</code>, <code>-2</code> papkalarga bo'linadi: har biri bitta paket.</p>
+</div>
+
+<figure>
+<svg viewBox="0 0 680 190" role="img" aria-label="Oq fonni olib tashlash: oldin va keyin">
+<defs><pattern id="ck" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#8884"/><rect width="8" height="8" fill="#8886"/><rect x="8" y="8" width="8" height="8" fill="#8886"/></pattern>
+<linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--acc)"/><stop offset="1" stop-color="var(--acc2)"/></linearGradient></defs>
+<rect x="60" y="20" width="150" height="150" rx="14" fill="#fff" stroke="var(--line2)"/><polygon points="135,48 150,88 192,88 158,112 171,152 135,128 99,152 112,112 78,88 120,88" fill="url(#gr)"/><text class="s-t" x="135" y="185" text-anchor="middle">Oldin: oq fonli</text>
+<path class="s-a" d="M250 95h110m-10-10 10 10-10 10"/><text class="s-m" x="305" y="82" text-anchor="middle">fonni olib tashlash</text>
+<rect x="400" y="20" width="150" height="150" rx="14" fill="url(#ck)" stroke="var(--line2)"/><polygon points="475,48 490,88 532,88 498,112 511,152 475,128 439,152 452,112 418,88 460,88" fill="url(#gr)"/><text class="s-t" x="475" y="185" text-anchor="middle">Keyin: shaffof</text>
+</svg>
+<figcaption>2-rasm. Shaxmat kataklari shaffof joyni bildiradi.</figcaption></figure>
+
+<figure>
+<svg viewBox="0 0 680 170" role="img" aria-label="Uch variant: rangli, oq siluet, qora siluet">
+<defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--acc)"/><stop offset="1" stop-color="var(--acc2)"/></linearGradient></defs>
+<g transform="translate(70,10)"><rect width="120" height="120" rx="18" fill="var(--card2)" stroke="var(--line2)"/><polygon points="60,18 72,48 104,48 78,67 88,98 60,80 32,98 42,67 16,48 48,48" fill="url(#g2)"/><text class="s-t" x="60" y="150" text-anchor="middle">Rangli</text></g>
+<g transform="translate(280,10)"><rect width="120" height="120" rx="18" fill="#17171b" stroke="var(--line2)"/><polygon points="60,18 72,48 104,48 78,67 88,98 60,80 32,98 42,67 16,48 48,48" fill="#fff"/><text class="s-t" x="60" y="150" text-anchor="middle">Oq siluet</text></g>
+<g transform="translate(490,10)"><rect width="120" height="120" rx="18" fill="#f1efea" stroke="var(--line2)"/><polygon points="60,18 72,48 104,48 78,67 88,98 60,80 32,98 42,67 16,48 48,48" fill="#000"/><text class="s-t" x="60" y="150" text-anchor="middle">Qora siluet</text></g>
+</svg>
+<figcaption>3-rasm. Bitta shakl uch variantda (namuna uchun umumiy yulduz).</figcaption></figure>
+</li>
+
+<li><h3>Natijani tekshiring</h3>
+<p>Bir nechta rasmni kichik o'lchamda ko'zdan kechiring. Mayda yozuvli yoki juda murakkab logolar 100×100 da o'qilmay qolishi mumkin: bunday fayllarni ajratib qo'ying yoki soddalashtiring. Oq siluet qorong'i, qora siluet yorug' fonda ko'rinadi, shuning uchun ularni mos mavzuda sinab ko'ring.</p></li>
+
+<li><h3>@Stickers botini oching va paket boshlang</h3>
+<p>Telegram qidiruvida <code>@Stickers</code> deb yozing (rasmiy bot, nomi yonida ko'k belgi bor) va <b>Start</b> bosing. Keyin buyruq yuboring:</p>
+<pre>/newemojipack</pre></li>
+
+<li><h3>Turini tanlang: Static emoji</h3>
+<p>Bot emoji turini so'raydi. Rasmlar uchun <b>Static emoji</b> ni tanlang (harakatli bo'lsa, Animated yoki Video emoji). Keyin paket nomini yozing, masalan, <code>Mening logolarim: rangli 1</code>. Bu nom paket ro'yxatida ko'rinadi.</p></li>
+
+<li><h3>Har bir faylni «fayl» sifatida yuboring</h3>
+<p>Eng ko'p xato qilinadigan joy shu. Rasmni oddiy rasm sifatida yuborsangiz, Telegram uni siqadi va shaffoflik yo'qoladi. Shuning uchun fayl biriktirish tugmasini bosib <b>File</b> (Fayl) sifatida yuboring. Kompyuterda rasmni tashlaganingizda chiqadigan oynada «Send as File» yoki «Fayl sifatida yuborish» variantini tanlang.</p>
+<p>Fayllarni <b>birin-ketin</b> yuboring, albom qilib emas.</p></li>
+
+<li><h3>Har fayldan keyin bitta emoji yuboring</h3>
+<p>Bot har bir faylga mos belgi (oddiy emoji) so'raydi: u qidiruvda shu rasmni topishga yordam beradi. Bitta emoji yuborsangiz yetarli, masalan, 😀 yoki 🏷. Bot «Emoji in the set: N» (to'plamda N ta emoji) deb tasdiqlaydi.</p>
+
+<figure>
+<svg viewBox="0 0 680 345" role="img" aria-label="@Stickers bilan suhbat namunasi">
+<rect x="0" y="0" width="680" height="345" rx="16" fill="var(--bg2)"/>
+<g>
+<rect class="s-ac" x="430" y="14" width="236" height="34" rx="14"/><text x="448" y="36" fill="#fff" style="font:700 13px var(--fb)">/newemojipack</text>
+<rect class="s-b" x="14" y="58" width="340" height="34" rx="14"/><text class="s-m" x="30" y="80">Qaysi turdagi emoji? (Static / Animated / Video)</text>
+<rect class="s-ac" x="500" y="102" width="166" height="34" rx="14"/><text x="518" y="124" fill="#fff" style="font:700 13px var(--fb)">Static emoji</text>
+<rect class="s-b" x="14" y="146" width="320" height="34" rx="14"/><text class="s-m" x="30" y="168">Paket nomini yuboring</text>
+<rect class="s-ac" x="410" y="190" width="256" height="34" rx="14"/><text x="428" y="212" fill="#fff" style="font:700 13px var(--fb)">Mening logolarim: rangli 1</text>
+<rect class="s-ac" x="486" y="234" width="180" height="34" rx="14"/><text x="504" y="256" fill="#fff" style="font:700 13px var(--fb)">📎 logo-001.png (fayl)</text>
+<rect class="s-b" x="14" y="278" width="330" height="34" rx="14"/><text class="s-m" x="30" y="300">Shu emoji uchun belgi (emoji) yuboring</text>
+<rect class="s-ac" x="596" y="318" width="70" height="22" rx="10"/><text x="631" y="334" fill="#fff" text-anchor="middle" style="font:700 13px var(--fb)">😀</text>
+</g></svg>
+<figcaption>4-rasm. Suhbat tartibi. Bot javoblari tilingizga qarab boshqacha yozilishi mumkin.</figcaption></figure>
+<p>Qolgan fayllar uchun 6 va 7-qadamni takrorlang. Paket 200 taga yetganda bot boshqa qabul qilmaydi.</p></li>
+
+<li><h3>Paketni e'lon qiling</h3>
+<p>Hammasini yuklab bo'lgach, buyruq yuboring:</p>
+<pre>/publish</pre>
+<p>Bot paket belgisi (ikonka) rasmini so'raydi: shart emas, <code>/skip</code> yuboring. Oxirida paketning qisqa nomini yozing (lotin harf, raqam va pastki chiziq): u havolaga aylanadi, masalan, <code>MeningLogolarim1</code> bo'lsa, havola <code>t.me/addemoji/MeningLogolarim1</code> bo'ladi. Nom band bo'lsa, bot boshqasini so'raydi.</p></li>
+
+<li><h3>Havolani ulashing</h3>
+<p>Bot tayyor havolani yuboradi. Uni kanal yoki guruhga qo'ying: bosgan odam <b>Add Emoji</b> tugmasi bilan paketni qo'shib oladi.</p>
+<p>200 tadan ko'p fayl bo'lsa, ikkinchi paket uchun 4-qadamdan boshlang: <code>/newemojipack</code> va yangi nom (rangli 2, rangli 3). Oxirida barcha havolalarni bitta postga yig'ib qo'ysangiz qulay.</p>
+
+<figure>
+<svg viewBox="0 0 680 150" role="img" aria-label="Katta to'plamni 200 talik paketlarga bo'lish">
+<g><rect class="s-b" x="20" y="25" width="180" height="100" rx="16"/><text class="s-t" x="110" y="68" text-anchor="middle">1-paket</text><text class="s-m" x="110" y="90" text-anchor="middle">200 ta emoji</text></g>
+<g><rect class="s-b" x="250" y="25" width="180" height="100" rx="16"/><text class="s-t" x="340" y="68" text-anchor="middle">2-paket</text><text class="s-m" x="340" y="90" text-anchor="middle">200 ta emoji</text></g>
+<g><rect class="s-b" x="480" y="25" width="180" height="100" rx="16"/><text class="s-t" x="570" y="68" text-anchor="middle">3-paket</text><text class="s-m" x="570" y="90" text-anchor="middle">qolgani (masalan, 64 ta)</text></g>
+</svg>
+<figcaption>5-rasm. 464 ta fayl uchta paketga bo'linadi.</figcaption></figure>
+</li>
+</ol>
+
+<h2>Harakatli (aylanuvchi) emoji haqida</h2>
+<p>Harakatli emoji uchun avval kadrlar ketma-ketligi (masalan, aylanayotgan logo) tayyorlanadi, so'ng u shaffoflikni saqlaydigan WEBM ga aylantiriladi. Namuna buyruq (<a href="https://ffmpeg.org/" rel="noopener">ffmpeg</a> kerak):</p>
+<pre>ffmpeg -framerate 30 -i kadr_%03d.png -t 3 -an -c:v libvpx-vp9 -pix_fmt yuva420p -b:v 0 -crf 38 emoji.webm</pre>
+<p>Bu faqat boshlang'ich namuna: o'lcham 100×100 bo'lsin, davomiyligi 3 soniyadan oshmasin, fayl hajmi chegaradan katta chiqsa <code>-crf</code> raqamini oshiring. O'z fayllaringizda sinab ko'rib moslang. Keyin @Stickers da <code>/newemojipack</code> → <b>Video emoji</b> tanlanadi, qolgan qadamlar bir xil.</p>
+
+<h2>Tez-tez uchraydigan muammolar</h2>
+<details><summary>Emoji orqasida oq kvadrat chiqyapti</summary><p>Fayl «rasm» sifatida yuborilgan yoki oq fon olib tashlanmagan. Asbobda «Oq fon» ni «Har doim olib tashlash» ga qo'ying va faylni «File» sifatida yuboring.</p></details>
+<details><summary>Bot «noto'g'ri fayl» deb qaytaryapti</summary><p>Fayl PNG yoki WEBP va 100×100 ekanini tekshiring. Asbob chiqargan fayllar shu talabga mos.</p></details>
+<details><summary>Logo kichkina o'lchamda xira ko'rinadi</summary><p>Asl fayl yuqori sifatli bo'lsin (kamida 400 px, yaxshisi SVG). Chetdan bo'sh joyni 2–4 % ga kamaytirsangiz, logo kattaroq chiqadi.</p></details>
+<details><summary>Fayl yuborganimda bot javob bermayapti</summary><p>Oldingi faylga emoji yuborilganini tekshiring: bot navbatdagi faylni faqat shundan keyin qabul qiladi. Bir oz kutib, oxirgi qadamni takrorlang.</p></details>
+<details><summary>Paketni keyin o'zgartirsam bo'ladimi</summary><p>Ha. @Stickers da <code>/addemoji</code> (qo'shish) yoki <code>/delemoji</code> (o'chirish) buyruqlari bor, paketni tanlab davom etasiz. Paketda 200 ta chegarasi saqlanadi.</p></details>
+
+<h2>Qisqacha xulosa</h2>
+<ul><li>Fayllarni 100×100 shaffof PNG ga tayyorlang (yuqoridagi asbob).</li><li><code>@Stickers</code> → <code>/newemojipack</code> → Static emoji → nom.</li><li>Har bir faylni <b>fayl</b> sifatida yuboring va bitta emoji bilan javob bering.</li><li><code>/publish</code> → <code>/skip</code> → qisqa nom → havola.</li><li>Bitta paket 200 tagacha, ortig'iga yangi paket oching.</li></ul>
+
+<footer class="pg">Muallif: Bahtiyorjon Hakimov. Asbob to'liq brauzeringizda ishlaydi: fayllar serverga yuborilmaydi va hech qayerda saqlanmaydi. Telegram interfeysi va bot matnlari vaqt o'tishi bilan o'zgarishi mumkin.</footer>
+</main>
+<script>
+(function(){
+var S=100,$=function(i){return document.getElementById(i)};
+var files=[],out=[];
+var drop=$('drop'),fi=$('fi'),go=$('go'),dl=$('dl'),clr=$('clr'),stat=$('stat'),res=$('res');
+function setStat(t){stat.textContent=t}
+function upd(){go.disabled=!files.length;clr.disabled=!files.length&&!out.length;dl.disabled=!out.length;
+ if(files.length&&!out.length)setStat(files.length+' ta fayl tanlandi')}
+function add(list){var a=[].slice.call(list).filter(function(f){return /^image\//.test(f.type)||/\.(png|jpe?g|webp|svg|gif|bmp)$/i.test(f.name)});
+ a.sort(function(x,y){return x.name.localeCompare(y.name,undefined,{numeric:true})});files=files.concat(a);out=[];res.innerHTML='';upd()}
+drop.addEventListener('click',function(){fi.click()});
+drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click()}});
+fi.addEventListener('change',function(){add(fi.files);fi.value=''});
+['dragenter','dragover'].forEach(function(n){drop.addEventListener(n,function(e){e.preventDefault();drop.classList.add('on')})});
+['dragleave','drop'].forEach(function(n){drop.addEventListener(n,function(e){e.preventDefault();drop.classList.remove('on')})});
+drop.addEventListener('drop',function(e){add(e.dataTransfer.files)});
+$('pad').addEventListener('input',function(){$('padv').textContent=$('pad').value});
+clr.addEventListener('click',function(){files=[];out=[];res.innerHTML='';setStat('Fayl tanlanmagan');upd()});
+
+function load(f){return new Promise(function(ok,no){var u=URL.createObjectURL(f),i=new Image();i.onload=function(){ok({i:i,u:u})};i.onerror=function(){URL.revokeObjectURL(u);no(new Error(f.name))};i.src=u})}
+function cv(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;return c}
+function isWhiteBg(d,w,h){var p=[[0,0],[w-1,0],[0,h-1],[w-1,h-1]];for(var k=0;k<4;k++){var o=(p[k][1]*w+p[k][0])*4;if(d[o+3]<250||d[o]<236||d[o+1]<236||d[o+2]<236)return false}return true}
+function key(x,w,h){var im=x.getImageData(0,0,w,h),d=im.data;for(var i=0;i<d.length;i+=4){if(!d[i+3])continue;var m=Math.min(d[i],d[i+1],d[i+2]);if(m>238)d[i+3]=0;else if(m>205)d[i+3]=Math.round(d[i+3]*(238-m)/33)}x.putImageData(im,0,0)}
+async function make(f,o){
+ var L=await load(f),img=L.i,nw=img.naturalWidth||400,nh=img.naturalHeight||400;
+ var k0=Math.min(1,400/Math.max(nw,nh)),mid=cv(Math.max(1,Math.round(nw*k0)),Math.max(1,Math.round(nh*k0))),mx=mid.getContext('2d',{willReadFrequently:true});
+ mx.imageSmoothingQuality='high';mx.drawImage(img,0,0,mid.width,mid.height);URL.revokeObjectURL(L.u);
+ if(o.bg==='on'||(o.bg==='auto'&&isWhiteBg(mx.getImageData(0,0,mid.width,mid.height).data,mid.width,mid.height)))key(mx,mid.width,mid.height);
+ var pad=Math.round(S*o.pad/100),box=S-2*pad,k=Math.min(box/mid.width,box/mid.height),tw=Math.max(1,Math.round(mid.width*k)),th=Math.max(1,Math.round(mid.height*k));
+ var src=mid;while(src.width>tw*2&&src.height>th*2){var n=cv(Math.ceil(src.width/2),Math.ceil(src.height/2)),nx=n.getContext('2d');nx.imageSmoothingQuality='high';nx.drawImage(src,0,0,n.width,n.height);src=n}
+ var c=cv(S,S),x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(src,Math.round((S-tw)/2),Math.round((S-th)/2),tw,th);
+ return c}
+function sil(c,v){var d=cv(S,S),x=d.getContext('2d',{willReadFrequently:true});x.drawImage(c,0,0);var im=x.getImageData(0,0,S,S),p=im.data;for(var i=0;i<p.length;i+=4){p[i]=p[i+1]=p[i+2]=v}x.putImageData(im,0,0);return d}
+function blob(c){return new Promise(function(r){c.toBlob(r,'image/png')})}
+function safe(n){return n.replace(/\.[^.]+$/,'').replace(/[^A-Za-z0-9_-]+/g,'-').replace(/^-+|-+$/g,'')||'logo'}
+
+go.addEventListener('click',async function(){
+ var vs=[];if($('v-c').checked)vs.push(['rangli',null]);if($('v-w').checked)vs.push(['oq',255]);if($('v-b').checked)vs.push(['qora',0]);
+ if(!vs.length){setStat('Kamida bitta variantni tanlang');return}
+ var o={bg:$('bg').value,pad:+$('pad').value};out=[];res.innerHTML='';go.disabled=true;dl.disabled=true;var bad=0,used={};
+ for(var n=0;n<files.length;n++){
+  setStat('Tayyorlanmoqda: '+(n+1)+' / '+files.length);
+  try{var c=await make(files[n],o),b=safe(files[n].name);used[b]=(used[b]||0)+1;if(used[b]>1)b+='-'+used[b];
+   for(var j=0;j<vs.length;j++){var cc=vs[j][1]===null?c:sil(c,vs[j][1]),bl=await blob(cc);out.push({v:vs[j][0],n:b+'.png',b:bl});
+    if(n<60){var d=document.createElement('div'),im=new Image();im.src=URL.createObjectURL(bl);im.alt=b;var t=document.createElement('i');t.textContent=vs[j][0];d.appendChild(im);d.appendChild(t);res.appendChild(d)}}
+  }catch(e){bad++}
+  if(n%8===7)await new Promise(function(r){setTimeout(r,0)})
+ }
+ setStat('Tayyor: '+(files.length-bad)+' ta fayl, jami '+out.length+' ta PNG'+(bad?' ('+bad+' ta o\'qilmadi)':'')+(files.length>60?'. Ko\'rinishda dastlabki 60 tasi.':''));
+ go.disabled=false;upd()});
+
+/* ZIP (siqmasdan) */
+var T=(function(){var t=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc(u){var c=0xFFFFFFFF;for(var i=0;i<u.length;i++)c=T[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+function zip(fs){var enc=new TextEncoder(),parts=[],cd=[],off=0;
+ fs.forEach(function(f){var nb=enc.encode(f.name),cr=crc(f.data),sz=f.data.length,h=new DataView(new ArrayBuffer(30));
+  h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint16(10,0,true);h.setUint16(12,33,true);h.setUint32(14,cr,true);h.setUint32(18,sz,true);h.setUint32(22,sz,true);h.setUint16(26,nb.length,true);h.setUint16(28,0,true);
+  parts.push(h,nb,f.data);
+  var c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,0,true);c.setUint16(12,0,true);c.setUint16(14,33,true);c.setUint32(16,cr,true);c.setUint32(20,sz,true);c.setUint32(24,sz,true);c.setUint16(28,nb.length,true);c.setUint32(42,off,true);
+  cd.push(c,nb);off+=30+nb.length+sz});
+ var cs=0;cd.forEach(function(p){cs+=p.byteLength||p.length});
+ var e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,fs.length,true);e.setUint16(10,fs.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+ return new Blob(parts.concat(cd,[e]),{type:'application/zip'})}
+async function build(){var by={};out.forEach(function(o){(by[o.v]=by[o.v]||[]).push(o)});var fs=[];
+ for(var v in by){var a=by[v],many=a.length>200;for(var i=0;i<a.length;i++){var dir=many?v+'-'+(Math.floor(i/200)+1):v;fs.push({name:dir+'/'+a[i].n,data:new Uint8Array(await a[i].b.arrayBuffer())})}}
+ return zip(fs)}
+dl.addEventListener('click',async function(){dl.disabled=true;setStat('ZIP tayyorlanmoqda...');var z=await build(),a=document.createElement('a');a.href=URL.createObjectURL(z);a.download='emoji-fayllar.zip';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000);setStat('ZIP yuklab olindi');dl.disabled=false});
+upd();
+})();
+</script>
+<script src="../i18n.js"></script>
+<script src="../mavzu.js"></script>
+</body></html>
