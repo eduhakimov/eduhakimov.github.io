@@ -64,6 +64,7 @@ PROFIL = [  # (href, logo yoki yo'l, rang, matn, i18n kaliti)
     ("https://www.linkedin.com/in/bahtiyorjon-hakimov-6489a4337/", "linkedin", "#0A66C2", "LinkedIn", None),
     ("https://github.com/eduhakimov", "github", "var(--fg)", "GitHub", None),
     ("https://www.youtube.com/@Bahtiyor_Studio", "youtube", "#FF0000", "YouTube", None),
+    ("https://www.pinterest.com/Bahtiyorjon_Hakimov/", "pinterest", "#E60023", "Pinterest", None),
     ("https://t.me/GrafikDizayn_Hakimov", "telegram", "#26A5E4", "Telegram", None),
     ("https://t.me/IT_yangi_qadam", "telegram", "#26A5E4", "Telegram", None),
     ("https://discord.gg/vdVWnAvY7k", "discord", "#5865F2", "Discord", None),
@@ -71,7 +72,7 @@ PROFIL = [  # (href, logo yoki yo'l, rang, matn, i18n kaliti)
 ]
 SUB = {"https://orcid.org/0009-0001-7222-3508": "0009-0001-7222-3508", "https://www.youtube.com/@Bahtiyor_Studio": "@Bahtiyor_Studio",
        "https://t.me/GrafikDizayn_Hakimov": "Grafik dizayn", "https://t.me/IT_yangi_qadam": "IT yangi qadam",
-       "https://github.com/eduhakimov": "eduhakimov", "https://www.lens.org/lens/profile/711013301": "Lens ID 711013301",
+       "https://github.com/eduhakimov": "eduhakimov", "https://www.pinterest.com/Bahtiyorjon_Hakimov/": "Bahtiyorjon_Hakimov", "https://www.lens.org/lens/profile/711013301": "Lens ID 711013301",
        "https://scholar.google.com/citations?user=kTUbDqIAAAAJ": "Citations", "https://www.researchgate.net/profile/Bahtiyor-Hakimov-2": "Profile",
        "https://www.linkedin.com/in/bahtiyorjon-hakimov-6489a4337/": "Bahtiyorjon Hakimov",
        "https://discord.gg/vdVWnAvY7k": "bahtiyor_hakimov", "mailto:" + POCHTA: POCHTA}
@@ -103,7 +104,7 @@ ALOQA = ('<div class="kont">'
 SOC = ('<div class="soc">' + "".join('<a href="%s" aria-label="%s" style="--b:%s">%s</a>' % (h, n, c, svg(i)) for h, n, c, i in [
     ("mailto:" + POCHTA, "E-mail", "#EA4335", "gmail"), (GURUH, "Telegram", "#26A5E4", "telegram"),
     ("https://discord.gg/vdVWnAvY7k", "Discord", "#5865F2", "discord"), ("https://www.youtube.com/@Bahtiyor_Studio", "YouTube", "#FF0000", "youtube"),
-    ("https://orcid.org/0009-0001-7222-3508", "ORCID", "#A6CE39", "orcid"), ("https://github.com/eduhakimov", "GitHub", "var(--fg)", "github"),
+    ("https://orcid.org/0009-0001-7222-3508", "ORCID", "#A6CE39", "orcid"), ("https://github.com/eduhakimov", "GitHub", "var(--fg)", "github"), ("https://www.pinterest.com/Bahtiyorjon_Hakimov/", "Pinterest", "#E60023", "pinterest"),
     ("https://www.linkedin.com/in/bahtiyorjon-hakimov-6489a4337/", "LinkedIn", "#0A66C2", "linkedin")]) + "</div>")
 
 if __name__ == "__main__":
