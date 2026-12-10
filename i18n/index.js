@@ -111,6 +111,8 @@
 "idx.e.metro.m": "Grammar · 14 lines · 43 lessons · 231 exercises",
 "idx.e.rd.d": "Daily Warm-Up and IELTS Thematic books: practice and exam modes, answer analysis with evidence sentences and keywords, text highlighting, notes and vocabulary flashcards.",
 "idx.e.rd.m": "Reading · 355 tests, 2 books, analysis",
+"idx.e.typ.d": "Step-by-step lessons, stars, timed tests and mistake analysis: learn to type fast and accurately in Uzbek.",
+"idx.e.typ.m": "Typing trainer · Latin, new alphabet, Cyrillic",
 "idx.eng.sub": "Interactive apps for grammar, tests and listening. All free and in the browser.",
 "idx.foot": "The list is compiled from ORCID and journal pages. Last updated: 26.11.2026.",
 "idx.h.about": "In brief",
@@ -119,6 +121,7 @@
 "idx.h.links": "Research profiles and networks",
 "idx.h.papers": "Research",
 "idx.h.tools": "Software I work with",
+"idx.h.typ": "Let's learn to type fast!",
 "idx.hero.eyebrow": "Computer graphics lecturer · ASU",
 "idx.k.about": "About me",
 "idx.k.courses": "Learning platform",
@@ -126,6 +129,7 @@
 "idx.k.links": "Profiles",
 "idx.k.papers": "Publications",
 "idx.k.tools": "Toolkit",
+"idx.k.typ": "Typing",
 "idx.kn.mail": "Email",
 "idx.nav.adu": "ASU faculty page",
 "idx.nav.awards": "Achievements · 45 international certificates",
@@ -145,7 +149,8 @@
 "idx.tn.eng": "English",
 "idx.tn.papers": "Papers",
 "idx.tn.works": "Works",
-"idx.tool.kurs": "Course"
+"idx.tool.kurs": "Course",
+"idx.typ.sub": "A free typing trainer for Uzbek: Latin, the new alphabet and Cyrillic. Works in the browser."
 },
 "ru": {
 "idx.altnames": "Другие написания имени в публикациях: Hakimov / Xakimov / Khakimov Baxtiyor (Bahtiyor, Bakhtiyor) Muzaffar o'g'li; Hakimov B.M.",
@@ -258,6 +263,8 @@
 "idx.e.metro.m": "Грамматика · 14 линий · 43 урока · 231 упражнение",
 "idx.e.rd.d": "Книги Daily Warm-Up и IELTS Thematic: режимы тренировки и экзамена, разбор ответов с предложением-доказательством и ключевыми словами, выделение текста, заметки и карточки слов.",
 "idx.e.rd.m": "Чтение · 355 тестов, 2 книги, разбор",
+"idx.e.typ.d": "Уроки по шагам, звёзды, тесты на время и разбор ошибок: учитесь быстро и точно печатать на узбекском.",
+"idx.e.typ.m": "Клавиатурный тренажёр · латиница, новый алфавит, кириллица",
 "idx.eng.sub": "Интерактивные приложения для грамматики, тестов и аудирования. Всё бесплатно и в браузере.",
 "idx.foot": "Список составлен по ORCID и страницам журналов. Последнее обновление: 26.11.2026.",
 "idx.h.about": "Кратко",
@@ -266,6 +273,7 @@
 "idx.h.links": "Научные профили и соцсети",
 "idx.h.papers": "Научные работы",
 "idx.h.tools": "Программы, с которыми я работаю",
+"idx.h.typ": "Учимся быстро печатать!",
 "idx.hero.eyebrow": "Преподаватель компьютерной графики · АГУ",
 "idx.k.about": "Обо мне",
 "idx.k.courses": "Учебная платформа",
@@ -273,6 +281,7 @@
 "idx.k.links": "Профили",
 "idx.k.papers": "Публикации",
 "idx.k.tools": "Инструменты",
+"idx.k.typ": "Печать",
 "idx.kn.mail": "Электронная почта",
 "idx.nav.adu": "Страница в АГУ",
 "idx.nav.awards": "Достижения · 45 международных сертификатов",
@@ -292,7 +301,8 @@
 "idx.tn.eng": "Английский",
 "idx.tn.papers": "Статьи",
 "idx.tn.works": "Работы",
-"idx.tool.kurs": "Курс"
+"idx.tool.kurs": "Курс",
+"idx.typ.sub": "Бесплатный тренажёр клавиатуры для узбекского языка: латиница, новый алфавит и кириллица. Работает в браузере."
 },
 "uz": {
 "idx.altnames": "Nashrlarda ismning boshqa yozilishlari: Hakimov / Xakimov / Khakimov Baxtiyor (Bahtiyor, Bakhtiyor) Muzaffar o'g'li; Hakimov B.M.",
@@ -405,6 +415,8 @@
 "idx.e.metro.m": "Grammatika · 14 liniya · 43 dars · 231 mashq",
 "idx.e.rd.d": "Daily Warm-Up va IELTS Thematic kitoblari: mashq va imtihon rejimi, dalil gap va kalit so'zlar bilan tahlil, matnni belgilash, qaydlar va so'z kartochkalari.",
 "idx.e.rd.m": "O'qib tushunish · 355 test, 2 kitob, tahlil",
+"idx.e.typ.d": "Bosqichma-bosqich darslar, yulduzlar, vaqtli sinov va xatolar tahlili: o'zbek tilida tez va xatosiz yozishni o'rganing.",
+"idx.e.typ.m": "Klaviatura trenajyori · lotin, yangi alifbo, kirill",
 "idx.eng.sub": "Grammatika, test va tinglab tushunish uchun interaktiv ilovalar. Hammasi bepul va brauzerda ishlaydi.",
 "idx.foot": "Ro'yxat ORCID va jurnal sahifalari bo'yicha tuzilgan. Oxirgi yangilanish: 26.11.2026.",
 "idx.h.about": "Qisqacha",
@@ -413,6 +425,7 @@
 "idx.h.links": "Ilmiy profillar va tarmoqlar",
 "idx.h.papers": "Ilmiy ishlar",
 "idx.h.tools": "Ishlaydigan dasturlarim",
+"idx.h.typ": "Tez yozishni o'rganamiz!",
 "idx.hero.eyebrow": "Kompyuter grafikasi o'qituvchisi · ADU",
 "idx.k.about": "Men haqimda",
 "idx.k.courses": "O'quv platforma",
@@ -420,6 +433,7 @@
 "idx.k.links": "Profillar",
 "idx.k.papers": "Nashrlar",
 "idx.k.tools": "Asboblar",
+"idx.k.typ": "Klaviatura",
 "idx.kn.mail": "Elektron pochta",
 "idx.nav.adu": "ADU sahifasi",
 "idx.nav.awards": "Yutuqlar · 45 ta xalqaro sertifikat",
@@ -439,7 +453,8 @@
 "idx.tn.eng": "Ingliz tili",
 "idx.tn.papers": "Maqolalar",
 "idx.tn.works": "Ishlarim",
-"idx.tool.kurs": "Darslik"
+"idx.tool.kurs": "Darslik",
+"idx.typ.sub": "O'zbek tilida klaviaturada tez va xatosiz yozish trenajyori: lotin, yangi alifbo va kirill. Bepul, brauzerda ishlaydi."
 },
 "zh": {
 "idx.altnames": "出版物中姓名的其他拼写：Hakimov / Xakimov / Khakimov Baxtiyor (Bahtiyor, Bakhtiyor) Muzaffar o'g'li；Hakimov B.M.",
@@ -552,6 +567,8 @@
 "idx.e.metro.m": "语法 · 14 条线路 · 43 课 · 231 道练习",
 "idx.e.rd.d": "Daily Warm-Up 与 IELTS Thematic 两本书：练习和考试模式、附依据句与关键词的答案解析、文本标注、笔记和单词卡片。",
 "idx.e.rd.m": "阅读 · 355 套测试、2 本书、解析",
+"idx.e.typ.d": "分步课程、星级、限时测试和错误分析：学会用乌兹别克语快速准确地打字。",
+"idx.e.typ.m": "打字训练 · 拉丁、新字母、西里尔",
 "idx.eng.sub": "语法、测试和听力互动应用，全部免费，在浏览器中使用。",
 "idx.foot": "本列表依据 ORCID 及期刊页面整理。最后更新：26.11.2026。",
 "idx.h.about": "简介",
@@ -560,6 +577,7 @@
 "idx.h.links": "学术主页与社交网络",
 "idx.h.papers": "科研成果",
 "idx.h.tools": "我使用的软件",
+"idx.h.typ": "学会快速打字！",
 "idx.hero.eyebrow": "计算机图形学讲师 · 安集延国立大学",
 "idx.k.about": "关于我",
 "idx.k.courses": "学习平台",
@@ -567,6 +585,7 @@
 "idx.k.links": "主页",
 "idx.k.papers": "出版物",
 "idx.k.tools": "工具",
+"idx.k.typ": "打字",
 "idx.kn.mail": "电子邮件",
 "idx.nav.adu": "安集延国立大学教师主页",
 "idx.nav.awards": "荣誉 · 45 项国际证书",
@@ -586,6 +605,7 @@
 "idx.tn.eng": "英语",
 "idx.tn.papers": "论文",
 "idx.tn.works": "作品",
-"idx.tool.kurs": "课程"
+"idx.tool.kurs": "课程",
+"idx.typ.sub": "免费的乌兹别克语键盘打字训练：拉丁字母、新字母表和西里尔字母，在浏览器中使用。"
 }
 });

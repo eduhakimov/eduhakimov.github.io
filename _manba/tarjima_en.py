@@ -33,6 +33,11 @@ COMMON = {
 
 # ---------------------------------------------------------------- index.html
 INDEX = {
+    "k.typ": "Typing",
+    "h.typ": "Let's learn to type fast!",
+    "typ.sub": "A free typing trainer for Uzbek: Latin, the new alphabet and Cyrillic. Works in the browser.",
+    "e.typ.m": "Typing trainer · Latin, new alphabet, Cyrillic",
+    "e.typ.d": "Step-by-step lessons, stars, timed tests and mistake analysis: learn to type fast and accurately in Uzbek.",
     "c.ueg": "Game Development Technologies: Unreal Engine",
     "c.ueg.m": "University course · 15 lectures · 21 lab works",
     "c.ueg.d": "Scenes, materials, lighting, Blueprint, AI and packaging in Unreal Engine 5: a mini-game is built with node simulators and step-by-step lab works.",
@@ -440,6 +445,9 @@ ISHLAR = {
                ("Offline work with large media", "The audio files are embedded in the app, so no internet connection is needed once it has been downloaded.")],
     holat="Finished apps are available.",
     sabab="copyright on the audio materials"),
+ "tez-yozish": dict(
+    nom="Tez yozish (Typing trainer)",
+    qisqa="A free typing trainer for Uzbek in Latin, the new alphabet and Cyrillic: step-by-step lessons, stars, timed tests, free text and mistake analysis."),
  "lingvix-reading": dict(
     nom='Lingvix Reading',
     qisqa='An English reading comprehension test with an original passage, Uzbek translation, hints, evidence highlighting and vocabulary flashcards.'),
