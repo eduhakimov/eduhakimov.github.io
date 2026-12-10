@@ -1,5 +1,8 @@
 # O'zgarishlar tarixi
 
+## 2026-12-10
+- Lingvix: Day 32 ustoz ro'yxati (38 so'z).
+
 ## 2026-12-07
 - Lingvix: Day 29 ustoz ro'yxati (41 so'z).
 - Lingvix: imlo xatolari va bir xil ma'noli javob variantlari tuzatildi.
