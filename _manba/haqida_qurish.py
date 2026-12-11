@@ -87,6 +87,27 @@ UZ = {
 UZ["c.t"] = "Interaktiv darslik, animatsiya yoki dizayn loyihasi bo'yicha hamkorlikka ochiq."
 
 
+# --- 2026-12-11: tuzatishlar (qisqa asosiy matn, izchil tarjimalar, "hozir" so'zi) ---
+PU = {
+ "p1": "<b>Bahtiyorjon Hakimov</b> (Hakimov Bahtiyorjon Muzaffar o'g'li) &ndash; Andijon davlat universiteti kompyuter grafikasi o'qituvchisi, tadqiqotchi, veb-dasturchi, dizayner va ta'lim kontenti muallifi. 2017-yildan beri ta'lim va dizayn sohasida ishlaydi. O'zbek tilida bepul interaktiv darsliklar, trenajyorlar va o'quv platformalari yaratadi, materiallarini YouTube, Telegram, Pinterest va GitHub'da ochiq joylaydi.",
+ "p2": "<b>Hozir</b> Magistraturada (&laquo;Kompyuter tizimlari va ularning dasturiy ta'minoti&raquo;) o'qiydi; After Effects'da 2D personaj animatsiyasini avtomatlashtirish bo'yicha tadqiqot olib boradi; Lingvix, Tez yozish va interaktiv darsliklarni ishlab chiqadi.",
+ "p3": "<b>Maqsad</b> O'zbek tilida bepul va ochiq ta'lim resurslarini yaratish, animatsiya va dizayn jarayonlarini avtomatlashtirish bo'yicha ilmiy natijalarni amaliyotga joriy etish va xalqaro nashrlarda e'lon qilish.",
+}
+UZ["now"] = "hozir"
+T.update({
+ "now": ("present", "н.&nbsp;в.", "至今"),
+ "p1": ("<b>Bahtiyorjon Hakimov</b> (Hakimov Bahtiyorjon Muzaffar o'g'li) is a computer graphics lecturer at Andijan State University, a researcher, web developer, designer and author of educational content. He has worked in education and design since 2017. He creates free interactive textbooks, trainers and learning platforms in Uzbek and publishes his materials openly on YouTube, Telegram, Pinterest and GitHub.",
+        "<b>Бахтиёржон Хакимов</b> (Хакимов Бахтиёржон Музаффар угли) &mdash; преподаватель компьютерной графики Андижанского государственного университета, исследователь, веб-разработчик, дизайнер и автор образовательного контента. Работает в сфере образования и дизайна с 2017 года. Создаёт бесплатные интерактивные учебники, тренажёры и учебные платформы на узбекском языке и открыто публикует материалы на YouTube, в Telegram, Pinterest и GitHub.",
+        "<b>Bahtiyorjon Hakimov</b>（Hakimov Bahtiyorjon Muzaffar o'g'li）是安集延国立大学计算机图形学讲师、研究者、网页开发者、设计师和教育内容作者。自2017年起从事教育与设计工作。他用乌兹别克语创建免费的互动教材、训练器和学习平台，并在 YouTube、Telegram、Pinterest 和 GitHub 上公开发布材料。"),
+ "p2": ("<b>Now</b> Studies in the master's programme &laquo;Computer Systems and Their Software&raquo;; researches automation of 2D character animation in After Effects; develops Lingvix, Tez yozish and interactive textbooks.",
+        "<b>Сейчас</b> Учится в магистратуре (&laquo;Компьютерные системы и их программное обеспечение&raquo;); исследует автоматизацию 2D-анимации персонажей в After Effects; разрабатывает Lingvix, Tez yozish и интерактивные учебники.",
+        "<b>目前</b> 就读硕士专业“计算机系统及其软件”；研究 After Effects 中二维角色动画的自动化；开发 Lingvix、Tez yozish 和互动教材。"),
+ "p3": ("<b>Goal</b> To create free and open educational resources in Uzbek, to put research results on automating animation and design processes into practice and to publish them in international journals.",
+        "<b>Цель</b> Создавать бесплатные и открытые образовательные ресурсы на узбекском языке, внедрять в практику научные результаты по автоматизации процессов анимации и дизайна и публиковать их в международных изданиях.",
+        "<b>目标</b> 用乌兹别克语创建免费开放的教育资源，将动画与设计流程自动化的研究成果应用于实践，并在国际刊物上发表。"),
+})
+
+
 def k(key):
     return f'data-i18n="hq.{key}"'
 
@@ -107,6 +128,7 @@ def build():
     if not all(p.values()):
         raise SystemExit("p1..w3 topilmadi (eski sahifa tuzilishi o'zgargan)")
     p = {x: m.group(1) for x, m in p.items()}
+    p.update(PU)
     alt = re.search(r'<p class="alt[^"]*"[^>]*data-i18n="hq\.alt">(.*?)</p>', old, re.S).group(1)
     desc = re.search(r'content="([^"]*)"', re.search(r'<meta name="description"[^>]*>', head).group(0)).group(1)
 
@@ -134,7 +156,7 @@ def build():
         for i, (x, u) in enumerate(projs))
     tl = "".join(
         f'<li><time>{y}</time><p {k(w)}>{p[w]}</p></li>'
-        for y, w in (("2026 &ndash;", "w1"), ("2025 &ndash; 2026", "w2"), ("2021 &ndash; 2025", "w3")))
+        for y, w in (('2026 &ndash; <span %s>%s</span>' % (k("now"), UZ["now"]), "w1"), ("2025 &ndash; 2026", "w2"), ("2021 &ndash; 2025", "w3")))
     stats = "".join(
         f'<div><b>{n}</b><span {k(x)}>{UZ[x]}</span></div>'
         for n, x in (('<i id="hqYil">9</i>+', "s.y"), ("47", "s.p"), ("29", "s.d"), ("24", "s.l"), ("45", "s.c")))
@@ -194,6 +216,12 @@ def build():
 .lng p b{display:block;margin-bottom:6px;color:var(--fg);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
 .cv .alt{margin:12px 0 0;color:var(--mut);font-size:12.5px}
 @media(max-width:860px){.hero2,.r2{grid-template-columns:1fr}.ph2{order:-1;width:min(70%,240px)}.sts{grid-template-columns:repeat(2,1fr)}.sts>div{border-bottom:1px solid var(--line)}.ars,.pjs,.lng{grid-template-columns:1fr}.tln{grid-template-columns:1fr}.tln:before{display:none}.tls{grid-template-columns:repeat(3,1fr)}.cv .ab .mini{grid-template-columns:1fr}}
+.cv .ab p{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
+.cv .ab .mini{grid-template-columns:1fr}.cv .ab .mini p{text-align:justify;text-align-last:left}
+@media(min-width:1100px){.tln p,.lng p{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}}
+.tln p b{text-align:left}.cv .ab .mini b{text-align:left}
+.pj,.pj:hover,.pj *{text-decoration:none}.pj b{color:var(--fg)}.pj:hover b{color:var(--acct)}
+.lng p b{display:block;margin-bottom:6px;font:700 11px/1 var(--fb);letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
 </style>"""
     head = head.replace("</head>", css + "</head>") if "</head>" in head else head + css
     body = f'''<main class="cv">
@@ -206,10 +234,10 @@ def build():
 <div class="r2"><section class="cd ab"><h2 class="kk" {k("k.about")}>{UZ["k.about"]}</h2><p {k("p1")}>{p["p1"]}</p>
 <div class="mini"><p {k("p2")}>{p["p2"]}</p><p {k("p3")}>{p["p3"]}</p></div></section>
 <section class="cd"><h2 class="kk" {k("k.tools")}>{UZ["k.tools"]}</h2><div class="tls">{"".join(tiles)}</div></section></div>
+<section class="cd"><h2 class="kk" {k("k.path")}>{UZ["k.path"]}</h2><ol class="tln">{tl}</ol></section>
 <section class="cd"><h2 class="kk" {k("k.areas")}>{UZ["k.areas"]}</h2><div class="ars">{areas}</div></section>
 <section class="cd"><h2 class="kk" {k("k.proj")}>{UZ["k.proj"]}</h2><div class="pjs">{pj}</div>
 <p style="margin:16px 0 0"><a class="btn btn-g" href="../ishlar/" {k("all")}>{UZ["all"]}</a></p></section>
-<section class="cd"><h2 class="kk" {k("k.path")}>{UZ["k.path"]}</h2><ol class="tln">{tl}</ol></section>
 <section class="cd ctc" id="aloqa"><div><h2 {k("c.h")}>{UZ["c.h"]}</h2><p {k("c.t")}>{UZ["c.t"]}</p><a class="mail" href="mailto:eduhakimov@gmail.com">eduhakimov@gmail.com</a></div>
 <a class="btn btn-p" href="https://t.me/GrafikDizayn_Hakimov" {k("c.b")}>{UZ["c.b"]}</a></section>
 <section class="cd"><h2 class="kk" {k("k.lang")}>{UZ["k.lang"]}</h2><div class="lng">{lang_ps}</div><p class="alt" {k("alt")}>{alt}</p></section>
