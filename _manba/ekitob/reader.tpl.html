@@ -26,7 +26,7 @@ button:disabled{opacity:.35;cursor:default;pointer-events:none}
 .site{position:sticky;top:0;z-index:20;height:var(--hh);display:flex;align-items:center;gap:12px;padding:0 max(14px,calc((100% - var(--colw,820px))/2 + 16px));background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:transform .22s ease}
 body.hide .site{transform:translateY(-100%)}
 .logo{display:flex;align-items:center;gap:10px;font:600 14px var(--fd);border:0;background:none;padding:0;text-decoration:none;letter-spacing:-.01em;flex:none}
-.logo i{width:34px;height:34px;border-radius:10px;background:var(--g);color:var(--on);display:grid;place-items:center;font:600 12px var(--fd);font-style:normal}
+.logo i{width:34px;height:34px;border-radius:10px;background:#f5b80f url(/logo/icon-192.png) center/cover no-repeat;color:transparent;overflow:hidden;display:grid;place-items:center;font:600 12px var(--fd);font-style:normal}
 #tabs{display:flex;gap:2px;margin-left:auto;padding:4px;border:1px solid var(--line);border-radius:var(--rb);background:var(--card);overflow-x:auto;scrollbar-width:none;min-width:0}
 #tabs::-webkit-scrollbar{display:none}
 #tabs a{border-radius:var(--rb);padding:7px 13px;font:500 13.5px var(--fb);color:var(--dim);text-decoration:none;white-space:nowrap}#tabs a:hover{color:var(--ink)}#tabs a.on{background:var(--ink);color:var(--bg)}
