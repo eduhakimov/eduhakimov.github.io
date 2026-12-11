@@ -57,6 +57,14 @@ def _num_head(s):
     return fixhead(s)
 def fixtoc(t):
     return re.sub(r"\b(Chapter \d+)(?: \S{1,3})? Chapter (?:\d+|I?O|IO)\b",r"\1",t)
+def fixcred(t):
+    t=re.sub(r"CL\)\s*|C\)\s*|@\s*|•\s*(?=[A-Z])","© ",t)
+    t=re.sub(r"(?<=[:,/]\s)O(?=[A-Z][a-z])|(?<=[a-z]\s)O(?=[A-Z][a-z]+[/ ])","© ",t)
+    t=re.sub(r"Page (?:I|l)(?= ?[:J])","Page 1",t)
+    t=re.sub(r"Page IO\b","Page 10",t)
+    t=re.sub(r"Page (\d) (\d)\b",r"Page \1\2",t)
+    t=re.sub(r"©\s+©","©",t)
+    return t
 def clean(x):
     k=x[0]
     if k in("h1","h2"): x[1]=fixtoc(fixhead(x[1]))
@@ -74,10 +82,13 @@ meta=[]
 for t in("ht1","ht2","ht3"):
     b=json.load(open(os.path.join(SP,"final",t+".json"),encoding="utf-8"))
     for s in b["secs"]:
+        seen=False
         for p in s["pages"]:
+            seen=seen or any(y[0]=="h1" and "PHOTO CREDITS" in y[1] for y in p["b"]); cred=seen
             for x in p["b"]:
                 if x[0]=="h1": x[1]=re.sub(r"^\S{1,2}\s+(?=PART\b)","",x[1])
                 clean(x)
+                if cred and x[0] in("p","li"): x[1]=fixcred(x[1])
     for s in b['secs']:
         for p in s['pages']: p['b']=place(t,p['i'],p['b'])
     json.dump(b,io.open(os.path.join(D,t+".json"),"w",encoding="utf-8",newline="\n"),ensure_ascii=False,separators=(",",":"))
