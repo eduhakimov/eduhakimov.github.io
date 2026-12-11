@@ -133,6 +133,9 @@ INDEX = {
     "tn.awards": "Awards",
     "tn.papers": "Papers",
     "tn.contact": "Contact",
+    "tn.typ": "Typing",
+    "tn.about": "About",
+    "men.short": "Lecturer at Andijan State University, researcher, web developer and designer. Working in education and design since 2017.",
     "hero.eyebrow": "Computer graphics lecturer · ASU",
     "btn.courses": "Interactive courses",
     "btn.works": "All my works",
@@ -160,7 +163,6 @@ INDEX = {
     "nav.works": "All my projects · 24 projects and 40 applications",
     "nav.awards": "Achievements · 45 international certificates",
     "nav.adu": "ASU faculty page",
-    "altnames": "Other spellings of the name in publications: Hakimov / Xakimov / Khakimov Baxtiyor (Bahtiyor, Bakhtiyor) Muzaffar o'g'li; Hakimov B.M.",
     "foot": "The list is compiled from ORCID and journal pages. Last updated: 26.11.2026.",
     "h.courses": "Interactive textbooks",
     "courses.sub": "Every lesson is an interactive page with experiments, tests and tasks. The languages of each course are shown on its card: Uzbek, English, Russian and Chinese.",
@@ -712,5 +714,6 @@ HAQIDA = {
     "p3": "<b>Goal:</b> to create free and open educational resources in Uzbek, to put research results on automating animation and design into practice, and to publish them in international journals.",
     "w1": "<b>Work</b> Since August 2026 a lecturer at Andijan State University named after Z.M. Bobur: first in the Computer Engineering department, and since September 2026 in the Faculty of Artificial Intelligence and Digital Technologies, teaching computer graphics.",
     "w2": "<b>Before</b> From June 2025 to August 2026 head of the HR department at Business-House LLC (a foreign enterprise). At the university he also did practical work in graphic design, mobile video, video editing and the press service.",
-    "w3": "<b>Education</b> Andijan State University: bachelor's in Computer Engineering (AT-Servis), 2021&ndash;2025; now a master's student in Computer Systems and Their Software at the same university."
+    "w3": "<b>Education</b> Andijan State University: bachelor's in Computer Engineering (AT-Servis), 2021&ndash;2025; now a master's student in Computer Systems and Their Software at the same university.",
+    "alt": "Other spellings of the name in publications: Hakimov / Xakimov / Khakimov Baxtiyor (Bahtiyor, Bakhtiyor) Muzaffar o'g'li; Hakimov B.M."
 }

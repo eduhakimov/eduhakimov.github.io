@@ -1,6 +1,7 @@
 /* Avtomatik yaratilgan: _manba/i18n_qurish.py. Qo'lda tahrirlamang. */
 (window.I18N_D=window.I18N_D||[]).push({
 "en": {
+"hq.alt": "Other spellings of the name in publications: Hakimov / Xakimov / Khakimov Baxtiyor (Bahtiyor, Bakhtiyor) Muzaffar o'g'li; Hakimov B.M.",
 "hq.back": "&larr; Home",
 "hq.desc": "Bahtiyorjon Hakimov: lecturer at Andijan State University, researcher, web developer and designer. Current work, earlier job, education and goals.",
 "hq.h1": "Who is Bahtiyorjon Hakimov?",
@@ -13,6 +14,7 @@
 "hq.w3": "<b>Education<\/b> Andijan State University: bachelor's in Computer Engineering (AT-Servis), 2021&ndash;2025; now a master's student in Computer Systems and Their Software at the same university."
 },
 "ru": {
+"hq.alt": "Другие написания имени в публикациях: Hakimov / Xakimov / Khakimov Baxtiyor (Bahtiyor, Bakhtiyor) Muzaffar o'g'li; Hakimov B.M.",
 "hq.back": "&larr; На главную",
 "hq.desc": "Бахтиёржон Хакимов: преподаватель Андижанского государственного университета, исследователь, веб-разработчик и дизайнер. Работа, образование и цели.",
 "hq.h1": "Кто такой Бахтиёржон Хакимов?",
@@ -25,6 +27,7 @@
 "hq.w3": "<b>Образование<\/b> Андижанский государственный университет: бакалавр, компьютерный инжиниринг (AT-Servis), 2021&ndash;2025; сейчас магистрант там же по направлению «Компьютерные системы и их программное обеспечение»."
 },
 "uz": {
+"hq.alt": "Nashrlarda ismning boshqa yozilishlari: Hakimov / Xakimov / Khakimov Baxtiyor (Bahtiyor, Bakhtiyor) Muzaffar o'g'li; Hakimov B.M.",
 "hq.back": "&larr; Bosh sahifa",
 "hq.desc": "Bahtiyorjon Hakimov (Hakimov Bahtiyorjon Muzaffar o'g'li): Andijon davlat universiteti o'qituvchisi, tadqiqotchi, veb-dasturchi va dizayner. Ish joyi, avvalgi ish, ta'lim, maqsad.",
 "hq.h1": "Bahtiyorjon Hakimov kim?",
@@ -37,6 +40,7 @@
 "hq.w3": "<b>Ta'lim<\/b> Andijon davlat universiteti: bakalavr, Kompyuter injiniringi (AT-Servis), 2021&ndash;2025; hozir shu universitetda &laquo;Kompyuter tizimlari va ularning dasturiy ta'minoti&raquo; magistranti."
 },
 "zh": {
+"hq.alt": "出版物中姓名的其他拼写：Hakimov / Xakimov / Khakimov Baxtiyor (Bahtiyor, Bakhtiyor) Muzaffar o'g'li；Hakimov B.M.",
 "hq.back": "&larr; 返回首页",
 "hq.desc": "Bahtiyorjon Hakimov：安集延国立大学讲师、研究者、网页开发者和设计师。现职、过往工作、教育与目标。",
 "hq.h1": "Bahtiyorjon Hakimov 是谁？",

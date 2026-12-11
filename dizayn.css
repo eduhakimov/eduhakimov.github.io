@@ -343,3 +343,5 @@ a{color:var(--acct)}
 @media (min-width: 1081px) and (max-width: 1340px) {
   .top .logo span { display: none; }
 }
+
+.teaser{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:22px 24px;border:1px solid var(--line);border-radius:var(--r2);background:var(--card)}.teaser p{margin:0;flex:1 1 320px;min-width:0;max-width:62ch;color:var(--mut);font-size:15px;line-height:1.6}

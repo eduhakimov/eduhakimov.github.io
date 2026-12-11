@@ -128,6 +128,9 @@ INDEX = {
     "tn.awards": "成就",
     "tn.papers": "论文",
     "tn.contact": "联系",
+    "tn.typ": "打字",
+    "tn.about": "关于",
+    "men.short": "安集延国立大学讲师、研究者、网页开发者和设计师。自2017年起从事教育与设计工作。",
     "hero.eyebrow": "计算机图形学讲师 · 安集延国立大学",
     "btn.courses": "互动课程",
     "btn.works": "全部作品",
@@ -155,7 +158,6 @@ INDEX = {
     "nav.works": "我的全部项目 · 24 个项目和 40 款软件",
     "nav.awards": "荣誉 · 45 项国际证书",
     "nav.adu": "安集延国立大学教师主页",
-    "altnames": "出版物中姓名的其他拼写：Hakimov / Xakimov / Khakimov Baxtiyor (Bahtiyor, Bakhtiyor) Muzaffar o'g'li；Hakimov B.M.",
     "foot": "本列表依据 ORCID 及期刊页面整理。最后更新：26.11.2026。",
     "h.courses": "互动教材",
     "courses.sub": "每节课都是一个带有实验、测试和作业的互动页面。每门课程的语言见其卡片：乌兹别克语、英语、俄语和中文。",
@@ -696,5 +698,6 @@ HAQIDA = {
     "p3": "<b>目标：</b>用乌兹别克语创建免费开放的教育资源，将动画与设计自动化的研究成果付诸实践，并在国际期刊上发表。",
     "w1": "<b>工作</b> 自2026年8月起任安集延国立大学（以Z.M.巴布尔命名）讲师：先在计算机工程系，2026年9月起在人工智能与数字技术学院，讲授计算机图形学。",
     "w2": "<b>此前</b> 2025年6月至2026年8月任外资企业 Business-House 有限责任公司人事部主管。在大学期间还从事平面设计、手机摄影摄像、视频剪辑和新闻宣传工作。",
-    "w3": "<b>教育</b> 安集延国立大学：计算机工程（AT-Servis）学士，2021&ndash;2025年；现为该校“计算机系统及其软件”专业硕士研究生。"
+    "w3": "<b>教育</b> 安集延国立大学：计算机工程（AT-Servis）学士，2021&ndash;2025年；现为该校“计算机系统及其软件”专业硕士研究生。",
+    "alt": "出版物中姓名的其他拼写：Hakimov / Xakimov / Khakimov Baxtiyor (Bahtiyor, Bakhtiyor) Muzaffar o'g'li；Hakimov B.M."
 }
