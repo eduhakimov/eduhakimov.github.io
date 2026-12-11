@@ -108,7 +108,7 @@ TL = [("2017", "t1", "pen"), ("2021", "t2", "cap"), ("2024", "t3", "book"),
       ("2025", "t4", "case"), ("2026", "t5", "board"), (None, "t6", "spark")]
 
 CSS = r"""<style>/*cv*/
-.cv{max-width:1080px;margin:0 auto;padding:40px 20px 80px}
+.cv{max-width:1080px;margin:0 auto;padding:40px 20px 80px;overflow-x:clip}
 .cv h2{margin:0 0 8px;font:800 clamp(24px,3.4vw,34px)/1.1 var(--fd);letter-spacing:-.03em}
 .cv p{margin:0}
 .hr0{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;padding:20px 0 44px}
@@ -122,10 +122,10 @@ CSS = r"""<style>/*cv*/
 .soc2{display:flex;gap:8px;margin-left:6px}
 .soc2 a{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--line2);border-radius:13px;color:var(--mut);transition:color .15s,border-color .15s}
 .soc2 a:hover{color:var(--b,var(--acc));border-color:var(--b,var(--acc))}.soc2 svg{width:18px;height:18px;fill:currentColor}
-.ph{position:relative;width:min(300px,34vw);aspect-ratio:4/5}
-.ph:before{content:"";position:absolute;inset:-18px -18px 26px 26px;border-radius:36px;background:linear-gradient(140deg,var(--acc),var(--acc2));opacity:.9}
-.ph:after{content:"";position:absolute;left:-22px;bottom:-22px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 30% 30%,transparent 58%,var(--line2) 59%,var(--line2) 61%,transparent 62%),repeating-radial-gradient(circle,var(--line2) 0 1px,transparent 1px 12px);opacity:.8;z-index:-1}
-.ph img{position:relative;width:100%;height:100%;object-fit:cover;border-radius:30px;display:block;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.pf{position:relative;width:min(300px,30vw);aspect-ratio:4/5;margin-right:22px}
+.pf:before{content:"";position:absolute;inset:-18px -18px 26px 26px;border-radius:36px;background:linear-gradient(140deg,var(--acc),var(--acc2));opacity:.9}
+.pf:after{content:"";position:absolute;left:-22px;bottom:-22px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 30% 30%,transparent 58%,var(--line2) 59%,var(--line2) 61%,transparent 62%),repeating-radial-gradient(circle,var(--line2) 0 1px,transparent 1px 12px);opacity:.8;z-index:-1}
+.pf img{position:relative;width:100%;height:100%;object-fit:cover;border-radius:30px;display:block;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
 .intro{max-width:46em;padding:26px 0 0;border-top:1px solid var(--line);font-size:18px;line-height:1.8;color:var(--mut);text-align:justify;hyphens:auto}
 .intro b{color:var(--fg)}
 /* vaqt chizig'i */
@@ -143,14 +143,14 @@ CSS = r"""<style>/*cv*/
 .tl li:nth-child(odd) .yr{order:3;text-align:left;padding:0 0 0 26px}
 .tl li:nth-child(odd) .tx{order:1;padding:22px 26px 22px 0;justify-self:end}
 .tl li:nth-child(odd) .nd{order:2}
-.tl li.on .yr{-webkit-text-stroke-color:var(--acc);color:color-mix(in srgb,var(--acc) 14%,transparent)}
-.tl li.on .nd{border-color:var(--acc);color:var(--accfg);background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 10px 30px -8px var(--acc);transform:rotate(-6deg)}
+.tl li.lit .yr{-webkit-text-stroke-color:var(--acc);color:color-mix(in srgb,var(--acc) 14%,transparent)}
+.tl li.lit .nd{border-color:var(--acc);color:var(--accfg);background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 10px 30px -8px var(--acc);transform:rotate(-6deg)}
 .tl li.cur .yr{font-size:clamp(40px,6.4vw,78px)}
 .tl li.cur .nd{border-radius:50%}
-.tl li.cur.on .nd{animation:pl 2.4s ease-out infinite}
+.tl li.cur.lit .nd{animation:pl 2.4s ease-out infinite}
 @keyframes pl{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 55%,transparent)}100%{box-shadow:0 0 0 22px transparent}}
 /* natijalar */
-.sec{padding:64px 0 0}
+.bl{padding:64px 0 0}
 .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
 .nums a{position:relative;display:block;padding:24px 22px 22px;border:1px solid var(--line);border-radius:22px;background:var(--card);text-decoration:none;overflow:hidden;transition:border-color .2s,transform .2s}
 .nums a:before{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--acc) 30%,transparent),transparent)}
@@ -185,7 +185,7 @@ CSS = r"""<style>/*cv*/
 .oth .alt{margin-top:16px;font-size:13px;color:var(--mut)}
 .cv a:focus-visible,.oth summary:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:8px}
 @media(max-width:860px){
- .hr0{grid-template-columns:1fr;gap:34px}.ph{order:-1;width:min(46%,180px);margin:6px 0 0 18px}.ph:before{inset:-12px -12px 18px 18px;border-radius:26px}.ph img{border-radius:22px}.ph:after{width:84px;height:84px;left:-16px;bottom:-16px}
+ .hr0{grid-template-columns:1fr;gap:34px}.pf{order:-1;width:min(46%,180px);margin:6px 0 0 18px}.pf:before{inset:-12px -12px 18px 18px;border-radius:26px}.pf img{border-radius:22px}.pf:after{width:84px;height:84px;left:-16px;bottom:-16px}
  .soc2{margin-left:0;width:100%}
  .tl:before,.tl i.fill{left:27px}
  .tl li,.tl li:nth-child(odd){grid-template-columns:56px 1fr;grid-template-rows:auto auto;align-items:start;min-height:0;padding-bottom:34px}
@@ -197,12 +197,12 @@ CSS = r"""<style>/*cv*/
  .ctc{padding:28px 22px}.oth .lng{grid-template-columns:1fr}
  .intro{font-size:16px;line-height:1.75}.path{padding-top:52px}.tl{margin-top:30px}.tl .tx p{text-align:left;hyphens:manual}
 }
-@media(prefers-reduced-motion:reduce){.tl li.cur.on .nd{animation:none}.tl .nd,.tl .yr{transition:none}}
+@media(prefers-reduced-motion:reduce){.tl li.cur.lit .nd{animation:none}.tl .nd,.tl .yr{transition:none}}
 </style>"""
 
 JS = """<script>(function(){var tl=document.querySelector('.tl');if(!tl)return;var f=tl.querySelector('.fill'),li=[].slice.call(tl.querySelectorAll('li'));
 function u(){var r=tl.getBoundingClientRect(),m=innerHeight*.62,h=Math.max(0,Math.min(r.height,m-r.top));f.style.height=h+'px';
-li.forEach(function(e){var n=e.querySelector('.nd').getBoundingClientRect();e.classList.toggle('on',n.top+n.height/2<m)})}
+li.forEach(function(e){var n=e.querySelector('.nd').getBoundingClientRect();e.classList.toggle('lit',n.top+n.height/2<m)})}
 addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()})();</script>
 """
 
@@ -256,11 +256,11 @@ def build():
 <h1 {k("h1")}>{UZ["h1"]}</h1><p class="role" {k("role")}>{UZ["role"]}</p>
 <p class="loc">{pin}<span {k("loc")}>{UZ["loc"]}</span></p>
 <div class="act">{mail}{tg}<div class="soc2">{hero_soc}</div></div></div>
-<div class="ph"><img src="../photo.jpg" alt="Bahtiyorjon Hakimov" width="400" height="500"></div></section>
+<div class="pf"><img src="../photo.jpg" alt="Bahtiyorjon Hakimov" width="400" height="500"></div></section>
 <p class="intro" {k("intro")}>{UZ["intro"]}</p>
 <section class="path"><h2 {k("h.path")}>{UZ["h.path"]}</h2><ol class="tl"><i class="fill" aria-hidden="true"></i>{tl}</ol></section>
-<section class="sec" style="padding-top:20px"><h2 {k("h.num")}>{UZ["h.num"]}</h2><div class="nums">{nums}</div><p class="ac" {k("ac")}>{UZ["ac"]}</p></section>
-<div class="sec two"><section><h2 {k("h.res")}>{UZ["h.res"]}</h2><ul class="res">{res}</ul></section>
+<section class="bl" style="padding-top:20px"><h2 {k("h.num")}>{UZ["h.num"]}</h2><div class="nums">{nums}</div><p class="ac" {k("ac")}>{UZ["ac"]}</p></section>
+<div class="bl two"><section><h2 {k("h.res")}>{UZ["h.res"]}</h2><ul class="res">{res}</ul></section>
 <section><h2 {k("k.tools")}>{UZ["k.tools"]}</h2><div class="tls">{"".join(tiles)}</div>
 <div class="pl"><h3 {k("k.proj")}>{UZ["k.proj"]}</h3>{pj}<a class="btn btn-g" href="../ishlar/" {k("all")}>{UZ["all"]}</a></div></section></div>
 <section class="ctc" id="aloqa"><div><h2 {k("c.h")}>{UZ["c.h"]}</h2><p {k("c.t")}>{UZ["c.t"]}</p></div><div class="act">{mail}{tg}</div></section>
