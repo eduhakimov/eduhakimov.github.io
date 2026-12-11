@@ -2,6 +2,7 @@
 
 ## 2026-12-11
 - Lingvix: Day 33 ustoz ro'yxati (28 so'z, English/Chinese izohlari bilan).
+- Bosh sahifa: Google qidiruvi uchun kengaytirilgan profil (sarlavha, tavsif, JSON-LD, "Profil" bo'limi: kim, hozir nima qilmoqda, maqsad), barcha tarmoq havolalari sameAs'da; tarmoq va dasturlar uchun rasmiy logotiplar.
 
 ## 2026-12-10
 - Yangi loyiha: Tez yozish (klaviatura trenajyori: lotin, yangi alifbo, kirill) — alohida sayt eduhakimov.github.io/tez-yozish/, bosh sahifa va Ishlarim'da karta.

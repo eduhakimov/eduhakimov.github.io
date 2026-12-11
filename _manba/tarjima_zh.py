@@ -28,6 +28,11 @@ COMMON = {
 
 # ---------------------------------------------------------------- index.html
 INDEX = {
+    "k.men": "简介",
+    "h.men": "Bahtiyorjon Hakimov 是谁？",
+    "men.p1": "<b>Bahtiyorjon Hakimov</b>（Hakimov Bahtiyorjon Muzaffar o'g'li）是安集延国立大学计算机图形学讲师、研究者、网页开发者、设计师和教育内容作者。自2017年起从事教育与设计工作，著有47篇学术论文和摘要、29本交互式教材、24个项目，并获得45项国际证书。活跃于 YouTube、Telegram、Pinterest、GitHub 及学术主页。",
+    "men.p2": "<b>目前：</b>在安集延国立大学攻读“计算机系统及其软件”硕士；研究 After Effects 中2D角色动画的自动化；开发 Lingvix（英语学习）、Tez yozish（打字训练器）和交互式教材，并在 YouTube 和 Telegram 发布教学资料。",
+    "men.p3": "<b>目标：</b>用乌兹别克语创建免费开放的教育资源，将动画与设计自动化的研究成果付诸实践，并在国际期刊上发表。",
     "k.typ": "打字",
     "h.typ": "学会快速打字！",
     "typ.sub": "免费的乌兹别克语键盘打字训练：拉丁字母、新字母表和西里尔字母，在浏览器中使用。",
@@ -147,8 +152,8 @@ INDEX = {
     "cta.title": "一起创造",
     "cta.text": "欢迎在互动课程、动画或设计项目上合作。",
     "cta.btn": "在 Telegram 联系",
-    "title": "Bahtiyorjon Hakimov (Hakimov Bahtiyorjon Muzaffar o'g'li) – 学术成果 | 安集延国立大学",
-    "desc": "Hakimov Bahtiyorjon Muzaffar o'g'li（Hakimov B.M.，安集延国立大学）的学术论文：计算机图形学、After Effects 动画、UI/UX 设计、SUMO GUI。",
+    "title": "Bahtiyorjon Hakimov – 讲师、研究者、开发者与设计师 | 安集延国立大学",
+    "desc": "Bahtiyorjon Hakimov（Hakimov Bahtiyorjon Muzaffar o'g'li）：安集延国立大学讲师、研究者、网页开发者和设计师。计算机图形学、After Effects、交互式教材、Lingvix、Tez yozish、47篇学术论文。YouTube、Telegram、Pinterest、GitHub。",
     "sub": "以查希鲁丁·穆罕默德·巴布尔命名的安集延国立大学 · 计算机系统及其软件（硕士研究生）<br>\n"
            "计算机图形学 · 二维角色动画自动化（After Effects） · UI/UX 设计 · SUMO GUI 交通仿真",
     "nav.works": "我的全部项目 · 24 个项目和 40 款软件",

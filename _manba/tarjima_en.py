@@ -33,6 +33,11 @@ COMMON = {
 
 # ---------------------------------------------------------------- index.html
 INDEX = {
+    "k.men": "Profile",
+    "h.men": "Who is Bahtiyorjon Hakimov?",
+    "men.p1": "<b>Bahtiyorjon Hakimov</b> (Hakimov Bahtiyorjon Muzaffar o'g'li) is a computer graphics lecturer at Andijan State University, a researcher, web developer, designer and author of educational content. Working in education and design since 2017, he is the author of 47 scientific papers and abstracts, 29 interactive textbooks, 24 projects and 45 international certificates. He is active on YouTube, Telegram, Pinterest, GitHub and academic profiles.",
+    "men.p2": "<b>Now:</b> he is a master's student in Computer Systems and Their Software at Andijan State University; researches the automation of 2D character animation in After Effects; builds Lingvix (English learning), Tez yozish (a typing trainer) and interactive textbooks, and publishes lesson materials on YouTube and Telegram.",
+    "men.p3": "<b>Goal:</b> to create free and open educational resources in Uzbek, to put research results on automating animation and design into practice, and to publish them in international journals.",
     "k.typ": "Typing",
     "h.typ": "Let's learn to type fast!",
     "typ.sub": "A free typing trainer for Uzbek: Latin, the new alphabet and Cyrillic. Works in the browser.",
@@ -152,8 +157,8 @@ INDEX = {
     "cta.title": "Let's create together",
     "cta.text": "Open to collaboration on interactive courses, animation or design projects.",
     "cta.btn": "Message on Telegram",
-    "title": "Bahtiyorjon Hakimov (Hakimov Bahtiyorjon Muzaffar o'g'li) – publications | Andijan State University",
-    "desc": "Scientific papers by Hakimov Bahtiyorjon Muzaffar o'g'li (Hakimov B.M., Andijan State University): computer graphics, After Effects animation, UI/UX design, SUMO GUI.",
+    "title": "Bahtiyorjon Hakimov – lecturer, researcher, developer and designer | Andijan State University",
+    "desc": "Bahtiyorjon Hakimov (Hakimov Bahtiyorjon Muzaffar o'g'li): lecturer at Andijan State University, researcher, web developer and designer. Computer graphics, After Effects, interactive textbooks, Lingvix, Tez yozish, 47 scientific papers. YouTube, Telegram, Pinterest, GitHub.",
     "sub": "Andijan State University named after Zahiriddin Muhammad Babur · Computer Systems and Their Software (master's programme)<br>\n"
            "Computer graphics · Automation of 2D character animation (After Effects) · UI/UX design · SUMO GUI traffic simulation",
     "nav.works": "All my projects · 24 projects and 40 applications",
