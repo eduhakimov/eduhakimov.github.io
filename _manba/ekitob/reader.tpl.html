@@ -84,8 +84,9 @@ h2.sec{display:flex;align-items:baseline;gap:10px;margin:26px 0 0;font:600 16px 
 /* ---- pastki varaqlar: mundarija va sozlamalar ---- */
 #bd{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s}
 #bd.on{opacity:1;pointer-events:auto}
-.sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);z-index:41;width:min(560px,100%);max-height:78vh;overflow:auto;padding:18px 16px calc(20px + var(--sa));border:1px solid var(--line2);border-bottom:0;border-radius:22px 22px 0 0;background:var(--card);box-shadow:var(--sh);transition:transform .25s ease}
+.sheet{box-sizing:border-box;position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);z-index:41;width:min(560px,100%);max-height:78vh;overflow:auto;padding:18px 16px calc(20px + var(--sa));border:1px solid var(--line2);border-bottom:0;border-radius:22px 22px 0 0;background:var(--card);box-shadow:var(--sh);transition:transform .25s ease}
 .sheet.on{transform:translate(-50%,0)}
+body.shon #eh-uy,body.shon #eh-kor{display:none!important}
 .sheet h3{margin:0 0 12px;font:600 15px var(--fd)}
 .sheet .x{position:absolute;right:12px;top:12px;width:34px;height:34px;padding:0;border-radius:50%}
 .row{display:flex;align-items:center;gap:10px;margin:0 0 14px;flex-wrap:wrap}.row>label{flex:0 0 96px;font:500 13px var(--fb);color:var(--dim)}
@@ -122,7 +123,7 @@ mark.sr{background:var(--acc);color:var(--on);border-radius:3px;padding:0 2px}
 .sinp:focus{outline:2px solid var(--acc);outline-offset:1px}
 .hit{display:block;width:100%;text-align:left;border-radius:var(--r2);padding:10px 14px;margin:0 0 8px;font-weight:400;font-size:14px;line-height:1.45;display:block}
 .hit small{display:block;font-size:12px;color:var(--dim);margin-bottom:3px}.hit mark{background:var(--acc);color:var(--on);border-radius:3px;padding:0 2px}
-.wd h4{margin:14px 0 4px;font:600 12px var(--fb);letter-spacing:.07em;text-transform:uppercase;color:var(--acct)}.wd p{margin:0 0 6px;font-size:15px;line-height:1.5}.wd .uz{font:600 22px var(--fd);margin:4px 0 8px}.wd .ph{color:var(--dim);font-size:14px}.wd .ex{color:var(--dim);font-style:italic}
+.wd h4{margin:14px 0 4px;font:600 12px var(--fb);letter-spacing:.07em;text-transform:uppercase;color:var(--acct)}.wd p{margin:0 0 6px;font-size:15px;line-height:1.5}.wd .uz{font:600 22px/1.25 var(--fd);margin:4px 0 8px;padding-right:44px;overflow-wrap:anywhere}.wd .ph{color:var(--dim);font-size:14px}.wd .ex{color:var(--dim);font-style:italic}
 .wd .ctx{padding:10px 12px;border-left:3px solid var(--acc);background:var(--card2);border-radius:0 var(--r2) var(--r2) 0;font-size:14px}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}.acts button{padding:9px 14px;font-size:13.5px}
 .note{width:100%;box-sizing:border-box;min-height:84px;padding:10px 12px;border:1px solid var(--line2);border-radius:var(--r2);background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--fb);resize:vertical;margin:0 0 10px}
@@ -219,10 +220,10 @@ var kindName = { front: 'Kirish', chapter: 'Bob', appendix: 'Ilova' };
 function source(m) { return el('p', { class: 'src' }, el('b', null, m.title), ' · ', AUTHOR, ' · ', PUB, '. Matn ', NOTE, " elektron shaklga o'tkazilgan; matn va fotosuratlarning asl tartibi saqlangan.", " Matn kitobdan optik o'qish (OCR) orqali olingan, shu sababli ayrim harflarda kichik xatolar bo'lishi mumkin."); }
 /* ---------- varaqlar ---------- */
 var openSheet = null;
-function closeSheet() { sh.classList.remove('on'); bd.classList.remove('on'); openSheet = null; }
+function closeSheet() { sh.classList.remove('on'); bd.classList.remove('on'); document.body.classList.remove('shon'); openSheet = null; }
 function showSheet(name, kids) {
   sh.replaceChildren(el('button', { class: 'x', type: 'button', 'aria-label': 'Yopish', onclick: closeSheet }, '×'), name ? el('h3', null, name) : el('span'), el('div', null, kids));
-  sh.classList.add('on'); bd.classList.add('on'); openSheet = name;
+  sh.classList.add('on'); bd.classList.add('on'); document.body.classList.add('shon'); sh.scrollTop = 0; openSheet = name || 'oyna';
 }
 bd.onclick = closeSheet;
 addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeSheet(); lb.classList.remove('on'); } });
@@ -422,6 +423,7 @@ function applyHL() {
 }
 function speak(text, rate) {
   if (!TTSOK) return say("Brauzer ovozli o‘qishni qo‘llamaydi");
+  if (T.on && !T.paused) { T.paused = true; ttsDraw(); }
   T.id++; speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = rate || S.rate; var v = pickVoice(); if (v) u.voice = v; speechSynthesis.speak(u);
 }
 function pickVoice() {
@@ -472,12 +474,23 @@ function editHL(id) {
     el('button', { type: 'button', onclick: function () { hlSave(cur.id, function (a) { var k = a.map(function (x) { return x.id; }).indexOf(id); if (k >= 0) a.splice(k, 1); }); closeSheet(); clearHL(); applyHL(); } }, "O‘chirish"))]);
 }
 /* tarjima va lug'at (ochiq xizmatlar: MyMemory, dictionaryapi.dev) */
+function unent(s) { var t = document.createElement('textarea'); t.innerHTML = String(s || ''); return t.value.replace(/\s+/g, ' ').trim(); }
+var trCache = {};
 function tr(text) {
-  return fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text.slice(0, 480)) + '&langpair=en|uz').then(function (r) { return r.json(); }).then(function (j) { return (j.responseData && j.responseData.translatedText) || ''; });
+  var q = text.replace(/\s+/g, ' ').trim().slice(0, 480); if (trCache[q]) return Promise.resolve(trCache[q]);
+  function keep(t) { if (t) trCache[q] = t; return t; }
+  /* 1) Google tarjima (ochiq nuqta), 2) bo'lmasa MyMemory */
+  return fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=uz&dt=t&q=' + encodeURIComponent(q)).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+    var t = unent((j[0] || []).map(function (x) { return x[0] || ''; }).join('')); if (!t) throw 0; return keep(t);
+  }).catch(function () {
+    return fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(q) + '&langpair=en|uz').then(function (r) { return r.json(); }).then(function (j) {
+      var t = unent(j.responseData && j.responseData.translatedText); if (/MYMEMORY WARNING|INVALID|QUERY LENGTH/i.test(t)) throw 0; return keep(t);
+    });
+  });
 }
 function showTranslate(text) {
   var out = el('p', { style: 'font-size:16px;line-height:1.55;margin:0' }, 'Tarjima qilinmoqda…');
-  showSheet('Tarjima', [el('div', { class: 'quote' }, text.slice(0, 480)), out, el('p', { class: 'mini', style: 'margin-top:12px' }, "Avtomatik tarjima (MyMemory): ma'noni tekshirib ko‘ring."), el('div', { class: 'acts' }, el('button', { type: 'button', onclick: function () { speak(text); } }, 'Tinglash'))]);
+  showSheet('Tarjima', [el('div', { class: 'quote' }, text.slice(0, 480)), out, el('p', { class: 'mini', style: 'margin-top:12px' }, "Avtomatik tarjima: ma'noni tekshirib ko‘ring."), el('div', { class: 'acts' }, el('button', { type: 'button', onclick: function () { speak(text); } }, 'Tinglash'))]);
   tr(text).then(function (t) { out.textContent = t || 'Tarjima topilmadi.'; }, function () { out.textContent = "Tarjima xizmatiga ulanib bo‘lmadi (internetni tekshiring)."; });
 }
 function lemmas(w) { var a = [w]; if (/ies$/.test(w)) a.push(w.replace(/ies$/, 'y')); if (/(es|s)$/.test(w)) a.push(w.replace(/(es|s)$/, '')); if (/ing$/.test(w)) { a.push(w.replace(/ing$/, '')); a.push(w.replace(/ing$/, 'e')); } if (/ed$/.test(w)) { a.push(w.replace(/ed$/, '')); a.push(w.replace(/ed$/, 'e')); } return a.filter(function (x, i) { return x.length > 1 && a.indexOf(x) === i; }); }
@@ -505,7 +518,7 @@ function showWord(w, ctx) {
   dictLookup(lw).then(function (d) {
     if (!d) { defs.append(el('p', { class: 'mini' }, "Inglizcha izoh topilmadi.")); return; }
     var p = d.phonetic || (d.phonetics || []).map(function (x) { return x.text; }).filter(Boolean)[0]; if (p) ph.textContent = p;
-    (d.meanings || []).slice(0, 3).forEach(function (m, k) { var df = m.definitions && m.definitions[0]; if (!df) return; if (!k) data.def = df.definition; defs.append(el('h4', null, m.partOfSpeech), el('p', null, df.definition), df.example ? el('p', { class: 'ex' }, '“' + df.example + '”') : null); });
+    (d.meanings || []).slice(0, 3).forEach(function (m, k) { var df = m.definitions && m.definitions[0]; if (!df) return; if (!k) data.def = df.definition; defs.append(el('div', null, el('h4', null, m.partOfSpeech || ''), el('p', null, df.definition), df.example ? el('p', { class: 'ex' }, '“' + df.example + '”') : null)); });
   }, function () { defs.append(el('p', { class: 'mini' }, "Lug‘at xizmatiga ulanib bo‘lmadi.")); });
 }
 function wordAt(x, y) {

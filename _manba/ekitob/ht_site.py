@@ -65,8 +65,49 @@ def fixcred(t):
     t=re.sub(r"Page (\d) (\d)\b",r"Page \1\2",t)
     t=re.sub(r"©\s+©","©",t)
     return t
+# OCR xatolari: ma'nosi kontekstdan aniq bo'lgan joylar (asl kitobdagi yozuvga qaytariladi)
+FIX=[("lhe program","The program"),("morc than","more than"),("and matn ideas","and main ideas"),("T_hcy say","They say"),("Wou1d","Would"),("corn.munity","community"),("becau$ the","because the"),
+("th15-mQ.ney","this money"),("more thah thirty","more than thirty"),("island natron of Nauru IS one","island nation of Nauru is one"),("smffable","sniffable"),("or stiffing, is","or sniffing, is"),
+("Even chough","Even though"),("te.xt","text"),("Officia1s","Officials"),("P01ice","Police"),("Vocabulary SVork","Vocabulary Work"),("Vocabulary NVork","Vocabulary Work"),("READING R EADING ","READING "),("READI NG )","READING"),
+("When thev believed","When they believed"),("speak of the cuf and","speak off the cuff and"),("onlv","only"),("14 davs","14 days"),("For rny friends","For my friends"),("Dictionary witb O-ROM","Dictionary with CD-ROM"),
+("tumed the tide","turned the tide"),("argued fhat","argued that"),("Kinsey iost","Kinsey lost"),("now bave to","now have to"),("the sarne response","the same response"),("people scill do","people still do"),
+("series, thete will","series, there will"),("case wOere","case where"),("Do not wome if","Do not worry if"),("the sute Of Virginia","the state of Virginia"),("Vii!inia","Virginia"),("Sentebking by the Nåthbers","Sentencing by the Numbers"),
+("diffcult","difficult"),("Alåough","Although"),("identi&ing","identifying"),("situaü)ns","situations"),("anxie&","anxiety"),("the sagne technique","the same technique"),("beaåtiful","beautiful"),("hik father","his father"),
+("ahd em6tionålly","and emotionally"),("Under[jne","Underline"),("relationsh.ips","relationships"),("their owne Thc","their own. The"),("through iny profession","through my profession"),("stress4tee","stress-free"),
+("organi7.1ng","organizing"),("public. events","public events"),("sa•ä.egy","strategy"),("the guls who","the girls who"),("had beeri waffled that","had been warned that"),("if you evet cross","if you ever cross"),
+("acqui.ring","acquiring"),("sÄ1dents","students"),("tea&er","teacher"),("dißerence","difference"),("assistant wi10 had","assistant who had"),("militäry","military"),("deparüments","departments"),("cour.se","course"),
+("count-rtes","countries"),("anti-lmmigration","anti-immigration"),("illegally cmss","illegally cross"),("constru&on","construction"),("llan Stavans","Ilan Stavans"),("a&nowledge åat","acknowledge that"),("lifexwas","life was"),
+("19S6","1956"),("Copyright 200S","Copyright 2005"),("It dooks like","It looks like"),("resear&ed","researched"),("will gwe exactly","will give exactly"),("epilepsyl had","epilepsy had"),("circuiG","circuits"),
+("on nect page","on next page"),("IEpilepsy","Epilepsy"),("percept:on In","perception in"),("defini!ion","definition"),("poweful","powerful"),("oppoåunities","opportunities"),("bigest","biggest"),("lawers to see","lawyers to see"),
+("dauülter","daughter"),("answérs","answers"),("identi9 so","identify so"),("Copyright O PBS","Copyright © PBS"),("to the islan Much","to the island. Much"),("http;//","http://"),("Aud10 CD","Audio CD"),("know4edge","knowledge"),
+("soåp","soap"),("waLs-Q.u.t-Qf","walks out of"),("helpåll","helpful"),("lmage Bank","Image Bank"),("Thc ","The "),(" thc "," the "),("ethe format","the format"),("ethe wo","the wo"),("section IS a","section is a"),("in Part l.","in Part I.")]
+DROP={"44teRYL","PA VUE PAVL/k","P4VUk"}
+from wordfreq import zipf_frequency as _zf
+def _join(m):
+    a,b=m.group(1),m.group(2); j=a+b
+    return j if _zf(j.lower(),"en")>=2.8 and (_zf(a.lower(),"en")<3 or _zf(b.lower(),"en")<3) else m.group(0)
+FIXRE=[(r"(?s)The prisoners Wore oose-fitting.*?linenfrfiey had no personal items\.","The prisoners wore loose-fitting shirts that had an identification number on the front and back, rubber sandals, a hat made from a nylon stocking, and no underwear. They also had a light chain and lock around their ankle. In addition, each prisoner was given a toothbrush, soap, soap dish, towel, and bed linen. They had no personal items."),
+(r"built tn the","built in the"),(r":day beforé","day before"),(r"no \+one","no one"),(r"to Increase group","to increase group"),(r"reduce Individuality","reduce individuality"),(r"a whistle\. a\s","a whistle, a "),
+(r"\bJn 2004","In 2004"),(r"plannmy\s+hiåhSläughtet does not","planning; manslaughter does not"),(r"bank\s+i6bbéty'ånd then","bank robbery and then"),(r"fOrxRidéau","for Rideau"),(r"manslaughter conviction\. manslaughter conviction\.","manslaughter conviction."),
+(r"fäeaSéd; Rideau f'lb think rm basically","released, Rideau said, \"I think I'm basically")]
+def fixtext(t):
+    for a,b in FIX:
+        if a in t: t=t.replace(a,b)
+    for a,b in FIXRE: t=re.sub(a,lambda m,b=b:b,t)
+    t=re.sub(r"\b([A-Za-z]{2,})- ([a-z]{2,})\b",_join,t)
+    def _dd(m):
+        g=m.group(1)
+        if len(re.findall(r"[A-Za-z]{3,}",g))>=3:
+            DEDUP.append(g[:70]); return g
+        return m.group(0)
+    t=re.sub(r"(?s)(.{18,}?)[ \n]+\1(?=\W|$)",_dd,t)
+    return t
+DEDUP=[]
 def clean(x):
     k=x[0]
+    if k in("h1","h2","p","li"): x[1]=fixtext(x[1])
+    elif k=="tbl": x[1]=[[fixtext(c) for c in r] for r in x[1]]
+    elif k=="rd": x[1]=[[r[0],fixtext(r[1])]+list(r[2:]) for r in x[1]]
     if k in("h1","h2"): x[1]=fixtoc(fixhead(x[1]))
     elif k in("p","li"):
         ls_=[]
@@ -89,6 +130,7 @@ for t in("ht1","ht2","ht3"):
                 if x[0]=="h1": x[1]=re.sub(r"^\S{1,2}\s+(?=PART\b)","",x[1])
                 clean(x)
                 if cred and x[0] in("p","li"): x[1]=fixcred(x[1])
+            p["b"]=[x for x in p["b"] if not (x[0] in("p","h1","h2","li") and x[1].strip() in DROP)]
     for s in b['secs']:
         for p in s['pages']: p['b']=place(t,p['i'],p['b'])
     json.dump(b,io.open(os.path.join(D,t+".json"),"w",encoding="utf-8",newline="\n"),ensure_ascii=False,separators=(",",":"))
