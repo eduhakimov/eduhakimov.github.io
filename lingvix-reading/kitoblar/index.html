@@ -2,7 +2,7 @@
 <html lang="uz"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Elektron kitoblar · Reading</title>
+<title>Hot Topics · Reading</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -118,12 +118,12 @@ var kindName = { front: 'Kirish', chapter: 'Bob', appendix: 'Ilova' };
 function source(m) { return el('p', { class: 'src' }, el('b', null, m.title), ' · ', AUTHOR, ' · ', PUB, '. Matn ', NOTE, " elektron shaklga o'tkazilgan; matn va fotosuratlarning asl tartibi saqlangan.", ' Matn kitobdan optik o\'qish (OCR) orqali olingan, shu sababli ayrim harflarda kichik xatolar bo\'lishi mumkin.'); }
 function show() { app.replaceChildren(el('div', null, Array.prototype.slice.call(arguments))); }
 function home() {
-  bt.textContent = ''; orqa.href = '../'; orqa.textContent = '← Reading'; document.title = 'Elektron kitoblar · Reading';
+  bt.textContent = ''; orqa.href = '../'; orqa.textContent = '← Reading'; document.title = 'Hot Topics · Reading';
   var p = prog(), last = Object.keys(p).filter(function (k) { return p[k] && p[k].last >= 0 && meta(k); }).sort(function (a, b) { return (p[b].t || 0) - (p[a].t || 0); })[0];
   show(
-    el('div', { class: 'lead' }, el('span', { class: 'eyebrow' }, 'Elektron kitoblar'), el('h1', null, 'Hot Topics'), el('p', null, AUTHOR + ', ' + PUB + ". Uch kitobning to'liq matni: mavzular, o'qish matnlari, savollar va mashqlar asl tartibida.")),
+    el('div', { class: 'lead' }, el('span', { class: 'eyebrow' }, 'Kitob · 3 qism'), el('h1', null, 'Hot Topics'), el('p', null, AUTHOR + ', ' + PUB + ". Uch kitobning to'liq matni: mavzular, o'qish matnlari, savollar va mashqlar asl tartibida.")),
     last ? el('div', { class: 'sh' }, el('button', { class: 'main', type: 'button', onclick: function () { location.hash = last + '/' + p[last].last; } }, 'Davom ettirish: ' + meta(last).title)) : null,
-    el('h2', { class: 'sec' }, 'Kitoblar'),
+    el('h2', { class: 'sec' }, 'Qismlar'),
     el('div', { class: 'books' }, META.map(function (m) {
       var d = (p[m.id] && p[m.id].done || []).length;
       return el('button', { class: 'book', type: 'button', onclick: function () { location.hash = m.id; } }, el('em', null, '0' + m.no), el('strong', null, m.title), el('small', null, m.chapters + ' bob · ' + m.pages + ' bet'), el('small', null, d + ' / ' + m.secs + " bo'lim o'qilgan"), el('u', { style: 'width:' + d / m.secs * 100 + '%' }));
@@ -138,7 +138,7 @@ function bookPage(id) {
   load(id).then(function (b) {
     var d = (prog()[id] || {}).done || [];
     show(
-      el('div', { class: 'lead' }, el('span', { class: 'eyebrow' }, 'Elektron kitob'), el('h1', null, b.title)),
+      el('div', { class: 'lead' }, el('span', { class: 'eyebrow' }, 'Hot Topics'), el('h1', null, b.title)),
       source(m),
       el('h2', { class: 'sec' }, "Bo'limlar", el('small', null, b.secs.length + ' ta')),
       el('div', { class: 'list' }, b.secs.map(function (s, n) {
