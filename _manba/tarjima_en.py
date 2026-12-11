@@ -33,19 +33,12 @@ COMMON = {
 
 # ---------------------------------------------------------------- index.html
 INDEX = {
-    "k.men": "Profile",
-    "h.men": "Who is Bahtiyorjon Hakimov?",
-    "men.p1": "<b>Bahtiyorjon Hakimov</b> (Hakimov Bahtiyorjon Muzaffar o'g'li) is a computer graphics lecturer at Andijan State University, a researcher, web developer, designer and author of educational content. Working in education and design since 2017, he is the author of 47 scientific papers and abstracts, 29 interactive textbooks, 24 projects and 45 international certificates. He is active on YouTube, Telegram, Pinterest, GitHub and academic profiles.",
-    "men.p2": "<b>Now:</b> he is a master's student in Computer Systems and Their Software at Andijan State University; researches the automation of 2D character animation in After Effects; builds Lingvix (English learning), Tez yozish (a typing trainer) and interactive textbooks, and publishes lesson materials on YouTube and Telegram.",
-    "men.p3": "<b>Goal:</b> to create free and open educational resources in Uzbek, to put research results on automating animation and design into practice, and to publish them in international journals.",
-    "men.w1": "<b>Work</b> Since August 2026 a lecturer at Andijan State University named after Z.M. Bobur: first in the Computer Engineering department, and since September 2026 in the Faculty of Artificial Intelligence and Digital Technologies, teaching computer graphics.",
-    "men.w2": "<b>Before</b> From June 2025 to August 2026 head of the HR department at Business-House LLC (a foreign enterprise). At the university he also did practical work in graphic design, mobile video, video editing and the press service.",
-    "men.w3": "<b>Education</b> Andijan State University: bachelor's in Computer Engineering (AT-Servis), 2021&ndash;2025; now a master's student in Computer Systems and Their Software at the same university.",
     "k.typ": "Typing",
     "h.typ": "Let's learn to type fast!",
     "typ.sub": "A free typing trainer for Uzbek: Latin, the new alphabet and Cyrillic. Works in the browser.",
     "e.typ.m": "Typing trainer · Latin, new alphabet, Cyrillic",
     "e.typ.d": "Step-by-step lessons, stars, timed tests and mistake analysis: learn to type fast and accurately in Uzbek.",
+    "men.btn": "More about me &rarr;",
     "c.ueg": "Game Development Technologies: Unreal Engine",
     "c.ueg.m": "University course · 15 lectures · 21 lab works",
     "c.ueg.d": "Scenes, materials, lighting, Blueprint, AI and packaging in Unreal Engine 5: a mini-game is built with node simulators and step-by-step lab works.",
@@ -707,4 +700,17 @@ ILMIY = {
     "h.cert": "Software and database registration certificates",
     "certpre": "Certificate of the Ministry of Justice of the Republic of Uzbekistan",
     "foot": "The list is compiled from ORCID and journal pages. Last updated: 26.11.2026.",
+}
+
+HAQIDA = {
+    "title": "About – Bahtiyorjon Hakimov | Andijan State University",
+    "desc": "Bahtiyorjon Hakimov: lecturer at Andijan State University, researcher, web developer and designer. Current work, earlier job, education and goals.",
+    "h1": "Who is Bahtiyorjon Hakimov?",
+    "back": "&larr; Home",
+    "p1": "<b>Bahtiyorjon Hakimov</b> (Hakimov Bahtiyorjon Muzaffar o'g'li) is a computer graphics lecturer at Andijan State University, a researcher, web developer, designer and author of educational content. Working in education and design since 2017, he is the author of 47 scientific papers and abstracts, 29 interactive textbooks, 24 projects and 45 international certificates. He is active on YouTube, Telegram, Pinterest, GitHub and academic profiles.",
+    "p2": "<b>Now:</b> he is a master's student in Computer Systems and Their Software at Andijan State University; researches the automation of 2D character animation in After Effects; builds Lingvix (English learning), Tez yozish (a typing trainer) and interactive textbooks, and publishes lesson materials on YouTube and Telegram.",
+    "p3": "<b>Goal:</b> to create free and open educational resources in Uzbek, to put research results on automating animation and design into practice, and to publish them in international journals.",
+    "w1": "<b>Work</b> Since August 2026 a lecturer at Andijan State University named after Z.M. Bobur: first in the Computer Engineering department, and since September 2026 in the Faculty of Artificial Intelligence and Digital Technologies, teaching computer graphics.",
+    "w2": "<b>Before</b> From June 2025 to August 2026 head of the HR department at Business-House LLC (a foreign enterprise). At the university he also did practical work in graphic design, mobile video, video editing and the press service.",
+    "w3": "<b>Education</b> Andijan State University: bachelor's in Computer Engineering (AT-Servis), 2021&ndash;2025; now a master's student in Computer Systems and Their Software at the same university."
 }
