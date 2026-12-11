@@ -36,7 +36,7 @@ a{color:var(--acct)}
   background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:18px;height:66px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);font:700 15px/1 var(--fd);letter-spacing:.02em;white-space:nowrap}
-.logo i{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font:700 13px/1 var(--fd);font-style:normal;box-shadow:0 6px 18px -6px var(--acc)}
+.logo i{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#f5b80f url(/logo/icon-192.png) center/cover no-repeat;color:transparent;font:0/0 var(--fd);overflow:hidden;font-style:normal;box-shadow:0 6px 18px -6px var(--acc)}
 .tn{display:flex;gap:4px;margin:0 auto;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
 .tn a{padding:7px 14px;border-radius:999px;color:var(--mut);text-decoration:none;font:600 13.5px/1 var(--fb);white-space:nowrap;transition:.2s}
 .tn a:hover{color:var(--fg);background:var(--bg2)}
