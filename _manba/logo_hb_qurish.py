@@ -49,3 +49,13 @@ y=int(0.10*side)+mm.size[1]+int(0.045*side)
 t1='Hakimov Bahtiyor'; w1=dr.textlength(t1,font=f1); dr.text(((side-w1)/2,y),t1,font=f1,fill=(243,241,237))
 t2='GRAPHIC DESIGNER'; w2=dr.textlength(t2,font=f2); dr.text(((side-w2)/2+0,y+int(0.095*side)),t2,font=f2,fill=(255,138,76))
 canvas.save(OUT+'hb-lockup-dark.png')
+
+# 6) Adobe Illustrator ranglari: fon #310000, belgi #FF9A00
+AI_BG=(49,0,0); AI_FG=(255,154,0)
+make(big,AI_BG,AI_FG,OUT+'hb-mono-ai.png',box)
+canvas=Image.new('RGB',(side,side),AI_BG)
+canvas.paste(Image.new('RGB',mm.size,AI_FG),((side-mm.size[0])//2,int(0.10*side)),mm)
+dr=ImageDraw.Draw(canvas)
+dr.text(((side-w1)/2,y),t1,font=f1,fill=AI_FG)
+dr.text(((side-w2)/2,y+int(0.095*side)),t2,font=f2,fill=(255,200,120))
+canvas.save(OUT+'hb-lockup-ai.png')
