@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Elektron kitoblar · Reading</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f2ee;--bg2:#ebe8e2;--card:#fff;--card2:#faf9f6;--ink:#131313;--dim:#5d5a55;--line:rgba(19,19,19,.10);--line2:rgba(19,19,19,.16);--acc:#ff5b1f;--acc2:#ff8b3d;--on:#fff;--acct:color-mix(in srgb,var(--acc) 76%,#000);--ok:#15803d;--no:#be123c;--okbg:#eefaf1;--nobg:#fdf0f2;--mk:#fde68a;--ans:#bbf7d0;--pk:#fbcfe8;--bad:#fecdd3;--warn:#b45309;--fs:17px;--sh:0 1px 2px rgba(0,0,0,.04),0 12px 32px -12px rgba(0,0,0,.12);--r:20px;--r2:14px;--rb:999px;--g:linear-gradient(135deg,var(--acc),var(--acc2));--glow:color-mix(in srgb,var(--acc) 16%,transparent);--fd:"Unbounded","Manrope",system-ui,sans-serif;--fb:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--rf:Georgia,"Times New Roman",serif;--im:var(--acct)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a0a0c;--bg2:#111114;--card:#141418;--card2:#18181d;--ink:#f3f1ed;--dim:#9d998f;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--acct:color-mix(in srgb,var(--acc) 80%,#fff);--ok:#4ade80;--no:#fb7185;--okbg:#10241a;--nobg:#2a1219;--mk:#6b5210;--ans:#14532d;--pk:#701a45;--bad:#7f1d2d;--warn:#fbbf24;--sh:0 1px 2px rgba(0,0,0,.4),0 12px 32px -12px rgba(0,0,0,.6);--glow:color-mix(in srgb,var(--acc) 24%,transparent)}}
+:root[data-theme=dark]{--bg:#0a0a0c;--bg2:#111114;--card:#141418;--card2:#18181d;--ink:#f3f1ed;--dim:#9d998f;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--acct:color-mix(in srgb,var(--acc) 80%,#fff);--ok:#4ade80;--no:#fb7185;--okbg:#10241a;--nobg:#2a1219;--mk:#6b5210;--ans:#14532d;--pk:#701a45;--bad:#7f1d2d;--warn:#fbbf24;--sh:0 1px 2px rgba(0,0,0,.4),0 12px 32px -12px rgba(0,0,0,.6);--glow:color-mix(in srgb,var(--acc) 24%,transparent)}
+body{margin:0;color:var(--ink);font:16px/1.55 var(--fb);background:var(--bgx),var(--bg);background-attachment:fixed;min-height:100vh;-webkit-font-smoothing:antialiased}
+body{--bgx:radial-gradient(900px 600px at 85% -10%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 62%),radial-gradient(700px 500px at -10% 40%,color-mix(in srgb,var(--acc) 18%,transparent),transparent 62%),linear-gradient(rgba(127,127,127,.09) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,rgba(127,127,127,.09) 1px,transparent 1px) 0 0/64px 64px}
+:root[data-fon=nuqta] body{--bgx:radial-gradient(color-mix(in srgb,var(--ink) 15%,transparent) 1px,transparent 1.6px) 0 0/22px 22px,radial-gradient(900px 480px at 88% -12%,var(--glow),transparent 62%)}
+:root[data-fon=toza] body{--bgx:none}
+:root[data-fon=tong] body{--bgx:linear-gradient(180deg,color-mix(in srgb,var(--acc) 24%,transparent),transparent 58%),radial-gradient(1100px 460px at 50% 108%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 62%)}
+:root[data-fon=shafaq] body{--bgx:radial-gradient(720px 520px at 8% 6%,color-mix(in srgb,var(--acc) 24%,transparent),transparent 62%),radial-gradient(640px 540px at 94% 30%,color-mix(in srgb,color-mix(in srgb,var(--acc) 45%,#3b82f6) 22%,transparent),transparent 62%),radial-gradient(820px 520px at 40% 104%,color-mix(in srgb,color-mix(in srgb,var(--acc) 50%,#ec4899) 20%,transparent),transparent 62%)}
+:root[data-fon=katak] body{--bgx:linear-gradient(color-mix(in srgb,var(--ink) 9%,transparent) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,color-mix(in srgb,var(--ink) 9%,transparent) 1px,transparent 1px) 0 0/28px 28px,radial-gradient(900px 420px at 50% -12%,color-mix(in srgb,var(--acc) 14%,transparent),transparent 62%)}
+main{max-width:820px;margin:0 auto;padding:18px 16px 120px}
+h1{font:700 clamp(22px,3.6vw,32px)/1.14 var(--fd);letter-spacing:-.03em;margin:8px 0}
+a{color:inherit}
+button,.btn{background:var(--card);border:1px solid var(--line2);border-radius:var(--rb);padding:10px 18px;cursor:pointer;text-decoration:none;color:var(--ink);display:inline-block;font:700 14px var(--fb);transition:border-color .15s,background .15s,transform .12s,filter .15s}
+button:hover,.btn:hover{border-color:var(--ink)}button:active{transform:scale(.97)}
+button.main{background:var(--g);border-color:transparent;color:var(--on)}button.main:hover{filter:brightness(1.06);border-color:transparent}
+button:disabled{opacity:.4;cursor:default}
+.site{position:sticky;top:0;z-index:7;height:58px;display:flex;align-items:center;gap:8px;padding:0 max(16px,calc((100% - 820px)/2 + 16px));background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.site .t{font:700 13.5px var(--fd);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1;color:var(--dim)}
+.site button{padding:8px 14px;font-size:13.5px}.site .az{padding:8px 11px;min-width:40px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border:1px solid var(--line2);border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);background:var(--card)}.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.lead{display:grid;gap:10px;margin:22px 0 22px;justify-items:start}.lead p{margin:0;color:var(--dim);font-size:15px;max-width:60ch}
+h2.sec{display:flex;align-items:baseline;gap:10px;margin:26px 0 0;font:700 16px var(--fd)}h2.sec small{font:500 13px var(--fb);color:var(--dim)}
+.books{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:12px}
+.book{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;border-radius:var(--r);padding:20px 20px 24px;position:relative;overflow:hidden;font-weight:500}
+.book em{font:700 12px var(--fd);font-style:normal;color:var(--acct)}.book strong{font:700 19px var(--fd);letter-spacing:-.02em}.book small{color:var(--dim);font-size:13.5px}
+.book u{position:absolute;left:0;bottom:0;height:3px;background:var(--acc)}
+.src{margin:14px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r2);background:var(--card);font-size:13.5px;color:var(--dim);line-height:1.55}
+.src b{color:var(--ink)}
+.list{display:grid;gap:8px;margin-top:12px}
+.item{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:12px;text-align:left;border-radius:var(--r2);padding:13px 16px;position:relative;overflow:hidden;font-weight:600}
+.item b{font:700 13px var(--fd);color:var(--acct)}.item span{font-size:15px;line-height:1.3}.item span small{display:block;font:500 13px var(--fb);color:var(--dim);margin-top:1px}.item i{font:600 12.5px var(--fb);font-style:normal;color:var(--dim);white-space:nowrap}
+.item.done{border-color:color-mix(in srgb,var(--ok) 45%,var(--line2))}.item.done i{color:var(--ok)}
+.sh{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+.sech{margin:18px 0 6px}.sech small{display:block;color:var(--dim);font-size:14.5px;margin-top:4px}
+.pg{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font:var(--fs)/1.72 var(--rf)}
+.pn{display:flex;justify-content:space-between;gap:10px;font:600 11.5px var(--fb);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin:0 0 10px}
+.pn span:last-child{color:var(--acct)}
+.pg p{margin:0 0 .75em}
+.bh1{font:700 1.18em/1.25 var(--fd);letter-spacing:-.02em;margin:1.1em 0 .45em;color:var(--ink)}
+.bh2{font:700 .98em/1.3 var(--fb);margin:1em 0 .35em;color:var(--acct);letter-spacing:.01em}
+.li{display:flex;gap:.6em;margin:0 0 .5em}.li b{flex:none;min-width:1.7em;color:var(--acct);font-family:var(--fb);font-weight:700;font-size:.92em;padding-top:.08em}.li span{flex:1;min-width:0}
+.tw{overflow-x:auto;margin:.2em 0 .9em;border:1px solid var(--line);border-radius:var(--r2);background:var(--card)}
+.tw table{border-collapse:collapse;width:100%;font:.9em/1.5 var(--fb)}.tw td{padding:8px 12px;border-top:1px solid var(--line);vertical-align:top}.tw tr:first-child td{border-top:0}
+.tw td+td{border-left:1px solid var(--line)}
+.rd{margin:.2em 0 .9em;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r2);background:var(--card2)}
+.rl{display:flex;gap:.8em}.rl i{flex:none;width:1.8em;text-align:right;font:600 .78em/2.2 var(--fb);font-style:normal;color:var(--dim)}.rl span{flex:1;min-width:0}
+.cr{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--dim);line-height:1.5}
+.nav{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}.nav button{flex:1;min-width:130px}
+.err{padding:18px;border:1px solid var(--no);border-radius:var(--r2);background:var(--nobg);color:var(--no)}
+@media(max-width:560px){main{padding:14px 12px 120px}.site{height:54px}.item{grid-template-columns:28px 1fr auto;padding:12px 13px}.rl i{width:1.5em}}
+</style>
+<script src="https://eduhakimov.github.io/eh-uy.js" defer></script>
+</head><body>
+<header class="site"><a class="btn" href="../" id="orqa" style="padding:8px 14px;font-size:13.5px">← Reading</a><div class="t" id="bt"></div><button class="az" id="am" type="button" title="Kichraytirish" aria-label="Shriftni kichraytirish">A−</button><button class="az" id="ap" type="button" title="Kattalashtirish" aria-label="Shriftni kattalashtirish">A+</button></header>
+<main id="app"><noscript>Bu sahifa JavaScript talab qiladi.</noscript></main>
+<script>
+(function () {
+'use strict';
+var META = [{"id": "ht1", "no": 1, "title": "Hot Topics 1", "chapters": 14, "secs": 16, "pages": 191}, {"id": "ht2", "no": 2, "title": "Hot Topics 2", "chapters": 14, "secs": 17, "pages": 190}, {"id": "ht3", "no": 3, "title": "Hot Topics 3", "chapters": 14, "secs": 16, "pages": 217}];
+var AUTHOR = 'Cheryl Pavlik', PUB = 'Heinle, Cengage Learning', NOTE = "ta'lim maqsadida ustoz topshirig'i bilan";
+var app = document.getElementById('app'), bt = document.getElementById('bt'), orqa = document.getElementById('orqa');
+function el(tag, attrs) {
+  var e = document.createElement(tag), k, a = attrs || {}, kids = Array.prototype.slice.call(arguments, 2);
+  for (k in a) { if (k.slice(0, 2) === 'on') e[k] = a[k]; else if (a[k] != null && a[k] !== false) e.setAttribute(k, a[k]); }
+  (function add(list) { list.forEach(function (x) { if (Array.isArray(x)) add(x); else if (x != null && x !== false) e.append(x); }); })(kids);
+  return e;
+}
+/* ---------- umumiy ko'rinish: asosiy saytdagi mavzu va rang shu yerda ham amal qiladi ---------- */
+var PR = { sayt: ['#ff5b1f', '#ff8b3d', '#ff6a2b', '#ff9a4d'], kok: ['#2563eb', '#3b82f6', '#3b82f6', '#60a5fa'], yashil: ['#059669', '#10b981', '#10b981', '#34d399'], binafsha: ['#7c3aed', '#8b5cf6', '#8b5cf6', '#a78bfa'],
+  qizil: ['#dc2626', '#ef4444', '#ef4444', '#f87171'], oltin: ['#d97706', '#f59e0b', '#f59e0b', '#fbbf24'], pushti: ['#db2777', '#ec4899', '#ec4899', '#f472b6'], mono: ['#334155', '#0f172a', '#cbd5e1', '#94a3b8'] };
+var RADN = ['yumaloq', 'orta', 'tugri'], FONN = ['tong', 'shafaq', 'katak', 'nuqta', 'toza'];
+function ls(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function lum(h) { var n = parseInt(h.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255; }
+function och(h) { return '#' + [1, 3, 5].map(function (i) { return Math.round(parseInt(h.slice(i, i + 2), 16) * 0.7 + 76.5).toString(16).padStart(2, '0'); }).join(''); }
+var fs = parseInt(ls('eduhakimov.ekitob.fs'), 10) || 17;
+function theme() {
+  var R = document.documentElement, st = R.style, t = ls('eduhakimov.theme'), r = ls('eduhakimov.rang'), k = {};
+  try { k = JSON.parse(localStorage.getItem('eduhakimov.korinish')) || {}; } catch (e) {}
+  var dark = t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme:dark)').matches);
+  if (t === 'light' || t === 'dark') R.setAttribute('data-theme', t); else R.removeAttribute('data-theme');
+  var p = PR[r] || PR.sayt, a = p[dark ? 2 : 0], b = p[dark ? 3 : 1];
+  if (/^#[0-9a-f]{6}$/i.test(k.col || '')) { a = k.col; b = och(k.col); }
+  st.setProperty('--acc', a); st.setProperty('--acc2', b); st.setProperty('--on', lum(a) + lum(b) > 1.3 ? '#140a05' : '#fff');
+  var rad = { 1: ['12px', '9px', '10px'], 2: ['4px', '3px', '4px'] }[Math.max(0, RADN.indexOf(k.rad))] || [];
+  ['--r', '--r2', '--rb'].forEach(function (n, i) { if (rad[i]) st.setProperty(n, rad[i]); else st.removeProperty(n); });
+  R.dataset.fon = FONN.indexOf(k.fon) >= 0 ? k.fon : '';
+  st.setProperty('--fs', fs + 'px');
+}
+theme();
+addEventListener('eh-korinish', theme);
+addEventListener('storage', function (e) { if (e.key === null || /^eduhakimov\.(theme|rang|korinish)$/.test(e.key)) theme(); });
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change', theme);
+function setFs(d) { fs = Math.max(14, Math.min(26, fs + d)); lsSet('eduhakimov.ekitob.fs', String(fs)); theme(); }
+document.getElementById('am').onclick = function () { setFs(-1); };
+document.getElementById('ap').onclick = function () { setFs(1); };
+/* ---------- o'qish holati (shu qurilmada) ---------- */
+function prog() { try { return JSON.parse(localStorage.getItem('eduhakimov.ekitob')) || {}; } catch (e) { return {}; } }
+function progSet(id, f) { var p = prog(); p[id] = p[id] || { done: [], last: -1 }; f(p[id]); lsSet('eduhakimov.ekitob', JSON.stringify(p)); }
+/* ---------- ma'lumot ---------- */
+var cache = {};
+function load(id) {
+  if (cache[id]) return cache[id];
+  return (cache[id] = fetch(id + '.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }));
+}
+function meta(id) { return META.filter(function (m) { return m.id === id; })[0]; }
+var kindName = { front: 'Kirish', chapter: 'Bob', appendix: 'Ilova' };
+function source(m) { return el('p', { class: 'src' }, el('b', null, m.title), ' · ', AUTHOR, ' · ', PUB, '. Matn ', NOTE, " elektron shaklga o'tkazilgan; matnning asl tartibi saqlangan. Rasmlar kiritilmagan.", ' Matn kitobdan optik o\'qish (OCR) orqali olingan, shu sababli ayrim harflarda kichik xatolar bo\'lishi mumkin.'); }
+function show() { app.replaceChildren(el('div', null, Array.prototype.slice.call(arguments))); }
+function home() {
+  bt.textContent = ''; orqa.href = '../'; orqa.textContent = '← Reading'; document.title = 'Elektron kitoblar · Reading';
+  var p = prog(), last = Object.keys(p).filter(function (k) { return p[k] && p[k].last >= 0 && meta(k); }).sort(function (a, b) { return (p[b].t || 0) - (p[a].t || 0); })[0];
+  show(
+    el('div', { class: 'lead' }, el('span', { class: 'eyebrow' }, 'Elektron kitoblar'), el('h1', null, 'Hot Topics'), el('p', null, AUTHOR + ', ' + PUB + ". Uch kitobning to'liq matni: mavzular, o'qish matnlari, savollar va mashqlar asl tartibida.")),
+    last ? el('div', { class: 'sh' }, el('button', { class: 'main', type: 'button', onclick: function () { location.hash = last + '/' + p[last].last; } }, 'Davom ettirish: ' + meta(last).title)) : null,
+    el('h2', { class: 'sec' }, 'Kitoblar'),
+    el('div', { class: 'books' }, META.map(function (m) {
+      var d = (p[m.id] && p[m.id].done || []).length;
+      return el('button', { class: 'book', type: 'button', onclick: function () { location.hash = m.id; } }, el('em', null, '0' + m.no), el('strong', null, m.title), el('small', null, m.chapters + ' bob · ' + m.pages + ' bet'), el('small', null, d + ' / ' + m.secs + " bo'lim o'qilgan"), el('u', { style: 'width:' + d / m.secs * 100 + '%' }));
+    })),
+    source({ title: 'Hot Topics 1, 2, 3' }));
+  scrollTo(0, 0);
+}
+function bookPage(id) {
+  var m = meta(id); if (!m) return home();
+  bt.textContent = m.title; orqa.href = '#'; orqa.textContent = '← Kitoblar'; document.title = m.title + ' · Reading';
+  show(el('p', { class: 'src' }, "Yuklanmoqda…"));
+  load(id).then(function (b) {
+    var d = (prog()[id] || {}).done || [];
+    show(
+      el('div', { class: 'lead' }, el('span', { class: 'eyebrow' }, 'Elektron kitob'), el('h1', null, b.title)),
+      source(m),
+      el('h2', { class: 'sec' }, "Bo'limlar", el('small', null, b.secs.length + ' ta')),
+      el('div', { class: 'list' }, b.secs.map(function (s, n) {
+        var pp = s.pages.length ? (s.pages[0].p || s.pages[0].i) + '–' + (s.pages[s.pages.length - 1].p || s.pages[s.pages.length - 1].i) : '';
+        return el('button', { class: 'item' + (d.indexOf(n) >= 0 ? ' done' : ''), type: 'button', onclick: function () { location.hash = id + '/' + n; } },
+          el('b', null, s.kind === 'chapter' ? String(s.no) : s.kind === 'appendix' ? 'A' : '·'), el('span', null, s.t, s.sub ? el('small', null, s.sub) : null), el('i', null, d.indexOf(n) >= 0 ? "o'qilgan" : pp + '-bet'));
+      })));
+    scrollTo(0, 0);
+  }).catch(function () { show(el('div', { class: 'err' }, "Kitob ma'lumotini yuklab bo'lmadi. Internetni tekshirib, sahifani yangilang.")); });
+}
+function block(b) {
+  var k = b[0], v = b[1];
+  if (k === 'h1') return el('h3', { class: 'bh1' }, v);
+  if (k === 'h2') return el('h4', { class: 'bh2' }, v);
+  if (k === 'p') return el('p', { class: 'bp' }, v.replace(/\s*\n\s*/g, ' '));
+  if (k === 'li') {
+    var m = v.match(/^([A-Za-z]|\d{1,2})[.)]\s+/), lines = (m ? v.slice(m[0].length) : v).split('\n'), kids = [];
+    lines.forEach(function (l, i) { if (i) kids.push(el('br')); kids.push(l); });
+    return el('p', { class: 'li' }, m ? el('b', null, m[1] + '.') : null, el('span', null, kids));
+  }
+  if (k === 'tbl') return el('div', { class: 'tw' }, el('table', null, v.map(function (r) { return el('tr', null, r.map(function (c) { return el('td', null, c); })); })));
+  if (k === 'rd') return el('div', { class: 'rd' }, v.map(function (r) { return el('div', { class: 'rl' }, el('i', null, r[0] ? String(r[0]) : ''), el('span', null, r[1])); }));
+  return el('p', null, String(v));
+}
+function secPage(id, n) {
+  var m = meta(id); if (!m) return home();
+  show(el('p', { class: 'src' }, 'Yuklanmoqda…'));
+  load(id).then(function (b) {
+    var s = b.secs[n]; if (!s) return (location.hash = id);
+    bt.textContent = m.title + ' · ' + (s.kind === 'chapter' ? s.no + '-bob' : s.t); orqa.href = '#' + id; orqa.textContent = "← Bo'limlar"; document.title = s.t + ' · ' + m.title;
+    progSet(id, function (p) { p.last = n; p.t = Date.now(); });
+    var nxt = b.secs[n + 1], prv = b.secs[n - 1];
+    show(
+      el('div', { class: 'sech' }, el('span', { class: 'eyebrow' }, kindName[s.kind] + (s.kind === 'chapter' ? ' ' + s.no : '')), el('h1', null, s.t), s.sub ? el('small', null, s.sub) : null),
+      s.pages.map(function (pg) {
+        return el('section', { class: 'pg', id: 'bet' + pg.i }, el('div', { class: 'pn' }, el('span', null, pg.p ? pg.p + '-bet' : 'bet ' + pg.i), el('span', null, m.title)), pg.b.map(block));
+      }),
+      el('p', { class: 'cr' }, m.title + ' · ' + AUTHOR + ' · ' + PUB + ' · ' + NOTE + '.'),
+      el('div', { class: 'nav' },
+        el('button', { type: 'button', disabled: !prv, onclick: function () { location.hash = id + '/' + (n - 1); } }, '← ' + (prv ? prv.t : 'Oldingi')),
+        el('button', { class: 'main', type: 'button', onclick: function () { progSet(id, function (p) { if (p.done.indexOf(n) < 0) p.done.push(n); }); location.hash = nxt ? id + '/' + (n + 1) : id; } }, nxt ? "O'qildi · " + nxt.t + ' →' : "O'qildi · bo'limlarga")));
+    scrollTo(0, 0);
+  }).catch(function () { show(el('div', { class: 'err' }, "Bo'limni yuklab bo'lmadi. Internetni tekshirib, sahifani yangilang.")); });
+}
+function route() {
+  var h = decodeURIComponent(location.hash.replace(/^#/, '')).split('/');
+  if (!h[0]) return home();
+  if (h[1] != null && /^\d+$/.test(h[1])) return secPage(h[0], +h[1]);
+  bookPage(h[0]);
+}
+addEventListener('hashchange', route);
+orqa.addEventListener('click', function (e) { if (orqa.getAttribute('href') === '#') { e.preventDefault(); location.hash = ''; if (!location.hash) route(); } });
+route();
+})();
+</script>
+</body></html>

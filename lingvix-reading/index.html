@@ -766,6 +766,7 @@ function item(t) {
 }
 const rnd = rows => { const all = rows.filter(t => t.q.length), txt = all.filter(t => t.px || t.full || S.px[t.id]), r = txt.length ? txt : all, f = r.filter(t => !att(t.id)), p = f.length ? f : r; if (p.length) go('t' + p[Math.floor(Math.random() * p.length)].id); };
 const bookName = t => t.b === 'dwu' ? 'Daily Warm-Up · ' + (t.p === 'nf' ? 'Nonfiction' : 'Fiction') : 'IELTS Thematic';
+const EKIT = [['ht1', 'Hot Topics 1', '14 bob · 191 bet'], ['ht2', 'Hot Topics 2', '14 bob · 190 bet'], ['ht3', 'Hot Topics 3', '14 bob · 217 bet']];
 const bookCard = (no, name, sub, ts, hash, extra) => { const f = ts.filter(t => att(t.id) && att(t.id).run === 'done').length;
   return el('button', { class: 'book', onclick: () => go(hash) }, el('em', null, no), el('strong', null, name), el('small', null, sub), el('small', null, ts.length + ' test' + (extra || '') + ' · ' + f + ' yakunlangan'), el('u', { style: 'width:' + f / (ts.length || 1) * 100 + '%' })); };
 function home() {
@@ -781,7 +782,9 @@ function home() {
     on.length ? el('div', { class: 'list' }, on.slice(0, more.on ? on.length : 6).map(item)) : null,
     on.length > 6 ? el('div', { class: 'row', style: 'margin-top:8px' }, btn(more.on ? "Yig'ish" : 'Hammasi (' + on.length + ')', () => { more.on = !more.on; route(); }, 'sm')) : null,
     el('h2', { class: 'sec tight' }, 'Kitoblar'),
-    el('div', { class: 'books', style: 'margin-top:10px' }, BOOKS.map((bk, i) => { const ts = all.filter(t => t.b === bk.id); return bookCard('0' + (i + 1), bk.name, bk.sub, ts, 'b-' + bk.id, bk.id === 'dwu' ? ' · 2 kitob' : ' · ' + ts.filter(t => t.full).length + " to'liq matnli"); }))].filter(Boolean));
+    el('div', { class: 'books', style: 'margin-top:10px' }, BOOKS.map((bk, i) => { const ts = all.filter(t => t.b === bk.id); return bookCard('0' + (i + 1), bk.name, bk.sub, ts, 'b-' + bk.id, bk.id === 'dwu' ? ' · 2 kitob' : ' · ' + ts.filter(t => t.full).length + " to'liq matnli"); })),
+    el('h2', { class: 'sec tight' }, 'Elektron kitoblar', el('small', null, "to'liq matn · ustoz topshirig'i bilan")),
+    el('div', { class: 'books', style: 'margin-top:10px' }, EKIT.map((k, i) => el('button', { class: 'book', onclick: () => { location.href = 'kitoblar/#' + k[0]; } }, el('em', null, '0' + (i + 1)), el('strong', null, k[1]), el('small', null, 'Cheryl Pavlik · Heinle, Cengage Learning'), el('small', null, k[2]))))].filter(Boolean));
 }
 function shelf(bk) {
   head(bk.name);
