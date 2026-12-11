@@ -1,5 +1,8 @@
 # O'zgarishlar tarixi
 
+## 2026-12-11
+- Lingvix: Day 33 ustoz ro'yxati (28 so'z, English/Chinese izohlari bilan).
+
 ## 2026-12-10
 - Yangi loyiha: Tez yozish (klaviatura trenajyori: lotin, yangi alifbo, kirill) — alohida sayt eduhakimov.github.io/tez-yozish/, bosh sahifa va Ishlarim'da karta.
 - Lingvix: Day 32 ustoz ro'yxati (38 so'z).
