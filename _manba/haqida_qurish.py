@@ -1,76 +1,30 @@
 # -*- coding: utf-8 -*-
-"""haqida/index.html (elektron CV) sahifasini yig'adi. Repo ildizidan:
+"""haqida/index.html: hikoya uslubidagi elektron CV (vaqt chizig'i bilan). Repo ildizidan:
 
     py -3.12 -X utf8 _manba/haqida_qurish.py
     py -3.12 -X utf8 _manba/i18n_qurish.py
 
-O'zbekcha matn shu faylda (HTML ichida), en/ru/zh tarjimalari TR lug'atida; ular
-_manba/tarjima_{en,ru,zh}.py dagi HAQIDA lug'atiga qo'shiladi. Asboblar logotiplari va
-ijtimoiy ikonlar index.html dan olinadi (qayta chizilmaydi).
+O'zbekcha matn UZ lug'atida, en/ru/zh tarjimalari T lug'atida. KEEP dagi kalitlarning
+tarjimalari _manba/tarjima_*.py dagi HAQIDA lug'atidan saqlab qolinadi. Dastur logotiplari
+va ijtimoiy ikonlar index.html dan olinadi.
 """
-import io, json, os, re, sys
+import io, json, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 R = lambda p: io.open(os.path.join(ROOT, p), encoding="utf-8", newline="").read()
 W = lambda p, s: io.open(os.path.join(ROOT, p), "w", encoding="utf-8", newline="").write(s)
 
-# --- yangi kalitlar: (en, ru, zh)
-T = {
- "h1": ("Bahtiyorjon Hakimov", "Бахтиёржон Хакимов", "Bahtiyorjon Hakimov"),
- "eye": ("Open to collaboration", "Открыт к сотрудничеству", "欢迎合作"),
- "role": ("Computer graphics lecturer, researcher, web developer and designer",
-          "Преподаватель компьютерной графики, исследователь, веб-разработчик и дизайнер",
-          "计算机图形学讲师、研究者、网页开发者与设计师"),
- "lead": ("Teaches computer graphics at Andijan State University, researches automation of 2D animation and creates free educational platforms in Uzbek.",
-          "Преподаёт компьютерную графику в Андижанском государственном университете, изучает автоматизацию 2D-анимации и создаёт открытые образовательные платформы на узбекском языке.",
-          "在安集延国立大学讲授计算机图形学，研究二维动画自动化，并创建乌兹别克语的开放教育平台。"),
- "b1": ("View works", "Смотреть работы", "查看作品"),
- "b2": ("Contact", "Связаться", "联系"),
- "s.y": ("years of experience", "лет опыта", "年经验"),
- "s.p": ("papers and theses", "научных работ", "篇论文与摘要"),
- "s.d": ("interactive textbooks", "интерактивных учебников", "本互动教材"),
- "s.l": ("projects", "проектов", "个项目"),
- "s.c": ("international certificates", "международных сертификатов", "项国际证书"),
- "k.about": ("About", "Обо мне", "简介"),
- "k.tools": ("Software", "Программы", "软件"),
- "k.areas": ("Areas", "Направления", "方向"),
- "k.proj": ("Platforms", "Платформы", "平台"),
- "k.path": ("Career path", "Профессиональный путь", "工作与学习经历"),
- "k.lang": ("In other languages", "На других языках", "其他语言"),
- "a1": ("Computer graphics", "Компьютерная графика", "计算机图形学"),
- "a1d": ("Courses and guides on Illustrator, Photoshop, After Effects and Premiere Pro.", "Курсы и руководства по Illustrator, Photoshop, After Effects и Premiere Pro.", "Illustrator、Photoshop、After Effects 与 Premiere Pro 的课程和指南。"),
- "a2": ("2D animation automation", "Автоматизация 2D-анимации", "二维动画自动化"),
- "a2d": ("Character animation in After Effects: expressions, scripts, inverse kinematics.", "Анимация персонажей в After Effects: выражения, скрипты, обратная кинематика.", "After Effects 中的角色动画：表达式、脚本、反向运动学。"),
- "a3": ("UI/UX and HCI", "UI/UX и HCI", "UI/UX 与人机交互"),
- "a3d": ("Interface design and usability evaluation (Figma, Sketch, Adobe XD).", "Дизайн интерфейсов и оценка удобства (Figma, Sketch, Adobe XD).", "界面设计与可用性评估（Figma、Sketch、Adobe XD）。"),
- "a4": ("Image processing", "Обработка изображений", "图像处理"),
- "a4d": ("Binarization and other methods in MATLAB.", "Бинаризация и другие методы в MATLAB.", "MATLAB 中的二值化及其他方法。"),
- "a5": ("SUMO traffic simulation", "Моделирование трафика SUMO", "SUMO 交通仿真"),
- "a5d": ("Graphical interface (GUI) for the SUMO simulator.", "Графический интерфейс (GUI) для симулятора SUMO.", "SUMO 仿真器的图形界面（GUI）。"),
- "a6": ("Educational technology", "Образовательные технологии", "教育技术"),
- "a6d": ("Interactive textbooks, tests and open resources in Uzbek.", "Интерактивные учебники, тесты и открытые ресурсы на узбекском.", "乌兹别克语的互动教材、测试与开放资源。"),
- "p1": None,
- "pr1": ("Computer literacy", "Компьютерная грамотность", "计算机素养"),
- "pr1d": ("72 interactive lessons with practice, tests and tasks.", "72 интерактивных урока с практикой, тестами и заданиями.", "72 节互动课程，含练习、测试与作业。"),
- "pr2": ("Lingvix", "Lingvix", "Lingvix"),
- "pr2d": ("English: vocabulary, grammar, listening and reading.", "Английский: лексика, грамматика, аудирование и чтение.", "英语：词汇、语法、听力与阅读。"),
- "pr3": ("Typing trainer", "Тренажёр печати", "打字训练器"),
- "pr3d": ("Fast typing in Uzbek: Latin, new alphabet and Cyrillic.", "Быстрая печать на узбекском: латиница, новый алфавит и кириллица.", "乌兹别克语快速打字：拉丁字母、新字母与西里尔字母。"),
- "all": ("All works", "Все работы", "全部作品"),
- "c.h": ("For collaboration and questions", "По вопросам сотрудничества", "合作与咨询"),
- "c.t": ("Open to collaboration on an interactive textbook, animation or design project.", "Открыт к сотрудничеству по интерактивным учебникам, анимации и дизайн-проектам.", "欢迎就互动教材、动画或设计项目开展合作。"),
- "c.b": ("Write on Telegram", "Написать в Telegram", "在 Telegram 联系"),
-}
+KEEP = ("title desc alt eye h1 role c.b k.tools k.proj k.lang all s.p s.d s.l s.c "
+        "a1 a1d a2 a2d a3 a3d a4 a4d a5 a5d a6 a6d pr1 pr1d pr2 pr2d pr3 pr3d").split()
+
 UZ = {
  "title": "Men haqimda – Bahtiyorjon Hakimov | Andijon davlat universiteti",
- "h1": "Bahtiyorjon Hakimov",
- "eye": "Hamkorlikka ochiq",
+ "alt": "Nashrlarda ismning boshqa yozilishlari: Hakimov / Xakimov / Khakimov Baxtiyor (Bahtiyor, Bakhtiyor) Muzaffar o'g'li; Hakimov B.M.",
+ "eye": "Hamkorlikka ochiq", "h1": "Bahtiyorjon Hakimov",
  "role": "Kompyuter grafikasi o'qituvchisi, tadqiqotchi, veb-dasturchi va dizayner",
- "lead": "Andijon davlat universitetida kompyuter grafikasidan dars beradi, 2D animatsiyani avtomatlashtirish bo'yicha tadqiqot olib boradi va o'zbek tilida ochiq o'quv platformalari yaratadi.",
- "b1": "Ishlarni ko'rish", "b2": "Bog'lanish",
- "s.y": "yillik tajriba", "s.p": "ilmiy maqola va tezis", "s.d": "interaktiv darslik", "s.l": "loyiha", "s.c": "xalqaro sertifikat",
- "k.about": "Haqida", "k.tools": "Dasturlar", "k.areas": "Yo'nalishlar", "k.proj": "Platformalar", "k.path": "Faoliyat yo'li", "k.lang": "Boshqa tillarda",
+ "c.b": "Telegram'da yozish", "k.tools": "Dasturlar", "k.proj": "Platformalar", "k.lang": "Boshqa tillarda", "all": "Barcha ishlar",
+ "s.p": "ilmiy maqola va tezis", "s.d": "interaktiv darslik", "s.l": "loyiha", "s.c": "xalqaro sertifikat",
  "a1": "Kompyuter grafikasi", "a1d": "Illustrator, Photoshop, After Effects va Premiere Pro bo'yicha dars va qo'llanmalar.",
  "a2": "2D animatsiyani avtomatlashtirish", "a2d": "After Effects'da personaj animatsiyasi: ifodalar, skriptlar, teskari kinematika.",
  "a3": "UI/UX va HCI", "a3d": "Interfeys dizayni va foydalanuvchi tajribasini baholash (Figma, Sketch, Adobe XD).",
@@ -80,32 +34,177 @@ UZ = {
  "pr1": "Kompyuter savodxonligi", "pr1d": "72 ta interaktiv dars: tajriba, test va vazifalar.",
  "pr2": "Lingvix", "pr2d": "Ingliz tili: lug'at, grammatika, listening va reading.",
  "pr3": "Tez yozish trenajyori", "pr3d": "O'zbek tilida tez yozish: lotin, yangi alifbo va kirill.",
- "all": "Barcha ishlar",
- "c.h": "Hamkorlik va savollar uchun", "c.t": "Interaktiv darslik, animatsiya yoki dizayn loyihasi bo'yicha hamkorlikka ochiqman.",
- "c.b": "Telegram'da yozish",
+ # yangi
+ "loc": "Andijon, O'zbekiston",
+ "b.mail": "Xat yozish",
+ "intro": "<b>Bahtiyorjon Hakimov</b> (Hakimov Bahtiyorjon Muzaffar o'g'li) dizayndan boshlab, auditoriyagacha yetib kelgan: bugun u Andijon davlat universitetida kompyuter grafikasidan dars beradi, ilmiy tadqiqot olib boradi va o'zbek tilida bepul o'quv platformalari yaratadi. Quyida shu yo'lning asosiy bekatlari.",
+ "h.path": "Yo'l", "now": "Hozir",
+ "t1": "Birinchi qadamlar", "t1d": "Grafik dizayn bilan shug'ullana boshladi. Bu qiziqish avval kasbga, keyin esa o'qituvchilikka aylandi.",
+ "t2": "Universitet", "t2d": "Andijon davlat universitetining «Kompyuter injiniringi (AT-Servis)» yo'nalishiga o'qishga kirdi. Dizayn tajribasiga dasturlash va muhandislik bilimi qo'shildi.",
+ "t3": "Kitob va stipendiya", "t3d": "«Kompyuter grafikasi» o'quv qo'llanmasining hammuallifi bo'ldi. 2024/2025-o'quv yilida Beruniy nomidagi davlat stipendiyasiga sazovor bo'ldi.",
+ "t4": "Diplom va birinchi rasmiy ish", "t4d": "Bakalavrni tamomladi. Iyun oyidan «Business-House» MChJ xorijiy korxonasida kadrlar bo'limi mudiri bo'lib ishladi.",
+ "t5": "Auditoriyaga qaytish", "t5d": "Avgustda Andijon davlat universitetiga o'qituvchi bo'lib keldi. Sentabrdan Sun'iy intellekt va raqamli texnologiyalar fakultetida kompyuter grafikasidan dars beradi.",
+ "t6": "Bugun", "t6d": "«Kompyuter tizimlari va ularning dasturiy ta'minoti» magistranti. After Effects'da 2D personaj animatsiyasini avtomatlashtirishni tadqiq qiladi, Lingvix va Tez yozish platformalarini rivojlantiradi.",
+ "h.num": "Yo'l davomida to'plangani",
+ "h.res": "Ilmiy yo'nalishlar",
+ "ac": "Shuningdek, dasturiy mahsulot va ma'lumotlar bazalari uchun 6 ta guvohnoma.",
+ "c.h": "Birga ishlaymizmi?",
+ "c.t": "Interaktiv darslik, animatsiya yoki dizayn loyihasi bo'yicha yozing.",
 }
-UZ["c.t"] = "Interaktiv darslik, animatsiya yoki dizayn loyihasi bo'yicha hamkorlikka ochiq."
 
-
-# --- 2026-12-11: tuzatishlar (qisqa asosiy matn, izchil tarjimalar, "hozir" so'zi) ---
-PU = {
- "p1": "<b>Bahtiyorjon Hakimov</b> (Hakimov Bahtiyorjon Muzaffar o'g'li) &ndash; Andijon davlat universiteti kompyuter grafikasi o'qituvchisi, tadqiqotchi, veb-dasturchi, dizayner va ta'lim kontenti muallifi. 2017-yildan beri ta'lim va dizayn sohasida ishlaydi. O'zbek tilida bepul interaktiv darsliklar, trenajyorlar va o'quv platformalari yaratadi, materiallarini YouTube, Telegram, Pinterest va GitHub'da ochiq joylaydi.",
- "p2": "<b>Hozir</b> Magistraturada (&laquo;Kompyuter tizimlari va ularning dasturiy ta'minoti&raquo;) o'qiydi; After Effects'da 2D personaj animatsiyasini avtomatlashtirish bo'yicha tadqiqot olib boradi; Lingvix, Tez yozish va interaktiv darsliklarni ishlab chiqadi.",
- "p3": "<b>Maqsad</b> O'zbek tilida bepul va ochiq ta'lim resurslarini yaratish, animatsiya va dizayn jarayonlarini avtomatlashtirish bo'yicha ilmiy natijalarni amaliyotga joriy etish va xalqaro nashrlarda e'lon qilish.",
+# yangi kalitlar: (en, ru, zh)
+T = {
+ "loc": ("Andijan, Uzbekistan", "Андижан, Узбекистан", "乌兹别克斯坦安集延"),
+ "b.mail": ("Send an email", "Написать письмо", "发送邮件"),
+ "intro": ("<b>Bahtiyorjon Hakimov</b> (Hakimov Bahtiyorjon Muzaffar o'g'li) started in design and ended up in the classroom: today he teaches computer graphics at Andijan State University, does research and builds free learning platforms in Uzbek. Below are the main stops along the way.",
+           "<b>Бахтиёржон Хакимов</b> (Хакимов Бахтиёржон Музаффар угли) начал с дизайна и пришёл в аудиторию: сегодня он преподаёт компьютерную графику в Андижанском государственном университете, ведёт научные исследования и создаёт бесплатные учебные платформы на узбекском языке. Ниже — главные остановки этого пути.",
+           "<b>Bahtiyorjon Hakimov</b>（哈基莫夫·巴赫蒂约尔容）从设计起步，最终走上讲台：如今他在安集延国立大学讲授计算机图形学，从事科研，并用乌兹别克语创建免费的学习平台。以下是这条路上的主要站点。"),
+ "h.path": ("The path", "Путь", "历程"),
+ "now": ("Now", "Сейчас", "现在"),
+ "t1": ("First steps", "Первые шаги", "起步"),
+ "t1d": ("Took up graphic design. The interest first became a profession and later turned into teaching.",
+         "Начал заниматься графическим дизайном. Увлечение сначала стало профессией, а затем — преподаванием.",
+         "开始从事平面设计。这份兴趣先成为职业，后来又变成了教学。"),
+ "t2": ("University", "Университет", "大学"),
+ "t2d": ("Entered the Computer Engineering (IT Service) programme at Andijan State University. Programming and engineering knowledge joined the design experience.",
+         "Поступил в Андижанский государственный университет на направление «Компьютерный инжиниринг (ИТ-сервис)». К опыту дизайна добавились программирование и инженерные знания.",
+         "考入安集延国立大学“计算机工程（IT 服务）”专业。在设计经验之上增加了编程与工程知识。"),
+ "t3": ("A book and a scholarship", "Книга и стипендия", "教材与奖学金"),
+ "t3d": ("Became a co-author of the textbook «Computer Graphics». In the 2024/2025 academic year he was awarded the Beruniy State Scholarship.",
+         "Стал соавтором учебного пособия «Компьютерная графика». В 2024/2025 учебном году удостоен государственной стипендии имени Беруни.",
+         "成为教材《计算机图形学》的合著者。2024/2025 学年获得比鲁尼国家奖学金。"),
+ "t4": ("Diploma and first official job", "Диплом и первая официальная работа", "毕业与第一份正式工作"),
+ "t4d": ("Completed his bachelor's degree. From June he worked as head of the HR department at the foreign enterprise Business-House LLC.",
+         "Окончил бакалавриат. С июня работал начальником отдела кадров в иностранном предприятии ООО «Business-House».",
+         "本科毕业。自六月起在外资企业 Business-House 有限责任公司担任人事部主任。"),
+ "t5": ("Back to the classroom", "Возвращение в аудиторию", "回到课堂"),
+ "t5d": ("In August he joined Andijan State University as a lecturer. Since September he has taught computer graphics at the Faculty of Artificial Intelligence and Digital Technologies.",
+         "В августе пришёл преподавателем в Андижанский государственный университет. С сентября преподаёт компьютерную графику на факультете искусственного интеллекта и цифровых технологий.",
+         "八月加入安集延国立大学任讲师。自九月起在人工智能与数字技术学院讲授计算机图形学。"),
+ "t6": ("Today", "Сегодня", "今天"),
+ "t6d": ("Master's student in Computer Systems and Their Software. Researches the automation of 2D character animation in After Effects and develops the Lingvix and Tez yozish platforms.",
+         "Магистрант направления «Компьютерные системы и их программное обеспечение». Исследует автоматизацию 2D-анимации персонажей в After Effects, развивает платформы Lingvix и Tez yozish.",
+         "“计算机系统及其软件”专业硕士研究生。研究 After Effects 中二维角色动画的自动化，并持续开发 Lingvix 和 Tez yozish 平台。"),
+ "h.num": ("Gathered along the way", "Собрано по пути", "一路积累"),
+ "h.res": ("Research areas", "Научные направления", "研究方向"),
+ "ac": ("Also 6 registration certificates for software and databases.",
+        "А также 6 свидетельств о регистрации программ и баз данных.",
+        "另有 6 项软件和数据库登记证书。"),
+ "c.h": ("Shall we work together?", "Поработаем вместе?", "一起合作吗？"),
+ "c.t": ("Write to me about an interactive textbook, animation or design project.",
+         "Напишите по поводу интерактивного учебника, анимации или дизайн-проекта.",
+         "欢迎就互动教材、动画或设计项目与我联系。"),
 }
-UZ["now"] = "hozir"
-T.update({
- "now": ("present", "н.&nbsp;в.", "至今"),
- "p1": ("<b>Bahtiyorjon Hakimov</b> (Hakimov Bahtiyorjon Muzaffar o'g'li) is a computer graphics lecturer at Andijan State University, a researcher, web developer, designer and author of educational content. He has worked in education and design since 2017. He creates free interactive textbooks, trainers and learning platforms in Uzbek and publishes his materials openly on YouTube, Telegram, Pinterest and GitHub.",
-        "<b>Бахтиёржон Хакимов</b> (Хакимов Бахтиёржон Музаффар угли) &mdash; преподаватель компьютерной графики Андижанского государственного университета, исследователь, веб-разработчик, дизайнер и автор образовательного контента. Работает в сфере образования и дизайна с 2017 года. Создаёт бесплатные интерактивные учебники, тренажёры и учебные платформы на узбекском языке и открыто публикует материалы на YouTube, в Telegram, Pinterest и GitHub.",
-        "<b>Bahtiyorjon Hakimov</b>（Hakimov Bahtiyorjon Muzaffar o'g'li）是安集延国立大学计算机图形学讲师、研究者、网页开发者、设计师和教育内容作者。自2017年起从事教育与设计工作。他用乌兹别克语创建免费的互动教材、训练器和学习平台，并在 YouTube、Telegram、Pinterest 和 GitHub 上公开发布材料。"),
- "p2": ("<b>Now</b> Studies in the master's programme &laquo;Computer Systems and Their Software&raquo;; researches automation of 2D character animation in After Effects; develops Lingvix, Tez yozish and interactive textbooks.",
-        "<b>Сейчас</b> Учится в магистратуре (&laquo;Компьютерные системы и их программное обеспечение&raquo;); исследует автоматизацию 2D-анимации персонажей в After Effects; разрабатывает Lingvix, Tez yozish и интерактивные учебники.",
-        "<b>目前</b> 就读硕士专业“计算机系统及其软件”；研究 After Effects 中二维角色动画的自动化；开发 Lingvix、Tez yozish 和互动教材。"),
- "p3": ("<b>Goal</b> To create free and open educational resources in Uzbek, to put research results on automating animation and design processes into practice and to publish them in international journals.",
-        "<b>Цель</b> Создавать бесплатные и открытые образовательные ресурсы на узбекском языке, внедрять в практику научные результаты по автоматизации процессов анимации и дизайна и публиковать их в международных изданиях.",
-        "<b>目标</b> 用乌兹别克语创建免费开放的教育资源，将动画与设计流程自动化的研究成果应用于实践，并在国际刊物上发表。"),
-})
+
+IC = {  # vaqt chizig'i belgilari (24x24, chiziqli)
+ "pen": '<path d="M12 3l4 9-4 9-4-9z"/><path d="M12 3v9"/><circle cx="12" cy="12" r="1.4"/>',
+ "cap": '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c2 2 10 2 12 0v-4.5"/><path d="M22 9v5"/>',
+ "book": '<path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M9 8h7M9 12h5"/>',
+ "case": '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/>',
+ "board": '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/><path d="M7 12l3-3 3 2 4-4"/>',
+ "spark": '<path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="M12 8l1.5 2.5L16 12l-2.5 1.5L12 16l-1.5-2.5L8 12l2.5-1.5z"/>',
+}
+TL = [("2017", "t1", "pen"), ("2021", "t2", "cap"), ("2024", "t3", "book"),
+      ("2025", "t4", "case"), ("2026", "t5", "board"), (None, "t6", "spark")]
+
+CSS = r"""<style>/*cv*/
+.cv{max-width:1080px;margin:0 auto;padding:40px 20px 80px}
+.cv h2{margin:0 0 8px;font:800 clamp(24px,3.4vw,34px)/1.1 var(--fd);letter-spacing:-.03em}
+.cv p{margin:0}
+.hr0{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;padding:20px 0 44px}
+.av{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border:1px solid var(--line2);border-radius:999px;font:600 12.5px/1 var(--fb);color:var(--mut)}
+.av:before{content:"";width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 4px rgba(61,220,132,.15)}
+.hr0 h1{margin:18px 0 14px;font:800 clamp(38px,7vw,76px)/.98 var(--fd);letter-spacing:-.04em}
+.hr0 .role{font:600 clamp(16px,2vw,20px)/1.4 var(--fb);color:var(--acct);max-width:30em}
+.hr0 .loc{margin-top:8px;color:var(--mut);font-size:14.5px;display:flex;align-items:center;gap:7px}
+.hr0 .loc svg{width:15px;height:15px;flex:none}
+.act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px}
+.soc2{display:flex;gap:8px;margin-left:6px}
+.soc2 a{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--line2);border-radius:13px;color:var(--mut);transition:color .15s,border-color .15s}
+.soc2 a:hover{color:var(--b,var(--acc));border-color:var(--b,var(--acc))}.soc2 svg{width:18px;height:18px;fill:currentColor}
+.ph{position:relative;width:min(300px,34vw);aspect-ratio:4/5}
+.ph:before{content:"";position:absolute;inset:-18px -18px 26px 26px;border-radius:36px;background:linear-gradient(140deg,var(--acc),var(--acc2));opacity:.9}
+.ph:after{content:"";position:absolute;left:-22px;bottom:-22px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 30% 30%,transparent 58%,var(--line2) 59%,var(--line2) 61%,transparent 62%),repeating-radial-gradient(circle,var(--line2) 0 1px,transparent 1px 12px);opacity:.8;z-index:-1}
+.ph img{position:relative;width:100%;height:100%;object-fit:cover;border-radius:30px;display:block;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.intro{max-width:46em;padding:26px 0 0;border-top:1px solid var(--line);font-size:18px;line-height:1.8;color:var(--mut);text-align:justify;hyphens:auto}
+.intro b{color:var(--fg)}
+/* vaqt chizig'i */
+.path{padding:72px 0 30px}
+.tl{list-style:none;margin:44px 0 0;padding:0;position:relative}
+.tl:before,.tl i.fill{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--line2);border-radius:2px}
+.tl i.fill{bottom:auto;height:0;background:linear-gradient(var(--acc),var(--acc2));box-shadow:0 0 18px var(--acc)}
+.tl li{position:relative;display:grid;grid-template-columns:1fr 76px 1fr;align-items:center;min-height:190px}
+.tl .yr{font:800 clamp(56px,9vw,112px)/1 var(--fd);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px var(--line2);text-align:right;padding-right:26px;transition:-webkit-text-stroke-color .5s,color .5s;user-select:none}
+.tl .nd{justify-self:center;display:grid;place-items:center;width:56px;height:56px;border-radius:18px;background:var(--card);border:1.5px solid var(--line2);color:var(--mut);position:relative;z-index:1;transition:all .45s}
+.tl .nd svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tl .tx{padding:22px 0 22px 26px}
+.tl .tx b{display:block;margin-bottom:8px;font:700 19px/1.25 var(--fd);letter-spacing:-.02em}
+.tl .tx p{color:var(--mut);font-size:15px;line-height:1.75;max-width:30em;text-align:justify;hyphens:auto}
+.tl li:nth-child(odd) .yr{order:3;text-align:left;padding:0 0 0 26px}
+.tl li:nth-child(odd) .tx{order:1;padding:22px 26px 22px 0;justify-self:end}
+.tl li:nth-child(odd) .nd{order:2}
+.tl li.on .yr{-webkit-text-stroke-color:var(--acc);color:color-mix(in srgb,var(--acc) 14%,transparent)}
+.tl li.on .nd{border-color:var(--acc);color:var(--accfg);background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 10px 30px -8px var(--acc);transform:rotate(-6deg)}
+.tl li.cur .yr{font-size:clamp(40px,6.4vw,78px)}
+.tl li.cur .nd{border-radius:50%}
+.tl li.cur.on .nd{animation:pl 2.4s ease-out infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 55%,transparent)}100%{box-shadow:0 0 0 22px transparent}}
+/* natijalar */
+.sec{padding:64px 0 0}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.nums a{position:relative;display:block;padding:24px 22px 22px;border:1px solid var(--line);border-radius:22px;background:var(--card);text-decoration:none;overflow:hidden;transition:border-color .2s,transform .2s}
+.nums a:before{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--acc) 30%,transparent),transparent)}
+.nums a:hover{border-color:var(--acc);transform:translateY(-3px)}
+.nums b{display:block;font:800 clamp(38px,5vw,54px)/1 var(--fd);letter-spacing:-.04em;background:linear-gradient(135deg,var(--fg) 30%,var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nums span{display:block;margin-top:10px;color:var(--mut);font-size:13.5px;line-height:1.4}
+.ac{margin-top:16px;color:var(--mut);font-size:14.5px}
+.two{display:grid;grid-template-columns:1.15fr .85fr;gap:56px}
+.res{list-style:none;margin:24px 0 0;padding:0}
+.res li{display:grid;grid-template-columns:34px 1fr;gap:4px 14px;padding:16px 0;border-top:1px solid var(--line)}
+.res li:before{content:"";grid-row:span 2;width:10px;height:10px;margin:6px 0 0 4px;border-radius:3px;background:linear-gradient(135deg,var(--acc),var(--acc2));transform:rotate(45deg)}
+.res b{font-size:16px}.res span{grid-column:2;color:var(--mut);font-size:14px;line-height:1.6}
+.tls{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:24px}
+.tlx{display:grid;justify-items:center;gap:8px;padding:14px 4px 11px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.tlx i{width:34px;height:34px;display:block}.tlx svg{width:100%;height:100%;display:block}
+.tlx span{font-size:11px;color:var(--mut);text-align:center;line-height:1.2}
+.pl{margin-top:34px}.pl h3{margin:0 0 6px;font:700 17px/1.2 var(--fd);letter-spacing:-.02em}
+.pl a.p{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--fg)}
+.pl a.p b{font-size:15.5px}.pl a.p span{grid-column:1;color:var(--mut);font-size:13.5px;line-height:1.5}
+.pl a.p svg{grid-row:1/3;grid-column:2;width:20px;height:20px;color:var(--mut);transition:transform .2s,color .2s}
+.pl a.p:hover b{color:var(--acct)}.pl a.p:hover svg{transform:translateX(4px);color:var(--acc)}
+.pl .btn{margin-top:14px}
+.ctc{margin-top:72px;padding:40px;border-radius:28px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;background:radial-gradient(120% 160% at 100% 0,color-mix(in srgb,var(--acc) 26%,transparent),transparent 60%),var(--card);border:1px solid var(--line)}
+.ctc p{margin-top:8px;color:var(--mut);font-size:15px}
+.ctc .act{margin:0}
+.oth{margin-top:40px;border-top:1px solid var(--line);padding-top:18px}
+.oth summary{cursor:pointer;font:600 14px/1.4 var(--fb);color:var(--mut)}
+.oth summary:hover{color:var(--fg)}
+.oth .lng{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:18px}
+.oth .lng p{font-size:13.5px;line-height:1.7;color:var(--mut)}
+.oth .lng b{display:block;margin-bottom:6px;color:var(--fg);font-size:13px}
+.oth .alt{margin-top:16px;font-size:13px;color:var(--mut)}
+.cv a:focus-visible,.oth summary:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:8px}
+@media(max-width:860px){
+ .hr0{grid-template-columns:1fr;gap:34px}.ph{order:-1;width:min(46%,180px);margin:6px 0 0 18px}.ph:before{inset:-12px -12px 18px 18px;border-radius:26px}.ph img{border-radius:22px}.ph:after{width:84px;height:84px;left:-16px;bottom:-16px}
+ .soc2{margin-left:0;width:100%}
+ .tl:before,.tl i.fill{left:27px}
+ .tl li,.tl li:nth-child(odd){grid-template-columns:56px 1fr;grid-template-rows:auto auto;align-items:start;min-height:0;padding-bottom:34px}
+ .tl .nd,.tl li:nth-child(odd) .nd{order:0;grid-row:1/3}
+ .tl .yr,.tl li:nth-child(odd) .yr{order:0;text-align:left;padding:0 0 0 18px;font-size:44px}
+ .tl li.cur .yr{font-size:34px}
+ .tl .tx,.tl li:nth-child(odd) .tx{order:0;grid-column:2;padding:8px 0 0 18px;justify-self:start}
+ .nums{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr;gap:56px}
+ .ctc{padding:28px 22px}.oth .lng{grid-template-columns:1fr}
+ .intro{font-size:16px;line-height:1.75}.path{padding-top:52px}.tl{margin-top:30px}.tl .tx p{text-align:left;hyphens:manual}
+}
+@media(prefers-reduced-motion:reduce){.tl li.cur.on .nd{animation:none}.tl .nd,.tl .yr{transition:none}}
+</style>"""
+
+JS = """<script>(function(){var tl=document.querySelector('.tl');if(!tl)return;var f=tl.querySelector('.fill'),li=[].slice.call(tl.querySelectorAll('li'));
+function u(){var r=tl.getBoundingClientRect(),m=innerHeight*.62,h=Math.max(0,Math.min(r.height,m-r.top));f.style.height=h+'px';
+li.forEach(function(e){var n=e.querySelector('.nd').getBoundingClientRect();e.classList.toggle('on',n.top+n.height/2<m)})}
+addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()})();</script>
+"""
 
 
 def k(key):
@@ -116,23 +215,11 @@ def build():
     old = R("haqida/index.html")
     head = old[:old.index('<header class="top">')]
     head = re.sub(r"<style>/\*cv\*/.*?</style>", "", head, flags=re.S)
-    hd = old[old.index('<header class="top">'):old.index('<main class="cv">' if '<main class="cv">' in old else '<div class="w">')]
+    hd = old[old.index('<header class="top">'):old.index("<main")]
     foot = old[old.index('<footer class="foot">'):]
-    lang_ps = re.search(r'<div class="about" style="margin-top:14px">(<p lang="en">.*?)</div>', old, re.S)
-    if lang_ps:
-        lang_ps = lang_ps.group(1)
-    else:  # tayyor bloklar saqlangan fayldan
-        lang_ps = io.open(os.path.join(HERE, "haqida_tillar.html"), encoding="utf-8").read()
-    io.open(os.path.join(HERE, "haqida_tillar.html"), "w", encoding="utf-8").write(lang_ps)
-    p = {x: re.search(rf'<p data-i18n="hq\.{x}">(.*?)</p>', old, re.S) for x in ("p1", "p2", "p3", "w1", "w2", "w3")}
-    if not all(p.values()):
-        raise SystemExit("p1..w3 topilmadi (eski sahifa tuzilishi o'zgargan)")
-    p = {x: m.group(1) for x, m in p.items()}
-    p.update(PU)
-    alt = re.search(r'<p class="alt[^"]*"[^>]*data-i18n="hq\.alt">(.*?)</p>', old, re.S).group(1)
-    desc = re.search(r'content="([^"]*)"', re.search(r'<meta name="description"[^>]*>', head).group(0)).group(1)
+    foot = re.sub(r"<script>\(function\(\)\{var tl=.*?</script>\n?", "", foot, flags=re.S)
+    lang_ps = io.open(os.path.join(HERE, "haqida_tillar.html"), encoding="utf-8").read()
 
-    # asboblar va ikonlar index.html dan
     idx = R("index.html")
     t = idx[idx.index('<div class="tools">'):]
     t = t[:t.index("</section>")]
@@ -140,128 +227,59 @@ def build():
     for it in re.findall(r'<(?:a|div) class="tool.*?</(?:a|div)>', t, re.S):
         svg = re.search(r"<svg.*?</svg>", it, re.S).group(0)
         name = re.search(r"</i>([^<]+)", it).group(1).strip()
-        col = re.search(r"--b:(#[0-9A-Fa-f]{3,6})", it).group(1)
-        tiles.append(f'<div class="tl" style="--b:{col}"><i>{svg}</i><span>{name}</span></div>')
+        tiles.append(f'<div class="tlx"><i>{svg}</i><span>{name}</span></div>')
     f = idx[idx.index('<footer class="foot">'):]
-    soc = {}
-    for m in re.finditer(r'<a href="([^"]+)" aria-label="([^"]+)" style="--b:([^"]+)">(<svg.*?</svg>)</a>', f, re.S):
-        soc[m.group(2)] = m.group(0)
-    hero_soc = "".join(soc[x] for x in ("GitHub", "LinkedIn", "ORCID", "YouTube", "Telegram") if x in soc)
+    soc = {m.group(2): m.group(0) for m in re.finditer(
+        r'<a href="([^"]+)" aria-label="([^"]+)" style="--b:([^"]+)">(<svg.*?</svg>)</a>', f, re.S)}
+    hero_soc = "".join(soc[x] for x in ("GitHub", "LinkedIn", "ORCID", "YouTube") if x in soc)
 
-    areas = "".join(
-        f'<div class="ar"><b {k("a%d" % i)}>{UZ["a%d" % i]}</b><span {k("a%dd" % i)}>{UZ["a%dd" % i]}</span></div>' for i in range(1, 7))
-    projs = [("pr1", "../savodxonlik/"), ("pr2", "../lingvix/"), ("pr3", "../tez-yozish/")]
-    pj = "".join(
-        f'<a class="pj" href="{u}"><span class="n">0{i+1}</span><b {k(x)}>{UZ[x]}</b><span {k(x+"d")}>{UZ[x+"d"]}</span><em aria-hidden="true">&rarr;</em></a>'
-        for i, (x, u) in enumerate(projs))
-    tl = "".join(
-        f'<li><time>{y}</time><p {k(w)}>{p[w]}</p></li>'
-        for y, w in (('2026 &ndash; <span %s>%s</span>' % (k("now"), UZ["now"]), "w1"), ("2025 &ndash; 2026", "w2"), ("2021 &ndash; 2025", "w3")))
-    stats = "".join(
-        f'<div><b>{n}</b><span {k(x)}>{UZ[x]}</span></div>'
-        for n, x in (('<i id="hqYil">9</i>+', "s.y"), ("47", "s.p"), ("29", "s.d"), ("24", "s.l"), ("45", "s.c")))
+    arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+    pin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500000c0 5.3 7 11.5 7 11.5z"/><circle cx="12" cy="9.5" r="2.5"/></svg>'
+    tl = ""
+    for y, key, ic in TL:
+        yr = y if y else f'<span {k("now")}>{UZ["now"]}</span>'
+        tl += (f'<li{"" if y else " class=cur"}><div class="yr" aria-hidden="{"false" if not y else "true"}">{yr}</div>'
+               f'<div class="nd"><svg viewBox="0 0 24 24" aria-hidden="true">{IC[ic]}</svg></div>'
+               f'<div class="tx"><b>{"<span class=\"sr\">" + y + ": </span>" if y else ""}<span {k(key)}>{UZ[key]}</span></b>'
+               f'<p {k(key + "d")}>{UZ[key + "d"]}</p></div></li>')
+    tl = tl.replace('<span class="sr">', '<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">')
+    nums = "".join(f'<a href="{u}"><b>{n}</b><span {k(x)}>{UZ[x]}</span></a>' for n, x, u in (
+        ("47", "s.p", "../ilmiy-ishlar/"), ("29", "s.d", "../#darsliklar"), ("24", "s.l", "../ishlar/"), ("45", "s.c", "../yutuqlar/")))
+    res = "".join(f'<li><b {k("a%d" % i)}>{UZ["a%d" % i]}</b><span {k("a%dd" % i)}>{UZ["a%dd" % i]}</span></li>' for i in range(1, 7))
+    pj = "".join(f'<a class="p" href="{u}"><b {k(x)}>{UZ[x]}</b><span {k(x + "d")}>{UZ[x + "d"]}</span>{arrow}</a>'
+                 for x, u in (("pr1", "../savodxonlik/"), ("pr2", "../lingvix/"), ("pr3", "../tez-yozish/")))
+    mail = f'<a class="btn btn-p" href="mailto:eduhakimov@gmail.com" {k("b.mail")}>{UZ["b.mail"]}</a>'
+    tg = f'<a class="btn btn-g" href="https://t.me/GrafikDizayn_Hakimov" {k("c.b")}>{UZ["c.b"]}</a>'
 
-    css = """<style>/*cv*/
-.cv{max-width:1120px;margin:0 auto;padding:28px 20px 64px;display:grid;gap:14px}
-.cv .cd{border:1px solid var(--line);border-radius:var(--r2);background:var(--card);padding:26px}
-.cv .kk{display:flex;align-items:center;gap:10px;margin:0 0 16px;font:700 11.5px/1 var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
-.cv .kk:before{content:"";width:22px;height:2px;background:var(--acc);border-radius:2px}
-.cv h1{margin:0;font:800 clamp(34px,5.4vw,64px)/1 var(--fd);letter-spacing:-.03em}
-.cv .role{margin:14px 0 0;font:700 clamp(16px,2vw,21px)/1.35 var(--fb);color:var(--acc)}
-.cv .lead{margin:14px 0 0;color:var(--mut);font-size:15.5px;line-height:1.65;max-width:56ch}
-.hero2{display:grid;grid-template-columns:1.25fr .75fr;gap:26px;align-items:center;padding:34px;position:relative;overflow:hidden}
-.hero2:before{content:"";position:absolute;inset:auto -10% -40% 40%;height:80%;background:radial-gradient(closest-side,color-mix(in srgb,var(--acc) 22%,transparent),transparent);pointer-events:none}
-.av{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;font-size:12.5px;color:var(--mut)}
-.av:before{content:"";width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 4px rgba(61,220,132,.15)}
-.cv .bt{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 0}
-.cv .soc2{display:flex;gap:8px;margin:20px 0 0}
-.cv .soc2 a{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;color:var(--mut)}
-.cv .soc2 a:hover{color:var(--fg);border-color:var(--acc)}
-.cv .soc2 svg{width:18px;height:18px;fill:currentColor}
-.ph2{position:relative;justify-self:center;width:min(100%,320px);aspect-ratio:1}
-.ph2 img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:3px solid var(--acc);box-shadow:0 0 0 10px color-mix(in srgb,var(--acc) 12%,transparent),0 20px 60px rgba(0,0,0,.4)}
-.sts{display:grid;grid-template-columns:repeat(5,1fr);padding:0}
-.sts>div{padding:22px 18px;border-right:1px solid var(--line);text-align:left}.sts>div:last-child{border:0}
-.sts b{display:block;font:800 32px/1 var(--fd);letter-spacing:-.02em}.sts b i{font-style:normal}
-.sts span{display:block;margin-top:8px;font-size:12.5px;color:var(--mut);line-height:1.35}
-.r2{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
-.cv .ab p{margin:0 0 12px;color:var(--mut);font-size:14.5px;line-height:1.7}.cv .ab p:first-of-type{color:var(--fg);font-size:16px}
-.cv .ab b{color:var(--fg)}
-.cv .ab .mini{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
-.cv .ab .mini p{margin:0;padding:16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02);font-size:13.5px;color:var(--mut)}
-.cv .ab .mini b{display:block;margin-bottom:6px;font:700 11px/1 var(--fb);letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
-.tls{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.tl{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02);font-size:12px;color:var(--mut);text-align:center}
-.tl i{width:34px;height:34px;display:block}.tl svg{width:100%;height:100%}
-.ars{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.ar{padding:18px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02)}
-.ar b{display:block;font-size:15px;margin-bottom:8px}.ar span{display:block;color:var(--mut);font-size:13px;line-height:1.55}
-.pjs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.pj{position:relative;display:block;padding:22px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,rgba(255,255,255,.04),transparent);transition:.2s}
-.pj:hover{border-color:var(--acc);transform:translateY(-2px)}
-.pj .n{display:block;font:800 13px/1 var(--fd);color:var(--acc);margin-bottom:26px}
-.pj b{display:block;font-size:17px;margin-bottom:8px}.pj span:not(.n){display:block;color:var(--mut);font-size:13.5px;line-height:1.55;padding-right:26px}
-.pj em{position:absolute;right:20px;bottom:18px;font-style:normal;color:var(--acc);font-size:18px}
-.tln{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;position:relative}
-.tln:before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--line)}
-.tln li{position:relative;padding-top:30px}
-.tln li:before{content:"";position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 18%,transparent)}
-.tln time{display:block;margin-bottom:8px;font:700 13px/1 var(--fb);color:var(--acc)}
-.tln p{margin:0;color:var(--mut);font-size:13.5px;line-height:1.65}.tln p b{display:block;margin-bottom:4px;color:var(--fg);font-size:15px}
-.ctc{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.ctc h2{margin:0 0 8px;font:800 clamp(22px,3vw,32px)/1.1 var(--fd)}.ctc p{margin:0;color:var(--mut);max-width:52ch;line-height:1.6}
-.ctc .mail{margin-top:12px;display:inline-block;color:var(--fg);font-weight:600}
-.lng{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.lng p{margin:0;padding:16px;border:1px solid var(--line);border-radius:14px;color:var(--mut);font-size:13px;line-height:1.65}
-.lng p b{display:block;margin-bottom:6px;color:var(--fg);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
-.cv .alt{margin:12px 0 0;color:var(--mut);font-size:12.5px}
-@media(max-width:860px){.hero2,.r2{grid-template-columns:1fr}.ph2{order:-1;width:min(70%,240px)}.sts{grid-template-columns:repeat(2,1fr)}.sts>div{border-bottom:1px solid var(--line)}.ars,.pjs,.lng{grid-template-columns:1fr}.tln{grid-template-columns:1fr}.tln:before{display:none}.tls{grid-template-columns:repeat(3,1fr)}.cv .ab .mini{grid-template-columns:1fr}}
-.cv .ab p{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
-.cv .ab .mini{grid-template-columns:1fr}.cv .ab .mini p{text-align:justify;text-align-last:left}
-@media(min-width:1100px){.tln p,.lng p{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}}
-.tln p b{text-align:left}.cv .ab .mini b{text-align:left}
-.pj,.pj:hover,.pj *{text-decoration:none}.pj b{color:var(--fg)}.pj:hover b{color:var(--acct)}
-.lng p b{display:block;margin-bottom:6px;font:700 11px/1 var(--fb);letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
-</style>"""
-    head = head.replace("</head>", css + "</head>") if "</head>" in head else head + css
     body = f'''<main class="cv">
-<section class="cd hero2"><div><span class="av" {k("eye")}>{UZ["eye"]}</span>
-<h1 {k("h1")}>{UZ["h1"]}</h1><p class="role" {k("role")}>{UZ["role"]}</p><p class="lead" {k("lead")}>{UZ["lead"]}</p>
-<div class="bt"><a class="btn btn-p" href="../ishlar/" {k("b1")}>{UZ["b1"]}</a><a class="btn btn-g" href="#aloqa" {k("b2")}>{UZ["b2"]}</a></div>
-<div class="soc2">{hero_soc}</div></div>
-<div class="ph2"><img src="../photo.jpg" alt="Bahtiyorjon Hakimov" width="400" height="400"></div></section>
-<section class="cd sts">{stats}</section>
-<div class="r2"><section class="cd ab"><h2 class="kk" {k("k.about")}>{UZ["k.about"]}</h2><p {k("p1")}>{p["p1"]}</p>
-<div class="mini"><p {k("p2")}>{p["p2"]}</p><p {k("p3")}>{p["p3"]}</p></div></section>
-<section class="cd"><h2 class="kk" {k("k.tools")}>{UZ["k.tools"]}</h2><div class="tls">{"".join(tiles)}</div></section></div>
-<section class="cd"><h2 class="kk" {k("k.path")}>{UZ["k.path"]}</h2><ol class="tln">{tl}</ol></section>
-<section class="cd"><h2 class="kk" {k("k.areas")}>{UZ["k.areas"]}</h2><div class="ars">{areas}</div></section>
-<section class="cd"><h2 class="kk" {k("k.proj")}>{UZ["k.proj"]}</h2><div class="pjs">{pj}</div>
-<p style="margin:16px 0 0"><a class="btn btn-g" href="../ishlar/" {k("all")}>{UZ["all"]}</a></p></section>
-<section class="cd ctc" id="aloqa"><div><h2 {k("c.h")}>{UZ["c.h"]}</h2><p {k("c.t")}>{UZ["c.t"]}</p><a class="mail" href="mailto:eduhakimov@gmail.com">eduhakimov@gmail.com</a></div>
-<a class="btn btn-p" href="https://t.me/GrafikDizayn_Hakimov" {k("c.b")}>{UZ["c.b"]}</a></section>
-<section class="cd"><h2 class="kk" {k("k.lang")}>{UZ["k.lang"]}</h2><div class="lng">{lang_ps}</div><p class="alt" {k("alt")}>{alt}</p></section>
+<section class="hr0"><div><span class="av" {k("eye")}>{UZ["eye"]}</span>
+<h1 {k("h1")}>{UZ["h1"]}</h1><p class="role" {k("role")}>{UZ["role"]}</p>
+<p class="loc">{pin}<span {k("loc")}>{UZ["loc"]}</span></p>
+<div class="act">{mail}{tg}<div class="soc2">{hero_soc}</div></div></div>
+<div class="ph"><img src="../photo.jpg" alt="Bahtiyorjon Hakimov" width="400" height="500"></div></section>
+<p class="intro" {k("intro")}>{UZ["intro"]}</p>
+<section class="path"><h2 {k("h.path")}>{UZ["h.path"]}</h2><ol class="tl"><i class="fill" aria-hidden="true"></i>{tl}</ol></section>
+<section class="sec" style="padding-top:20px"><h2 {k("h.num")}>{UZ["h.num"]}</h2><div class="nums">{nums}</div><p class="ac" {k("ac")}>{UZ["ac"]}</p></section>
+<div class="sec two"><section><h2 {k("h.res")}>{UZ["h.res"]}</h2><ul class="res">{res}</ul></section>
+<section><h2 {k("k.tools")}>{UZ["k.tools"]}</h2><div class="tls">{"".join(tiles)}</div>
+<div class="pl"><h3 {k("k.proj")}>{UZ["k.proj"]}</h3>{pj}<a class="btn btn-g" href="../ishlar/" {k("all")}>{UZ["all"]}</a></div></section></div>
+<section class="ctc" id="aloqa"><div><h2 {k("c.h")}>{UZ["c.h"]}</h2><p {k("c.t")}>{UZ["c.t"]}</p></div><div class="act">{mail}{tg}</div></section>
+<details class="oth"><summary {k("k.lang")}>{UZ["k.lang"]}</summary><div class="lng">{lang_ps}</div><p class="alt" {k("alt")}>{UZ["alt"]}</p></details>
 </main>
-<script>try{{document.getElementById('hqYil').textContent=new Date().getFullYear()-2017}}catch(e){{}}</script>
 '''
-    title = f'<title {k("title")}>{UZ["title"]}</title>'
-    head = re.sub(r"<title[^>]*>.*?</title>", lambda m: title, head, flags=re.S)
-    page = head + hd + body + foot
-    W("haqida/index.html", page)
+    head = head.replace("</head>", CSS + "</head>")
+    head = re.sub(r"<title[^>]*>.*?</title>", lambda m: f'<title {k("title")}>{UZ["title"]}</title>', head, flags=re.S)
+    foot = foot.replace("</body>", JS + "</body>") if "</body>" in foot else foot + JS
+    W("haqida/index.html", head + hd + body + foot)
 
-    # tarjimalar
-    sys.path.insert(0, HERE)
     for l, i in (("en", 0), ("ru", 1), ("zh", 2)):
         pth = f"_manba/tarjima_{l}.py"
         s = R(pth)
         ns = {}
         exec(compile(s, pth, "exec"), ns)
-        d = dict(ns["HAQIDA"])
-        for key, v in T.items():
-            if v:
-                d[key] = v[i]
-        # ishlatilmaydigan eski kalit
-        d.pop("back", None); d.pop("k.contact", None)
+        o = ns["HAQIDA"]
+        d = {key: o[key] for key in KEEP}
+        d.update({key: v[i] for key, v in T.items()})
         j = s.index("\nHAQIDA = ")
         W(pth, s[:j] + "\nHAQIDA = " + json.dumps(d, ensure_ascii=False, indent=4) + "\n")
 
