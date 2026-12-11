@@ -44,6 +44,7 @@ h2.sec{display:flex;align-items:baseline;gap:10px;margin:26px 0 0;font:700 16px 
 .tw td+td{border-left:1px solid var(--line)}
 .rd{margin:.2em 0 .9em;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r2);background:var(--card2)}
 .rl{display:flex;gap:.8em}.rl i{flex:none;width:1.8em;text-align:right;font:600 .78em/2.2 var(--fb);font-style:normal;color:var(--dim)}.rl span{flex:1;min-width:0}
+.fig{margin:.4em 0 1em;text-align:center}.fig img{max-width:100%;height:auto;border-radius:var(--r2);border:1px solid var(--line);background:var(--card)}
 .cr{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--dim);line-height:1.5}
 .nav{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}.nav button{flex:1;min-width:130px}
 .err{padding:18px;border:1px solid var(--no);border-radius:var(--r2);background:var(--nobg);color:var(--no)}
@@ -105,7 +106,7 @@ function load(id) {
 }
 function meta(id) { return META.filter(function (m) { return m.id === id; })[0]; }
 var kindName = { front: 'Kirish', chapter: 'Bob', appendix: 'Ilova' };
-function source(m) { return el('p', { class: 'src' }, el('b', null, m.title), ' · ', AUTHOR, ' · ', PUB, '. Matn ', NOTE, " elektron shaklga o'tkazilgan; matnning asl tartibi saqlangan. Rasmlar kiritilmagan.", ' Matn kitobdan optik o\'qish (OCR) orqali olingan, shu sababli ayrim harflarda kichik xatolar bo\'lishi mumkin.'); }
+function source(m) { return el('p', { class: 'src' }, el('b', null, m.title), ' · ', AUTHOR, ' · ', PUB, '. Matn ', NOTE, " elektron shaklga o'tkazilgan; matn va fotosuratlarning asl tartibi saqlangan.", ' Matn kitobdan optik o\'qish (OCR) orqali olingan, shu sababli ayrim harflarda kichik xatolar bo\'lishi mumkin.'); }
 function show() { app.replaceChildren(el('div', null, Array.prototype.slice.call(arguments))); }
 function home() {
   bt.textContent = ''; orqa.href = '../'; orqa.textContent = '← Reading'; document.title = 'Elektron kitoblar · Reading';
@@ -141,6 +142,7 @@ function bookPage(id) {
 }
 function block(b) {
   var k = b[0], v = b[1];
+  if (k === 'img') return el('figure', { class: 'fig' }, el('img', { src: 'rasm/' + v, width: b[2], height: b[3], loading: 'lazy', alt: 'Kitobdagi rasm' }));
   if (k === 'h1') return el('h3', { class: 'bh1' }, v);
   if (k === 'h2') return el('h4', { class: 'bh2' }, v);
   if (k === 'p') return el('p', { class: 'bp' }, v.replace(/\s*\n\s*/g, ' '));

@@ -3,6 +3,7 @@
 import json,glob,os,re,statistics,sys
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from ht_core import load,rows_of
+from ht_cols import split_columns
 
 LIST=re.compile(r"^(\(?\d{1,2}|[a-hA-H]|[IVX]{1,4})[.)]\s+\S")
 NUMFIX={"IO":10,"I0":10,"lO":10,"l0":10}
@@ -30,11 +31,12 @@ def titlecase(t):
     return all(x[0].isupper() or x.lower() in small or not x[0].isalpha() for x in w) and w[0][0].isupper()
 
 def build_page(j,hb):
-    H=j["h"]; W=j["w"]
+    j=split_columns(j) if os.environ.get('NOCOLS')!='1' else j
+    H=j["h"]; W=j["w"]; FY=j.get('foot_y',0.935*H)
     rows=rows_of(j)
     body=[];foot=[]
     for r in rows:
-        if r["y0"]>0.935*H and r["h"]<70: foot.append(r)
+        if r["y0"]>=FY and r["h"]<70: foot.append(r)
         elif r["y1"]<0.025*H: continue
         else: body.append(r)
     pitch=[b["c"]-a["c"] for a,b in zip(body,body[1:]) if 0<b["c"]-a["c"]<130]
