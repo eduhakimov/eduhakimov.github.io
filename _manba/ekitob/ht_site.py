@@ -39,6 +39,37 @@ def place(tag,k,blocks):
         ins.append((pos,["img",im["f"],im["w"],im["h"]]))
     for pos,b in sorted(ins,key=lambda x:-x[0]): out.insert(pos,b)
     return out
+def _num(g):
+    return {"I":"1","IA":"1A","IB":"1B","l":"1"}.get(g,g)
+def fixhead(t):
+    t=t.strip()
+    t=re.sub(r"^(?:co|ft|O|ot)\s+(?=[A-Z])","",t)
+    m=re.fullmatch(r"READING(?: (?!READING)(\S+))?(?: READING(?: (?!READING)(\S+))?)?",t)
+    if m:
+        c=[_num(g) for g in m.groups() if g]
+        n=[g for g in c if re.search(r"\d",g)]
+        n=(n or c or [""])[-1]
+        return "READING"+(" "+n if n else "")
+    t=re.sub(r"Corn\s*prehens\w+","Comprehension",t)
+    t=re.sub(r"^(.{2,60}?)\s+\1\b",r"\1",t,flags=re.I)
+    return t
+def _num_head(s):
+    return fixhead(s)
+def fixtoc(t):
+    return re.sub(r"\b(Chapter \d+)(?: \S{1,3})? Chapter (?:\d+|I?O|IO)\b",r"\1",t)
+def clean(x):
+    k=x[0]
+    if k in("h1","h2"): x[1]=fixtoc(fixhead(x[1]))
+    elif k in("p","li"):
+        ls_=[]
+        for a in x[1].split("\n"):
+            if re.match(r"(READING|PART [IVX]+)\b",a) and len(a)<40: a=fixhead(a)
+            else:
+                m=re.match(r"(READING(?: (?!READING)\S+)?) READING(?: (?!READING)\S+)? (?=\S)",a)
+                if m: a=_num_head(m.group(1))+" "+a[m.end():]
+            ls_.append(a)
+        x[1]=fixtoc("\n".join(ls_))
+    elif k=="tbl": x[1]=[[fixtoc(c) for c in r] for r in x[1]]
 meta=[]
 for t in("ht1","ht2","ht3"):
     b=json.load(open(os.path.join(SP,"final",t+".json"),encoding="utf-8"))
@@ -46,6 +77,7 @@ for t in("ht1","ht2","ht3"):
         for p in s["pages"]:
             for x in p["b"]:
                 if x[0]=="h1": x[1]=re.sub(r"^\S{1,2}\s+(?=PART\b)","",x[1])
+                clean(x)
     for s in b['secs']:
         for p in s['pages']: p['b']=place(t,p['i'],p['b'])
     json.dump(b,io.open(os.path.join(D,t+".json"),"w",encoding="utf-8",newline="\n"),ensure_ascii=False,separators=(",",":"))
