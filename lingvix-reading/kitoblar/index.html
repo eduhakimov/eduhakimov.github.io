@@ -102,6 +102,39 @@ h2.sec{display:flex;align-items:baseline;gap:10px;margin:26px 0 0;font:600 16px 
 #lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:14px;cursor:zoom-out}
 #lb.on{display:flex}#lb img{max-width:100%;max-height:100%;border-radius:10px}
 @media(max-width:560px){main{padding:12px 12px calc(110px + var(--sa))}.item{grid-template-columns:28px 1fr auto;padding:12px 13px}.rl i{width:1.5em}.task{padding:12px 12px 6px}.row>label{flex-basis:100%}}
+/* ---- yangi imkoniyatlar: belgilash, izoh, lug'at, tinglash, qidiruv, fokus chizig'i ---- */
+body[data-ls="1"] .txt{letter-spacing:.03em;word-spacing:.1em}body[data-ls="2"] .txt{letter-spacing:.06em;word-spacing:.2em}
+body.alleft .txt p.bp{text-align:left;hyphens:manual;-webkit-hyphens:manual}
+.est{display:block;margin-top:6px;font:500 13px var(--fb);color:var(--dim)}
+mark.hl{color:inherit;border-radius:3px;cursor:pointer;padding:0 1px;margin:0 -1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark.hl.c1{background:rgba(250,204,21,.38)}mark.hl.c2{background:rgba(74,222,128,.34)}mark.hl.c3{background:rgba(56,189,248,.34)}mark.hl.c4{background:rgba(244,114,182,.34)}
+mark.hl[data-n]{border-bottom:2px dotted var(--acc)}
+mark.sr{background:var(--acc);color:var(--on);border-radius:3px;padding:0 2px}
+.tts{background:color-mix(in srgb,var(--acc) 16%,transparent);border-radius:6px;box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 16%,transparent)}
+.flash{animation:fl 1.8s ease}@keyframes fl{0%,40%{background:color-mix(in srgb,var(--acc) 22%,transparent)}100%{background:transparent}}
+#seltb{position:fixed;z-index:30;display:none;align-items:center;gap:2px;padding:4px;border:1px solid var(--line2);border-radius:var(--rb);background:var(--card);box-shadow:var(--sh);max-width:calc(100vw - 16px);overflow-x:auto}
+#seltb button{border:0;background:transparent;padding:7px 10px;font-size:13px;border-radius:var(--rb);white-space:nowrap}#seltb button:hover{background:var(--card2)}
+#seltb .dot{width:28px;height:28px;padding:0;border-radius:50%;border:2px solid var(--card)}
+.dot.c1,.cdot.c1{background:#facc15}.dot.c2,.cdot.c2{background:#4ade80}.dot.c3,.cdot.c3{background:#38bdf8}.dot.c4,.cdot.c4{background:#f472b6}
+.cdots{display:flex;gap:8px;margin:0 0 12px}.cdot{width:34px;height:34px;padding:0;border-radius:50%;border:2px solid var(--card)}.cdot.on{border-color:var(--ink)}
+#ruler{position:fixed;left:0;right:0;z-index:15;display:none;pointer-events:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.42);border-top:1px solid color-mix(in srgb,var(--acc) 50%,transparent);border-bottom:1px solid color-mix(in srgb,var(--acc) 50%,transparent)}
+:root:not([data-theme=dark]) #ruler{box-shadow:0 0 0 100vmax rgba(0,0,0,.28)}
+#tts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + var(--sa));z-index:19;display:none;align-items:center;gap:2px;padding:4px;border:1px solid var(--line2);border-radius:var(--rb);background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:var(--sh)}
+#tts.on{display:flex}#tts button{border:0;background:transparent;width:40px;height:40px;padding:0;border-radius:50%}#tts button:hover{background:var(--card2)}#tts button svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#tts .rate{width:auto;padding:0 10px;font:600 13px var(--fb);border-radius:var(--rb)}
+.ptabs{display:flex;gap:4px;margin:0 36px 14px 0;padding:4px;border:1px solid var(--line);border-radius:var(--rb);background:var(--card2);overflow-x:auto}.ptabs button{flex:1;border:0;background:transparent;padding:8px 10px;font-size:13px;white-space:nowrap}.ptabs button.on{background:var(--ink);color:var(--bg)}
+.sinp{width:100%;box-sizing:border-box;padding:11px 14px;border:1px solid var(--line2);border-radius:var(--rb);background:var(--bg);color:var(--ink);font:500 15px var(--fb);margin:0 0 10px}
+.sinp:focus{outline:2px solid var(--acc);outline-offset:1px}
+.hit{display:block;width:100%;text-align:left;border-radius:var(--r2);padding:10px 14px;margin:0 0 8px;font-weight:400;font-size:14px;line-height:1.45;display:block}
+.hit small{display:block;font-size:12px;color:var(--dim);margin-bottom:3px}.hit mark{background:var(--acc);color:var(--on);border-radius:3px;padding:0 2px}
+.wd h4{margin:14px 0 4px;font:600 12px var(--fb);letter-spacing:.07em;text-transform:uppercase;color:var(--acct)}.wd p{margin:0 0 6px;font-size:15px;line-height:1.5}.wd .uz{font:600 22px var(--fd);margin:4px 0 8px}.wd .ph{color:var(--dim);font-size:14px}.wd .ex{color:var(--dim);font-style:italic}
+.wd .ctx{padding:10px 12px;border-left:3px solid var(--acc);background:var(--card2);border-radius:0 var(--r2) var(--r2) 0;font-size:14px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}.acts button{padding:9px 14px;font-size:13.5px}
+.note{width:100%;box-sizing:border-box;min-height:84px;padding:10px 12px;border:1px solid var(--line2);border-radius:var(--r2);background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--fb);resize:vertical;margin:0 0 10px}
+.quote{margin:0 0 12px;padding:10px 12px;border-left:3px solid var(--acc);background:var(--card2);border-radius:0 var(--r2) var(--r2) 0;font:400 15px/1.5 var(--fb)}
+.fc{min-height:150px;display:grid;place-items:center;text-align:center;border:1px solid var(--line2);border-radius:var(--r);background:var(--card2);padding:20px;cursor:pointer;font:600 26px var(--fd);margin:0 0 10px}.fc small{display:block;font:400 14px var(--fb);color:var(--dim);margin-top:8px}
+.mini{font-size:12.5px;color:var(--dim);margin:0 0 10px;line-height:1.5}
+.wrow{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r2);margin:0 0 8px;background:var(--card2)}.wrow>div{flex:1;min-width:0}.wrow b{font-weight:600}.wrow small{display:block;color:var(--dim);font-size:13px}.wrow button{padding:6px 10px;font-size:12.5px;flex:none}
 /* matn: katta abzatslar ikki tomonga tekislanadi, so'z bo'laklari bilan; sarlavha, ro'yxat, jadval chapda qoladi */
 .txt{hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:6 3 3}
 .txt p.bp{text-align:justify;text-justify:inter-word;text-align-last:left;overflow-wrap:break-word}
@@ -184,13 +217,13 @@ function source(m) { return el('p', { class: 'src' }, el('b', null, m.title), ' 
 var openSheet = null;
 function closeSheet() { sh.classList.remove('on'); bd.classList.remove('on'); openSheet = null; }
 function showSheet(name, kids) {
-  sh.replaceChildren(el('button', { class: 'x', type: 'button', 'aria-label': 'Yopish', onclick: closeSheet }, '×'), el('h3', null, name), kids);
+  sh.replaceChildren(el('button', { class: 'x', type: 'button', 'aria-label': 'Yopish', onclick: closeSheet }, '×'), name ? el('h3', null, name) : el('span'), el('div', null, kids));
   sh.classList.add('on'); bd.classList.add('on'); openSheet = name;
 }
 bd.onclick = closeSheet;
 addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeSheet(); lb.classList.remove('on'); } });
 lb.onclick = function () { lb.classList.remove('on'); };
-function say(msg, label, fn) { toast.replaceChildren(msg, label ? el('button', { type: 'button', onclick: function () { toast.classList.remove('on'); fn(); } }, label) : null); toast.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(function () { toast.classList.remove('on'); }, 6000); }
+function say(msg, label, fn) { toast.replaceChildren(el('span', null, msg), el('span', null, label ? el('button', { type: 'button', onclick: function () { toast.classList.remove('on'); fn(); } }, label) : null)); toast.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(function () { toast.classList.remove('on'); }, 6000); }
 function seg(opts, cur, fn) { return el('div', { class: 'seg' }, opts.map(function (o) { return el('button', { type: 'button', class: String(o[0]) === String(cur) ? 'on' : '', onclick: function () { fn(o[0]); showSettings(); } }, o[1]); })); }
 function showSettings() {
   var t = ls('eduhakimov.theme');
