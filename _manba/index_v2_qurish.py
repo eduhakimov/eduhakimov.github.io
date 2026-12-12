@@ -41,7 +41,7 @@ out = head + """<script>try{var t=localStorage.getItem('eduhakimov.theme');if(t=
 </head><body>
 <header class="top"><div class="wrap">
 <a class="logo" href="#"><i>BH</i><span>Bahtiyorjon Hakimov</span></a>
-<nav class="tn"><a href="#darsliklar" data-i18n="idx.tn.courses">Darsliklar</a><a href="ishlar/" data-i18n="idx.tn.works">Ishlarim</a><a href="yutuqlar/" data-i18n="idx.tn.awards">Yutuqlar</a><a href="#nashrlar" data-i18n="idx.tn.papers">Maqolalar</a><a href="#aloqa" data-i18n="idx.tn.contact">Aloqa</a></nav>
+<nav class="tn"><a href="ishlar/" data-i18n="idx.tn.works">Ishlarim</a><a href="yutuqlar/" data-i18n="idx.tn.awards">Yutuqlar</a><a href="ilmiy-ishlar/" data-i18n="idx.tn.papers">Maqolalar</a><a href="haqida/" data-i18n="idx.tn.about">Haqida</a></nav>
 <div class="tr"><div data-i18n-sw></div><button class="tema" type="button" data-tema aria-label="Qorong'i rejim">""" + MOON + SUN + """</button></div>
 </div></header>
 <main class="wrap">
