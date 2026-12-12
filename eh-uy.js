@@ -479,3 +479,10 @@
   function boshla() { setTimeout(qur, 0); }
   if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", boshla); } else { boshla(); }
 })();
+
+/* To'rt fasl fon animatsiyasi: alohida faylda, hamma saytga shu yerdan ulanadi. */
+(function () {
+  if (window.__ehFaslYuk) { return; } window.__ehFaslYuk = 1;
+  try { if (window.top !== window.self) { return; } } catch (e) { return; }
+  var s = document.createElement("script"); s.src = "https://eduhakimov.github.io/eh-fasl.js"; s.defer = true; document.head.appendChild(s);
+})();

@@ -114,5 +114,3 @@
 })();
 
 (function(){var s=document.createElement("script");s.src="/eh-uy.js";s.defer=true;document.head.appendChild(s);})(); /* eh-uy */
-
-(function(){var s=document.createElement("script");s.src="/eh-fasl.js";s.defer=true;document.head.appendChild(s);})(); /* eh-fasl */
