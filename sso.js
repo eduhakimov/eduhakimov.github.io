@@ -200,9 +200,13 @@
     for (k in up) { size += k.length + up[k].v.length; }
     if (size > MAX_DOC) { for (k in up) { if (size < MAX_DOC) break; size -= k.length + up[k].v.length; delete up[k]; } }
     if (n) body.ls = up;
-    if (!isRootPage()) body.last = { u: location.pathname + location.search, n: (document.title || '').slice(0, 90), t: now };
+    if (!isRootPage()) {
+      var keep = d && d.last && d.last.u === location.pathname + location.search && !interacted && (window.scrollY || 0) < 50;
+      body.last = { u: location.pathname + location.search, n: (document.title || '').slice(0, 90), t: now, p: keep ? (d.last.p || 0) : scrollFrac() };
+    }
     return f.fs.setDoc(siteDoc(f), body, { merge: true });
   }
+  function scrollFrac() { var h = document.documentElement.scrollHeight - innerHeight; return h > 200 ? Math.round((window.scrollY || 0) / h * 1000) / 1000 : 0; }
   /* sayt bosh sahifasi: "oxirgi joy" ustiga yozilmaydi (aks holda davom ettirish yo'qoladi) */
   function isRootPage() { var p = location.pathname; return /^\/[^/]*\/?(index\.html)?$/.test(p) && siteOf(p) === SITE; }
 
@@ -214,8 +218,14 @@
       if (!interacted && !touched) { try { sessionStorage.setItem(flag, '1'); } catch (e) { } location.reload(); return; }
       ui.toast(T('upd'), T('refresh'), function () { location.reload(); });
     } else {
-      maybeResume(d);
+      maybeResume(d); restoreScroll(d);
     }
+  }
+  /* boshqa qurilmada shu sahifaga kelganda to'xtagan joyiga (scroll) qaytarish */
+  function restoreScroll(d) {
+    var l = d && d.last; if (!l || !l.p || l.p < 0.02 || interacted || (window.scrollY || 0) > 50) return;
+    if (l.u !== location.pathname + location.search) return;
+    var h = document.documentElement.scrollHeight - innerHeight; if (h > 200) window.scrollTo({ top: Math.round(l.p * h), behavior: 'smooth' });
   }
   /* sayt bosh sahifasida: oxirgi to'xtagan joydan davom ettirish */
   function maybeResume(d) {
@@ -223,14 +233,21 @@
     var p = location.pathname;
     if (!isRootPage() || l.u === p || l.u.split('?')[0] === p || l.u.charAt(0) !== '/') return;
     try { if (sessionStorage.getItem('sso:res:' + SITE)) return; sessionStorage.setItem('sso:res:' + SITE, '1'); } catch (e) { }
-    ui.toast(T('resume') + ': ' + (l.n || '').replace(/\s+[—|·-].*$/, '').slice(0, 48), T('go'), function () { location.href = l.u; });
+    ui.toast(T('resume') + ': ' + (l.n || '').replace(/\s+[—|·-].*$/, '').slice(0, 48), T('go'), function () { location.href = l.u; }, 40000);
   }
 
   function schedule() { if (!active) return; clearTimeout(pushT); pushT = setTimeout(function () { saveT(); sync().catch(function (e) { status = 'err'; lastErr = String(e && e.code || e); ui.render(); }); }, DEBOUNCE); }
   var interacted = false;
   ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) { addEventListener(ev, function () { interacted = true; }, { passive: true, capture: true, once: true }); });
-  addEventListener('pagehide', function () { saveT(); if (active && Object.keys(dirty).length) sync(); });
-  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') { saveT(); if (active && Object.keys(dirty).length) sync(); } });
+  function saveLast() {
+    if (!active || isRootPage() || !user) return;
+    loadFb().then(function (f) { return f.fs.setDoc(siteDoc(f), { last: { u: location.pathname + location.search, n: (document.title || '').slice(0, 90), t: Date.now(), p: scrollFrac() }, updated: Date.now() }, { merge: true }); }).catch(function () { });
+  }
+  addEventListener('pagehide', function () { saveT(); saveLast(); if (active && Object.keys(dirty).length) sync(); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') { saveT(); saveLast(); if (active && Object.keys(dirty).length) sync(); }
+    else if (active && Date.now() - lastSync > 45000) sync().catch(function () { }); /* boshqa qurilmadagi o'zgarishni olish */
+  });
   setInterval(function () { /* zaxira: wrapper'dan o'tmagan yozuvlar (boshqa tab) */
     if (!active || document.hidden) return;
     var loc = localKeys(), k, ch = false;
@@ -374,7 +391,7 @@
           '<div><b>' + esc(user.name) + '</b><span>' + esc(user.email) + '</span></div></div>' +
           '<div class="st"><span class="dot ' + status + '"></span>' + stT + '</div>' +
           '<div class="hd">' + T('my') + '</div><div class="ls">' + list + '</div>' +
-          '<div class="bt"><button class="b" data-a="sync">' + T('now') + '</button><button class="b" data-a="out">' + T('out') + '</button></div>';
+          '<div class="bt"><button class="b" data-a="out">' + T('out') + '</button></div>';
       }
       pop.querySelectorAll('[data-a]').forEach(function (b) {
         b.addEventListener('click', function () {
@@ -385,10 +402,10 @@
         });
       });
     }
-    function toast(msg, btn, fn) {
+    function toast(msg, btn, fn, ms) {
       if (!host) mount(); if (!toastEl) return;
       toastEl.innerHTML = '<span>' + esc(msg) + '</span>'; var b = el('button', '', esc(btn)); b.addEventListener('click', function () { toastEl.classList.remove('on'); fn(); }); toastEl.appendChild(b);
-      toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { toastEl.classList.remove('on'); }, 14000);
+      toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { toastEl.classList.remove('on'); }, ms || 14000);
     }
     return { mount: mount, render: render, toast: toast };
   })();
