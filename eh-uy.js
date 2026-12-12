@@ -486,3 +486,10 @@
   try { if (window.top !== window.self) { return; } } catch (e) { return; }
   var s = document.createElement("script"); s.src = "https://eduhakimov.github.io/eh-fasl.js"; s.defer = true; document.head.appendChild(s);
 })();
+
+/* yagona kirish (Google) va progressni bulutga saqlash: sso.js */
+(function () {
+  if (window.SSO || window.__ehSsoYuk) { return; } window.__ehSsoYuk = 1;
+  try { if (window.top !== window.self) { return; } } catch (e) { return; }
+  var s = document.createElement("script"); s.src = "https://eduhakimov.github.io/sso.js"; s.async = true; document.head.appendChild(s);
+})();
