@@ -19,7 +19,7 @@
       var p = R[rang || "olov"], ozi = /^#[0-9a-f]{6}$/i.test(col);
       var a = ozi ? col : p ? p[tun ? 2 : 0] : "", b = ozi ? "color-mix(in srgb," + col + " 70%,#fff)" : p ? p[tun ? 3 : 1] : "";
       function v(m) { return s + m.split(";").map(function (x) { return x + "!important"; }).join(";") + "}"; }
-      if (seg === "lingvix" || seg === "test-master") {
+      if (seg === "lingvix" || seg === "lingvix-vocabulary" || seg === "test-master") {
         css = v(tun ? "--bg-grad:linear-gradient(#0a0a0c,#0a0a0c);--surface:rgba(255,255,255,.045);--surface-hi:rgba(255,255,255,.09);--border:rgba(255,255,255,.10);--border-hi:rgba(255,255,255,.22);--text:#f3f1ed;--text-dim:#9d998f;--text-dim2:#6b675f;--card-bg:#141418;--card-border:rgba(255,255,255,.12)"
           : "--bg-grad:linear-gradient(#f4f2ee,#f4f2ee);--surface:rgba(19,19,19,.045);--surface-hi:rgba(19,19,19,.09);--border:rgba(19,19,19,.12);--border-hi:rgba(19,19,19,.28);--text:#131313;--text-dim:#5d5a55;--text-dim2:#8a867f;--card-bg:#ffffff;--card-border:rgba(19,19,19,.14)");
         if (a) { css += v("--primary:" + a + ";--primary-deep:color-mix(in srgb," + a + " 78%,#000);--teal:" + b + ";--teal-deep:color-mix(in srgb," + b + " 76%,#000);--header-logo-a:" + a + ";--header-logo-b:" + b + ";--accent:" + a + ";--acc:" + a); }

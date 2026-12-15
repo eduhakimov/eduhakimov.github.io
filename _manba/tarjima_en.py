@@ -421,7 +421,7 @@ ISHLAR = {
     nom="Grammatika Metro",
     qisqa="A platform that teaches English grammar in Uzbek, station by station: 14 lines, 43 lessons, 231 exercises."),
  "lingvix": dict(
-    nom="Lingvix: testing and vocabulary platform",
+    nom="Lingvix Vocabulary: testing and vocabulary platform",
     qisqa="An English testing and vocabulary platform: a 31-day course, over 2,200 tests based on grammar and vocabulary books, a placement test, transcription and pronunciation.",
     nima="A web platform for teaching English in groups. Students register, the teacher approves them and assigns tasks to groups. Students work in preparation and submission modes, while the teacher keeps track of results and attendance.",
     imkon=["Three roles: super admin, teacher, student. Permissions are granted separately.",
@@ -731,7 +731,7 @@ HAQIDA = {
     "a6d": "Interactive textbooks, tests and open resources in Uzbek.",
     "pr1": "Computer literacy",
     "pr1d": "72 interactive lessons with practice, tests and tasks.",
-    "pr2": "Lingvix",
+    "pr2": "Lingvix Vocabulary",
     "pr2d": "English: vocabulary, grammar, listening and reading.",
     "pr3": "Typing trainer",
     "pr3d": "Fast typing in Uzbek: Latin, new alphabet and Cyrillic.",
