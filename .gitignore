@@ -1,2 +1,7 @@
 __pycache__/
 *.pyc
+
+# Alohida repolar (eduhakimov/word, lingvix-vocabulary, lingvix-reading)
+/word/
+/lingvix-vocabulary/
+/lingvix-reading/
