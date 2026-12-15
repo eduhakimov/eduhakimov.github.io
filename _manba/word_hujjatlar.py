@@ -65,7 +65,7 @@ QOIDA = [
      "…xulosa.¶\n¶\n¶\n¶\nILOVA¶", "…xulosa.¶\n— sahifa uzilishi —\nILOVA¶",
      "Oldingi sahifaga bir satr qo'shilsa, Enter bilan surilgan sarlavha sahifa o'rtasiga tushib qoladi. Uzilish esa doim yangi sahifadan boshlaydi.", WORD),
     ("tekis", "Ctrl+E / Ctrl+J", "Tekislash probel bilan emas",
-     "Sarlavha Ctrl+E bilan o'rtaga, asosiy matn Ctrl+J bilan ikki chetga tekislanadi.",
+     "Asosiy matnning har abzasi Ctrl+J bilan ikki chetga tekislanadi va xatboshi 1,25 sm oladi. Sarlavha Ctrl+E bilan o'rtaga olinadi.",
      "··············ARIZA¶", "ARIZA¶   ← Ctrl+E",
      "Probel bilan surilgan so'z aniq o'rtada turmaydi va hoshiya o'zgarsa siljib ketadi.", WORD),
     ("tab", "Tab + lineyka", "Bir satrda chap va o'ng",
@@ -343,7 +343,7 @@ BOSH = """<!doctype html>
 <link rel="icon" href="../panel/belgi-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../panel/panel.css?v=3"><link rel="stylesheet" href="hujjat.css?v=3"></head><body class="hj">
+<link rel="stylesheet" href="../panel/panel.css?v=3"><link rel="stylesheet" href="hujjat.css?v=4"></head><body class="hj">
 <header class="bosh"><img src="../panel/belgi-64.png" alt="" width="36" height="36">
 <div><h1>{h1}</h1><p>{sub}</p></div><a class="sayt" href="{orqa}">{orqanom}</a></header>
 """
@@ -378,7 +378,7 @@ def qadam_tuz(h):
             q.append("<b>%s</b>: %s. <b>Ctrl+E</b> (o'rtaga), Left: 0, First line: yo'q.%s Bo'sh Enter bosmang."
                      % (E(kalit), "satrlar <b>Shift+Enter</b> bilan" if kop else "<b>" + E(matn) + "</b> deb yozing", orl(oldin, keyin)))
         elif joy == "matn":
-            q.append("<b>Enter</b> bosib <b>%s</b> abzasini yozing: satr oxirida Enter bosilmaydi. <b>Ctrl+J</b>, Special: First line <b>1,25 sm</b>.%s" % (E(kalit), orl(oldin, keyin)))
+            q.append("<b>Enter</b> bosib <b>%s</b> abzasini yozing: satr oxirida Enter bosilmaydi. <b>Ctrl+J</b> (ikki chetga), keyin Paragraph oynasi → Special: First line <b>1,25 sm</b>.%s" % (E(kalit), orl(oldin, keyin)))
         elif "\t" in matn:
             q.append("<b>Enter</b> \u2192 <b>%s</b>: bo'laklar orasida <b>Tab</b>. First line: yo'q.%s Lineykada 9 sm ga chap, 16,5 sm ga o'ng tab qo'ying. Ism va familiya orasida <b>Ctrl+Shift+Space</b>." % (E(kalit), orl(oldin, keyin)))
         else:
@@ -395,7 +395,7 @@ def sahifa(h):
         varaq.append('<button type="button" class="q q-%s" data-i="%d" aria-label="%s" style="margin-top:%.2fem;margin-bottom:%.2fem">%s<i>%d</i><span>%s</span></button>'
                      % (joy, i, E(kalit), oldin / 14.0, keyin / 14.0, ('<small class="m sp">%s</small>' % orl) if orl else "", i + 1, varaq_matn(matn)))
     izohlar = json.dumps([[q[0], q[3], q[6], q[7]] for q in qs], ensure_ascii=False)
-    qadamlar = json.dumps(h.get("qadam") or qadam_tuz(h), ensure_ascii=False)
+    qadamlar = json.dumps(qadam_tuz(h), ensure_ascii=False)
     s = BOSH.format(title=h["nom"] + ": namuna va tayyorlash qadamlari", desc=E(h["mazmun"]), h1=h["nom"], sub=h["guruh"], orqa="./", orqanom="Hujjatlar")
     s += '<main>\n<section class="kirish"><h2>%s</h2><p>%s</p><p class="izoh">Asosi: %s</p></section>\n' % (E(h["mazmun"]), E("Qachon yoziladi: " + h["qachon"]), E(h["asos"]))
     s += ('<section class="vb"><h3>Varaqda nima qayerda turadi</h3><p class="izoh">Raqamni bosing: shu qism nima ekani va nima uchun kerakligini ko\'rasiz.</p>'
