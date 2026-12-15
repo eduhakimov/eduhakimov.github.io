@@ -3223,12 +3223,7 @@ async function renderHome(){
       <div class="bmeta">${it.books.length} ${L({uz:'ta kitob',ru:'книги',en:'books', zh:'本书'})} · ${tests.length} ${t('tests_count')}<br>${totalQ} ${t('questions_count')}</div>
     </div>`;
   }
-  const tmCard = `<a class="book-card shelf-card" href="https://eduhakimov.github.io/grammatika-metro/#testmaster" style="text-decoration:none;color:inherit;">
-      <div class="bicon"><span class="part-badge" style="margin:0 auto 0.4rem;">TM</span></div>
-      <div class="bname">Test Master</div>
-      <div class="bmeta">${L({uz:"Grammatika testlari<br>endi Metro'da",ru:"Тесты по грамматике<br>теперь в Metro",en:"Grammar tests are<br>now in Metro", zh:"语法测试已移至<br>Metro"})}</div>
-    </a>`;
-  cards = (typeof LSN!=='undefined' ? LSN.homeCard() : '') + tmCard + cards;
+  cards = (typeof LSN!=='undefined' ? LSN.homeCard() : '') + cards;
   root.innerHTML = `${topbarHtml()}${crumbHtml()}<div class="book-grid">${cards}</div>${renderSettingsPanel()}${bottomNavHtml()}`;
 }
 async function renderShelf(){
