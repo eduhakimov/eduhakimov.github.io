@@ -115,7 +115,7 @@ def sahifa(h):
     s += '<div class="a4"><div class="olch t">2 sm</div><div class="olch l">3 sm</div><div class="olch r">1,5 sm</div><div class="olch b">2 sm</div><div class="ichi">%s</div></div>' % "".join(varaq)
     s += '<div class="tush" id="tush" aria-live="polite"></div></section>\n'
     s += '<section class="vb"><h3>Word\'da tayyorlash</h3><div class="qadam" id="qadam"></div></section>\n'
-    s += ('<section class="kirish"><h3>Topshiriq</h3><p>Buzilgan arizani yuklab oling, Word\'da tuzating va tekshirgichga tashlang: nechta xato qolganini ko'rsatadi.</p>'
+    s += ('<section class="kirish"><h3>Topshiriq</h3><p>Buzilgan arizani yuklab oling, Word\'da tuzating va tekshirgichga tashlang: nechta xato qolgani chiqadi.</p>'
           '<div class="qt"><a class="tugma" href="%s-xato.docx" download>Buzilgan nusxa</a><a class="tugma ikkinchi" href="%s.docx" download>To\'g\'ri namuna</a></div>'
           '<a class="tugma katta" style="text-align:center;text-decoration:none" href="../panel/?tur=%s">Tekshirgichni ochish</a></section>\n'
           % (h["id"], h["id"], h["id"]))
