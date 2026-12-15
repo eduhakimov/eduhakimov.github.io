@@ -37,7 +37,7 @@ if(cards){
   if(st){var li=$$('li',st);if(li.length){st.classList.add('js');var cur=0;
    var nx=document.createElement('div');nx.className='nx';nx.innerHTML='<button type="button">Keyingi qadam</button><span></span>';st.appendChild(nx);
    var btn=$('button',nx),sp=$('span',nx);
-   var draw=function(){li.forEach(function(x,i){x.classList.toggle('dn',i<cur);x.classList.toggle('cur',i===cur)});sp.textContent=cur>=li.length?'Hammasi tayyor':(cur+1)+' / '+li.length;btn.textContent=cur>=li.length?'Qaytadan':(cur===li.length-1?'Tugatdim':'Keyingi qadam')};
+   var draw=function(){li.forEach(function(x,i){x.classList.toggle('dn',i<cur);x.classList.toggle('cur',i===cur);x.classList.toggle('lk',i>cur)});if(cur<li.length)stepLit(c,li[cur]);sp.textContent=cur>=li.length?'Hammasi tayyor':(cur+1)+' / '+li.length;btn.textContent=cur>=li.length?'Qaytadan':(cur===li.length-1?'Tugatdim':'Keyingi qadam')};
    btn.onclick=function(){cur=cur>=li.length?0:cur+1;draw()};li.forEach(function(x,i){x.onclick=function(){cur=i+1>li.length?li.length:i+1;if(cur>li.length)cur=li.length;draw()}});draw()}}
   var qb=$('.qz',c);var why=$('.why',c);
   if(qb){var qs=JSON.parse(qb.dataset.q);quiz(qb,qs,c.dataset.id,function(ok){if(why&&why.dataset.sab){why.textContent='Sabab: '+why.dataset.sab}});qb.querySelectorAll('h5').forEach(function(h){h.textContent=why?'Xato topish':h.textContent})}
@@ -94,4 +94,34 @@ if(tl.length&&'IntersectionObserver' in window){var m={};tl.forEach(function(a){
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){tl.forEach(function(a){a.classList.remove('on')});var a=m[e.target.id];if(a)a.classList.add('on')}})},{rootMargin:'-80px 0px -70% 0px'});
  $$('.tp').forEach(function(t){io.observe(t)})}
 if(matchMedia('(max-width:860px)').matches)$$('.toc details').forEach(function(d){d.removeAttribute('open')});
+
+/* ---------- maket yoritish + terminlar ---------- */
+var litT;
+function WDLit(wm,reg,keep){if(!wm)return;$$('.lit',wm).forEach(function(e){e.classList.remove('lit')});clearTimeout(litT);
+ var rs=reg.split(' ');rs.forEach(function(r){$$('[data-r~="'+r+'"]',wm).forEach(function(e){e.classList.add('lit')})});
+ if(!keep)litT=setTimeout(function(){$$('.lit',wm).forEach(function(e){e.classList.remove('lit')})},4000)}
+window.WDLit=WDLit;
+function stepLit(card,li){var wm=$('.wm',card);if(!wm)return;var p=$('.pth',li),t=$('.term',li),tabs=$$('[data-tab]',wm);
+ $$('.lit',wm).forEach(function(e){e.classList.remove('lit')});
+ if(p){var f=p.firstChild.textContent.trim();tabs.forEach(function(x){if(x.dataset.tab===f){x.classList.add('lit');x.click&&0}});
+  if(p.textContent.indexOf('›')>-1){$$('[data-r="group"],[data-r="btn"]',wm).forEach(function(e){e.classList.add('lit')})}}
+ else if(t){WDLit(wm,LUG&&LUG.byid[t.dataset.t]?LUG.byid[t.dataset.t].region:'ribbon',true)}}
+var LUG=null,lugP=null;
+function lug(){if(lugP)return lugP;lugP=fetch('lugat.json').then(function(r){return r.json()}).then(function(j){j.byid={};j.terms.forEach(function(t){j.byid[t.id]=t});LUG=j;return new Promise(function(ok){var s=document.createElement('script');s.src='lugat.js?v=3';s.onload=function(){ok(j)};document.head.appendChild(s)})});return lugP}
+var pop=null;
+function mkpop(){if(pop)return pop;pop=document.createElement('div');pop.className='tpop';pop.hidden=true;pop.setAttribute('role','dialog');pop.setAttribute('aria-label','Termin tushuntirishi');document.body.appendChild(pop);return pop}
+function showTerm(id,card){lug().then(function(j){var t=j.byid[id];if(!t)return;var P=mkpop();P.hidden=false;P.innerHTML='';
+ var hd=document.createElement('div');hd.className='tph';var h=document.createElement('b');h.textContent=t.nom;var x=document.createElement('button');x.type='button';x.className='tpx';x.textContent='✕';x.setAttribute('aria-label','Yopish');x.onclick=function(){P.hidden=true};hd.appendChild(h);hd.appendChild(x);P.appendChild(hd);
+ var g=document.createElement('p');g.className='tpg';g.textContent=t.gap;P.appendChild(g);
+ var demo=document.createElement('div');demo.className='tpd';P.appendChild(demo);window.WDemo(t.demo,demo,j,t);
+ if(t.req&&t.req.length){var rq=document.createElement('div');rq.className='tpr';rq.appendChild(document.createTextNode('Avval: '));t.req.forEach(function(r){var b=document.createElement('button');b.type='button';b.className='term chip';b.textContent=j.byid[r].nom;b.onclick=function(){showTerm(r,card)};rq.appendChild(b)});P.appendChild(rq)}
+ var k=document.createElement('button');k.type='button';k.className='dmb ok2';k.textContent=S.kn&&S.kn[id]?'Bilaman ✓':'Tushundim';k.onclick=function(){S.kn=S.kn||{};if(!S.kn[id]){S.kn[id]=1;addXp(2,'termin')}save();k.textContent='Bilaman ✓';$$('.term[data-t="'+id+'"]').forEach(function(e){e.classList.add('kn')})};P.appendChild(k);
+ var wm=card&&$('.wm',card);if(wm)window.WDLit(wm,t.region)})}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.term');if(!b)return;e.preventDefault();showTerm(b.dataset.t,b.closest('.tc'))});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&pop)pop.hidden=true});
+if(S.kn)Object.keys(S.kn).forEach(function(id){$$('.term[data-t="'+id+'"]').forEach(function(e){e.classList.add('kn')})});
+/* lug'at sahifasi */
+$$('.lt').forEach(function(d){d.addEventListener('toggle',function(){if(!d.open||d.dataset.m)return;d.dataset.m=1;lug().then(function(j){var t=j.byid[d.dataset.t];window.WDemo(t.demo,$('.ltb',d),j,t);
+ if(t.oldin){var o=document.createElement('p');o.className='dm-ba';o.innerHTML='<b>Oldin:</b> '+t.oldin.replace(/</g,'&lt;')+' &nbsp; <b>Keyin:</b> '+t.keyin.replace(/</g,'&lt;');$('.ltb',d).appendChild(o)}})})});
+if($('.lt')&&location.hash){var lt=$('.lt[data-t="'+location.hash.slice(1)+'"]');if(lt){lt.open=true;lt.scrollIntoView()}}
 })();

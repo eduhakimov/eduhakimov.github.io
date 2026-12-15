@@ -1,0 +1,79 @@
+# Lug'at lint (word_v2.py): tushuntirilmagan terminlar tekshiruvi
+
+Qoidabuzarlik: 0
+
+## Lug'atda yo'q, lekin matnda qalin yozilgan so'zlar (ko'p uchraganlari) — yangi termin nomzodlari:
+  56  .
+  51  1.
+  39  insert
+  30  mac
+  27  .
+2.
+  21  home
+  21  delete
+  18  options
+  17  shape format
+  16  open
+  16  save
+  16  picture format
+  14  file
+  14  windows
+  14  properties
+  13  ctrl
+  11  save as
+  11  replace
+  10  o'chirish
+  10  ni bosing.
+  10  yoki
+  10  browse
+  10  word for the web
+  10  bookmark
+  10  yes
+  10  format
+  10  size
+  10  text
+  10  shift
+  10  format shape
+  10  more
+   9  esc
+   9  ostida
+   9  view
+   9  ; yoki
+   8  save a copy
+   8  restore
+   8  share
+   8  general
+   8  replace with
+   8  layout
+   8  alt text
+   8  .
+3.
+   8  link
+   8  link to
+   8  add
+   8  next
+   7  close
+   7  find next
+   7  crop
+   7  height
+   7  width
+   7  qo'yish
+   7  references
+   7  review
+   7  developer
+   6  -
+   6  save as type
+   6  version history
+   6  web
+   6  category
+   6  search
+   6  replace all
+   6  row
+   6  lock aspect ratio
+   6  in line with text
+   6  position
+   6  modify
+   6  link to previous
+   6  copilot
+
+## Termin qamrovi: terminli kartochkalar 448 / 497

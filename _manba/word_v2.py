@@ -8,6 +8,7 @@ import sys, os, re, json, html, glob, random, hashlib
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import word_qurish as W
+import word_lugat as L
 
 ROOT, OUT, SITE = W.ROOT, W.OUT, W.SITE
 esc = W.esc
@@ -109,34 +110,42 @@ def ykeys(h):
 
 
 def ribbon(segs):
-    t = segs[0]
+    """Word oynasi maketi (barcha darslarda bir xil). segs berilsa kerakli tab/guruh/tugma sariq yonadi."""
+    segs = segs or []
+    t = segs[0] if segs else "Home"
     ctx = bool(CTX.match(t))
     if t not in TABS and not ctx:
-        return ""
+        segs, t = [], "Home"
+    gen = not segs
     tabs = TABS[:] + ([t] if ctx else [])
-    th = "".join('<span class="%s%s">%s</span>' % ("on" if x == t else "", " cx" if (x == t and ctx) else "", esc(x)) for x in tabs)
+    th = "".join('<span data-tab="%s" class="%s%s">%s</span>' % (esc(x), "on" if x == t else "", " cx" if (x == t and ctx) else "", esc(x)) for x in tabs)
     rest = segs[1:]
     ph = lambda n: "".join("<i></i>" for _ in range(n))
-    if t == "File":
+    if t == "File" and not gen:
         items = ["Info", "New", "Open", "Save", "Save As", "Print", "Share", "Options"]
         g = rest[0] if rest else ""
         if g and g not in items:
             items[3] = g
         lst = "".join('<b class="%s">%s</b>' % ("hit" if x == g else "", esc(x)) for x in items)
-        body = '<div class="bs"><div class="bl">%s</div><div class="bp"><u></u><u></u><u></u></div></div>' % lst
+        body = '<div class="bs" data-r="ribbon"><div class="bl">%s</div><div class="bp"><u></u><u></u><u></u></div></div>' % lst
         extra = rest[1:]
     else:
         grp = rest[0] if rest else ""
         btn = rest[1] if len(rest) > 1 else ""
         extra = rest[2:]
-        tg = '<div class="g hitg"><div class="ib">%s<b class="hit"></b>%s</div><label>%s</label></div>' % (ph(2), ph(1), esc(grp))
-        body = '<div class="rbb"><div class="g"><div class="ib">%s</div><label></label></div>%s<div class="g"><div class="ib">%s</div><label></label></div><div class="g"><div class="ib">%s</div><label></label></div></div>' % (ph(3), tg, ph(4), ph(2))
+        tg = '<div class="g hitg" data-r="group"><div class="ib">%s%s%s</div><label>%s<em class="la" data-r="dl">↘</em></label></div>' % (
+            ph(2), '<b class="hit" data-r="btn"></b>' if not gen else "<i></i>", ph(1), esc(grp or "Paragraph"))
+        body = '<div class="rbb" data-r="ribbon"><div class="g"><div class="ib">%s</div><label>Clipboard</label></div>%s<div class="g"><div class="ib">%s</div><label>Styles</label></div><div class="g"><div class="ib">%s</div><label>Editing</label></div></div>' % (ph(3), tg, ph(4), ph(2))
         if btn:
             body += '<div class="tip"><span>%s</span></div>' % esc(btn)
     ex = ""
     if extra:
         ex = '<div class="dlg"><small>Oynada:</small>%s</div>' % "".join("<span>%s</span>" % esc(x) for x in extra)
-    return '<div class="rb" aria-hidden="true"><div class="rt">%s</div>%s</div>%s' % (th, body, ex)
+    win = ('<div class="wm" aria-hidden="true"><div class="wt" data-r="titlebar"><span class="qa" data-r="qat"><i></i><i></i><i></i></span><b>Hujjat1 — Word</b></div>'
+           '<div class="rt" data-r="tabs">%s</div>%s'
+           '<div class="wbd"><div class="wn" data-r="navpane"><u></u><u></u><u></u></div><div class="ws" data-r="sheet"><p></p><p></p><p class="s"></p><p></p></div><div class="wr" data-r="rpane"><u></u><u></u></div></div>'
+           '<div class="wsb" data-r="status"><span>1-sahifa</span><span>24 so&#x27;z</span><span class="zm">100%%</span></div></div>' % (th, body))
+    return win + ex
 
 
 def cut(s, n=170):
@@ -230,9 +239,8 @@ def topic_html(t, mk):
     if t.sim:
         body.append('<section class="f sym"><h4>Hujjatda nima bo\'ladi</h4><p>%s</p></section>' % W.inline(t.sim))
         body.append('<div class="why" data-sab="%s"></div>' % html.escape(t.sab, quote=True))
-    if t.path:
-        body.append('<section class="f where"><h4>Qayerga bosiladi</h4>%s<div class="crumb">%s</div></section>' % (
-            ribbon(t.path), post("<b>%s</b>" % esc(" → ".join(t.path)))))
+    body.append('<section class="f where"><h4>Word oynasida</h4>%s%s</section>' % (
+        ribbon(t.path), ('<div class="crumb">%s</div>' % post("<b>%s</b>" % esc(" → ".join(t.path)))) if t.path else ""))
     if t.d.get("Qadamlar"):
         st = W.blocks(t.d["Qadamlar"])
         if st.strip():
@@ -270,6 +278,16 @@ def topic_html(t, mk):
         body.append('<details class="more"><summary>Batafsil, cheklovlar, versiyalar</summary>%s</details>' % "".join(more))
     if t.d.get("Manba"):
         body.append('<section class="f src"><h4>Manba</h4>%s</section>' % W.blocks(t.d["Manba"]))
+    inner = "".join(body)
+    inner, found = wrap_terms(inner)
+    gt = [tid for tid, rx in TERMRE if rx.search(t.goal) and tid not in found]
+    t.terms = L.closure(found + gt)
+    t.found = found
+    if t.terms:
+        strip = ('<section class="f pre"><h4>Avval shuni bil</h4><div class="pc">%s</div></section>' %
+                 "".join('<button type="button" class="term chip" data-t="%s">%s</button>' % (i2, esc(L.BY_ID[i2]["nom"])) for i2 in t.terms))
+        inner = strip + inner
+    body = [inner]
     chips = []
     if t.nsteps:
         chips.append("<i>%d qadam</i>" % t.nsteps)
@@ -283,6 +301,54 @@ def topic_html(t, mk):
             '<span class="tt"><b>%s</b>%s<span class="gl">%s</span></span><span class="chs">%s</span></summary>'
             '<div class="tbd">%s<div class="done"><button type="button" class="dnb">Bajardim</button></div></div></details>'
             % (t.tid, t.id, esc(t.uz), ("<small>%s</small>" % esc(t.en)) if t.en else "", esc(t.goal), "".join(chips), "".join(body)))
+
+
+TERMRE = [(t["id"], re.compile(r"(?<![\w'])(?:%s)" % t["re"], re.I)) for t in L.T]
+SKIPTAGS = {"a", "button", "code", "pre", "kbd", "h4", "summary", "script", "style"}
+SKIPCLS = ("pth", "kb", "wm", "term", "tip", "dlg", "crumb")
+VOID = {"br", "img", "input", "hr", "meta", "link"}
+
+
+def wrap_terms(h):
+    """Har termin matnda birinchi uchraganida <button class=term> bilan o'raydi; topilgan terminlar ro'yxatini qaytaradi."""
+    parts = re.split(r"(<[^>]+>)", h)
+    stack, found, out = [], [], []
+    done = set()
+    for p in parts:
+        if p.startswith("<") and p.endswith(">"):
+            m = re.match(r"<(/?)([a-zA-Z0-9]+)([^>]*)>", p)
+            if m:
+                cl, tag, attrs = m.group(1), m.group(2).lower(), m.group(3)
+                if cl:
+                    for k in range(len(stack) - 1, -1, -1):
+                        if stack[k][0] == tag:
+                            del stack[k:]; break
+                elif tag not in VOID and not attrs.rstrip().endswith("/"):
+                    c = re.search(r'class="([^"]*)"', attrs)
+                    sk = tag in SKIPTAGS or (c and any(x in c.group(1).split() for x in SKIPCLS))
+                    stack.append((tag, bool(sk)))
+            out.append(p); continue
+        if any(x[1] for x in stack) or not p.strip():
+            out.append(p); continue
+        # matn tuguni: eng erta mos keladigan terminlar
+        pos, res = 0, []
+        hits = []
+        for tid, rx in TERMRE:
+            if tid in done:
+                continue
+            m = rx.search(p)
+            if m:
+                hits.append((m.start(), m.end(), tid))
+        hits.sort()
+        last = 0
+        for st, en, tid in hits:
+            if st < last or tid in done:
+                continue
+            res.append(p[last:st]); res.append('<button type="button" class="term" data-t="%s">%s</button>' % (tid, p[st:en]))
+            last = en; done.add(tid); found.append(tid)
+        res.append(p[last:])
+        out.append("".join(res))
+    return "".join(out), found
 
 
 def make_quizzes(all_topics):
@@ -331,8 +397,8 @@ HEAD = W.HEAD.replace("if(t==='dark'||t==='light')document.documentElement.setAt
                       "document.documentElement.setAttribute('data-theme',(t==='light')?'light':'dark');").replace(
     "family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap",
     "family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap").replace(
-    '<link rel="stylesheet" href="word.css">', '<link rel="stylesheet" href="word.css?v=2">')
-FOOT = W.FOOT.replace('<script src="word.js">', '<script src="word.js?v=2">')
+    '<link rel="stylesheet" href="word.css">', '<link rel="stylesheet" href="word.css?v=3">')
+FOOT = W.FOOT.replace('<script src="word.js">', '<script src="word.js?v=4">')
 
 
 def page(fn, title, desc, body, cls=""):
@@ -454,7 +520,7 @@ def main():
         lvh.append("<section class='lv l%d' data-lv='%d' data-n='%d'><div class='lh'><b>%s</b><div><h2>%s</h2><p>%s</p></div><span class='lp'>0%%</span></div>"
                    "<div class='bar'><i></i></div>%s</section>" % (lv, lv, ln, badge, ("%d-daraja · " % lv if lv else "") + esc(nm), esc(ds), "".join(rows)))
     hero = ribbon(["Home", "Paragraph", "Show/Hide ¶"])
-    ih = ("<nav class='bk'><a href='../'>← Bosh sahifa</a><a href='loyihalar.html'>Mini-loyihalar</a><a href='yorliqlar.html'>Yorliqlar</a></nav>"
+    ih = ("<nav class='bk'><a href='../'>← Bosh sahifa</a><a href='loyihalar.html'>Mini-loyihalar</a><a href='lugat.html'>Lug'at</a><a href='yorliqlar.html'>Yorliqlar</a></nav>"
           "<section class='whero'><div class='ht'><span class='tag'>Microsoft Word · 3 daraja</span>"
           "<h1>Word'ni ko'rib, bosib, o'rgan</h1>"
           "<p class='lead'>%d ta qisqa kartochka. Har birida qayerga bosish, qadamlar, tugmalar va mini-test. Natijang shu brauzerda saqlanadi.</p>"
@@ -472,11 +538,51 @@ def main():
         page("", "Microsoft Word darslik — 3 daraja", "Microsoft Word bo'yicha uch darajali o'zbekcha interaktiv darslik: qayerga bosish, qadamlar, yorliqlar, mini-testlar.", ih, "home"))
     json.dump(index, open(os.path.join(OUT, "qidiruv.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     json.dump(mashq, open(os.path.join(OUT, "mashq.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    # ---- lug'at: json + sahifa
+    gen = ribbon(None)
+    json.dump({"terms": [{k: v for k, v in x.items() if k != "re"} for x in L.T], "regions": L.REGIONS, "map": gen},
+              open(os.path.join(OUT, "lugat.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    tiles = "".join("<details class='lt' data-t='%s'><summary><b>%s</b><span>%s</span></summary><div class='ltb'></div></details>" % (x["id"], esc(x["nom"]), esc(x["gap"])) for x in L.T)
+    gh = ("<nav class='bk'><a href='./'>← Yo'l</a><a href='../'>Bosh sahifa</a></nav><span class='tag'>Lug'at · %d termin</span><h1>Terminlar: ko'rib anglash</h1>"
+          "<p class='lead'>Har termin: bitta jumla va sinab ko'riladigan mini-demo. Bosing va o'zingiz sinang.</p><div class='lts'>%s</div>" % (len(L.T), tiles))
+    open(os.path.join(OUT, "lugat.html"), "w", encoding="utf-8").write(
+        page("lugat.html", "Word terminlari lug'ati — Word darslik", "Word terminlari: lenta, abzas, uslub, kolontitul, maydon — mini-demo bilan ko'rib anglash.", gh, "lugp"))
+    for x in L.T:
+        index.append([x["nom"] + " — termin", "Lug'at", "LUG'AT", "lugat.html#" + x["id"], x["gap"][:130]])
+    json.dump(index, open(os.path.join(OUT, "qidiruv.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    # ---- lint
+    import collections
+    rep = ["# Lug'at lint (word_v2.py): tushuntirilmagan terminlar tekshiruvi", ""]
+    bad = 0
+    for t in alltopics:
+        pos = {i: k for k, i in enumerate(t.terms)}
+        for i in t.terms:
+            for r in L.BY_ID[i]["req"]:
+                if r not in pos or pos[r] > pos[i]:
+                    bad += 1; rep.append("TARTIB: %s da '%s' dan oldin '%s' kerak" % (t.id, i, r))
+        for i in t.found:
+            if i not in t.terms:
+                bad += 1; rep.append("YO'Q: %s da '%s' matnda bor, 'Avval shuni bil' da yo'q" % (t.id, i))
+    rep.append("Qoidabuzarlik: %d" % bad)
+    cnt = collections.Counter()
+    for t in alltopics:
+        for lab, bd in t.secs:
+            if lab in ("Qadamlar", "Nima", "Qayerda"):
+                for m in re.finditer(r"\*\*([^*]{3,40})\*\*", chr(10).join(bd)):
+                    w = m.group(1).strip().rstrip(":").lower()
+                    if "→" in w or "+" in w or any(rx.search(w) for _, rx in TERMRE) or re.match(r"^[a-z0-9 &/.,'-]+$", w, re.I) and w[:1].isupper():
+                        continue
+                    cnt[w] += 1
+    rep += ["", "## Lug'atda yo'q, lekin matnda qalin yozilgan so'zlar (ko'p uchraganlari) — yangi termin nomzodlari:"]
+    rep += ["%4d  %s" % (n, w) for w, n in cnt.most_common(70)]
+    rep += ["", "## Termin qamrovi: terminli kartochkalar %d / %d" % (sum(1 for t in alltopics if t.terms), len(alltopics))]
+    open(os.path.join(ROOT, "_manba", "lugat_lint.txt"), "w", encoding="utf-8").write(chr(10).join(rep))
+    print("lint qoidabuzarlik:", bad)
     # ---- sitemap
     sp = os.path.join(ROOT, "sitemap.xml")
     sm = open(sp, encoding="utf-8").read()
     sm = re.sub(r"<url><loc>https://eduhakimov\.github\.io/word/[^<]*</loc>.*?</url>", "", sm)
-    pages = [""] + [m["slug"] for _, m in seq] + ["yorliqlar.html", "loyihalar.html"]
+    pages = [""] + [m["slug"] for _, m in seq] + ["yorliqlar.html", "loyihalar.html", "lugat.html"]
     add = "".join("<url><loc>%s/word/%s</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>" % (SITE, p) for p in pages)
     open(sp, "w", encoding="utf-8").write(sm.replace("</urlset>", add + "</urlset>"))
     withq = sum(1 for t in alltopics if t.quiz)
