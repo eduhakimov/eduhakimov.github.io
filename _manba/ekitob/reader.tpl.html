@@ -137,6 +137,25 @@ mark.sr{background:var(--acc);color:var(--on);border-radius:3px;padding:0 2px}
 .chips.f button{font-size:13px}
 /* telefonda pastki panel o'ngga suriladi: saytning chap pastki tugmalari (uy, ko'rinish) ochiq qoladi */
 @media(max-width:760px){#dock{left:auto;right:10px;transform:none;max-width:calc(100vw - 72px)}#dock button{width:38px;height:38px}#dock .pc{min-width:58px;padding:0 4px}#toast{left:auto;right:10px;transform:translateY(20px);max-width:calc(100vw - 72px);bottom:calc(76px + var(--sa))}#toast.on{transform:none}}
+body.kitob{overflow:hidden;--colw:min(1280px,100vw)}
+body.kitob main{padding:10px 16px 0}
+body.kitob .bk{--bkp:42px;position:relative;box-sizing:border-box;height:var(--bkh,70vh);overflow:hidden;padding:26px var(--bkp) 22px;border:1px solid var(--line);border-radius:var(--r2);background:linear-gradient(180deg,color-mix(in srgb,var(--card) 86%,transparent),var(--card));box-shadow:var(--sh);touch-action:pan-y}
+body.kitob .bk.two::after{content:"";position:absolute;top:20px;bottom:20px;left:50%;width:1px;background:linear-gradient(180deg,transparent,var(--line2) 14%,var(--line2) 86%,transparent);pointer-events:none}
+body.kitob .bkf{height:100%;column-count:1;column-gap:calc(var(--bkp)*2);column-fill:auto;transition:transform .32s cubic-bezier(.2,.7,.2,1);will-change:transform}
+body.kitob .bk.two .bkf{column-count:2}
+body.kitob .sech{margin-top:0}body.kitob .sech h1{font-size:clamp(22px,2.4vw,30px)}
+body.kitob .pg{margin-top:0}body.kitob .pg+.pg{margin-top:18px}
+body.kitob .pg>p,body.kitob .task>p,body.kitob .pg>.li,body.kitob .task>.li,body.kitob .bh1{max-width:none}
+body.kitob .fig,body.kitob .rl,body.kitob .li,body.kitob .nav,body.kitob .cr,body.kitob .tw tr,body.kitob .pn,body.kitob .sech{break-inside:avoid}
+body.kitob .bh1,body.kitob .bh2,body.kitob .pn,body.kitob .tl{break-after:avoid}
+body.kitob .fig img{max-height:calc(var(--bkh,70vh)*.58)}
+body.kitob .tw{overflow:visible}body.kitob .tw td{overflow-wrap:anywhere}
+body.kitob .task{-webkit-box-decoration-break:clone;box-decoration-break:clone}
+body.kitob .bp{orphans:2;widows:2}
+body.kitob .cr{margin-top:18px}
+.bkn{display:none}
+@media(min-width:1400px){body.kitob .bkn{position:fixed;top:50%;z-index:18;display:grid;place-items:center;width:46px;height:46px;margin-top:-23px;padding:0;border-radius:50%;border:1px solid var(--line2);background:color-mix(in srgb,var(--card) 90%,transparent);color:var(--ink)}body.kitob .bkn.l{left:calc(50% - 698px)}body.kitob .bkn.r{right:calc(50% - 698px)}.bkn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.bkn:disabled{opacity:.3}body.shon .bkn{display:none!important}}
+@media(max-width:899px){body.kitob main{padding:8px 8px 0}body.kitob .bk{--bkp:18px;padding-top:16px;padding-bottom:14px}body.kitob #eh-kor,body.kitob #eh-fasl{display:none!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script src="https://eduhakimov.github.io/eh-uy.js" defer></script>
@@ -170,7 +189,7 @@ function ls(k) { try { return localStorage.getItem(k) || ''; } catch (e) { retur
 function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 function prog() { try { return JSON.parse(localStorage.getItem('eduhakimov.ekitob')) || {}; } catch (e) { return {}; } }
 function progSet(id, f) { var p = prog(); p[id] = p[id] || { done: [], last: -1 }; f(p[id]); lsSet('eduhakimov.ekitob', JSON.stringify(p)); }
-var S = { fs: 0, ff: 'serif', lh: 1.6, w: 36, ls: 0, al: 'j', ruler: 0, dict: 1, rate: 1 };
+var S = { fs: 0, ff: 'serif', lh: 1.6, w: 36, ls: 0, al: 'j', ruler: 0, dict: 1, rate: 1, bk: 1 };
 try { var sv = JSON.parse(ls('eduhakimov.ekitob.set2')); if (sv) for (var q in S) if (sv[q] != null) S[q] = sv[q]; } catch (e) {}
 function saveS() { lsSet('eduhakimov.ekitob.set2', JSON.stringify(S)); }
 /* ---------- umumiy ko'rinish: asosiy saytdagi mavzu va rang shu yerda ham amal qiladi ---------- */
@@ -231,8 +250,9 @@ lb.onclick = function () { lb.classList.remove('on'); };
 function say(msg, label, fn) { toast.replaceChildren(el('span', null, msg), el('span', null, label ? el('button', { type: 'button', onclick: function () { toast.classList.remove('on'); fn(); } }, label) : null)); toast.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(function () { toast.classList.remove('on'); }, 6000); }
 function seg(opts, cur, fn) { return el('div', { class: 'seg' }, opts.map(function (o) { return el('button', { type: 'button', class: String(o[0]) === String(cur) ? 'on' : '', onclick: function () { fn(o[0]); showSettings(); } }, o[1]); })); }
 function showSettings() {
-  var t = ls('eduhakimov.theme');
+  var t = ls('eduhakimov.theme'); setTimeout(bkFix, 80);
   showSheet("Ko'rinish", [
+    el('div', { class: 'row' }, el('label', null, "O‘qish ko‘rinishi"), seg([[1, 'Kitob'], [0, 'Lenta']], S.bk, function (v) { S.bk = v; saveS(); if (cur) route(); })),
     el('div', { class: 'row' }, el('label', null, 'Shrift hajmi'), el('div', { class: 'seg' },
       el('button', { type: 'button', 'aria-label': 'Kichraytirish', onclick: function () { S.fs = Math.max(15, fsNow() - 1); saveS(); theme(); showSettings(); } }, 'A−'),
       el('button', { type: 'button', disabled: true, style: 'opacity:1;pointer-events:none' }, fsNow() + (S.fs ? ' px' : ' px · avto')),
@@ -260,6 +280,7 @@ function showSettings() {
 var cur = null, lastY = 0, tick = 0;
 function pct() { var h = document.documentElement.scrollHeight - innerHeight; return h > 0 ? Math.min(1, Math.max(0, scrollY / h)) : 0; }
 function onScroll() {
+  if (bkOn()) return;
   var y = scrollY, dy = y - lastY;
   if (y < 90 || dy < -8) document.body.classList.remove('hide'); else if (dy > 8 && !openSheet) document.body.classList.add('hide');
   if (Math.abs(dy) > 8) lastY = y;
@@ -269,6 +290,7 @@ function onScroll() {
 }
 function savePos() {
   if (!cur) return;
+  if (bkOn()) { var sc = B.anchor && B.anchor.closest('.pg'), c0 = cur, p0 = B.n > 1 ? B.i / (B.n - 1) : 0, ak = B.ak, fin = B.n > 1 && B.i >= B.n - 1; progSet(c0.id, function (o) { o.last = c0.n; o.t = Date.now(); o.pos = { sec: c0.n, pg: sc ? sc.id : '', r: 0, p: p0, k: ak }; if (fin && o.done.indexOf(c0.n) < 0) o.done.push(c0.n); }); return; }
   var pgs = document.querySelectorAll('.pg'), top = null, r = 0;
   for (var i = 0; i < pgs.length; i++) { var b = pgs[i].getBoundingClientRect(); if (b.bottom > 90) { top = pgs[i]; r = Math.max(0, Math.min(1, (90 - b.top) / Math.max(1, b.height))); break; } }
   var p = pct(), c = cur;
@@ -276,8 +298,55 @@ function savePos() {
 }
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll);
+/* ---------- kitob rejimi: ikki betli yoyilma, sahifalab o'qish ---------- */
+IC.pgl = '<path d="M15 5l-7 7 7 7"/>'; IC.pgr = '<path d="M9 5l7 7-7 7"/>';
+var B = { i: 0, n: 1, step: 1, bk: null, f: null, anchor: null, ak: -1 }, BKEND = 0;
+var bknL = el('button', { type: 'button', class: 'bkn l', 'aria-label': 'Oldingi sahifa', onclick: function () { bkTurn(-1); } }, ico('pgl')), bknR = el('button', { type: 'button', class: 'bkn r', 'aria-label': 'Keyingi sahifa', onclick: function () { bkTurn(1); } }, ico('pgr'));
+document.body.append(bknL, bknR);
+function bkOn() { return document.body.classList.contains('kitob') && !!B.f && B.f.isConnected; }
+function bkItems() { return B.f ? B.f.querySelectorAll('.sech, .pn, .pgb > *, .task > *, .cr, .nav') : []; }
+function bkSpread(e) { var r = e.getClientRects()[0] || e.getBoundingClientRect(); return Math.max(0, Math.floor((r.left - B.f.getBoundingClientRect().left + 4) / B.step)); }
+function bkLayout() {
+  if (!bkOn()) return;
+  B.bk.classList.toggle('two', innerWidth >= 900);
+  var top = B.bk.getBoundingClientRect().top, res = (innerWidth > 760 ? 84 : 74) + (T.on ? 54 : 0);
+  document.documentElement.style.setProperty('--bkh', Math.max(260, innerHeight - top - res) + 'px');
+  var g = parseFloat(getComputedStyle(B.f).columnGap) || 0; B.step = B.f.getBoundingClientRect().width + g;
+  B.n = Math.max(1, Math.round((B.f.scrollWidth + g) / B.step));
+}
+function bkUpd() {
+  bar.style.width = (B.i + 1) / B.n * 100 + '%';
+  var pc = document.getElementById('pc'); if (pc) pc.firstChild.textContent = (B.i + 1) + ' / ' + B.n;
+  var a = dock.children[0], c = dock.children[2], d0 = B.i <= 0 && !(cur && cur.prv), d1 = B.i >= B.n - 1 && !(cur && cur.nxt);
+  if (a && c) { a.disabled = d0; c.disabled = d1; } bknL.disabled = d0; bknR.disabled = d1;
+  if (cur && !tick) tick = setTimeout(function () { tick = 0; savePos(); }, 500);
+}
+function bkGo(k) {
+  if (!bkOn()) return;
+  bkLayout(); B.i = Math.max(0, Math.min(B.n - 1, k));
+  B.f.style.transform = 'translateX(' + (-B.i * B.step) + 'px)';
+  var it = bkItems(); B.anchor = null; B.ak = -1;
+  for (var j = 0; j < it.length; j++) if (bkSpread(it[j]) >= B.i) { B.anchor = it[j]; B.ak = j; break; }
+  seltb.style.display = 'none'; bkUpd();
+}
+function bkTurn(d) {
+  if (!bkOn()) return; var k = B.i + d;
+  if (k < 0) { if (cur && cur.prv) { BKEND = 1; location.hash = cur.id + '/' + (cur.n - 1); } return; }
+  if (k >= B.n) { if (cur && cur.nxt) location.hash = cur.id + '/' + (cur.n + 1); return; }
+  bkGo(k);
+}
+function bkFix() { if (!bkOn()) return; var a = B.anchor; bkLayout(); bkGo(a && a.isConnected ? bkSpread(a) : B.i); }
+function bkShow(e) { if (!bkOn() || !e) return false; bkLayout(); bkGo(bkSpread(e)); return true; }
+function bkWire() {
+  var x0 = 0, y0 = 0, wt = 0, k = B.bk;
+  k.addEventListener('touchstart', function (e) { var t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; }, { passive: true });
+  k.addEventListener('touchend', function (e) { var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0, s = getSelection(); if (Math.abs(dx) > 55 && Math.abs(dx) > 2 * Math.abs(dy) && (!s || s.isCollapsed)) bkTurn(dx < 0 ? 1 : -1); }, { passive: true });
+  k.addEventListener('wheel', function (e) { if (e.ctrlKey || openSheet) return; var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY; if (Math.abs(d) < 12) return; e.preventDefault(); var now = Date.now(); if (now - wt < 380) return; wt = now; bkTurn(d > 0 ? 1 : -1); }, { passive: false });
+  k.addEventListener('scroll', function () { if (k.scrollLeft || k.scrollTop) { var n = Math.round((B.i * B.step + k.scrollLeft) / B.step); k.scrollLeft = 0; k.scrollTop = 0; bkGo(n); } });
+}
+addEventListener('resize', bkFix);
 /* ---------- sahifalar ---------- */
-function setMode(reading) { document.body.classList.toggle('reading', !!reading); document.body.classList.remove('hide'); if (!reading) { cur = null; bar.style.width = '0'; dock.replaceChildren(); } applyRuler(); }
+function setMode(reading) { document.body.classList.toggle('reading', !!reading); document.body.classList.toggle('kitob', !!reading && !!S.bk); if (!reading) B.f = null; document.body.classList.remove('hide'); if (!reading) { cur = null; bar.style.width = '0'; dock.replaceChildren(); } applyRuler(); }
 function lastOf(p) { return Object.keys(p).filter(function (k) { return p[k] && p[k].last >= 0 && meta(k); }).sort(function (a, b) { return (p[b].t || 0) - (p[a].t || 0); })[0]; }
 function home() {
   setMode(false); document.title = 'Hot Topics · Reading';
@@ -350,9 +419,9 @@ function secPage(id, n, pgid) {
   setMode(true); app.replaceChildren(el('p', { class: 'src' }, 'Yuklanmoqda…'));
   load(id).then(function (b) {
     var s = b.secs[n]; if (!s) return (location.hash = id);
-    document.title = s.t + ' · ' + m.title; cur = { id: id, n: n };
-    var nxt = b.secs[n + 1], prv = b.secs[n - 1], go = function (k) { location.hash = id + '/' + k; };
-    app.replaceChildren(el('div', null,
+    document.title = s.t + ' · ' + m.title; cur = { id: id, n: n, prv: !!b.secs[n - 1], nxt: !!b.secs[n + 1] };
+    var bkm = !!S.bk, nxt = b.secs[n + 1], prv = b.secs[n - 1], go = function (k) { location.hash = id + '/' + k; };
+    var kids = [
       el('div', { class: 'sech' }, el('span', { class: 'eyebrow' }, m.title + ' · ' + (s.kind === 'chapter' ? s.no + '-bob' : kindName[s.kind])), el('h1', null, s.t), s.sub ? el('small', null, s.sub) : null, (function () { var wc = 0; s.pages.forEach(function (pg) { pg.b.forEach(function (bl) { wc += (btext(bl).match(/[A-Za-z']+/g) || []).length; }); }); return el('span', { class: 'est' }, '≈ ' + Math.max(1, Math.round(wc / 150)) + ' daqiqa · ' + wc + " so‘z"); })()),
       el('div', { class: 'txt', lang: 'en' }, s.pages.map(function (pg) {
         return el('section', { class: 'pg', id: 'bet' + pg.i }, el('div', { class: 'pn' }, pg.p ? pg.p + '-bet' : 'bet ' + pg.i), el('div', { class: 'pgb' }, render(pg.b)));
@@ -360,22 +429,28 @@ function secPage(id, n, pgid) {
       el('p', { class: 'cr' }, m.title + ' · ' + AUTHOR + ' · ' + PUB + ' · ' + NOTE + '.'),
       el('div', { class: 'nav' },
         el('button', { type: 'button', disabled: !prv, onclick: function () { go(n - 1); } }, '← ' + (prv ? prv.t : 'Oldingi')),
-        el('button', { class: 'main', type: 'button', onclick: function () { progSet(id, function (p) { if (p.done.indexOf(n) < 0) p.done.push(n); }); if (nxt) go(n + 1); else location.hash = id; } }, nxt ? "O'qildi · " + nxt.t + ' →' : "O'qildi · bo'limlarga"))));
+        el('button', { class: 'main', type: 'button', onclick: function () { progSet(id, function (p) { if (p.done.indexOf(n) < 0) p.done.push(n); }); if (nxt) go(n + 1); else location.hash = id; } }, nxt ? "O'qildi · " + nxt.t + ' →' : "O'qildi · bo'limlarga"))];
+    app.replaceChildren(bkm ? el('div', { class: 'bk' }, el('div', { class: 'bkf' }, kids)) : el('div', null, kids));
     dock.replaceChildren(
-      ibtn('prev', "Oldingi bo'lim", function () { if (prv) go(n - 1); }),
+      bkm ? ibtn('pgl', 'Oldingi sahifa (←)', function () { bkTurn(-1); }) : ibtn('prev', "Oldingi bo'lim", function () { if (prv) go(n - 1); }),
       el('button', { class: 'pc', id: 'pc', type: 'button', 'aria-label': 'Mundarija', onclick: function () { showContents(b, id, n); } }, el('b', null, '0%'), s.kind === 'chapter' ? s.no + ' / ' + m.chapters : kindName[s.kind]),
-      ibtn('next', "Keyingi bo'lim", function () { if (nxt) go(n + 1); }),
+      bkm ? ibtn('pgr', 'Keyingi sahifa (→)', function () { bkTurn(1); }) : ibtn('next', "Keyingi bo'lim", function () { if (nxt) go(n + 1); }),
       ibtn('listen', 'Ovozli o‘qish (T)', ttsToggle),
       ibtn('find', 'Qidiruv, belgilar, so‘zlar (/)', function () { showTools('q'); }),
       el('button', { class: 'aa', type: 'button', 'aria-label': "Ko'rinish sozlamalari", title: "Ko'rinish", onclick: showSettings }, 'Aa'));
-    dock.children[0].disabled = !prv; dock.children[2].disabled = !nxt;
+    if (!bkm) { dock.children[0].disabled = !prv; dock.children[2].disabled = !nxt; }
     applyHL();
+    var bend = BKEND; BKEND = 0;
+    if (bkm) { B.bk = app.querySelector('.bk'); B.f = B.bk.firstChild; B.i = 0; B.anchor = null; bkWire(); bkLayout(); setTimeout(bkFix, 700); if (document.fonts && document.fonts.ready) document.fonts.ready.then(bkFix); }
     var pos = (prog()[id] || {}).pos, restored = false, jmp = pgid && /^bet\d+$/.test(pgid) ? document.getElementById(pgid) : null;
     lastY = 0; scrollTo(0, 0);
     if (jmp) {
       var jq = JUMPQ; JUMPQ = '';
       if (jq) { var rt = jmp.querySelector('.pgb'), tx = rt.textContent.toLowerCase(), ix = tx.indexOf(jq), cnt = 0; var hits = []; while (ix >= 0 && cnt < 6) { hits.push(ix); ix = tx.indexOf(jq, ix + jq.length); cnt++; } hits.reverse().forEach(function (i0) { wrapOffsets(rt, i0, i0 + jq.length, 'sr'); }); }
-      var doJ = function () { scrollTo(0, jmp.getBoundingClientRect().top + scrollY - 100); }; doJ(); setTimeout(doJ, 500); jmp.classList.add('flash'); setTimeout(function () { jmp.classList.remove('flash'); }, 2000);
+      var doJ = function () { if (bkOn()) return bkShow(jmp.querySelector('mark.sr') || jmp); scrollTo(0, jmp.getBoundingClientRect().top + scrollY - 100); }; doJ(); setTimeout(doJ, 500); jmp.classList.add('flash'); setTimeout(function () { jmp.classList.remove('flash'); }, 2000);
+    } else if (bkOn()) {
+      var it0 = bkItems(), t0 = pos && pos.sec === n ? (pos.k > 0 ? it0[pos.k] : pos.pg ? document.getElementById(pos.pg) : null) : null;
+      if (bend) bkGo(1e9); else if (t0 && bkSpread(t0) > 0) { bkShow(t0); say("Oxirgi o'qilgan joydan davom etdi", 'Boshidan', function () { bkGo(0); }); } else bkGo(0);
     } else if (pos && pos.sec === n && pos.pg && pos.p > 0.02 && pos.p < 0.96) {
       var t = document.getElementById(pos.pg);
       if (t) { scrollTo(0, t.getBoundingClientRect().top + scrollY + (pos.r || 0) * t.offsetHeight - 80); restored = true; say("Oxirgi o'qilgan joydan davom etdi", 'Boshidan', function () { scrollTo(0, 0); }); }
@@ -604,9 +679,9 @@ function chunkify(t) { var a = t.replace(/\s+/g, ' ').trim().match(/[^.!?;:]+[.!
 function ttsDraw() {
   var rates = [0.8, 1, 1.25, 1.5]; rateBtn = el('button', { type: 'button', class: 'rate', 'aria-label': 'Tezlik', onclick: function () { S.rate = rates[(rates.indexOf(S.rate) + 1) % rates.length]; saveS(); ttsDraw(); if (T.on && !T.paused) ttsPlay(); } }, S.rate + '×');
   ttsEl.replaceChildren(ibtn('skipb', 'Oldingi blok', function () { ttsGo(-1); }), ibtn(T.paused ? 'play' : 'pause', T.paused ? 'Davom' : 'Pauza', ttsPause), ibtn('skipf', 'Keyingi blok', function () { ttsGo(1); }), rateBtn, ibtn('x', 'To‘xtatish', ttsStop));
-  ttsEl.classList.toggle('on', T.on);
+  ttsEl.classList.toggle('on', T.on); bkFix();
 }
-function ttsMark() { document.querySelectorAll('.tts').forEach(function (e) { e.classList.remove('tts'); }); var b = T.blocks[T.i]; if (!b) return; b.classList.add('tts'); var r = b.getBoundingClientRect(); if (r.top < 110 || r.bottom > innerHeight - 150) b.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+function ttsMark() { document.querySelectorAll('.tts').forEach(function (e) { e.classList.remove('tts'); }); var b = T.blocks[T.i]; if (!b) return; b.classList.add('tts'); if (bkOn()) { if (bkSpread(b) !== B.i) bkShow(b); return; } var r = b.getBoundingClientRect(); if (r.top < 110 || r.bottom > innerHeight - 150) b.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
 function ttsPlay() {
   if (!TTSOK) return; T.id++; speechSynthesis.cancel(); var b = T.blocks[T.i]; if (!b) return ttsStop();
   ttsMark(); T.chunks = chunkify(b.textContent); T.c = 0; ttsNext(T.id);
@@ -621,7 +696,7 @@ function ttsNext(id) {
 function ttsStart() {
   if (!TTSOK) return say("Brauzer ovozli o‘qishni qo‘llamaydi");
   T.blocks = ttsBlocks(); if (!T.blocks.length) return;
-  var i = 0; for (; i < T.blocks.length; i++) if (T.blocks[i].getBoundingClientRect().bottom > 120) break;
+  var i = 0; for (; i < T.blocks.length; i++) if (bkOn() ? bkSpread(T.blocks[i]) >= B.i : T.blocks[i].getBoundingClientRect().bottom > 120) break;
   T.i = Math.min(i, T.blocks.length - 1); T.on = true; T.paused = false; ttsDraw(); ttsPlay();
 }
 function ttsStop() { T.on = false; T.paused = false; T.id++; if (TTSOK) speechSynthesis.cancel(); document.querySelectorAll('.tts').forEach(function (e) { e.classList.remove('tts'); }); ttsDraw(); }
@@ -635,8 +710,13 @@ addEventListener('keydown', function (e) {
   if (!cur || e.ctrlKey || e.metaKey || e.altKey || (t && /INPUT|TEXTAREA|SELECT/.test(t.tagName))) return;
   if (e.key === '/') { e.preventDefault(); showTools('q'); }
   else if (e.key === 't') ttsToggle();
-  else if (e.key === '[') { var p = document.querySelector('#dock button'); if (p && !p.disabled) p.click(); }
-  else if (e.key === ']') { var n2 = dock.children[2]; if (n2 && !n2.disabled) n2.click(); }
+  else if (e.key === '[') { if (cur.prv) location.hash = cur.id + '/' + (cur.n - 1); }
+  else if (e.key === ']') { if (cur.nxt) location.hash = cur.id + '/' + (cur.n + 1); }
+  else if (bkOn() && !openSheet) {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); bkTurn(1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); bkTurn(-1); }
+    else if (e.key === 'Home') bkGo(0); else if (e.key === 'End') bkGo(1e9);
+  }
 });
 document.getElementById('qid').onclick = function () { showTools('q'); };
 rulerEl = el('div', { id: 'ruler' }); document.body.append(rulerEl);
