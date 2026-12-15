@@ -247,7 +247,13 @@ def topic_html(t, mk):
             body.append('<section class="f stp"><h4>%s</h4>%s</section>' % ("Tuzatish qadamlari" if t.sim else "Qadamlar", post(st)))
     if t.keys.strip():
         kh = W.blocks(t.d["Klaviatura yorliqlari"])
-        body.append('<section class="f keys"><h4>Tezkor tugmalar</h4>%s</section>' % post(kh))
+        _kp = re.sub(r"<[^>]+>", "", kh).strip().lower()
+        if re.match(r"manbada( \(o'qilgan qismda\))? ko'rsatil(magan|gan emas)", _kp):
+            # bo'sh ma'lumot: blok yashiriladi; qavs ichida foydali tafsilot bo'lsa, faqat shu qoladi
+            _m = re.search(r"\((.*)\)", re.sub(r"<[^>]+>", "", kh), re.S)
+            kh = ("<p>%s</p>" % esc(_m.group(1).strip().replace("bu sahifada faqat", "Manbada faqat"))) if _m and "ctrl" in _m.group(1).lower() else ""
+        if kh.strip():
+            body.append('<section class="f keys"><h4>Tezkor tugmalar</h4>%s</section>' % post(kh))
     skip = {"Nima", "Qayerda", "Qadamlar", "Klaviatura yorliqlari", "Eslatmalar va cheklovlar", "Versiya farqlari", "Manba"}
     for lab, bd in t.secs:
         if lab in skip or lab == "" and not any(x.strip() for x in bd):
