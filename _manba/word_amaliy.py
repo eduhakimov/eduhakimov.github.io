@@ -434,12 +434,17 @@ def index(hd):
 def patch_modules():
     """Modul kartochkalariga «Amalda bajar» tugmasi (qayta ishga tushirishga chidamli)."""
     n = 0
+    for mod in sorted(set(m["mod"] for m in MAVZULAR)):
+        p0 = os.path.join(WORD, mod + ".html")
+        t0 = io.open(p0, encoding="utf-8").read()
+        io.open(p0, "w", encoding="utf-8", newline=chr(10)).write(re.sub(r"<a class=['\"]amb['\"][^>]*>.*?</a>", "", t0))
     for m in MAVZULAR:
         p = os.path.join(WORD, m["mod"] + ".html")
         s = io.open(p, encoding="utf-8").read()
-        s = re.sub(r"<a class=['\"]amb['\"][^>]*>.*?</a>", "", s)
         btn = "<a class='amb' href='amaliy/%s.html'>Amalda bajaring: simulyator ›</a>" % m["id"].replace(".", "-")
         pat = re.compile(r'(data-id="%s".*?<div class="tbd">)' % re.escape(m["id"]), re.S)
+        if btn in s:
+            n += 1; continue
         s2, k = pat.subn(lambda mm: mm.group(1) + btn, s, count=1)
         if k:
             io.open(p, "w", encoding="utf-8", newline="\n").write(s2); n += 1
