@@ -247,7 +247,7 @@ def build():
         ("47", "s.p", "../ilmiy-ishlar/"), ("29", "s.d", "../#darsliklar"), ("24", "s.l", "../ishlar/"), ("45", "s.c", "../yutuqlar/")))
     res = "".join(f'<li><b {k("a%d" % i)}>{UZ["a%d" % i]}</b><span {k("a%dd" % i)}>{UZ["a%dd" % i]}</span></li>' for i in range(1, 7))
     pj = "".join(f'<a class="p" href="{u}"><b {k(x)}>{UZ[x]}</b><span {k(x + "d")}>{UZ[x + "d"]}</span>{arrow}</a>'
-                 for x, u in (("pr1", "../savodxonlik/"), ("pr2", "../lingvix/"), ("pr3", "../tez-yozish/")))
+                 for x, u in (("pr1", "../savodxonlik/"), ("pr2", "../lingvix-vocabulary/"), ("pr3", "../tez-yozish/")))
     mail = f'<a class="btn btn-p" href="mailto:eduhakimov@gmail.com" {k("b.mail")}>{UZ["b.mail"]}</a>'
     tg = f'<a class="btn btn-g" href="https://t.me/GrafikDizayn_Hakimov" {k("c.b")}>{UZ["c.b"]}</a>'
 

@@ -120,7 +120,7 @@
   if (window.__ehKor) { return; } window.__ehKor = 1;
   try { if (window.top !== window.self) { return; } } catch (e) { return; }
   var OZI = /\/lingvix-(listening|reading)\//.test(location.pathname);   // bu ikkisi tanlovni o'zi qo'llaydi: bu yerdan faqat panel va xabar (eh-korinish)
-  var ILOVA = /\/(test-master|lingvix)\//.test(location.pathname);   // test ilovalari: mavzu va til o'z sozlamasida saqlanadi
+  var ILOVA = /\/(test-master|lingvix|lingvix-vocabulary)\//.test(location.pathname);   // test ilovalari: mavzu va til o'z sozlamasida saqlanadi
   var YORUG = /^(paper|sky|lavender)$/;
   function sozlama() { try { return ILOVA && typeof settings === "object" ? settings : null; } catch (e) { return null; } }
   var root = document.documentElement, TILLAR = ["uz", "en", "ru", "zh"];

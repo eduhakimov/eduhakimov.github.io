@@ -10,7 +10,7 @@ Qo'shiladi: mualliflik meta teglari, har sahifada (c) yozuvi va bosh saytga havo
 
 Ishga tushirish (repo ildizidan):
     python -X utf8 _manba/lingvix_tozalash.py <asl_lingvix.html>
-Natija: lingvix/index.html va lingvix/LICENSE.txt  (lingvix/sw.js alohida fayl, qo'lda yoziladi)
+Natija: lingvix-vocabulary/index.html va lingvix-vocabulary/LICENSE.txt  (lingvix-vocabulary/sw.js alohida fayl, qo'lda yoziladi)
 """
 import os, sys
 
@@ -18,8 +18,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ilovalar_qurish import himoyala, litsenziya, FONTS  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-URL = "https://eduhakimov.github.io/lingvix/"
-NOM = "Lingvix"
+URL = "https://eduhakimov.github.io/lingvix-vocabulary/"
+NOM = "Lingvix Vocabulary"
 
 MANBALAR = [
     "Destination A1+, B1, B2 (Malcolm Mann, Steve Taylore-Knowles; Macmillan Education)",
@@ -31,15 +31,15 @@ MANBALAR = [
     "Test Master Book 1-4 test collections",
 ]
 
-MANBA_UZ = ("Lingvix bepul va notijorat o'quv platformasi. Mashqlar quyidagi kitoblar asosida tuzilgan, "
+MANBA_UZ = ("Lingvix Vocabulary bepul va notijorat o'quv platformasi. Mashqlar quyidagi kitoblar asosida tuzilgan, "
             "ularning mualliflik huquqi muallif va nashriyotlarga tegishli:\\n• " + "\\n• ".join(MANBALAR) +
             "\\nUstoz ro'yxatlari, o'zbekcha tarjimalar, lug'at, transkripsiya va platforma kodi: "
             "© 2026 Hakimov B.M.")
-MANBA_RU = ("Lingvix — бесплатная некоммерческая учебная платформа. Упражнения составлены на основе этих книг; "
+MANBA_RU = ("Lingvix Vocabulary — бесплатная некоммерческая учебная платформа. Упражнения составлены на основе этих книг; "
             "авторские права на них принадлежат авторам и издательствам:\\n• " + "\\n• ".join(MANBALAR) +
             "\\nСписки учителя, узбекские переводы, словарь, транскрипция и код платформы: © 2026 Hakimov B.M. "
             "Русские переводы слов и заданий в основном машинные.")
-MANBA_EN = ("Lingvix is a free, non-commercial learning platform. Exercises are based on these books; "
+MANBA_EN = ("Lingvix Vocabulary is a free, non-commercial learning platform. Exercises are based on these books; "
             "their copyright belongs to the authors and publishers: " + "; ".join(MANBALAR) +
             ". Teacher lists, Uzbek translations, dictionary, IPA and platform code: (c) 2026 Hakimov B.M.")
 
@@ -74,12 +74,12 @@ def main():
         s = s.replace("</title>", '</title><meta name="description" content="Lingvix: bepul ingliz tili platformasi. So\'z yodlash, lug\'at, grammatika va test mashqlari. Muallif: Hakimov B.M.">', 1)
     bosh, tana, oxir = s.rpartition("</body>")
     s = bosh + SAYT_SKRIPTLARI + tana + oxir
-    with open(os.path.join(ROOT, "lingvix", "index.html"), "w", encoding="utf-8", newline="\n") as f:
+    with open(os.path.join(ROOT, "lingvix-vocabulary", "index.html"), "w", encoding="utf-8", newline="\n") as f:
         f.write(s)
     uchinchi = ["Exercise content based on: " + "; ".join(MANBALAR) +
                 " - copyright of their respective authors and publishers; used for free, non-commercial education.",
                 FONTS]
-    with open(os.path.join(ROOT, "lingvix", "LICENSE.txt"), "w", encoding="utf-8", newline="\n") as f:
+    with open(os.path.join(ROOT, "lingvix-vocabulary", "LICENSE.txt"), "w", encoding="utf-8", newline="\n") as f:
         f.write(litsenziya(NOM, URL, uchinchi))
     print("tayyor:", len(s), "bayt")
 

@@ -27,7 +27,7 @@
   var DEBOUNCE = 2500, MAX_VAL = 20000, MAX_DOC = 850000;
 
   /* ---------- sayt identifikatori ---------- */
-  var ALIAS = { 'lingvix-listening': 'lingvix', 'lingvix-reading': 'lingvix', 'test-master': 'lingvix' };
+  var ALIAS = { 'lingvix-vocabulary': 'lingvix', 'lingvix-listening': 'lingvix', 'lingvix-reading': 'lingvix', 'test-master': 'lingvix' };
   function siteOf(path) {
     var seg = (path.split('/')[1] || '');
     if (!seg || /\.[a-z0-9]+$/i.test(seg)) return 'bosh';
@@ -297,7 +297,7 @@
   };
   var LANG = (function () { var p = location.pathname, h = (document.documentElement.lang || '').toLowerCase(); if (/\/ru\//.test(p) || h.indexOf('ru') === 0) return 'ru'; if (/\/(en|zh)\//.test(p) || h.indexOf('en') === 0 || h.indexOf('zh') === 0) return 'en'; return 'uz'; })();
   function T(k) { return (DICT[LANG] || DICT.uz)[k] || DICT.uz[k] || k; }
-  var NAMES = { 'indesign': 'InDesign', 'figma': 'Figma', '3ds-max': '3ds Max', 'lingvix': 'Lingvix', 'bosh': 'Bosh sahifa', 'grammatika-metro': 'Grammatika metro', 'oyd': 'OYD', 'savodxonlik': 'Kompyuter savodxonligi', 'tez-yozish': 'Tez yozish', 'testlar': 'Testlar', 'unreal-engine': 'Unreal Engine' };
+  var NAMES = { 'indesign': 'InDesign', 'figma': 'Figma', '3ds-max': '3ds Max', 'lingvix': 'Lingvix Vocabulary', 'bosh': 'Bosh sahifa', 'grammatika-metro': 'Grammatika metro', 'oyd': 'OYD', 'savodxonlik': 'Kompyuter savodxonligi', 'tez-yozish': 'Tez yozish', 'testlar': 'Testlar', 'unreal-engine': 'Unreal Engine' };
   function siteName(id) { return NAMES[id] || (id.charAt(0).toUpperCase() + id.slice(1).replace(/-/g, ' ')); }
 
   /* ---------- interfeys (Shadow DOM — saytning uslubi bilan aralashmaydi) ---------- */
