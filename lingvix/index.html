@@ -924,6 +924,10 @@ body.lx-listen .crumb{ font-family:var(--font-body); }
   border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--primary); cursor:pointer; font-size:0.8rem; vertical-align:middle; flex-shrink:0; }
 .say-btn:hover{ background:var(--surface-hi); border-color:var(--border-hi); }
 .say-btn .icon{ width:1em; height:1em; }
+.opt .say-btn.opt-say{ flex:none; margin-left:0; height:1.7rem; min-width:1.7rem; }
+.passage-tools{ display:flex; justify-content:flex-end; margin:0 0 0.35rem; }
+.say-btn.passage-say{ width:auto; padding:0 0.65rem; gap:0.4rem; font-size:0.74rem; margin-left:0; color:var(--text-dim); }
+.say-btn.passage-say.on{ border-color:var(--primary); color:var(--primary); }
 .say-btn.slow{ font-size:0.85rem; color:var(--text); }
 .say-btn.big{ height:3.2rem; min-width:3.2rem; font-size:1.2rem; }
 .say-btn.big .icon{ width:1.6em; height:1.6em; }
@@ -1675,13 +1679,14 @@ function sentenceAround(text, currentQ){
 function renderPassage(passage, currentQ){
   const text = passage.text || '';
   const hasBlanks = /__\(?\d+\)?__/.test(text);
+  const say = (typeof passageSayBtn==='function') ? `<div class="passage-tools">${passageSayBtn(text)}</div>` : '';
   if(!hasBlanks){
-    return `<div class="passage-box reading">${escapeHtml(text).replace(/\n/g,'<br>')}</div>`;
+    return `<div class="passage-box reading">${say}${escapeHtml(text).replace(/\n/g,'<br>')}</div>`;
   }
-  if(text.length <= 320) return `<div class="passage-box">${markBlanks(text, currentQ)}</div>`;
+  if(text.length <= 320) return `<div class="passage-box">${say}${markBlanks(text, currentQ)}</div>`;
   const sent = sentenceAround(text, currentQ);
   const focus = sent ? `<div class="passage-focus">${markBlanks(sent, currentQ)}</div>` : '';
-  return `${focus}<details class="passage-more"${state.passageOpen?' open':''} ontoggle="state.passageOpen=this.open"><summary>${t('fullText')}</summary><div class="passage-box">${markBlanks(text, currentQ)}</div></details>`;
+  return `${say}${focus}<details class="passage-more"${state.passageOpen?' open':''} ontoggle="state.passageOpen=this.open"><summary>${t('fullText')}</summary><div class="passage-box">${markBlanks(text, currentQ)}</div></details>`;
 }
 function escapeHtml(s){ return (s||'').replace(/[&<>]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
 
@@ -3333,6 +3338,12 @@ function renderPretest(){
   const fmt = tst.format || 'mcq';
   const dirSupported = (tst.questions||[]).some(q=>q.en && q.uz) && cfg.answerMode!=='syn';
   const hasWords = (tst.questions||[]).some(q=>wordOf(q));
+  const hasAudio = hasWords || (typeof lxTestHasAudio==='function' && lxTestHasAudio(tst));
+  const autoRow = `        <div class="toggle-row" style="margin-top:0.5rem;">
+          <div><div class="tlabel">${L({uz:'Avtomatik talaffuz',ru:'Автоозвучка',en:'Auto speak', zh:'自动朗读'})}</div><div class="tsub">${L({uz:"Inglizcha so'z va gap o'zi o'qiladi; javobdan keyin to'liq gap eshittiriladi",ru:'Слова и предложения озвучиваются сами; после ответа — полное предложение',en:'Words and sentences are read aloud; the full sentence after you answer', zh:'自动朗读单词和句子；作答后朗读完整句子'})}</div></div>
+          <div class="switch ${cfg.autoSay!==false?'on':''}" onclick='updateDraft({autoSay:${cfg.autoSay===false}})'><div class="dot"></div></div>
+        </div>`;
+  const autoOnlyBlock = (!hasWords && hasAudio && !isCard) ? `<div class="setting-group">${autoRow}</div>` : '';
   const ipaBlock = hasWords && !isCard ? `
       <div class="setting-group">
         <div class="toggle-row">
@@ -3343,10 +3354,7 @@ function renderPretest(){
           <div><div class="tlabel">${L({uz:"Sinonim va antonimlar",ru:'Синонимы и антонимы',en:'Synonyms & antonyms', zh:'同义词与反义词'})}</div><div class="tsub">${L({uz:"Javobdan keyin butun bazadagi sinonim/antonimlari chiqadi; bosilsa so'z kartochkasi ochiladi",ru:'После ответа: синонимы из всей базы',en:'After each answer: synonyms from the whole database', zh:'每次作答后：显示整个数据库中的同义词'})}</div></div>
           <div class="switch ${cfg.showSyn!==false?'on':''}" onclick='updateDraft({showSyn:${cfg.showSyn===false}})'><div class="dot"></div></div>
         </div>
-        <div class="toggle-row" style="margin-top:0.5rem;">
-          <div><div class="tlabel">${L({uz:'Avtomatik talaffuz',ru:'Автоозвучка',en:'Auto speak', zh:'自动朗读'})}</div><div class="tsub">${L({uz:"Inglizcha so'z ekranga chiqqanda o'zi o'qiladi",ru:'Слово озвучивается само',en:'The English word is read aloud', zh:'朗读英文单词'})}</div></div>
-          <div class="switch ${cfg.autoSay?'on':''}" onclick='updateDraft({autoSay:${!cfg.autoSay}})'><div class="dot"></div></div>
-        </div>
+        ${autoRow}
       </div>` : '';
   const dirSel = cfg.direction || 'mixed';
   const dirBlock = dirSupported ? `
@@ -3431,7 +3439,7 @@ function renderPretest(){
       <div class="pretest-sub">${tst.level?tst.level+' · ':''}${tst.questions.length} ${t('questions_count')} ${tst.combo?'· '+tst.srcCount+' '+t('tests_count'):(fmt!=='mcq'?'· '+fmtName(fmt):'')}</div>
       ${resumeBanner}
       ${glossaryHtml(tst)}
-      ${answerModeBlock(tst, cfg)}${dirBlock}${ipaBlock}
+      ${answerModeBlock(tst, cfg)}${dirBlock}${ipaBlock}${autoOnlyBlock}
       ${limitBlock}
       <div class="setting-group">
         <div class="setting-label">${t('order')}</div>
@@ -3501,6 +3509,8 @@ function renderExam(){
   const stemText = q.stem && q.stem.trim() ? qT(q.stem, q) : (q.cloze ? t('fillBlank') : '');
   const insText = q.ins || tst.instruction || '';
   const wq = wordOf(q);
+  /* so'zi yo'q savollar (grammatika, gap, variantlar): gap/variant audiosi */
+  const qa = (!wq && !q._say && typeof lxAudio==='function') ? lxAudio(tst, q, fmt) : null;
   const showIpa = cfg.showIpa!==false;
   const enStem = wq && ((q.stem||'').trim()===(wq.en||'').trim() || q._syn);
   /* transkripsiya o'chiq bo'lsa ham inglizcha so'zda tinglash tugmasi doim bor */
@@ -3508,7 +3518,8 @@ function renderExam(){
   const sayBig = q._say ? `<div class="say-big">${sayBtn(q._say, true, 'big')}</div>` : '';
   const inLib = wq && typeof libHas==='function' && libHas(wq);
   const starBtn = (wq && !tst._learn) ? `<button type="button" class="say-btn star ${inLib?'on':''}" title="${L({uz:"Lug'atimga qo'shish",ru:'В мой словарь',en:'Save to my library', zh:'保存到我的词库'})}" onclick="libToggleCurrent()">${inLib?'★':'☆'}</button>` : '';
-  const stemHtml = `${insText?`<div class="q-ins">${escapeHtml(insText)}</div>`:''}<div class="qstem"><span class="qnum-badge">${tst.passages ? q.q : state.qi+1}</span><span class="qstem-txt">${escapeHtml(stemText)}${repeatBadge}</span>${starBtn}</div>${ipaBlock}${sayBig}`;
+  const qaStem = (qa && qa.stem) ? `<div class="q-ipa">${sayBtn(qa.stem, true)}</div>` : '';
+  const stemHtml = `${insText?`<div class="q-ins">${escapeHtml(insText)}</div>`:''}<div class="qstem"><span class="qnum-badge">${tst.passages ? q.q : state.qi+1}</span><span class="qstem-txt">${escapeHtml(stemText)}${repeatBadge}</span>${starBtn}</div>${ipaBlock}${sayBig}${qaStem}`;
   /* options in English get their transcription and a play button too */
   const optEn = wq && showIpa && !cfg.noOptSay && (q._syn || q.w_en || (q.en && (q.stem||'').trim()===(q.uz||'').trim()));
 
@@ -3537,8 +3548,9 @@ function renderExam(){
         cls += ' selected';
       }
       const optExtra = (optEn && !isEmpty) ? `<div class="opt-ipa">${ipaHtml(String(val), true)}</div>` : '';
+      const optSay = (!optExtra && qa && qa.opts[letter]) ? sayBtn(qa.opts[letter]).replace('class="say-btn ', 'class="say-btn opt-say ') : '';
       optsHtml += `<div class="${cls}" onclick="pickOption('${letter}')">
-        <div class="bubble">${letter}</div><div class="opt-body"><div>${label}</div>${optExtra}</div><div class="kbd">${ki}</div></div>`;
+        <div class="bubble">${letter}</div><div class="opt-body"><div>${label}</div>${optExtra}</div>${optSay}<div class="kbd">${ki}</div></div>`;
       ki++;
     });
     bodyHtml = `<div class="options">${optsHtml}</div>`;
@@ -3558,8 +3570,9 @@ function renderExam(){
       } else if(chosen===letter){
         cls += ' selected';
       }
+      const optSay = (qa && qa.opts[letter]) ? sayBtn(qa.opts[letter]).replace('class="say-btn ', 'class="say-btn opt-say ') : '';
       optsHtml += `<div class="${cls}" onclick="pickOption('${letter}')">
-        <div class="bubble">${letter}</div><div>${escapeHtml(qT(val, q))}</div><div class="kbd">${ki<=9?ki:''}</div></div>`;
+        <div class="bubble">${letter}</div><div style="flex:1;min-width:0;">${escapeHtml(qT(val, q))}</div>${optSay}<div class="kbd">${ki<=9?ki:''}</div></div>`;
       ki++;
     });
     bodyHtml = `<div class="fillin-hint">${t('chooseMatch')}</div><div class="options">${optsHtml}</div>`;
@@ -3646,16 +3659,22 @@ function renderExam(){
       </div>
       ${finishModalHtml()}
     </div>
-    <div class="kbd-hint">${fmt==='mcq' ? t('kbdHint').replace('{n}', optCount) : (fmt==='fillin' ? 'Enter — '+t('checkBtn')+' / '+t('next') : t('kbdHint').split(' · ').slice(1).join(' · '))}${wq?' · S — '+L({uz:'tinglash',ru:'слушать',en:'listen', zh:'听'}):''} </div>
+    <div class="kbd-hint">${fmt==='mcq' ? t('kbdHint').replace('{n}', optCount) : (fmt==='fillin' ? 'Enter — '+t('checkBtn')+' / '+t('next') : t('kbdHint').split(' · ').slice(1).join(' · '))}${(wq || (qa && qa.stem))?' · S — '+L({uz:'tinglash',ru:'слушать',en:'listen', zh:'听'}):''} </div>
     ${renderSettingsPanel()}
   `;
-  /* speak: the listening drill's word, the English stem (auto speak), the answer after it is shown */
-  const sayKey = state.qi+':'+(revealedNow?1:0);
+  /* speak: the listening drill's word, the English stem (auto speak), the answer / the full sentence after it is shown */
+  const selfOpen = fmt==='self' && ((state.selfShown||{})[state.qi] || (!cfg.instantFeedback && (chosen==='ok'||chosen==='bad')));
+  const shownNow = !!(revealedNow || selfOpen);
+  const sayKey = state.qi+':'+(shownNow?1:0);
   if(state.saidPos!==sayKey && !state.paused && !state.finishAsk){
     state.saidPos = sayKey;
-    if(!revealedNow && q._say) lxSayLater(q._say, 150);
-    else if(!revealedNow && cfg.autoSay && wq && enStem) lxSayLater(wq.en, 150);
-    else if(revealedNow && wq && (q._sayAfter || cfg.autoSay)) lxSayLater(wq.en, 250);
+    if(typeof lxStop==='function') lxStop();   /* oldingi savolning (uzun) audiosi to'xtaydi */
+    const auto = cfg.autoSay!==false;
+    if(!shownNow && q._say) lxSayLater(q._say, 150);
+    else if(!shownNow && auto && wq && enStem) lxSayLater(wq.en, 150);
+    else if(!shownNow && auto && qa && qa.stem) lxSayLater(qa.stem, 150);
+    else if(shownNow && wq && (q._sayAfter || auto)) lxSayLater(wq.en, 250);
+    else if(shownNow && auto && qa && (qa.full || qa.after)) lxSayLater(qa.full || qa.after, 250);
   }
 }
 
@@ -3799,6 +3818,7 @@ function goBackFrom(tst){
 }
 
 async function render(){
+  if(state.screen!=='exam' && typeof lxStop==='function' && typeof lxToggleBtn!=='undefined' && lxToggleBtn) lxStop();   /* uzun matn o'qilayotgan bo'lsa, testdan chiqilganda to'xtaydi */
   if(typeof LSN!=='undefined'){ if(state.screen==='lsn'){ setLayoutMode(false); return LSN.render(); } LSN.stop(); }
   if(state.screen!=='book' && state.screen!=='testlist'){ state.selectMode=false; document.body.classList.remove('has-selbar'); }
   if(state.screen==='home'){ setLayoutMode(false); return renderHome(); }
@@ -3840,7 +3860,7 @@ document.addEventListener('keydown', (e)=>{
   if(state.finishAsk){ if(e.key==='Escape') cancelFinish(); return; }
   const tst = currentTest();
   const q = tst.questions[currentQIndex()]; const fmt = qFmt(tst,q);
-  if(e.key==='s' || e.key==='S'){ const w = wordOf(q); if(q._say || w) lxSay(q._say || w.en); return; }
+  if(e.key==='s' || e.key==='S'){ const w = wordOf(q); if(q._say || w) lxSay(q._say || w.en); else if(typeof lxAudio==='function'){ const a = lxAudio(tst, q, fmt); if(a.stem) lxSay(a.stem); } return; }
   if(fmt==='mcq'){
     const letters = Object.keys(q.options);
     if(e.key>='1' && e.key<='5'){
@@ -3950,25 +3970,42 @@ try{ if('speechSynthesis' in window){ lxPickVoice(); speechSynthesis.onvoicescha
 function sayText(en){
   /* read "sth/sb" as words, drop part-of-speech tags */
   return String(en||'').replace(/\((n|v|adj|adv|phr v|pl)\)/gi,'').replace(/\bsth\b/g,'something').replace(/\bsb's\b/g,"somebody's")
-    .replace(/\bsb\b/g,'somebody').replace(/\bswh\b/g,'somewhere').replace(/…|\.\.\./g,' ').replace(/\s*\/\s*/g,', ').trim();
+    .replace(/\bsb\b/g,'somebody').replace(/\bswh\b/g,'somewhere').replace(/…|\.\.\./g,' ').replace(/[\[\]]/g,'').replace(/\s*\/\s*/g,', ').trim();
 }
 /* Audio "band" belgisi: so'z to'liq eshitilib bo'lmaguncha keyingi savolga o'tilmaydi */
 let lxBusy = false, lxBusyT = 0, lxSeq = 0;
 function lxFree(seq){ if(seq===undefined || seq===lxSeq){ lxBusy = false; clearTimeout(lxBusyT); } }
-function lxSay(text, rate){
-  const say = sayText(text);
-  if(!say || !('speechSynthesis' in window)){ lxFree(); return; }
+/* LXB — gapdagi bo'sh joy (uzunroq pauza), LXS — gaplar orasidagi qisqa pauza (ko'rinmas belgilar, HTML atributda ham xavfsiz) */
+const LXB = '\u2063', LXS = '\u2064';
+function lxSay(text, rate, onDone){
+  let txt = String(text||'');
+  if(txt.length > 200) txt = txt.replace(/([.!?]["\u201d']?)\s+/g, '$1' + LXS);   /* uzun matn: gaplarga bo'lib o'qiladi */
+  const parts = txt.split(/([\u2063\u2064])/);
+  const segs = []; let gap = 0;
+  parts.forEach(p => {
+    if(p===LXB) gap = 480; else if(p===LXS) gap = Math.max(gap, 160);
+    else { const t = sayText(p); if(t){ segs.push({t, gap: segs.length ? gap : 0}); gap = 0; } }
+  });
+  if(!segs.length || !('speechSynthesis' in window)){ lxFree(); if(onDone) onDone(); return; }
   try{
     speechSynthesis.cancel();
-    const seq = ++lxSeq, u = new SpeechSynthesisUtterance(say);
+    const seq = ++lxSeq;
     if(!lxVoice) lxPickVoice();
-    u.lang = lxVoice ? lxVoice.lang : 'en-GB'; if(lxVoice) u.voice = lxVoice;
-    u.rate = rate || 0.95;
-    u.onend = u.onerror = () => lxFree(seq);
-    lxBusy = true; clearTimeout(lxBusyT); lxBusyT = setTimeout(() => lxFree(seq), 9000);   /* zaxira: hech qachon qotib qolmasin */
-    speechSynthesis.speak(u);
+    const total = segs.reduce((n,x)=>n+x.t.length+x.gap/20, 0);
+    lxBusy = true; clearTimeout(lxBusyT); lxBusyT = setTimeout(() => { lxFree(seq); if(onDone) onDone(); }, Math.max(9000, 3000 + total*90));   /* zaxira: hech qachon qotib qolmasin */
+    let i = 0;
+    const next = () => {
+      if(seq !== lxSeq) return;
+      if(i >= segs.length){ lxFree(seq); if(onDone) onDone(); return; }
+      const sg = segs[i++], u = new SpeechSynthesisUtterance(sg.t);
+      u.lang = lxVoice ? lxVoice.lang : 'en-GB'; if(lxVoice) u.voice = lxVoice;
+      u.rate = rate || 0.95;
+      u.onend = u.onerror = () => { if(seq !== lxSeq) return; const nx = segs[i]; if(nx) setTimeout(next, nx.gap); else next(); };
+      speechSynthesis.speak(u);
+    };
+    next();
     if(speechSynthesis.paused) speechSynthesis.resume();
-  }catch(e){ lxFree(); }
+  }catch(e){ lxFree(); if(onDone) onDone(); }
 }
 /* biroz kutib eshittirish (sahifa chizilgandan keyin); kutish davomida ham "band" hisoblanadi */
 function lxSayLater(text, ms){
@@ -3980,7 +4017,7 @@ function lxAfterSay(cb, min, gap){
   const t0 = Date.now();
   (function wait(){
     const busy = lxBusy || (('speechSynthesis' in window) && (speechSynthesis.speaking || speechSynthesis.pending));
-    if(Date.now() - t0 > 10000 || (!busy && Date.now() - t0 >= (min||0))) setTimeout(cb, busy ? 0 : (gap||0));
+    if(Date.now() - t0 > 22000 || (!busy && Date.now() - t0 >= (min||0))) setTimeout(cb, busy ? 0 : (gap||0));
     else setTimeout(wait, 100);
   })();
 }
@@ -3990,6 +4027,155 @@ function sayBtn(text, slow, cls){
   if(!text) return '';
   return `<button type="button" class="say-btn ${cls||''}" title="${L({uz:'Tinglash',ru:'Слушать',en:'Listen', zh:'听'})}" data-t="${attr(text)}" onclick="event.stopPropagation();lxSay(this.dataset.t)">${ic('volume')}</button>`
     + (slow ? `<button type="button" class="say-btn slow" title="${L({uz:'Sekin',ru:'Медленно',en:'Slow', zh:'慢速'})}" data-t="${attr(text)}" onclick="event.stopPropagation();lxSay(this.dataset.t,0.55)">0.5×</button>` : '');
+}
+/* ---------- savol audiosi: gap / variantlar / matn (so'zi yo'q savollar uchun) ---------- */
+/* BEGIN-QAUDIO */
+let LXL = null;
+const LX_STOP = 'a an the is are am was were be been being do does did done have has had will would can could shall should may might must not no yes and or but if so as of to in on at by for from with about into than then that this these those it its he she we they you i me him her us them my your his our their who what which where when why how very too also just only more most some any much many one two three first second there here up out off over again never always often sometimes usually'.split(' ');
+/* matn ingliz yoki o'zbek tilidami: 'en' | 'uz' | 'x' (kirill/xitoy) | '?' (noma'lum) | '' (harf yo'q) */
+function lxLangInit(){
+  if(LXL) return LXL;
+  const en = new Map(), uz = new Map();
+  const add = (m, s, wt) => String(s||'').toLowerCase().replace(/[’‘ʻʼ`´]/g,"'").replace(/\([^)]*\)/g,' ').split(/[^a-z']+/).forEach(t => { t = t.replace(/^'+|'+$/g,''); if(t.length>1 || t==='a' || t==='i') m.set(t, (m.get(t)||0)+(wt||1)); });
+  LX_STOP.forEach(t => en.set(t, 50));
+  const ok = typeof LEX!=='undefined' && LEX && LEX.w;
+  if(ok){
+    LEX.w.forEach(w => { add(en, w[0], 8); add(uz, w[1], 8); });
+    Object.keys(LEX.ex||{}).forEach(k => { const e = LEX.ex[k]; add(en, e[0]); add(uz, e[1]); });
+  }
+  const r = {en, uz};
+  if(ok) LXL = r;
+  return r;
+}
+function lxLang(s){
+  s = String(s==null ? '' : s).trim();
+  if(!/[A-Za-z]/.test(s)) return /[\u0400-\u04FF\u3400-\u9fff]/.test(s) ? 'x' : '';
+  if(/[\u0400-\u04FF\u3400-\u9fff]/.test(s)) return 'x';
+  const norm = s.replace(/O'(?=[A-Z])/g,'O ').toLowerCase().replace(/[’‘ʻʼ`´]/g,"'").replace(/o'clock/g,'oclock');
+  if(/[go]'(?=[aeiou])|o'(?=[b-df-hj-np-rt-z])|o's(?=[a-z])|q(?!u)/.test(norm.replace(/o'(?=[a-z]+'?s?\b)(?=malley|brien|connor|neil|donnell)/g,''))) return 'uz';
+  const L = lxLangInit();
+  let ne = 0, nu = 0, na = 0;
+  norm.replace(/\([^)]*\)/g,' ').split(/[^a-z']+/).forEach(t => {
+    t = t.replace(/^'+|'+$/g,''); if(!t) return;
+    const e = L.en.get(t)||0, u = L.uz.get(t)||0;
+    if(e && e >= u*2) ne++; else if(u && u >= e*2) nu++; else if(e || u) na++;
+  });
+  if(nu > ne) return 'uz';
+  if(ne > nu) return 'en';
+  return (ne || na) ? '?' : '?';
+}
+const LX_PRE = /^\s*(?:find the translation|choose (?:a synonym|the opposite) (?:for|of))\s*:\s*/i;
+/* o'qish uchun tozalash: qavs ichidagi izoh, "→" dan keyingi qism, A:/B: belgilari */
+function lxTidy(s, keepHints){
+  s = String(s==null ? '' : s).replace(/→.*$/, '').replace(/(^|\s)[AB]:\s+(?=\S)/g, '$1 ');
+  s = s.replace(/\(([^)]*)\)/g, (m, x) => (keepHints && !/pictur/i.test(x) && lxLang(x)==='en') ? ' ' + (/^[A-Z\s\/]+$/.test(x) ? x.toLowerCase() : x) + ' ' : ' ');
+  s = s.replace(/[✓✗✔✘♥○●•★☆▶►]/g,' ').replace(/\[([^\]]*)\]/g,' $1 ').replace(/_+/g,' ');
+  return s.replace(/\s+/g,' ').replace(/\s+([,.?!])/g,'$1').trim();
+}
+/* to'g'ri javobning matni (birinchi variant) */
+function lxAnsText(q, fmt){
+  const a = q.answer;
+  if(a===undefined || a===null || a==='') return '';
+  const o = q.options || q.match_options;
+  if(o && o[a]!==undefined && o[a]!==null && (fmt==='mcq' || fmt==='matching' || !q.options)) return String(o[a]);
+  if(fmt==='mcq' || fmt==='matching') return '';
+  return String(a).split('|').map(x=>x.trim()).filter(Boolean)[0] || '';
+}
+/* gapdagi bo'sh joylarni (LXB belgisi) javob bilan to'ldirish */
+function lxFill(sent, ans){
+  const parts = String(sent).split(LXB), n = parts.length - 1;
+  if(n < 1) return sent;
+  let pc = n === 1 ? [String(ans).split(/\s+\/\s+/)[0]] : String(ans).split(/\s*,\s*/).filter(Boolean);
+  let out = parts[0];
+  for(let i=0;i<n;i++) out += (pc[i] ? pc[i] : LXB) + parts[i+1];
+  return out;
+}
+/* bir savolning audiosi: {stem: gap matni, opts: {harf: matn}, full: javobdan keyin to'liq gap, after: javobdan keyin so'z/ibora} */
+function lxAudio(tst, q, fmt){
+  const out = {stem:'', opts:{}, full:'', after:''};
+  if(!q) return out;
+  let raw = String(q.stem==null ? '' : q.stem).trim();
+  const pre = LX_PRE.exec(raw), hadSyn = !!pre && /synonym|opposite/i.test(pre[0]);
+  raw = raw.replace(LX_PRE, '');
+  let curN = null;
+  if(!raw && q.cloze && tst && tst.passages && typeof passageForQuestion==='function'){
+    const p = passageForQuestion(tst, q.q);
+    const ss = p ? sentenceAround(p.text, q.q) : null;
+    if(ss){ raw = ss; curN = q.q; }
+  }
+  const blankify = mode => raw.replace(/__\((\d+)\)__|__(\d+)__/g, (m, a, b) => {
+    const n = parseInt(a||b, 10);
+    if(n === curN || mode === 'stem') return LXB;
+    const qq = tst && tst.questions && tst.questions.find(x => x.q === n);
+    const t = qq ? lxAnsText(qq, qFmt(tst, qq)) : '';
+    return t ? ' ' + t.split(/\s+\/\s+/)[0] + ' ' : LXB;
+  }).replace(/_{2,}/g, LXB);
+  const stemTxt = lxTidy(blankify('stem'), true);
+  const bare = stemTxt.split(LXB).join(' ').replace(/\s+/g,' ').trim();
+  const hasBlank = stemTxt.indexOf(LXB) >= 0;
+  const o = q.options || q.match_options || null;
+  const keys = o ? Object.keys(o) : [];
+  const ol = {}; keys.forEach(k => { ol[k] = lxLang(o[k]); });
+  const anyEn = keys.some(k => ol[k]==='en'), anyUz = keys.some(k => ol[k]==='uz' || ol[k]==='x');
+  const sl = bare ? lxLang(bare) : '';
+  const nUz = keys.filter(k => ol[k]==='uz' || ol[k]==='x').length, nEn = keys.filter(k => ol[k]==='en').length;
+  let stemOK = !!bare && (sl==='en' || (sl==='?' && (!anyEn || nUz > nEn)));
+  /* variantlar hammasi ingliz so'zi bo'lsa, qisqa stem (1-2 so'z) — o'zbekcha so'z: uni o'qimaymiz (IELTS: variantlar ta'rif — stem inglizcha) */
+  const enOpts = keys.length > 0 && keys.every(k => ol[k]==='en');
+  const defs = keys.length > 0 && keys.reduce((n, k) => n + String(o[k]).trim().split(/\s+/).length, 0) / keys.length >= 2.5;
+  if(sl==='?' && enOpts && defs && !hasBlank) stemOK = true;
+  else if(stemOK && enOpts && !defs && !hasBlank && !hadSyn && !/[?!.]/.test(bare) && bare.split(' ').length <= 2) stemOK = false;
+  let optEn = keys.length > 0 && (hasBlank || sl==='uz' || sl==='x' || bare.split(' ').length >= 4 || !anyUz);
+  if(optEn && keys.every(k => ol[k]==='uz' || ol[k]==='x' || ol[k]==='')) optEn = false;
+  if(stemOK) out.stem = stemTxt;
+  if(optEn) keys.forEach(k => { if(ol[k]!=='x' && ol[k]!==''){ const t = lxTidy(o[k]); if(t) out.opts[k] = t; } });
+  const ans = lxAnsText(q, fmt);
+  if(stemOK && hasBlank && ans) out.full = (fmt==='self' ? lxTidy(ans) : lxTidy(lxFill(blankify('full'), ans)).split(LXB).join(' ')).replace(/ +'(?=[a-z])/gi, "'");
+  else if(optEn && ans && out.opts[q.answer]) out.after = out.opts[q.answer];
+  else if(keys.length && !optEn && stemOK) out.after = bare;
+  else if(!keys.length && !hasBlank && ans && ans.length <= 300 && /^(en|\?)$/.test(lxLang(ans))) out.after = lxTidy(ans);
+  /* til aniqlanmagan kam hollar: variantlar tilidan kelib chiqamiz */
+  if(!out.stem && !out.full && !out.after && !Object.keys(out.opts).length && keys.length){
+    if(nUz > nEn && bare){ out.stem = stemTxt; out.after = bare; }
+    else keys.forEach(k => { const t = ol[k]!=='x' ? lxTidy(o[k]) : ''; if(t) out.opts[k] = t; });
+  }
+  return out;
+}
+/* matn (passage) ni o'qish uchun: bo'sh joylar pauza bo'ladi */
+function lxPassageText(text){
+  return String(text||'').replace(/__\(?\d+\)?__/g, LXB).replace(/\s*\n+\s*/g, LXS);
+}
+/* testda tinglash tugmalari bormi (sozlamalar oynasi uchun) */
+function lxTestHasAudio(tst){
+  const qs = (tst && tst.questions) || [];
+  for(let i=0;i<qs.length && i<40;i++){
+    const q = qs[i]; if(wordOf(q)) return true;
+    const a = lxAudio(tst, q, qFmt(tst, q));
+    if(a.stem || Object.keys(a.opts).length) return true;
+  }
+  return !!(tst && tst.passages && tst.passages.length);
+}
+/* END-QAUDIO */
+/* uzun matn / passage: tinglash tugmasi bosilganda boshlanadi, yana bosilsa to'xtaydi */
+let lxToggleBtn = null;
+function lxSayToggle(btn){
+  if(lxToggleBtn===btn && btn.classList.contains('on')){
+    lxSeq++; try{ speechSynthesis.cancel(); }catch(e){} lxFree(); btn.classList.remove('on'); lxToggleBtn = null; return;
+  }
+  if(lxToggleBtn) lxToggleBtn.classList.remove('on');
+  lxToggleBtn = btn; btn.classList.add('on');
+  lxSay(btn.dataset.t, 0.95, () => { btn.classList.remove('on'); if(lxToggleBtn===btn) lxToggleBtn = null; });
+}
+window.lxSayToggle = lxSayToggle;
+/* barcha audioni to'xtatish (savol almashganda, testdan chiqilganda) */
+function lxStop(){
+  lxSeq++; try{ speechSynthesis.cancel(); }catch(e){} lxFree();
+  if(lxToggleBtn){ lxToggleBtn.classList.remove('on'); lxToggleBtn = null; }
+}
+window.lxStop = lxStop;
+function passageSayBtn(text){
+  const t = lxPassageText(text); if(!t) return '';
+  return `<button type="button" class="say-btn passage-say" data-t="${attr(t)}" title="${L({uz:'Matnni tinglash',ru:'Слушать текст',en:'Listen to the text', zh:'听全文'})}" onclick="event.stopPropagation();lxSayToggle(this)">${ic('volume')} <span>${L({uz:'Matnni tinglash',ru:'Слушать текст',en:'Listen to the text', zh:'听全文'})}</span></button>`;
 }
 function ipaHtml(en, withSay){
   const p = lexIpa(en);
