@@ -363,6 +363,22 @@
       document.addEventListener('click', function (e) { if (open && e.composedPath().indexOf(host) < 0) toggle(false); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && open) toggle(false); });
       document.body.appendChild(host); render();
+      /* Chap pastki burchakda Bosh sahifa / Ko'rinish / Fasl tugmalari turadi: kirish tugmasi hammasining ustiga chiqadi */
+      var wEl = w;
+      function joy() {
+        var top = 0;
+        ['eh-uy', 'eh-kor', 'eh-fasl'].forEach(function (id) {
+          var e = document.getElementById(id);
+          if (!e || e.hidden || getComputedStyle(e).display === 'none') return;
+          var r = e.getBoundingClientRect();
+          if (r.width && r.left < 120) top = Math.max(top, window.innerHeight - r.top);
+        });
+        wEl.style.bottom = (top ? top + 8 : 14) + 'px';
+      }
+      window.addEventListener('resize', joy); window.addEventListener('eh-uy-joy', joy);
+      document.addEventListener('click', function () { setTimeout(joy, 500); }, true);
+      [300, 800, 1500, 2600, 4500].forEach(function (ms) { setTimeout(joy, ms); });
+      joy();
     }
     function toggle(v) { open = v === undefined ? !open : v; pop.classList.toggle('on', open); if (open) { render(); if (user) loadSites(); } }
     function fmt(t) { try { var d = new Date(t); return d.toLocaleDateString(undefined, { day: '2-digit', month: '2-digit' }); } catch (e) { return ''; } }
