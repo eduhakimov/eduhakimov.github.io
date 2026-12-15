@@ -13,3 +13,9 @@ Qayta yaratish: `python _manba/word_v2.py` (sayt ildizidan). Ko'rish: `python -m
 - Maket 375px da balandligi; hover bilan yoritish (hozir faqat bosish)
 - 49 kartochkada termin yo'q; lint maqsad matnini tekshirmaydi; qo'shimcha terminlar (bookmark, content control, mail merge)
 - Push — faqat foydalanuvchi tasdig'idan keyin
+
+## 2026-12-15 (kechroq)
+- v2 jonli saytga chiqdi (asosiy ombor 3f7ef07).
+- REPOLAR AJRATILDI: `word/`, `lingvix-vocabulary/`, `lingvix-reading/` endi alohida repolar (eduhakimov/word va h.k.), papkalar joyida, har birida o'z `.git` bor; asosiy omborda .gitignore qilingan (f7cbd47). Shu papkalardagi o'zgarish O'SHA papka ichida commit/push qilinadi. Generator (`_manba/word_v2.py`) asosiy omborda qoladi, natijani `word/` ga yozadi.
+- Word yordamchi: `word/panel/` (index.html, tahlil.js, panel.js, panel.css, manifest.xml, ornatish.html). Brauzerda .docx yuklab tekshiradi; Word ichida add-in sifatida ochiladi. Haqiqiy Word'da hali SINALMAGAN (manifest jonli manzilga qaraydi, push kerak).
+- Qolgan: panelni Word'da sinash; namuna hujjatlar to'plami; a1 uchun simulyator namunasi; lingvix-listening (63 MB) hali asosiy omborda.
