@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORD = os.path.join(ROOT, "word")
 OUT = os.path.join(WORD, "amaliy")
 SITE = "https://eduhakimov.github.io"
-V = "4"
+V = "7"
 
 
 def T(n, t, sel, st=None):
@@ -144,6 +144,209 @@ MAVZULAR = [
         cmp=dict(a=dict(name="Hujjat1", saved=False), b=dict(name="Hisobot", saved=True), la="Saqlashdan oldin", lb="Saqlangandan keyin"),
         recap="Birinchi saqlashda nom so'raladi. Keyin Ctrl+S nomni so'ramay saqlaydi. Tez-tez saqlang.",
     ),
+    # ------------------------------------------------------------ to'r chiziqlari
+    dict(
+        id="a1-6.t3", mod="a1-6", t="t3", tag="A1 · Ko'rinish",
+        title="To'r chiziqlarini ko'rsatish",
+        goal="Sahifada yordamchi to'r chiziqlarini yoqish va o'chirishni o'rganasiz.",
+        terms=[
+            T("To'r chiziqlari (Gridlines)", "Varaq ustiga chizilgan tekis kataklar. Matn va rasmni tekis joylashtirishga yordam beradi.", ".ww-sheet", dict(grid=True)),
+            T("View yorlig'i", "Ko'rinish sozlamalari shu yorliqda turadi.", "[data-ev='tab:View']"),
+            T("Show guruhi", "Ruler, Gridlines, Navigation Pane katakchalari shu guruhda.", ".rgrp[data-g='Show']", dict(tab="View")),
+        ],
+        show=[dict(say="To'r chiziqlari ham View yorlig'ida.", ev="tab:View"),
+              dict(say="Show guruhidagi Gridlines katakchasini belgilaymiz.", ev="btn:grid"),
+              dict(say="Belgini olsak, chiziqlar yo'qoladi.", ev="btn:grid")],
+        bajar=[dict(say="<b>View</b> yorlig'ini bosing.", ev="tab:View"),
+               dict(say="<b>Gridlines</b> katakchasini belgilang.", ev="btn:grid")],
+        sina=dict(goal="Varaqda to'r chiziqlarini ko'rsating.", want=dict(grid=True), from_=dict(), ok=["tab:View", "btn:grid"],
+                  help="View yorlig'i, Show guruhi, Gridlines.", need="tab:View"),
+        takror=dict(goal="Endi to'r chiziqlarini yashiring.", want=dict(grid=False), from_=dict(grid=True, tab="View"), ok=["tab:View", "btn:grid"],
+                    help="Gridlines katakchasidagi belgini oling.", need="btn:grid"),
+        keys=[],
+        cmp=dict(a=dict(grid=False), b=dict(grid=True, tab="View"), la="To'rsiz", lb="To'r bilan"),
+        recap="To'r chiziqlari: View › Show › Gridlines. Belgi turgan bo'lsa, chiziqlar ko'rinadi.",
+    ),
+    # ------------------------------------------------------------ ko'rinishlar
+    dict(
+        id="a1-9.t1", mod="a1-9", t="t1", tag="A1 · Navigatsiya",
+        title="Hujjat ko'rinishlari va o'qish rejimi",
+        goal="Hujjatni o'qish rejimida ochish va tahrirga qaytishni o'rganasiz.",
+        terms=[
+            T("Print Layout", "Sahifa chop etilgandek ko'rinadigan, odatiy ish rejimi.", "[data-ev='view:print']", dict(tab="View")),
+            T("Read Mode", "Ekranda o'qish uchun rejim. Tahrir asboblari o'rniga ixcham panel chiqadi.", "[data-ev='view:read']", dict(tab="View")),
+            T("Draft", "Faqat matn, bezaksiz ko'rinish.", "[data-ev='view:draft']", dict(tab="View")),
+            T("Web Layout", "Hujjat veb-sahifa kabi ko'rinadi.", "[data-ev='view:web']", dict(tab="View")),
+        ],
+        show=[dict(say="Ko'rinishlar View yorlig'ida.", ev="tab:View"),
+              dict(say="Read Mode — o'qish uchun qulay rejim.", ev="view:read"),
+              dict(say="Tahrirga qaytish: Edit Document.", ev="view:print")],
+        bajar=[dict(say="<b>View</b> yorlig'ini bosing.", ev="tab:View"),
+               dict(say="<b>Views</b> guruhida <b>Read Mode</b> ni tanlang.", ev="view:read"),
+               dict(say="Tahrirga qaytish uchun <b>Edit Document</b> ni bosing.", ev="view:print")],
+        sina=dict(goal="Hujjatni o'qish rejimiga o'tkazing.", want=dict(view="read"), from_=dict(), ok=["tab:View", "view:read"],
+                  help="View › Views › Read Mode (yoki holat satridagi o'qish belgisi).", need="tab:View"),
+        takror=dict(goal="O'qish rejimidan chiqing: tahrirga qayting.", want=dict(view="print"), from_=dict(view="read"), ok=["view:print"],
+                    help="Tepadagi Edit Document tugmasi.", need="view:print"),
+        keys=[],
+        cmp=dict(a=dict(view="print"), b=dict(view="read"), la="Print Layout", lb="Read Mode"),
+        recap="O'qish: View › Read Mode. Tahrirga qaytish: View › Edit Document.",
+    ),
+    # ------------------------------------------------------------ navigatsiya paneli
+    dict(
+        id="a1-9.t3", mod="a1-9", t="t3", tag="A1 · Navigatsiya",
+        title="Navigatsiya paneli",
+        goal="Hujjat bo'ylab sarlavhalar orqali yurish uchun panelni ochishni o'rganasiz.",
+        terms=[
+            T("Navigatsiya paneli", "Hujjatning chap tomonidagi panel. Sarlavhalar va sahifalar ro'yxati shu yerda.", ".ww-nav", dict(navp=True)),
+            T("Headings", "Sarlavhalar daraxti. Birini bossangiz, hujjatda o'sha joyga o'tasiz.", ".ww-nav", dict(navp=True)),
+            T("Pages", "Sahifalar eskizi. Kerakli sahifani bosib, unga o'tasiz.", ".ww-nav", dict(navp=True)),
+        ],
+        show=[dict(say="Panelni View yorlig'idan ochamiz.", ev="tab:View"),
+              dict(say="Navigation Pane katakchasi belgilanadi — panel chap tomonda paydo bo'ladi.", ev="btn:navp"),
+              dict(say="Tezroq yo'l: Ctrl+F.", ev="btn:navp")],
+        bajar=[dict(say="<b>View</b> yorlig'ini bosing.", ev="tab:View"),
+               dict(say="<b>Navigation Pane</b> katakchasini belgilang.", ev="btn:navp"),
+               dict(say="Yopish uchun belgini yana oling.", ev="btn:navp")],
+        sina=dict(goal="Navigatsiya panelini oching.", want=dict(navp=True), from_=dict(), ok=["tab:View", "btn:navp", "key:ctrl+f"],
+                  help="View › Show › Navigation Pane yoki Ctrl+F.", need="tab:View"),
+        takror=dict(goal="Endi panelni yoping.", want=dict(navp=False), from_=dict(navp=True, tab="View"), ok=["tab:View", "btn:navp"],
+                    help="Navigation Pane katakchasidagi belgini oling.", need="btn:navp"),
+        keys=[["Ctrl + F", "key:ctrl+f"]],
+        cmp=dict(a=dict(navp=False), b=dict(navp=True), la="Panelsiz", lb="Panel bilan"),
+        recap="Panel: View › Navigation Pane yoki Ctrl+F. Sarlavhani bossangiz, hujjatda shu joyga o'tasiz.",
+    ),
+    # ------------------------------------------------------------ nusxa saqlash
+    dict(
+        id="a1-3.t4", mod="a1-3", t="t4", tag="A1 · Fayllar",
+        title="Nusxa saqlash: Save a Copy va Save As",
+        goal="Hujjatni boshqa nom bilan saqlashni (asl nusxani buzmasdan) o'rganasiz.",
+        init=dict(saved=True, name="Hisobot"),
+        terms=[
+            T("Save a Copy", "File menyusidagi buyruq: hujjatni yangi nom bilan saqlaydi.", "[data-ev='tab:File']"),
+            T("Fayl nomi", "Yangi nom bersangiz, alohida fayl hosil bo'ladi. Eski nom bilan saqlasangiz, eskisi almashadi.", ".ww-title b"),
+            T("F12", "Shu oynani File menyusisiz ochadigan tugma.", ".ww-title b"),
+        ],
+        show=[dict(say="File menyusini ochamiz.", ev="tab:File"),
+              dict(say="Save a Copy ni tanlaymiz.", ev="bs:copy"),
+              dict(say="Nusxaga yangi nom beramiz.", ev="type:Hisobot-nusxa"),
+              dict(say="Save bosilsa, nusxa saqlanadi.", ev="dlg:save")],
+        bajar=[dict(say="<b>File</b> ni bosing.", ev="tab:File"),
+               dict(say="<b>Save a Copy</b> ni tanlang.", ev="bs:copy"),
+               dict(say="Boshqa nom yozing, masalan <b>Hisobot2</b>.", ev="dlg:name", renamed=True, need="Fayl nomi qutisi"),
+               dict(say="<b>Save</b> tugmasini bosing.", ev="dlg:save")],
+        sina=dict(goal="Hujjat nusxasini «Hisobot2» nomi bilan saqlang.", want=dict(saved=True, nm="hisobot2"), from_=dict(),
+                  ok=["tab:File", "bs:copy", "bs:saveas", "dlg:name", "dlg:save", "key:f12"], help="File › Save a Copy, nomga Hisobot2 yozing, Save.", need="tab:File"),
+        takror=dict(goal="Endi F12 bilan «Hisobot3» nusxasini saqlang.", want=dict(saved=True, nm="hisobot3"), from_=dict(name="Hisobot2"),
+                    ok=["key:f12", "dlg:name", "dlg:save", "tab:File", "bs:copy", "bs:saveas"], help="F12 tugmasi (pastdagi tugma ham bo'ladi), nom yozing, Save.", need="key:f12"),
+        keys=[["F12", "key:f12"]],
+        cmp=dict(a=dict(name="Hisobot", saved=True), b=dict(name="Hisobot2", saved=True), la="Asl nom", lb="Nusxa nomi"),
+        recap="Nusxa: File › Save a Copy yoki F12. Yangi nom — yangi fayl.",
+    ),
+    # ------------------------------------------------------------ PDF
+    dict(
+        id="a1-4.t4", mod="a1-4", t="t4", tag="A1 · Formatlar",
+        title="Hujjatni PDF qilib saqlash",
+        goal="Hujjatdan PDF fayl yaratishni o'rganasiz.",
+        init=dict(saved=True, name="Hisobot"),
+        terms=[
+            T("PDF", "Har qurilmada bir xil ko'rinadigan fayl turi. Yuborish va chop etish uchun qulay.", ".ww-title b"),
+            T("Turi (Save as type)", "Saqlash oynasidagi ro'yxat. Shu yerdan PDF tanlanadi.", ".ww-title b"),
+        ],
+        show=[dict(say="File menyusini ochamiz.", ev="tab:File"),
+              dict(say="Save a Copy ni tanlaymiz.", ev="bs:copy"),
+              dict(say="Turi ro'yxatidan PDF ni tanlaymiz.", ev="sel:dlg:type:pdf"),
+              dict(say="Save bosilsa, PDF yaratiladi.", ev="dlg:save")],
+        bajar=[dict(say="<b>File</b> ni bosing.", ev="tab:File"),
+               dict(say="<b>Save a Copy</b> ni tanlang.", ev="bs:copy"),
+               dict(say="<b>Turi</b> ro'yxatidan <b>PDF</b> ni tanlang.", ev="dlg:type", ftype="pdf", low="PDF tanlanmadi. Ro'yxatdan PDF (*.pdf) ni tanlang.", need="Turi ro'yxati"),
+               dict(say="<b>Save</b> tugmasini bosing.", ev="dlg:save")],
+        sina=dict(goal="Hujjatni PDF qilib saqlang.", want=dict(pdf=True), from_=dict(),
+                  ok=["tab:File", "bs:copy", "bs:saveas", "dlg:type", "dlg:save", "key:f12"], help="File › Save a Copy, Turi: PDF, Save.", need="tab:File"),
+        takror=dict(goal="Endi F12 yordamida yana PDF yarating.", want=dict(pdf=True), from_=dict(),
+                    ok=["key:f12", "dlg:type", "dlg:save"], help="F12, Turi: PDF, Save.", need="key:f12"),
+        keys=[["F12", "key:f12"]],
+        cmp=dict(a=dict(pdf=False), b=dict(pdf=True), la="Oldin", lb="PDF tayyor"),
+        recap="PDF: File › Save a Copy › Turi: PDF. Yana bir yo'l: File › Export › Create PDF/XPS Document.",
+    ),
+    # ------------------------------------------------------------ qorong'i rejim
+    dict(
+        id="a1-6.t1", mod="a1-6", t="t1", tag="A1 · Ko'rinish",
+        title="Qorong'i rejim",
+        goal="Word'ni qorong'i temaga o'tkazish va sahifa fonini almashtirishni o'rganasiz.",
+        terms=[
+            T("Office Theme", "Office dasturlarining tashqi rangi. Barcha Office dasturlariga birdek ta'sir qiladi.", ".ww-title"),
+            T("Black", "Eng qorong'i tema. Tanlansa, lenta va sahifa qorayadi.", ".ww-title", dict(theme="black")),
+            T("Switch Modes", "View yorlig'idagi tugma. Qorong'i temada sahifa fonini yorug'/qorong'i qiladi.", "[data-ev='btn:switch']", dict(theme="black", tab="View")),
+        ],
+        show=[dict(say="File menyusini ochamiz.", ev="tab:File"),
+              dict(say="Mavzu sozlamasi Account bo'limida.", ev="bs:account"),
+              dict(say="Office Theme ro'yxatidan Black ni tanlaymiz.", ev="sel:theme:black"),
+              dict(say="Hujjatga qaytamiz: Word qorong'i bo'ldi.", ev="bs:back"),
+              dict(say="Sahifani yorug' qilish kerak bo'lsa: View › Switch Modes.", ev="tab:View"),
+              dict(say="Switch Modes bosiladi — sahifa fon rangi almashadi.", ev="btn:switch")],
+        bajar=[dict(say="<b>File</b> ni bosing.", ev="tab:File"),
+               dict(say="<b>Account</b> bo'limini oching.", ev="bs:account"),
+               dict(say="<b>Office Theme</b> ro'yxatidan <b>Black</b> ni tanlang.", ev="theme", theme="black", low="Black tanlanmadi. Ro'yxatdan Black ni tanlang.", need="Office Theme ro'yxati"),
+               dict(say="Strelka (←) bilan hujjatga qayting.", ev="bs:back"),
+               dict(say="Sahifa fonini almashtirish uchun <b>View</b> yorlig'iga o'ting.", ev="tab:View"),
+               dict(say="<b>Switch Modes</b> ni bosing.", ev="btn:switch")],
+        sina=dict(goal="Word'ni Black temaga o'tkazing.", want=dict(theme="black"), from_=dict(), ok=["tab:File", "bs:account", "theme"],
+                  help="File › Account › Office Theme › Black.", need="tab:File"),
+        takror=dict(goal="Tema qorong'i bo'lib qolsin, lekin sahifa yorug' bo'lsin.", want=dict(theme="black", pagelight=True), from_=dict(theme="black"),
+                    ok=["tab:View", "btn:switch"], help="View › Switch Modes.", need="tab:View"),
+        keys=[],
+        cmp=dict(a=dict(theme="colorful"), b=dict(theme="black"), la="Oddiy tema", lb="Black tema"),
+        recap="Qorong'i tema: File › Account › Office Theme › Black. Sahifa foni: View › Switch Modes.",
+    ),
+    # ------------------------------------------------------------ backstage
+    dict(
+        id="a1-8.t1", mod="a1-8", t="t1", tag="A1 · Backstage",
+        title="File menyusi (Backstage)",
+        goal="File menyusida yurishni va undan hujjatga qaytishni o'rganasiz.",
+        terms=[
+            T("Backstage", "File bosilganda butun oynani egallaydigan menyu. Hujjat bilan ishlash buyruqlari shu yerda.", "[data-ev='tab:File']"),
+            T("Chap panel", "Info, New, Open, Save, Print va boshqa bo'limlar ro'yxati.", ".ww-title"),
+            T("Orqaga strelka", "Backstage'dan chiqib, hujjatga qaytaradi.", ".ww-title"),
+        ],
+        show=[dict(say="File ni bossak, Backstage ochiladi.", ev="tab:File"),
+              dict(say="Chap paneldan Print bo'limini tanlaymiz.", ev="bs:print"),
+              dict(say="Yuqori chapdagi strelka hujjatga qaytaradi.", ev="bs:back")],
+        bajar=[dict(say="<b>File</b> ni bosing.", ev="tab:File"),
+               dict(say="Chap paneldan <b>Print</b> ni tanlang.", ev="bs:print"),
+               dict(say="Hujjatga qaytish uchun <b>←</b> strelkasini bosing.", ev="bs:back")],
+        sina=dict(goal="Backstage'da Print bo'limiga o'ting.", want=dict(backstage=True, bsPage="print"), from_=dict(), ok=["tab:File", "bs:print"],
+                  help="File, so'ng chap paneldan Print.", need="tab:File"),
+        takror=dict(goal="Backstage'dan chiqib, hujjatga qayting.", want=dict(backstage=False), from_=dict(backstage=True, bsPage="info"), ok=["bs:back", "bs:print", "bs:info"],
+                    help="Chap yuqoridagi ← strelkasi.", need="bs:back"),
+        keys=[],
+        cmp=dict(a=dict(), b=dict(backstage=True, bsPage="print"), la="Hujjat", lb="Backstage: Print"),
+        recap="File ochadi, ← qaytaradi. Chap paneldagi bo'limlar: Info, New, Open, Save, Print, Share.",
+    ),
+    # ------------------------------------------------------------ qidiruv qutisi
+    dict(
+        id="a1-8.t2", mod="a1-8", t="t2", tag="A1 · Qidiruv",
+        title="Qidiruv qutisi: buyruqni nomi bilan topish",
+        goal="Buyruq qayerdaligini bilmasangiz, uni qidiruv orqali topib bajarishni o'rganasiz.",
+        terms=[
+            T("Qidiruv qutisi", "Oyna tepasidagi lupa. Buyruq nomini yozsangiz, uni topib beradi.", "[data-ev='search:open']"),
+            T("Alt + Q", "Qidiruv qutisini klaviaturadan ochish.", "[data-ev='search:open']"),
+            T("Natijalar", "Yozganingiz bo'yicha buyruqlar ro'yxati. Birini bossangiz, buyruq bajariladi.", ".ww-srch", dict(search=True, sq="r")),
+        ],
+        show=[dict(say="Lupa tugmasi qidiruv qutisini ochadi.", ev="search:open"),
+              dict(say="Buyruq nomini yozamiz: Ruler.", ev="stype:ruler"),
+              dict(say="Natijani bossak, buyruq darrov bajariladi.", ev="search:pick:ruler")],
+        bajar=[dict(say="Tepadagi <b>lupa</b> tugmasini bosing.", ev="search:open"),
+               dict(say="Qutiga <b>Ruler</b> deb yozing.", ev="search:type", need="Qidiruv qutisi"),
+               dict(say="Natijalardan <b>Ruler</b> ni bosing.", ev="search:pick:ruler")],
+        sina=dict(goal="Qidiruv orqali Gridlines ni yoqing.", want=dict(grid=True), from_=dict(),
+                  ok=["search:open", "search:type", "search:pick:grid", "key:alt+q"], help="Lupa yoki Alt+Q, Gridlines deb yozing, natijani bosing.", need="search:open"),
+        takror=dict(goal="Endi qidiruv orqali Navigation Pane ni oching.", want=dict(navp=True), from_=dict(),
+                    ok=["search:open", "search:type", "search:pick:navp", "key:alt+q"], help="Lupa yoki Alt+Q, navigation deb yozing.", need="search:open"),
+        keys=[["Alt + Q", "key:alt+q"]],
+        cmp=dict(a=dict(ruler=False), b=dict(ruler=True), la="Qidiruvdan oldin", lb="Buyruq bajarildi"),
+        recap="Qidiruv: lupa yoki Alt+Q. Buyruq nomini yozing va natijani bosing.",
+    ),
 ]
 
 
@@ -193,7 +396,7 @@ def page(m, hd):
 <link rel="canonical" href="%(site)s/word/amaliy/%(fn)s">
 <meta property="og:title" content="%(title)s"><meta property="og:description" content="%(desc)s"><meta property="og:url" content="%(site)s/word/amaliy/%(fn)s"><meta property="og:image" content="%(site)s/photo.jpg">
 <script>try{var t=localStorage.getItem('eduhakimov.theme');document.documentElement.setAttribute('data-theme',(t==='light')?'light':'dark');var r=localStorage.getItem('eduhakimov.rang');if(r)document.documentElement.setAttribute('data-rang',r)}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap"><link rel="stylesheet" href="../../dizayn.css"><link rel="stylesheet" href="../word.css?v=4"><link rel="stylesheet" href="sim.css?v=%(v)s">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap"><link rel="stylesheet" href="../../dizayn.css"><link rel="stylesheet" href="../word.css?v=7"><link rel="stylesheet" href="sim.css?v=%(v)s">
 </head><body>
 %(hd)s
 <main class="w">
@@ -216,7 +419,7 @@ def index(hd):
 <meta name="description" content="Soxta Word oynasida o'zingiz bosib bajaradigan darslar: ko'rsat, bajar, sinab ko'r, takrorla.">
 <link rel="canonical" href="%(site)s/word/amaliy/">
 <script>try{var t=localStorage.getItem('eduhakimov.theme');document.documentElement.setAttribute('data-theme',(t==='light')?'light':'dark');var r=localStorage.getItem('eduhakimov.rang');if(r)document.documentElement.setAttribute('data-rang',r)}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap"><link rel="stylesheet" href="../../dizayn.css"><link rel="stylesheet" href="../word.css?v=4"><link rel="stylesheet" href="sim.css?v=%(v)s">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap"><link rel="stylesheet" href="../../dizayn.css"><link rel="stylesheet" href="../word.css?v=7"><link rel="stylesheet" href="sim.css?v=%(v)s">
 </head><body>
 %(hd)s
 <main class="w">

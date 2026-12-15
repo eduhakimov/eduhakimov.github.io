@@ -397,7 +397,7 @@ HEAD = W.HEAD.replace("if(t==='dark'||t==='light')document.documentElement.setAt
                       "document.documentElement.setAttribute('data-theme',(t==='light')?'light':'dark');").replace(
     "family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap",
     "family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap").replace(
-    '<link rel="stylesheet" href="word.css">', '<link rel="stylesheet" href="word.css?v=4">')
+    '<link rel="stylesheet" href="word.css">', '<link rel="stylesheet" href="word.css?v=7">')
 FOOT = W.FOOT.replace('<script src="word.js">', '<script src="word.js?v=4">')
 
 

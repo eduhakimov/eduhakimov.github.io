@@ -52,3 +52,15 @@ Qayta yaratish: `python _manba/word_v2.py` (sayt ildizidan). Ko'rish: `python -m
 - Sabab: so'z-chiplar `class="term chip"`, dizayn.css dagi bosh sahifa `.chip` (position:absolute, translate(-50%), animatsiya) ni ham qabul qilib, bir-birining ustiga tushib, chap tomonga chiqib ketgan (a1-1 va barcha kartochkali sahifalar, torroq oynada).
 - Tuzatish: word.css oxirida `.term.chip{position:static;transform:none;animation:none;...}`; word.css?v=4 (hamma sahifa va generatorlarda). Boshqa to'qnashuv topilmadi (dizayn.css ning xavfli bare-klasslari word sahifalarida faqat `chip`).
 - Qoida: yangi klass nomlarini umumiy so'z bilan bermang (chip, card, top...): `w-`/`am-`/`a` prefiksi ishlating; tekshirish skripti: dizayn.css dagi position/animation/transform bor bare-klasslarni word/*.html da ishlatilganlari bilan solishtirish.
+
+## AMALDY DARSLAR: 12 ta tayyor (2026-12-15, kech)
+Tayyor (12): a1-2.t1, a1-6.t2, a1-9.t2, a1-3.t3 + YANGI 8 ta: a1-6.t3 (to'r), a1-9.t1 (Read Mode), a1-9.t3 (Navigation Pane), a1-3.t4 (Save a Copy, F12), a1-4.t4 (PDF), a1-6.t1 (Black tema, Switch Modes), a1-8.t1 (Backstage), a1-8.t2 (qidiruv qutisi, Alt+Q).
+Simulyatorga qo'shilgan: Switch Modes tugmasi, backstage bo'limlari (Account/Print/Info/...), Save a Copy, F12, Ctrl+F, Alt+Q, Turi (PDF) ro'yxati + toast, Office Theme ro'yxati (Black tema qorayadi), qidiruv oynasi, navigatsiya paneli sarlavhalari.
+Qolgan (30): a1-1 (1), a1-2 (t2-t4), a1-3 (t1,t2,t5-t8), a1-4 (1,2,3,5), a1-5 (2), a1-6 (t4), a1-7 (1), a1-8 (t3,t4), a1-9 (t4-t6), a1-10 (3), a1-11 (4).
+Tekshirish: `_manba/word-darslik/sim-test-drv.js` (vaqtincha word/amaliy/_drv.js ga nusxalang, tugagach o'chiring) sahifada fetch+eval qilinadi: globalThis.__SEQ=[[sina qadamlar],[takror qadamlar]].
+DIQQAT klass nomlari: sim.css dagi nomlar word.css/dizayn.css/ww-ichki nomlar bilan to'qnashmasin (`sr`, `top`, `chip` shunday xato bergan; tuzatildi: `asr`, `wtop`).
+
+## Toshib ketish tekshiruvi (2026-12-15)
+Hamma word sahifalari (module a1..e4, index, lugat, yorliqlar, loyihalar, amaliy) 320/360/390/768 px da tekshirildi: gorizontal siljish yo'q.
+Tuzatilgan: uzun `code`/URL matnlar o'raladi, grid bolalari qisila oladi (`min-width:0`), lugat/yorliqlar/oldingi-keyingi tugmalar. word.css?v=7.
+Tekshirish usuli: sahifani iframe (kenglik w) da ochib, `details` larni ochib, documentElement.scrollWidth > w bo'lsa — tugunlarni bittalab yashirib, sababchisini topish.
