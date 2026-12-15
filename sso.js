@@ -234,7 +234,7 @@
     var p = location.pathname;
     if (!isRootPage() || l.u === p || l.u.split('?')[0] === p || l.u.charAt(0) !== '/') return;
     try { if (sessionStorage.getItem('sso:res:' + SITE)) return; sessionStorage.setItem('sso:res:' + SITE, '1'); } catch (e) { }
-    ui.toast(T('resume') + ': ' + (l.n || '').replace(/\s+[—|·-].*$/, '').slice(0, 48), T('go'), function () { location.href = l.u; }, 40000);
+    /* "Davom ettiring" xabari o'chirilgan (hech narsa bilintirmasin): oxirgi joy faqat saqlanadi, ko'rsatilmaydi */
   }
 
   function schedule() { if (!active) return; clearTimeout(pushT); pushT = setTimeout(function () { saveT(); sync().catch(function (e) { status = 'err'; lastErr = String(e && e.code || e); ui.render(); }); }, DEBOUNCE); }
