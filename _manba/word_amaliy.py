@@ -193,7 +193,7 @@ def page(m, hd):
 <link rel="canonical" href="%(site)s/word/amaliy/%(fn)s">
 <meta property="og:title" content="%(title)s"><meta property="og:description" content="%(desc)s"><meta property="og:url" content="%(site)s/word/amaliy/%(fn)s"><meta property="og:image" content="%(site)s/photo.jpg">
 <script>try{var t=localStorage.getItem('eduhakimov.theme');document.documentElement.setAttribute('data-theme',(t==='light')?'light':'dark');var r=localStorage.getItem('eduhakimov.rang');if(r)document.documentElement.setAttribute('data-rang',r)}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap"><link rel="stylesheet" href="../../dizayn.css"><link rel="stylesheet" href="../word.css?v=3"><link rel="stylesheet" href="sim.css?v=%(v)s">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap"><link rel="stylesheet" href="../../dizayn.css"><link rel="stylesheet" href="../word.css?v=4"><link rel="stylesheet" href="sim.css?v=%(v)s">
 </head><body>
 %(hd)s
 <main class="w">
@@ -216,7 +216,7 @@ def index(hd):
 <meta name="description" content="Soxta Word oynasida o'zingiz bosib bajaradigan darslar: ko'rsat, bajar, sinab ko'r, takrorla.">
 <link rel="canonical" href="%(site)s/word/amaliy/">
 <script>try{var t=localStorage.getItem('eduhakimov.theme');document.documentElement.setAttribute('data-theme',(t==='light')?'light':'dark');var r=localStorage.getItem('eduhakimov.rang');if(r)document.documentElement.setAttribute('data-rang',r)}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap"><link rel="stylesheet" href="../../dizayn.css"><link rel="stylesheet" href="../word.css?v=3"><link rel="stylesheet" href="sim.css?v=%(v)s">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap"><link rel="stylesheet" href="../../dizayn.css"><link rel="stylesheet" href="../word.css?v=4"><link rel="stylesheet" href="sim.css?v=%(v)s">
 </head><body>
 %(hd)s
 <main class="w">

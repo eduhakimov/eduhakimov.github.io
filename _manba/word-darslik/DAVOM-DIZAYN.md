@@ -47,3 +47,8 @@ Qayta yaratish: `python _manba/word_v2.py` (sayt ildizidan). Ko'rish: `python -m
 - Qolgan 38 mavzu: a1-1 (1), a1-2 (t2-t4), a1-3 (t1,t2,t4-t8), a1-4 (5), a1-5 (2), a1-6 (t1,t3,t4), a1-7 (1), a1-8 (4), a1-9 (t1,t3-t6), a1-10 (3), a1-11 (4). Soddalari: a1-6.t3 to'r, a1-9.t1 ko'rinishlar, a1-9.t3 navigatsiya paneli, a1-3.t4 Save As, a1-4.t4 PDF (dlg turi tanlovi kerak).
 - Diqqat: manba matnida "Ctrl+0 = 100% masshtab" deyilgan, lekin haqiqiy Word'da Ctrl+0 abzas oldidan 12 pt qo'shadi: darsda ishlatilmadi, tekshirish kerak. Lenta darsida: ˄ tugmasi va Ctrl+F1 o'rgatiladi.
 - Push: faqat foydalanuvchi tasdig'idan keyin (yangi amaliy darslar hozircha lokal + zaxira).
+
+## Xato tuzatildi: .chip nom to'qnashuvi (2026-12-15)
+- Sabab: so'z-chiplar `class="term chip"`, dizayn.css dagi bosh sahifa `.chip` (position:absolute, translate(-50%), animatsiya) ni ham qabul qilib, bir-birining ustiga tushib, chap tomonga chiqib ketgan (a1-1 va barcha kartochkali sahifalar, torroq oynada).
+- Tuzatish: word.css oxirida `.term.chip{position:static;transform:none;animation:none;...}`; word.css?v=4 (hamma sahifa va generatorlarda). Boshqa to'qnashuv topilmadi (dizayn.css ning xavfli bare-klasslari word sahifalarida faqat `chip`).
+- Qoida: yangi klass nomlarini umumiy so'z bilan bermang (chip, card, top...): `w-`/`am-`/`a` prefiksi ishlating; tekshirish skripti: dizayn.css dagi position/animation/transform bor bare-klasslarni word/*.html da ishlatilganlari bilan solishtirish.
