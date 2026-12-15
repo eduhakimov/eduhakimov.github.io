@@ -1160,9 +1160,9 @@ function run(t, s) {
   const psg = t.px || S.px[t.id], two = !!psg || fin, pa = el('div', { class: 'pa' }), pq = el('div', { class: 'pq' }), split = el('div', { class: 'split' + (two ? ' two' : '') }, pa, pq), seg = el('div', { class: 'seg' });
   let view = S.view === 'x' && !fin ? 'q' : S.view || 'q';
   function setView(v) {
-    view = v; S.view = v; split.className = 'split' + (two ? ' two' : '') + (t.b === 'dwu' ? ' stack' : '') + ' v-' + v; seg.hidden = t.b === 'dwu';
+    view = v; S.view = v; split.className = 'split' + (two ? ' two' : '') + ' v-' + v; seg.hidden = false;
     seg.textContent = '';
-    [['q', 'Savollar', 'segq'], ['p', 'Matn'], fin && t.x ? ['x', "To'liq matn (javob va izohlar)"] : null].filter(Boolean).forEach(([k, n, c]) => seg.append(btn(n, () => setView(k), (view === k ? 'on ' : '') + (c || ''))));
+    [['p', 'Matn'], ['q', 'Savollar', 'segq'], fin && t.x ? ['x', "To'liq matn (javob va izohlar)"] : null].filter(Boolean).forEach(([k, n, c]) => seg.append(btn(n, () => setView(k), (view === k ? 'on ' : '') + (c || ''))));
     pa.textContent = '';
     const showX = fin && (v === 'x' || (v === 'q' && !psg)) && !!t.x;
     if (showX) pa.append(el('div', { class: 'box' }, el('h3', null, "To'liq matn"), el('p', { class: 't' }, "Matnni belgilang: rang, izoh yoki tarjima tanlash paneli chiqadi."), reader('x' + t.id, t.x || '', FULL)));
