@@ -168,15 +168,15 @@
       return loadFb().then(function (f) {
         status = 'sync'; ui.render();
         return f.fs.getDoc(siteDoc(f)).then(function (snap) {
-          var d = snap.exists() ? snap.data() : {}, remote = d.ls || {}, loc = localKeys(), up = {}, nApplied = 0, k;
+          var d = snap.exists() ? snap.data() : {}, remote = d.ls || {}, loc = localKeys(), up = {}, nApplied = 0, chg = [], k;
           for (k in remote) {
             var rv = remote[k] && remote[k].v, rt = (remote[k] && remote[k].t) || 0;
             if (typeof rv !== 'string' || EXCL.test(k)) continue;
-            if (!(k in loc)) { rawSet.call(LS, k, rv); tmap[k] = rt; tdirty = true; nApplied++; if (!ownerOf(k)) learned[k] = SITE; continue; }
+            if (!(k in loc)) { rawSet.call(LS, k, rv); chg.push([k, null, rv]); tmap[k] = rt; tdirty = true; nApplied++; if (!ownerOf(k)) learned[k] = SITE; continue; }
             if (loc[k] === rv) { if (!tmap[k]) { tmap[k] = rt; tdirty = true; } continue; }
             var lt = tmap[k] || 0, localNewer = lt > rt, m = smart(loc[k], rv, localNewer), win;
             if (m !== null) win = m; else win = localNewer ? loc[k] : (lt === rt ? loc[k] : rv);
-            if (win !== loc[k]) { backup(k, loc[k]); rawSet.call(LS, k, win); nApplied++; }
+            if (win !== loc[k]) { backup(k, loc[k]); rawSet.call(LS, k, win); chg.push([k, loc[k], win]); nApplied++; }
             tmap[k] = Math.max(lt, rt, Date.now()); tdirty = true;
             if (win !== rv) up[k] = { v: win, t: tmap[k] };
           }
@@ -186,7 +186,7 @@
           try { rawSet.call(LS, 'sso:own', JSON.stringify(learned)); } catch (e) { }
           saveT();
           applied += nApplied;
-          return writeSite(f, up, d).then(function () { afterSync(nApplied, d); });
+          return writeSite(f, up, d).then(function () { afterSync(nApplied, d, chg); });
         });
       });
     })();
@@ -210,16 +210,17 @@
   /* sayt bosh sahifasi: "oxirgi joy" ustiga yozilmaydi (aks holda davom ettirish yo'qoladi) */
   function isRootPage() { var p = location.pathname; return /^\/[^/]*\/?(index\.html)?$/.test(p) && siteOf(p) === SITE; }
 
-  function afterSync(nApplied, d) {
+  /* Bulutdan kelgan o'zgarish FONDA, bilintirmasdan qo'llanadi: sahifa qayta yuklanmaydi, hech qayerga o'tkazilmaydi.
+     Sahifa (agar eshitsa) 'storage' hodisasi orqali yangilanadi; eshitmasa, keyingi ochilishda yangi ma'lumotni o'qiydi. */
+  function afterSync(nApplied, d, chg) {
     status = 'ok'; lastSync = Date.now(); lastErr = ''; ui.render();
-    var flag = 'sso:rl:' + SITE;
-    if (nApplied > 0) {
-      var touched = false; try { touched = sessionStorage.getItem(flag); } catch (e) { }
-      if (!interacted && !touched) { try { sessionStorage.setItem(flag, '1'); } catch (e) { } location.reload(); return; }
-      ui.toast(T('upd'), T('refresh'), function () { location.reload(); });
-    } else {
-      maybeResume(d); restoreScroll(d);
+    if (chg && chg.length) {
+      chg.forEach(function (c) {
+        try { window.dispatchEvent(new StorageEvent('storage', { key: c[0], oldValue: c[1], newValue: c[2], storageArea: LS, url: location.href })); } catch (e) { }
+      });
+      try { window.dispatchEvent(new CustomEvent('sso:applied', { detail: { keys: chg.map(function (c) { return c[0]; }) } })); } catch (e) { }
     }
+    maybeResume(d); restoreScroll(d);
   }
   /* boshqa qurilmada shu sahifaga kelganda to'xtagan joyiga (scroll) qaytarish */
   function restoreScroll(d) {
@@ -327,7 +328,12 @@
       '.ts{position:fixed;left:50%;bottom:68px;transform:translateX(-50%);display:none;align-items:center;gap:12px;padding:9px 9px 9px 18px;border-radius:999px;border:1px solid var(--line2);' +
       'background:var(--card);color:var(--fg);box-shadow:var(--shadow),0 24px 60px -20px var(--glow);max-width:calc(100vw - 24px);z-index:2147483001}' +
       '.ts.on{display:flex}.ts button{height:34px;padding:0 18px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font:700 13px/1 var(--fb);cursor:pointer;flex:none}.ts span{font:600 13px/1.3 var(--fb)}' +
-      '@media print{.w,.ts{display:none}}@media (max-width:480px){.nm{max-width:70px}.w{left:10px;bottom:10px}}';
+      '@media print{.w,.ts{display:none}}' +
+      /* Bitta yumaloq tugma: boshqa uch tugma (Bosh sahifa, Ko'rinish, Fasl) bilan bir ustunda, bir xil uslubda */
+      '.chip,.chip.in{width:40px;height:40px;padding:0;gap:0;justify-content:center;position:relative;border:1px solid rgba(255,255,255,.28);background:rgba(20,22,26,.78);color:#fff;box-shadow:0 4px 16px rgba(0,0,0,.28)}' +
+      '.chip:hover,.chip.in:hover{border-color:var(--acc);transform:none;color:#fff;box-shadow:0 4px 16px rgba(0,0,0,.28)}' +
+      '.chip .ic{width:28px;height:28px}.chip .av{width:30px;height:30px;border:0;box-shadow:none}' +
+      '.chip .dot{position:absolute;right:0;bottom:0;width:11px;height:11px;border:2px solid #16181d}';
     /* dizayn tokenlari: asosiy saytniki (dizayn.css) bilan bir xil */
     var RANG = { kok: ['#2563eb', '#3b82f6', '#1d4ed8', '#3b82f6', '#60a5fa', '#93c5fd'], yashil: ['#059669', '#10b981', '#047857', '#10b981', '#34d399', '#6ee7b7'],
       binafsha: ['#7c3aed', '#8b5cf6', '#6d28d9', '#8b5cf6', '#a78bfa', '#c4b5fd'], qizil: ['#dc2626', '#ef4444', '#b91c1c', '#ef4444', '#f87171', '#fca5a5'],
@@ -392,12 +398,12 @@
     function render() {
       if (!host) { if (document.body) mount(); if (!host) return; }
       if (!user) {
-        chip.className = 'chip in'; chip.innerHTML = '<span class="ic">' + G + '</span><span>' + T('in') + '</span>'; chip.title = T('hint');
+        chip.className = 'chip in'; chip.innerHTML = '<span class="ic">' + G + '</span>'; chip.title = T('in'); chip.setAttribute('aria-label', T('in'));
         pop.innerHTML = '<div class="hint">' + T('hint') + '</div><div class="bt"><button class="b p" data-a="in">' + T('in') + '</button></div>';
       } else {
         chip.className = 'chip'; var first = (user.name || '').split(' ')[0];
         chip.innerHTML = (user.photo ? '<img class="av" referrerpolicy="no-referrer" alt="" src="' + esc(user.photo) + '">' : '<span class="av"></span>') +
-          '<span class="nm">' + esc(first) + '</span><span class="dot ' + status + '"></span>'; chip.title = user.email;
+          '<span class="dot ' + status + '"></span>'; chip.title = user.name || user.email; chip.setAttribute('aria-label', user.name || user.email);
         var stT = status === 'ok' ? T('ok') + (lastSync ? ' · ' + new Date(lastSync).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '') : status === 'sync' ? T('sync') : status === 'err' ? T('err') + (lastErr ? ' (' + esc(lastErr.slice(0, 40)) + ')' : '') : T('off');
         var list = sitesCache === null ? '' : sitesCache.length ? sitesCache.map(function (x) {
           var h = x.u && x.u.charAt(0) === '/' && x.u.charAt(1) !== '/' ? x.u : '/' + (x.id === 'bosh' ? '' : x.id + '/');
