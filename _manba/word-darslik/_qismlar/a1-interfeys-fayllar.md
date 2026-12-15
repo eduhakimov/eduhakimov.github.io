@@ -182,7 +182,7 @@
 2. Matnni belgilab, **Home** tabidan shrift variantlarini tanlang: **Bold**, **Italic**, **Bullets**, **Numbering** va boshqalar.
 
 **Obyekt qo'shish (Insert tabi):** **Table** (o'lchamni sichqoncha bilan tanlash); **Pictures** (kompyuterdan, onlayn stok rasm yoki Bing qidiruvi); **Shapes**; **Icons**; **3D Models** (fayldan yoki onlayn manbadan); **SmartArt**; **Chart**; **Screenshot**.
-**Klaviatura yorliqlari:** Windows: yangi hujjat — **Ctrl+N** (Keyboard shortcuts in Word sahifasida); Mac: **⌘+N**.
+**Klaviatura yorliqlari:** Windows: yangi hujjat — **Ctrl+N** (Keyboard shortcuts in Word sahifasida); Mac: manbada tasdiqlanmagan (⌘+N taxmin, tekshirilmagan).
 **Eslatmalar va cheklovlar:**
 - Mashq uchun **Welcome to Word** yoki **Insert your first table of contents** kabi o'quv qo'llanma-shablonlar tavsiya etilgan.
 - Word'ning eski versiyalarida lentada **Pictures** yonida **Online Pictures** tugmasi bo'lishi mumkin.
@@ -196,7 +196,7 @@
 1. Word ishga tushganda yaqinda ishlatilgan hujjatlar ro'yxati ko'rinadi — kerakli hujjatni tanlang.
 2. Ro'yxatda bo'lmasa, **Open** ni tanlang.
 3. Word allaqachon ochiq bo'lsa: **File → Open**, so'ng fayl joylashgan papkaga o'ting (**Browse**).
-**Klaviatura yorliqlari:** Windows: **Ctrl+O**; Mac: **⌘+O** (Keyboard shortcuts in Word).
+**Klaviatura yorliqlari:** Windows: **Ctrl+O**; Mac: manbada tasdiqlanmagan (⌘+O taxmin, tekshirilmagan) (Keyboard shortcuts in Word).
 **Eslatmalar va cheklovlar:**
 - Compatibility Mode'da ishlashni davom ettirish yoki hujjatni joriy versiya formatiga yangilash (upgrade) mumkin.
 - Ayrim hujjatlar (himoyalangan hujjatlar, xat ilovalari) avtomatik **Read Mode**'da ochiladi.

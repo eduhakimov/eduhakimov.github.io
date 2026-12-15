@@ -524,3 +524,279 @@
 **Versiya farqlari:** manbada ko'rsatilgan emas.
 **Manba:** https://learn.microsoft.com/en-us/office/vba/api/word.wdsaveformat ; https://learn.microsoft.com/en-us/purview/sensitivity-labels-office-apps ; https://learn.microsoft.com/en-us/previous-versions/office/office-2013-resource-kit/cc179230(v=office.15)
 
+
+## Modul: Tiklash va buzilgan fayllar
+
+### Hujjatni tiklash paneli (Document Recovery)
+**Nima:** Word kutilmaganda yopilsa (saqlanmagan o'zgarishlar bilan), keyingi ochilishda Document Recovery paneli avtomatik chiqib, faylni qaytarishga yordam beradi.
+**Qayerda:** Word qayta ochilganda chiqadigan **Document Recovery** paneli (Available Files ro'yxati).
+**Qadamlar:**
+1. Word'ni qayta oching — panel o'zi chiqadi.
+2. Ro'yxatda bir nechta fayl bo'lsa, fayl nomi ostidagi sana/vaqtga qarang; bir fayl bir necha nusxada bo'lsa, eng yangi vaqtdagisini oching (unda eng so'nggi o'zgarishlar).
+3. Fayllarni ochib ko'rib chiqing; keraklisini saqlab ishlashda davom eting.
+4. Keraksiz tiklangan fayl: nom yonidagi strelka → **Delete** → **Yes**.
+5. Panelni yopganda barcha fayllarni ko'rib chiqmagan bo'lsangiz, ularni keyinroq yana ko'rish imkoni taklif qilinadi.
+**Klaviatura yorliqlari:** manbada ko'rsatilmagan.
+**Eslatmalar va cheklovlar:**
+- Maslahat (rasmiy): Microsoft 365 obunachilari uchun eng xavfsiz yo'l — fayllarni OneDrive yoki SharePoint'da saqlab, AutoSave'dan foydalanish.
+- AutoRecover saqlash joyini o'zgartirish bo'limi sahifada bor, lekin shu qismda o'qilmadi (sahifa 3428 belgi, boshi o'qildi).
+**Versiya farqlari:** Word for Microsoft 365 (Windows/Mac), 2024, 2021, 2019, 2016; Windows va macOS bo'limlari mavjud.
+**Manba:** https://support.microsoft.com/en-us/word/recover-your-word-files-and-documents
+
+### Saqlanmagan yoki oldingi versiyani tiklash (Recover unsaved / earlier version)
+**Nima:** AutoRecover yoqilgan bo'lsa, ishlayotganda fayl versiyalari avtomatik saqlanadi. Qanday tiklash faylni saqlagan-saqlamaganingizga bog'liq.
+**Qayerda:** File → Info → Manage Document.
+**Qadamlar:**
+
+**Fayl saqlangan bo'lsa**
+1. Ishlagan faylingizni oching.
+2. File → Info.
+3. Manage (Document/Workbook/Presentation) ostida **(when I closed without saving)** deb belgilangan faylni tanlang.
+4. Yuqoridagi panelda **Restore** (avvalgi saqlangan versiyalarni almashtiradi). Word'da **Compare** ham bor — versiyalarni solishtirish.
+
+**Fayl hali saqlanmagan bo'lsa**
+1. File → Info → Manage Document → **Recover Unsaved Documents** (Excel/PowerPoint'da mos nomli).
+2. Faylni tanlab **Open**.
+3. Yuqoridagi panelda **Save As** bilan saqlang.
+**Klaviatura yorliqlari:** manbada ko'rsatilmagan.
+**Eslatmalar va cheklovlar:**
+- Ochilgan sahifa umumiy Office sahifasi (Excel/PowerPoint nomlari bilan); Word uchun nomlar "Document".
+- Qidiruv natijasi (ochilmagan qism): .asd kengaytmali AutoRecover fayllarini qidirish va Mac'da standart interval 10 daqiqa ekani aytilgan — ochiq sahifada tasdiqlanmadi, shuning uchun qadam sifatida berilmadi.
+**Versiya farqlari:** Sahifa Excel/PowerPoint 2016–2024 va Microsoft 365 uchun belgilangan; Word uchun matn "In Word, you can also compare versions" qaydi bor. Word uchun alohida sahifa: "Recover an earlier version of a Word file" (ochilmadi).
+**Manba:** https://support.microsoft.com/en-us/office/collab-files/recover-an-earlier-version-of-an-office-file
+
+### Buzilgan faylni ochish: Open and Repair
+**Nima:** Fayl shunday shikastlanganki, Word uni odatiy usulda ocha olmasa, Open and Repair buyrug'i uni qutqarishi mumkin.
+**Qayerda:** File → Open → Browse → Open tugmasi yonidagi strelka.
+**Qadamlar:**
+1. File → Open → **Browse**; fayl turgan papkaga o'ting. ("Recent" bo'limidan ochmang — bu Open dialogiga o'tkazmaydi.)
+2. Faylni tanlang.
+3. **Open** yonidagi strelkani bosib **Open and Repair** ni tanlang.
+**Klaviatura yorliqlari:** manbada ko'rsatilmagan.
+**Eslatmalar va cheklovlar:**
+- Buzilishning tipik sababi: USB qurilmadagi fayl ochiq turganda qurilma uzilishi. Oldini olish: Windows vazifalar panelidagi **Safely Remove Hardware** belgisidan foydalaning.
+- Tizim qulashi yoki elektr o'chganda: Office'da AutoRecover yoqilgan bo'lsa, oldingi versiyani tiklash mumkin.
+- Microsoft 365 da fayllarni OneDrive'da saqlab AutoSave'dan foydalanish himoya qiladi.
+- Sahifada Word/Excel/PowerPoint uchun alohida batafsil tuzatish sahifalariga havola bor (ochilmadi).
+**Versiya farqlari:** Word for Microsoft 365, 2024, 2021, 2019, 2016 (sahifa Excel va PowerPoint'ni ham qamraydi).
+**Manba:** https://support.microsoft.com/en-us/word/open-a-document-after-a-file-corruption-error
+
+## Modul: Open XML SDK — amaliy namunalar
+
+### Open XML SDK: hujjatni ochish va "using" qoidasi (WordprocessingDocument.Open)
+**Nima:** Open XML SDK'da mavjud Word faylini kod orqali tahrirlash uchun `WordprocessingDocument` sinfi ochiladi; `using` bloki obyektni avtomatik saqlaydi va yopadi.
+**Qayerda:** C# / Visual Basic kodi (Open XML SDK).
+**Qadamlar:**
+1. `using (WordprocessingDocument document = WordprocessingDocument.Open(fileName, true))` — ikkinchi parametr `true` tahrirlash uchun ochadi.
+2. Blok ichida elementlarni toping, masalan birinchi abzas: hujjat elementining barcha `Paragraph` avlodlari ustida LINQ `First` metodi.
+3. Blokdan chiqilganda obyekt avtomatik saqlanadi va yopiladi.
+**Klaviatura yorliqlari:** yo'q (kod).
+**Eslatmalar va cheklovlar:**
+- SDK v3.0.0 dan boshlab `Close()` metodi olib tashlangan: `using` operatoriga tayaning; `Dispose()` blok oxirida o'zi chaqiriladi, shuning uchun `Save()` yoki `Dispose()` ni alohida chaqirish shart emas.
+**Versiya farqlari:** SDK v3.0.0+ qoidasi yuqorida; boshqa SDK versiyalari manbada ko'rsatilmagan.
+**Manba:** https://learn.microsoft.com/en-us/office/open-xml/word/how-to-insert-a-comment-into-a-word-processing-document
+
+### Open XML orqali izoh qo'shish (Insert a comment)
+**Nima:** Birinchi abzasga izoh (comment) biriktirish: izoh Comments qismida saqlanadi, matnda esa diapazon belgilari va havola bo'ladi.
+**Qayerda:** Open XML SDK (C#/VB).
+**Qadamlar:**
+1. Hujjatni tahrirlash uchun oching (oldingi mavzu).
+2. Birinchi abzasni toping (`Paragraph` avlodlaridan `First`).
+3. `Comments` obyektini yarating (izoh shunga qo'shiladi); `Comment` obyektiga abzas, `Run` va `Text` ichiga izoh matnini joylang.
+4. Matnda izoh diapazoni: `CommentRangeStart`, `CommentRangeEnd` va `CommentReference` bilan run.
+**Klaviatura yorliqlari:** yo'q (kod).
+**Eslatmalar va cheklovlar:**
+- Sahifaning to'liq kodi (C#) shu yerda qayta berilmadi; qadamlar sahifa mazmunining qisqa bayoni (kod qismi to'liq o'qilmagan).
+- Izoh ishlashi uchun hujjatda Comments qismi bo'lishi shart (qidiruv ma'lumoti; sahifaning o'qilgan qismida emas).
+**Versiya farqlari:** manbada ko'rsatilmagan.
+**Manba:** https://learn.microsoft.com/en-us/office/open-xml/word/how-to-insert-a-comment-into-a-word-processing-document
+
+### Open XML orqali barcha tahrirlarni qabul qilish (Accept all revisions)
+**Nima:** Kuzatilgan o'zgarishlar (track changes) hujjatda alohida saqlanadi: ularni qabul qilish — o'chirishlarni olib tashlab, qo'shilgan matnni oddiy matnga aylantirish.
+**Qayerda:** Open XML SDK (C#/VB).
+**Qadamlar:**
+1. Hujjatni tahrirlash uchun oching.
+2. Hujjat asosiy qismida o'chirish (deletion) elementlarini olib tashlang, qo'shish (insertion) elementlarini oddiy kontentga ko'taring.
+**Klaviatura yorliqlari:** yo'q (kod).
+**Eslatmalar va cheklovlar:**
+- Sahifa boshida WordprocessingML tuzilishi qaytarilgan: `document` → `body` → `p` (abzas) → `r` (run) → `t` (matn); SDK sinflari: Document, Body, Paragraph, Run, Text.
+- Rasmiy namunaviy kod sahifaning keyingi qismida; bu yerda o'qilmadi.
+**Versiya farqlari:** manbada ko'rsatilmagan.
+**Manba:** https://learn.microsoft.com/en-us/office/open-xml/word/how-to-accept-all-revisions-in-a-word-processing-document
+
+## Modul: Himoya, ruxsatlar va xavfsiz ochish
+
+### Himoyalangan ko'rinish (Protected View)
+**Nima:** Internetdan yoki xavfsiz bo'lmagan joydan kelgan fayl "faqat o'qish" rejimi — Protected View'da ochiladi: mazmunni ko'rish mumkin, tahrirlash funksiyalari o'chirilgan. Maqsad — zararli kod xavfini kamaytirish.
+**Qayerda:** Xabar paneli (Message Bar); File → Options → Trust Center → Trust Center Settings → Protected View.
+**Qadamlar:**
+
+**Nega Protected View'da ochiladi**
+1. Fayl Internetdan ochildi; yoki Outlook ilovasi sifatida keldi va jo'natuvchi xavfli deb belgilangan; yoki xavfli joydan (masalan Temporary Internet Files) ochildi.
+2. Fayl File Block tomonidan bloklangan; yoki fayl tekshiruvidan (file validation) o'tmadi.
+3. Siz o'zingiz File → Open → Open tugmasi yonidagi strelka → **Open in Protected View** ni tanlagansiz.
+4. Fayl boshqa kishining OneDrive'idan ochildi (faqat Microsoft 365 klientlari).
+
+**Chiqish va tahrirlash**
+1. Sariq xabar panelida: **Enable Editing**.
+2. Qizil xabar panelida: File → **Edit Anyway**.
+3. Faqat manbaga ishonsangiz; chiqqach fayl "ishonchli hujjat" bo'ladi.
+
+**Sozlamalar**
+1. File → Options → Trust Center → Trust Center Settings → Protected View: internetdan kelgan fayllar, xavfli joylardagi fayllar, Outlook ilovalari uchun yoqish/o'chirish parametrlari.
+**Klaviatura yorliqlari:** manbada ko'rsatilmagan.
+**Eslatmalar va cheklovlar:**
+- Chiqa olmasangiz, administrator qoidasi to'sqinlik qilayotgan bo'lishi mumkin.
+- "A problem was detected" xabari: zararli yoki shikastlangan fayl bo'lishi mumkin; shubhali bo'lsa tahrirlamang, yopib o'chiring. Fayl tekshiruvi xatolari Word 97-2003 (.doc, .dot) formatlariga ham tegishli (sahifa ro'yxati).
+- Sahifada qo'shimcha bo'limlar bor (add-in'lar, bulutdagi shriftlar, screen reader, ishonchni bekor qilish) — shu yerda to'liq o'qilmadi.
+- Application Guard for Microsoft 365 yoqilgan bo'lsa, Protected View'dagi hujjatlar o'sha yerda ochiladi.
+**Versiya farqlari:** Microsoft 365, Word 2024, 2021, 2019, 2016.
+**Manba:** https://support.microsoft.com/en-us/office/collab-files/what-is-protected-view
+
+### Hujjatni faqat o'qish qilish va cheklash (Make a document read only)
+**Nima:** Taqrizchi tasodifan o'zgartirib yubormasligi uchun hujjatni "faqat o'qish" qilish yoki tahrirni cheklash. Baribir nusxa olib boshqa nom bilan saqlash mumkin.
+**Qayerda:** File → Info → Protect Document; Review → Protect → Restrict Editing.
+**Qadamlar:**
+
+**Always open Read-Only**
+1. File → Info → Protect Document → **Always open Read-Only**.
+2. Ochganda so'raydi: **Yes** — faqat o'qish, **No** — tahrirlash rejimi.
+
+**Cheklash (Restrict Editing)**
+1. Review → Protect → **Restrict Editing**.
+2. "Allow only this type of editing in the document" → ro'yxatda **No changes (Read only)**.
+3. **Yes, Start Enforcing Protection** → parol kiriting va tasdiqlang (ixtiyoriy).
+
+**Web'da**
+1. File → Info → **Always open view-only**; rejimni Viewing yorlig'idan o'zgartirish, faqat egasi bergan rejimlar (Editing, Reviewing) tanlanadi.
+**Klaviatura yorliqlari:** manbada ko'rsatilmagan.
+**Eslatmalar va cheklovlar:**
+- Faqat o'qishga ochilgan fayldagi o'zgarishlar yangi nom yoki yangi joyga saqlanadi.
+- Parolsiz cheklashda istalgan kishi Stop Protection bilan tahrirlay oladi.
+**Versiya farqlari:** Microsoft 365, Word 2024, 2021, 2019, 2016.
+**Manba:** https://support.microsoft.com/en-us/office/make-a-document-read-only-in-word-5c25909c-46d9-4eb0-9d1f-d072a560e340
+
+### Ruxsatlarni boshqarish (Information Rights Management, IRM)
+**Nima:** IRM nozik ma'lumotni ruxsatsiz kishilar chop etishi, uzatishi yoki nusxalashining oldini oladi. Ruxsatlar hujjatning o'zida saqlanadi va IRM serverida tekshiriladi.
+**Qayerda:** File → Info → Protect Document → Restrict Permission by People → Restricted Access.
+**Qadamlar:**
+
+**Ruxsat berish**
+1. Hujjatni saqlang → File → Info → Protect Document → **Restrict Permission by People** → **Restricted Access**.
+2. Permissions dialogida **Restrict permission to this document** ni belgilab, har bir foydalanuvchiga daraja bering.
+3. Darajalar: **Read** (o'qiydi, tahrirlay, chop eta, nusxalay olmaydi); **Change** (o'qiydi, tahrirlaydi, saqlaydi; chop eta olmaydi); **Full Control** (muallifdek to'liq huquq, muddat qo'yish, chop etishni taqiqlash, ruxsat berish).
+4. OK → xabar paneli hujjat huquqlar bilan boshqarilishini ko'rsatadi; o'zgartirish uchun **Change Permission**.
+
+**Amal qilish muddati**
+1. Permissions dialogida **More Options** → "This document expires on" → sana → OK, OK.
+
+**Boshqa hisob bilan**
+1. Protect Document → Restrict Permission by People → **Manage Credentials** → hisobni tanlang yoki Add.
+**Klaviatura yorliqlari:** manbada ko'rsatilmagan.
+**Eslatmalar va cheklovlar:**
+- Fayl turlari: .doc, .docx, .docm, .dot, .dotx, .dotm va .xps.
+- Ruxsatlar foydalanuvchi, fayl yoki guruh bo'yicha beriladi (guruh uchun Active Directory kerak).
+- Birinchi ochishda litsenziya serveriga ulanib, foydalanish litsenziyasi yuklanadi; e-pochta manzili va huquqlar yuboriladi, hujjat mazmuni yuborilmaydi.
+- Muddati tugagach hujjatni faqat muallif yoki Full Control egasi ocha oladi.
+- Minimal dasturiy talab: Windows RMS Client SP1; administrator siyosatlari tanlovni cheklashi mumkin.
+- Sahifa Windows tabidan o'qildi; Mac, iOS, Android tablari to'liq o'qilmadi.
+**Versiya farqlari:** Microsoft 365 (Windows, Mac), Word 2024 for Mac, 2021, 2019, 2016, iPad/iPhone/Android.
+**Manba:** https://support.microsoft.com/en-us/word/restrict-access-to-documents-with-information-rights-management-in-word
+
+## REJA
+| Modul | Mavzu | Qisqa tavsif | Manba |
+|---|---|---|---|
+| Bosh hujjat va ost-hujjatlar (Master document, Subdocuments) | Bosh hujjat va ost-hujjat tushunchasi (Master document and subdocuments) | Bosh hujjat (master document) — ichida alohida fayllarda saqlanadigan ost-hujjatlar (subdocuments) to'plamini birlashtirib turuvchi Word huj | https://learn.microsoft.com/en-us/office/vba/api/word.subdocuments |
+| Bosh hujjat va ost-hujjatlar (Master document, Subdocuments) | Ost-hujjat yaratish va mavjud faylni qo'shish (Create / Insert subdocument) | Ost-hujjat ikki yo'l bilan paydo bo'ladi: (1) bosh hujjatdagi matn bo'lagidan yaratiladi (`AddFromRange`), (2) tayyor fayl bosh hujjatga ula | https://learn.microsoft.com/en-us/office/vba/api/word.subdocuments.addfromrange |
+| Bosh hujjat va ost-hujjatlar (Master document, Subdocuments) | Ost-hujjatlarni yoyish, yig'ish, qulflash, bo'lish, birlashtirish, o'chirish (Expand, Collapse, Lock, Split, Merge, Delete) | Bosh hujjat ichidagi ost-hujjatlarni boshqarish amallari. | https://learn.microsoft.com/en-us/office/vba/api/word.subdocuments.expanded |
+| Custom XML va XML mapping | Maxsus XML qismlari (Custom XML parts) | Hujjat ichiga joylangan ixtiyoriy XML ma'lumot "custom XML part" deb ataladi | https://learn.microsoft.com/en-us/office/vba/api/office.customxmlparts |
+| Custom XML va XML mapping | Content control'ni XML tuguniga bog'lash (XML mapping) | XML mapping — content control ichidagi matn bilan hujjatning custom XML ma'lumot omboridagi XML element orasidagi bog'lanish | https://learn.microsoft.com/en-us/office/vba/api/word.xmlmapping |
+| Custom XML va XML mapping | Content control turlari va takrorlanuvchi bo'lim (Content control types, Repeating section) | Word obyekt modelida content control turi `WdContentControlType` sanog'i bilan belgilanadi; ular orasida takrorlanuvchi bo'lim (repeating se | https://learn.microsoft.com/en-us/office/vba/api/word.wdcontentcontroltype |
+| Custom XML va XML mapping | Custom XML markup olib tashlangani (Custom XML markup is no longer supported) | "Custom XML markup" (matn atrofida pushti teg nomlari bilan ko'rinadigan maxsus XML belgilash) — custom XML part'dan boshqa narsa | https://learn.microsoft.com/en-us/previous-versions/troubleshoot/microsoft-365/microsoft-365-apps/word/custom-xml-elements-not-supported |
+| Open XML fayl tuzilishi | Open XML va OPC paketi (.docx — ZIP paket) | Open XML — matn hujjatlari, taqdimotlar va elektron jadvallar uchun ochiq standart; uni turli platformalardagi turli ilovalar erkin joriy qi | https://learn.microsoft.com/en-us/office/open-xml/about-the-open-xml-sdk |
+| Open XML fayl tuzilishi | WordprocessingML paketidagi qismlar (Package parts) | Word hujjati paketi asosiy hujjat qismi va unga aloqa orqali ulangan ko'plab qo'shimcha qismlardan iborat | https://learn.microsoft.com/en-us/office/open-xml/word/structure-of-a-wordprocessingml-document |
+| Open XML fayl tuzilishi | WordprocessingML asosiy elementlari: document, body, p, r, t (Basic document structure) | WordprocessingML hujjatining asosiy tuzilishi `<document>` va `<body>` elementlari, ulardan keyin bir yoki bir nechta blok darajali element  | https://learn.microsoft.com/en-us/office/open-xml/word/structure-of-a-wordprocessingml-document |
+| Open XML fayl tuzilishi | Jadval elementlari: tbl, tblPr, tblGrid, tr, tc (WordprocessingML tables) | Jadval — blok darajali mazmunning yana bir turi: qator va ustunlarga joylashgan abzaslar (va boshqa blok mazmun) to'plami | https://learn.microsoft.com/en-us/office/open-xml/word/working-with-wordprocessingml-tables |
+| Open XML fayl tuzilishi | "Story" tushunchasi va minimal hujjat (Stories, minimum document) | WordprocessingML hujjati "story"lar — mazmun hududlari — atrofida tashkil etilgan | https://learn.microsoft.com/en-us/office/open-xml/word/structure-of-a-wordprocessingml-document |
+| Open XML fayl tuzilishi | .docx ni ZIP sifatida ochib ko'rish (Exploring the .zip package) | Rasmiy hujjatda .docx faylni ZIP sifatida ko'rish usuli aniq aytilgan: kengaytmani `.docx` dan `.zip` ga o'zgartirish kifoya. | https://learn.microsoft.com/en-us/office/open-xml/word/structure-of-a-wordprocessingml-document |
+| Open XML fayl tuzilishi | Yassi paket: Word XML Document (Flat OPC) | Faylni **Word XML Document** formatida saqlash butun Office Open XML paketini **bitta XML faylga "yassilab"** beradi | https://learn.microsoft.com/en-us/office/dev/add-ins/word/create-better-add-ins-for-word-with-office-open-xml |
+| Open XML fayl tuzilishi | Hujjat xossalari qismlari: core, app, custom (docProps) | Hujjat xossalari paketda alohida qismlarda saqlanadi: asosiy (core) xossalar, ilova (extended/app) xossalari va maxsus (custom) xossalar. | https://learn.microsoft.com/en-us/office/dev/add-ins/word/create-better-add-ins-for-word-with-office-open-xml |
+| Open XML fayl tuzilishi | Makrosli hujjat va vbaProject qismi (.docm, vbaProject part) | `.docm` kengaytmali hujjat ham aslida bir nechta qismdan iborat .zip fayl | https://learn.microsoft.com/en-us/office/open-xml/word/how-to-convert-a-word-processing-document-from-the-docm-to-the-docx-file-format |
+| Open XML fayl tuzilishi | Open XML SDK | Open XML SDK for Office — Office Open XML File Formats spetsifikatsiyasiga mos hujjatlar bilan ishlash uchun **qat'iy tiplangan (strongly-ty | https://learn.microsoft.com/en-us/office/open-xml/open-xml-sdk |
+| Open XML fayl tuzilishi | Belgilash mosligi (Markup Compatibility: mc:Ignorable, AlternateContent) | Markup compatibility — turli imkoniyatlar to'plamiga ega ilovalar yoki ilova versiyalari orasida hujjatning o'zaro ishlashini ta'minlash mex | https://learn.microsoft.com/en-us/office/open-xml/general/introduction-to-markup-compatibility |
+| Standartlar — ECMA-376 va ISO/IEC 29500 | ECMA-376 standarti: nashrlar va qismlar (ECMA-376 Office Open XML File Formats) | ECMA-376 — Office Open XML lug'atlari (vocabularies), hujjat ifodalanishi va qadoqlanishini belgilovchi standart; shuningdek Office Open XML | https://ecma-international.org/publications-and-standards/standards/ecma-376/ |
+| Standartlar — ECMA-376 va ISO/IEC 29500 | ISO/IEC 29500: Strict va Transitional (ISO/IEC 29500 Office Open XML File Formats) | ISO/IEC 29500 — "Office Open XML File Formats" xalqaro standarti (ISO/IEC JTC 1/SC 34) | https://www.iso.org/standard/61750.html |
+| Standartlar — ECMA-376 va ISO/IEC 29500 | Word'dagi saqlash formatlari: Strict Open XML, ODF, PDF va b. (Save formats) | Word hujjatni ko'plab formatlarda saqlay oladi; ular orasida "Strict Open XML Document" va OpenDocument Text (.odt) ham bor | https://learn.microsoft.com/en-us/office/vba/api/word.wdsaveformat |
+| Tiklash va buzilgan fayllar | Hujjatni tiklash paneli (Document Recovery) | Word kutilmaganda yopilsa (saqlanmagan o'zgarishlar bilan), keyingi ochilishda Document Recovery paneli avtomatik chiqib, faylni qaytarishga | https://support.microsoft.com/en-us/word/recover-your-word-files-and-documents |
+| Tiklash va buzilgan fayllar | Saqlanmagan yoki oldingi versiyani tiklash (Recover unsaved / earlier version) | AutoRecover yoqilgan bo'lsa, ishlayotganda fayl versiyalari avtomatik saqlanadi | https://support.microsoft.com/en-us/office/collab-files/recover-an-earlier-version-of-an-office-file |
+| Tiklash va buzilgan fayllar | Buzilgan faylni ochish: Open and Repair | Fayl shunday shikastlanganki, Word uni odatiy usulda ocha olmasa, Open and Repair buyrug'i uni qutqarishi mumkin. | https://support.microsoft.com/en-us/word/open-a-document-after-a-file-corruption-error |
+| Open XML SDK — amaliy namunalar | Open XML SDK: hujjatni ochish va "using" qoidasi (WordprocessingDocument.Open) | Open XML SDK'da mavjud Word faylini kod orqali tahrirlash uchun `WordprocessingDocument` sinfi ochiladi; `using` bloki obyektni avtomatik sa | https://learn.microsoft.com/en-us/office/open-xml/word/how-to-insert-a-comment-into-a-word-processing-document |
+| Open XML SDK — amaliy namunalar | Open XML orqali izoh qo'shish (Insert a comment) | Birinchi abzasga izoh (comment) biriktirish: izoh Comments qismida saqlanadi, matnda esa diapazon belgilari va havola bo'ladi. | https://learn.microsoft.com/en-us/office/open-xml/word/how-to-insert-a-comment-into-a-word-processing-document |
+| Open XML SDK — amaliy namunalar | Open XML orqali barcha tahrirlarni qabul qilish (Accept all revisions) | Kuzatilgan o'zgarishlar (track changes) hujjatda alohida saqlanadi: ularni qabul qilish — o'chirishlarni olib tashlab, qo'shilgan matnni odd | https://learn.microsoft.com/en-us/office/open-xml/word/how-to-accept-all-revisions-in-a-word-processing-document |
+| Himoya, ruxsatlar va xavfsiz ochish | Himoyalangan ko'rinish (Protected View) | Nega Protected View'da ochiladi, chiqish, Trust Center sozlamalari | https://support.microsoft.com/en-us/office/collab-files/what-is-protected-view |
+| Himoya, ruxsatlar va xavfsiz ochish | Hujjatni faqat o'qish qilish va cheklash (Read only) | Always open Read-Only, Restrict Editing, Web | https://support.microsoft.com/en-us/office/make-a-document-read-only-in-word-5c25909c-46d9-4eb0-9d1f-d072a560e340 |
+| Himoya, ruxsatlar va xavfsiz ochish | Ruxsatlarni boshqarish (IRM) | Restricted Access, Read/Change/Full Control, muddat | https://support.microsoft.com/en-us/word/restrict-access-to-documents-with-information-rights-management-in-word |
+
+## MANBALAR
+| URL | Sahifa nomi | Ko'rilgan sana |
+|---|---|---|
+| https://learn.microsoft.com/en-us/office/vba/api/word.subdocuments | word.subdocuments | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/api/word.subdocument | word.subdocument | 2026-12-12 |
+| https://learn.microsoft.com/en-us/previous-versions/troubleshoot/microsoft-365/microsoft-365-apps/word/operating-parameter-limitation | operating parameter limitation | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/open-xml/word/structure-of-a-wordprocessingml-document | structure of a wordprocessingml document | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/api/word.subdocuments.addfromrange | word.subdocuments.addfromrange | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/api/word.subdocuments.addfromfile | word.subdocuments.addfromfile | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/api/word.subdocuments.expanded | word.subdocuments.expanded | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/api/word.subdocument.locked | word.subdocument.locked | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/api/word.subdocument.split | word.subdocument.split | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/api/word.subdocuments.merge | word.subdocuments.merge | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/api/word.subdocument.delete | word.subdocument.delete | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/api/office.customxmlparts | office.customxmlparts | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/api/office.customxmlpart | office.customxmlpart | 2026-12-12 |
+| https://learn.microsoft.com/en-us/visualstudio/vsto/custom-xml-parts-overview | custom xml parts overview | 2026-12-12 |
+| https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.packaging.maindocumentpart | documentformat.openxml.packaging.maindocumentpart | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/api/word.xmlmapping | word.xmlmapping | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/api/word.xmlmapping.setmapping | word.xmlmapping.setmapping | 2026-12-12 |
+| https://learn.microsoft.com/en-us/visualstudio/vsto/content-controls | content controls | 2026-12-12 |
+| https://learn.microsoft.com/en-us/visualstudio/vsto/walkthrough-binding-content-controls-to-custom-xml-parts | walkthrough binding content controls to custom xml parts | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/api/word.wdcontentcontroltype | word.wdcontentcontroltype | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/api/word.repeatingsectionitem | word.repeatingsectionitem | 2026-12-12 |
+| https://learn.microsoft.com/en-us/previous-versions/troubleshoot/microsoft-365/microsoft-365-apps/word/custom-xml-elements-not-supported | custom xml elements not supported | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/open-xml/about-the-open-xml-sdk | about the open xml sdk | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/dev/add-ins/word/create-better-add-ins-for-word-with-office-open-xml | create better add ins for word with office open xml | 2026-12-12 |
+| https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.packaging.wordprocessingdocument | documentformat.openxml.packaging.wordprocessingdocument | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/open-xml/word/working-with-paragraphs | working with paragraphs | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/open-xml/word/working-with-runs | working with runs | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/open-xml/word/how-to-change-the-print-orientation-of-a-word-processing-document | how to change the print orientation of a word processing document | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/open-xml/word/working-with-wordprocessingml-tables | working with wordprocessingml tables | 2026-12-12 |
+| https://learn.microsoft.com/en-us/previous-versions/troubleshoot/microsoft-365/microsoft-365-apps/word/file-larger-than-512-megabytes | file larger than 512 megabytes | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/api/word.wdsaveformat | word.wdsaveformat | 2026-12-12 |
+| https://learn.microsoft.com/en-us/previous-versions/office/office-2013-resource-kit/cc179230(v=office.15) | cc179230(v=office.15) | 2026-12-15 |
+| https://learn.microsoft.com/en-us/office/open-xml/word/how-to-set-a-custom-property-in-a-word-processing-document | how to set a custom property in a word processing document | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/open-xml/word/how-to-retrieve-application-property-values-from-a-word-processing-document | how to retrieve application property values from a word processing document | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/open-xml/word/how-to-convert-a-word-processing-document-from-the-docm-to-the-docx-file-format | how to convert a word processing document from the docm to the docx file format | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/open-xml/open-xml-sdk | open xml sdk | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/open-xml/word/how-to-validate-a-word-processing-document | how to validate a word processing document | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/open-xml/what-s-new-in-the-open-xml-sdk | what s new in the open xml sdk | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/open-xml/general/introduction-to-markup-compatibility | introduction to markup compatibility | 2026-12-12 |
+| https://learn.microsoft.com/en-us/previous-versions/troubleshoot/microsoft-365/microsoft-365-apps/word/end-tag-error-when-open-docx | end tag error when open docx | 2026-12-12 |
+| https://ecma-international.org/publications-and-standards/standards/ecma-376/ | ecma 376 | 2026-12-12 |
+| https://www.iso.org/standard/61750.html | 61750.html | 2026-12-12 |
+| https://www.iso.org/standard/71691.html | 71691.html | 2026-12-12 |
+| https://www.iso.org/standard/85626.html | 85626.html | 2026-12-12 |
+| https://learn.microsoft.com/en-us/purview/sensitivity-labels-office-apps | sensitivity labels office apps | 2026-12-12 |
+| https://support.microsoft.com/en-us/word/recover-your-word-files-and-documents | recover your word files and documents | 2026-12-15 |
+| https://support.microsoft.com/en-us/office/collab-files/recover-an-earlier-version-of-an-office-file | recover an earlier version of an office file | 2026-12-15 |
+| https://support.microsoft.com/en-us/word/open-a-document-after-a-file-corruption-error | open a document after a file corruption error | 2026-12-15 |
+| https://learn.microsoft.com/en-us/office/open-xml/word/how-to-insert-a-comment-into-a-word-processing-document | how to insert a comment into a word processing document | 2026-12-15 |
+| https://learn.microsoft.com/en-us/office/open-xml/word/how-to-accept-all-revisions-in-a-word-processing-document | how to accept all revisions in a word processing document | 2026-12-15 |
+| https://support.microsoft.com/en-us/office/collab-files/what-is-protected-view | What is Protected View? | 2026-12-15 |
+| https://support.microsoft.com/en-us/office/make-a-document-read-only-in-word-5c25909c-46d9-4eb0-9d1f-d072a560e340 | Make a document read only in Word | 2026-12-15 |
+| https://support.microsoft.com/en-us/word/restrict-access-to-documents-with-information-rights-management-in-word | Restrict access to documents with IRM in Word | 2026-12-15 |
+
+## OCHIQ SAVOLLAR
+- Mavzu soni 30 (maqsad ≥30 bajarildi). Topilmagan: parol bilan shifrlash (Encrypt with password), Mark as Final alohida sahifasi, Document Inspector (e4 da qamrab olingan) — c3 uchun alohida sahifa chiqmadi.
+- Protected View va IRM sahifalarining ayrim bo'limlari (Mac/iOS/Android, add-in'lar, bulutdagi shriftlar) o'qilmadi.
+- "Recover an earlier version of a Word file", "How Word creates and recovers AutoRecover files" (kb) sahifalari ochilmadi; .asd fayllari va AutoRecover intervali (Mac 10 daqiqa) faqat qidiruv xulosasi, ochiq sahifada tasdiqlanmadi.
+- Open XML SDK namunalari (izoh qo'shish, tahrirlarni qabul qilish) to'liq kod bilan o'qilmadi; sarlavhalar/kolontitul/uslublar qismlari (styles.xml, header/footer) uchun alohida how-to sahifalar topilmadi (faqat ildiz elementlari hdr/ftr qidiruv xulosasida).
+- Eski mavzularning sanalari taxminiy (fayl bo'yicha 2026-12-12).

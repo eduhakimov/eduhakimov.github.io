@@ -519,3 +519,293 @@ Muqobil: PowerShell da `Unblock-File` buyrug'i — xuddi shu ishni qiladi (ZoneI
 **Versiya farqlari:** Rasmiy sahifa Office LTSC 2024, LTSC 2021, Office 2019, Office 2016 ning hajmiy litsenziyali versiyalariga tegishli deb belgilangan.
 **Manba:** https://learn.microsoft.com/en-us/microsoft-365-apps/security/trusted-locations ; https://learn.microsoft.com/en-us/microsoft-365-apps/security/internet-macros-blocked
 
+
+## Modul: Word obyekt modeli (VBA)
+
+### Document obyekti va Documents to'plami (Document object)
+**Nima:** Document — ochiq Word hujjati; Documents to'plamida hozir ochiq barcha hujjatlar bor. Hujjatni nomi yoki tartib raqami bilan olish, ActiveDocument (fokusdagi hujjat) orqali ishlash mumkin.
+**Qayerda:** VBE → kod (Alt+F11 — yorliq manbada tasdiqlanmadi; VBE mavzusiga qarang).
+**Qadamlar:**
+1. Nom bilan: `Documents("Report.doc").Close SaveChanges:=wdDoNotSaveChanges`.
+2. Tartib raqami bilan: `Documents(1).Activate`.
+3. Fokusdagi hujjat: `ActiveDocument.PageSetup.Orientation = wdOrientLandscape`, so'ng `ActiveDocument.PrintOut`.
+**Klaviatura yorliqlari:** manbada ko'rsatilmagan.
+**Eslatmalar va cheklovlar:**
+- Document hodisalari (events): New, Open, Close, ContentControlAfterAdd, ContentControlBeforeContentUpdate, ContentControlBeforeDelete, ContentControlBeforeStoreUpdate, ContentControlOnEnter, ContentControlOnExit, BuildingBlockInsert, Sync, XMLAfterInsert, XMLBeforeDelete.
+- Sahifada ko'p metodlar ro'yxati bor: Activate, Close, Compare, Merge, Protect, Range, PrintOut, ExportAsFixedFormat, AcceptAllRevisions, RejectAllRevisions, CheckSpelling, CheckGrammar va h.k. (nomlari manbada; tavsifi har biri alohida sahifada).
+**Versiya farqlari:** manbada ko'rsatilmagan.
+**Manba:** https://learn.microsoft.com/en-us/office/vba/api/word.document
+
+### Yangi hujjat yaratish: Documents.Add (Documents.Add method)
+**Nima:** Bo'sh yangi hujjat qo'shadi va Document obyektini qaytaradi; shablonga asoslash yoki shablonning o'zini ochish mumkin.
+**Qayerda:** VBA kodi.
+**Qadamlar:**
+1. Oddiy yangi hujjat (Normal shabloni): `Documents.Add`.
+2. Shablon asosida: `Documents.Add Template:="<shablon fayl yo'li>"`.
+3. Shablonni o'zi sifatida ochish: `Documents.Add Template:=tmpName, NewTemplate:=True`.
+
+**Parametrlar:** **Template** (shablon nomi; berilmasa Normal), **NewTemplate** (True — shablon sifatida ochish, standart False), **DocumentType** (wdNewBlankDocument, wdNewEmailMessage, wdNewFrameset, wdNewWebPage; standart wdNewBlankDocument), **Visible** (False bo'lsa hujjat oynasi ko'rinmaydi; standart True).
+**Klaviatura yorliqlari:** manbada ko'rsatilmagan.
+**Eslatmalar va cheklovlar:**
+- Sahifa misollarida eski .dot shablon yo'li ko'rsatilgan; zamonaviy .dotx/.dotm uchun yo'lni o'zingiz yozasiz (manbada .dotx misoli yo'q).
+**Versiya farqlari:** manbada ko'rsatilmagan.
+**Manba:** https://learn.microsoft.com/en-us/office/vba/api/word.documents.add
+
+### Mavjud hujjatni ochish: Documents.Open (Documents.Open method)
+**Nima:** Ko'rsatilgan faylni ochib Documents to'plamiga qo'shadi va Document qaytaradi.
+**Qayerda:** VBA kodi.
+**Qadamlar:**
+1. Eng kamida **FileName** (yo'li bilan) beriladi.
+2. Kerak bo'lsa parametrlar: **ReadOnly** (faqat o'qish; "read-only recommended" belgisi bor hujjatda bekor qilmaydi), **AddToRecentFiles**, **PasswordDocument**, **PasswordTemplate**, **Revert** (hujjat allaqachon ochiq bo'lsa: True — saqlanmagan o'zgarishlarni tashlab qayta ochadi; False — ochiq hujjatni faollashtiradi), **ConfirmConversions**, **OpenAndRepair**, **Visible** va boshqalar.
+**Klaviatura yorliqlari:** manbada ko'rsatilmagan.
+**Eslatmalar va cheklovlar:**
+- To'liq parametrlar ro'yxati: FileName, ConfirmConversions, ReadOnly, AddToRecentFiles, PasswordDocument, PasswordTemplate, Revert, WritePasswordDocument, WritePasswordTemplate, Format, Encoding, Visible, OpenConflictDocument, OpenAndRepair, DocumentDirection, NoEncodingDialog (qolganlarining tavsifi shu qismda o'qilmadi).
+**Versiya farqlari:** manbada ko'rsatilmagan.
+**Manba:** https://learn.microsoft.com/en-us/office/vba/api/word.documents.open
+
+### Range obyekti (Range object)
+**Nima:** Hujjatning uzluksiz bo'lagi — boshlanish va tugash belgi o'rni bilan aniqlanadi. Selection'ga bog'liq emas: tanlovni o'zgartirmasdan ishlash mumkin; bir vaqtda ko'p Range bo'lishi mumkin.
+**Qayerda:** VBA kodi.
+**Qadamlar:**
+1. Belgi o'rinlari bilan: `Set myRange = ActiveDocument.Range(Start:=0, End:=10)` (birinchi 10 belgi).
+2. Boshqa obyektdan: `Set aRange = ActiveDocument.Paragraphs(1).Range` (birinchi abzas).
+3. Bir necha abzas: `ActiveDocument.Range(Start:=ActiveDocument.Paragraphs(2).Range.Start, End:=ActiveDocument.Paragraphs(4).Range.End)` (2-4 abzas).
+**Klaviatura yorliqlari:** manbada ko'rsatilmagan.
+**Eslatmalar va cheklovlar:**
+- Bookmark'dan farqli, Range faqat uni aniqlagan protsedura ishlayotgan vaqtdagina mavjud.
+- Range xossasi ko'p obyektda bor (Paragraph, Bookmark, Cell va h.k.).
+**Versiya farqlari:** manbada ko'rsatilmagan.
+**Manba:** https://learn.microsoft.com/en-us/office/vba/api/word.range
+
+### Selection obyekti (Selection object)
+**Nima:** Oynadagi joriy tanlov yoki hech narsa tanlanmagan bo'lsa — kursor (insertion point). Har bir hujjat paneli uchun bitta Selection, butun ilovada faqat bittasi faol.
+**Qayerda:** VBA kodi.
+**Qadamlar:**
+1. Joriy tanlovni nusxalash: `Selection.Copy`.
+2. Boshqa hujjat tanlovi: `Documents(3).ActiveWindow.Selection.Cut`.
+3. Panellar o'rtasida: `ActiveDocument.ActiveWindow.Panes(1).Selection.Copy`, so'ng `...Panes(2).Selection.Paste`.
+4. Matn: `Text` — Selection'ning standart xossasi.
+**Klaviatura yorliqlari:** manbada ko'rsatilmagan.
+**Eslatmalar va cheklovlar:**
+- Muhim (sahifada belgilangan): izohli (Comments) tanlovda `Selection.Bold` kabi buyruqlar va `Selection.TypeText` endi matnga formatlash/matn kiritmaydi.
+- Shu sababli kodni Selection emas, Range asosida yozish ishonchliroq (sahifa to'g'ridan-to'g'ri shunday demaydi; bu o'z xulosamiz — manbada Range/Selection farqi tushuntirilgan).
+**Versiya farqlari:** manbada ko'rsatilmagan.
+**Manba:** https://learn.microsoft.com/en-us/office/vba/api/word.selection
+
+### Kodda qidirish va almashtirish (Find and Replacement objects)
+**Nima:** Find obyekti Selection yoki Range'dan olinadi. Selection orqali topilsa, tanlov topilgan joyga ko'chadi; Range orqali topilsa, tanlov o'zgarmaydi, Range topilgan joyga qayta aniqlanadi. Replacement obyekti almashtirish shartlarini beradi.
+**Qayerda:** VBA kodi.
+**Qadamlar:**
+
+**Topib belgilash (Selection)**
+1. `With Selection.Find`: `.Forward = True`, `.Wrap = wdFindStop`, `.Text = "Hello"`, `.Execute`.
+
+**Tanlovni o'zgartirmasdan (Range)**
+1. `With ActiveDocument.Content.Find`: `.Text = "blue"`, `.Forward = True`, `.Execute`.
+2. `If .Found = True Then .Parent.Bold = True` — topilgan so'z qalin bo'ladi.
+
+**Hammasini almashtirish**
+1. `Set myRange = ActiveDocument.Content`
+2. `With myRange.Find`: `.ClearFormatting`, `.Replacement.ClearFormatting`, `.Text = "Hello"`, `.Replacement.Text = "Goodbye"`, `.Execute Replace:=wdReplaceAll`.
+**Klaviatura yorliqlari:** manbada ko'rsatilmagan.
+**Eslatmalar va cheklovlar:**
+- Find va Replacement ikkalasida ham `ClearFormatting` chaqirish tavsiya: faqat Find'da chaqirilsa kutilmagan almashtirish matni chiqishi mumkin (Find.Text sahifasi misoli shunday yozilgan).
+- Find obyekti xossalari Find and Replace dialogidagi variantlarga mos; ularni xossa sifatida yoki `Execute` argumentlari sifatida berish mumkin.
+**Versiya farqlari:** manbada ko'rsatilmagan.
+**Manba:** https://learn.microsoft.com/en-us/office/vba/word/concepts/customizing-word/finding-and-replacing-text-or-formatting ; https://learn.microsoft.com/en-us/office/vba/api/word.find.text
+
+### Jadval obyekti (Table object)
+**Nima:** Bitta jadval; Tables to'plami tanlov, Range yoki hujjatdagi jadvallarni o'z ichiga oladi.
+**Qayerda:** VBA kodi.
+**Qadamlar:**
+1. Bitta jadval: `ActiveDocument.Tables(1)` (indeks tanlov/Range/hujjatdagi o'rin).
+2. Matnga aylantirish: `ActiveDocument.Tables(1).ConvertToText Separator:=wdSeparateByTabs`.
+3. Yangi jadval: `Set myRange = ActiveDocument.Range(Start:=0, End:=0)`, so'ng `ActiveDocument.Tables.Add Range:=myRange, NumRows:=3, NumColumns:=4` (hujjat boshida 3×4).
+**Klaviatura yorliqlari:** manbada ko'rsatilmagan.
+**Eslatmalar va cheklovlar:**
+- Metodlar: ApplyStyleDirectFormatting, AutoFitBehavior, AutoFormat, Cell, ConvertToText, Delete, Select, Sort, SortAscending, SortDescending, Split, UpdateAutoFormat.
+- Xossalar (ba'zilari): AllowAutoFit, Borders, Columns, Rows, Shading, Style, PreferredWidth, PreferredWidthType, Title, Descr, NestingLevel, TableDirection, Spacing, ID.
+**Versiya farqlari:** manbada ko'rsatilmagan.
+**Manba:** https://learn.microsoft.com/en-us/office/vba/api/word.table
+
+### Hujjatni VBA bilan himoyalash (Document.Protect)
+**Nima:** Hujjatni ruxsatsiz o'zgartirishdan himoyalaydi; himoya turi WdProtectionType bilan beriladi (masalan, faqat forma maydonlari uchun wdAllowOnlyFormFields).
+**Qayerda:** VBA kodi (qo'lda: Review → Restrict Editing).
+**Qadamlar:**
+1. `expression.Protect Type, NoReset, Password, UseIRM, EnforceStyleLock` shaklida chaqiring.
+2. **Type** majburiy; **NoReset** — Type forma maydonlari bo'lmasa e'tiborga olinmaydi (False: forma maydonlari standart qiymatga qaytariladi; True: joriy qiymat saqlanadi); **Password** — tahrir/himoyani olib tashlash uchun parol; **UseIRM** — Information Rights Management; **EnforceStyleLock** — formatlash cheklovlari kuchga kiradi.
+**Klaviatura yorliqlari:** manbada ko'rsatilmagan.
+**Eslatmalar va cheklovlar:**
+- Metod qiymat qaytarmaydi (VOID).
+**Versiya farqlari:** manbada ko'rsatilmagan.
+**Manba:** https://learn.microsoft.com/en-us/office/vba/api/word.document.protect
+
+## Modul: Shablonlar
+
+### Shablon yaratish va ishlatish (Create a template)
+**Nima:** Tez-tez kerak bo'ladigan hujjat turini (oylik hisobot, kompaniya logotipli taqdimot) shablon sifatida saqlab, har safar noldan boshlamaslik.
+**Qayerda:** File → Save As (Windows: This PC); File → New → Personal/Custom.
+**Qadamlar:**
+
+**Saqlash**
+1. File → Save As; **This PC** ni ikki marta bosing.
+2. **File name** ga nom yozing.
+3. **Save as type** ro'yxatidan **Word Template** ni tanlang (makrosli bo'lsa **Word Macro-Enabled Template**).
+4. Office avtomatik **Custom Office Templates** papkasiga o'tadi; Save.
+
+**Tahrirlash**
+1. File → Open → This PC → Documents ichidagi **Custom Office Templates** papkasi.
+2. Shablonni tanlab oching, o'zgartiring, saqlang va yoping.
+
+**Yangi hujjat**
+1. File → New → **Personal** (ba'zan **Custom** deb yoziladi) → shabloningizni tanlang.
+**Klaviatura yorliqlari:** manbada ko'rsatilmagan.
+**Eslatmalar va cheklovlar:**
+- Eski Office shablonlarini Office 2013/2016 da ishlatish uchun Custom Office Templates papkasiga ko'chirish kerak ("Fix it" vositasi eslatilgan).
+- Sahifaning macOS qismi va qolgan bo'limlari bu yerda to'liq o'qilmadi.
+- Shablonning .dotx/.dotm farqi (faqat .dotm makroslarga ruxsat beradi) — faqat qidiruv xulosasida, ochilgan qismda "makrosli shablon" formatida tasdiqlangan.
+**Versiya farqlari:** Windows va macOS bo'limlari mavjud.
+**Manba:** https://support.microsoft.com/en-us/word/create-a-template
+
+## Modul: Hujjatni saqlash va yopish (VBA)
+
+### Hujjatni kod bilan saqlash: Document.SaveAs2 (SaveAs2 method)
+**Nima:** `SaveAs2` hujjatni yangi nom yoki yangi formatda saqlaydi. Argumentlarning ko'pi File → Save As dialogidagi parametrlarga mos.
+**Qayerda:** VBE (Alt+F11) → modulda `ActiveDocument.SaveAs2 ...`.
+**Qadamlar:**
+
+**Sintaksis va asosiy argumentlar**
+1. Chaqiruv: `expression.SaveAs2(FileName, FileFormat, LockComments, Password, AddToRecentFiles, WritePassword, ReadOnlyRecommended, EmbedTrueTypeFonts, SaveNativePictureFormat, SaveFormsData, SaveAsAOCELetter, Encoding, InsertLineBreaks, AllowSubstitutions, LineEnding, AddBiDiMarks, CompatibilityMode)`; hammasi ixtiyoriy.
+2. **FileName** — nom; berilmasa, joriy papka va fayl nomi. Saqlanmagan hujjatda standart nom (masalan Doc1.doc). Shu nomli fayl bor bo'lsa, so'ramasdan ustiga yoziladi.
+3. **FileFormat** — `WdSaveFormat` konstantasi; boshqa formatlar uchun FileConverter obyektining SaveFormat qiymati.
+4. **Password** — hujjatni ochish paroli; **WritePassword** — o'zgarishni saqlash paroli; **ReadOnlyRecommended** — ochilganda faqat o'qishni tavsiya qiladi.
+5. **LockComments** — izohlar uchun qulf; **EmbedTrueTypeFonts** — TrueType shriftlarni hujjatga joylaydi; **SaveFormsData** — formaga kiritilgan ma'lumotni yozuv sifatida saqlaydi.
+6. **Matn fayllar uchun:** Encoding, InsertLineBreaks, AllowSubstitutions (masalan © ni (c) ga almashtirish; sukut False), LineEnding (wdCRLF — sukut, yoki wdCROnly).
+7. **CompatibilityMode** — `WdCompatibilityMode` konstantasi; qiymat berilmasa 0 qo'yiladi, ya'ni hujjatning joriy moslik rejimi saqlanadi.
+
+**Rasmiy misollar (mazmuni)**
+1. RTF: `ActiveDocument.SaveAs2 FileName:="Text.rtf", FileFormat:=wdFormatRTF`.
+2. Matn fayl: kengaytmani `InStrRev` bilan topib, `.txt` qo'yib, `FileFormat:=wdFormatText` bilan saqlash (hujjat saqlanmagan bo'lsa, `InputBox` bilan nom so'raladi).
+3. Parol bilan: `docCurrent.SaveAs2 WritePassword:=strPWD`.
+**Klaviatura yorliqlari:** yo'q (VBA metodi).
+**Eslatmalar va cheklovlar:**
+- Mavjud faylni ogohlantirmasdan ustidan yozadi — kodda fayl mavjudligini tekshiring.
+- Parol argumentlari uchun sahifa "Remarks" ga havola qiladi; Remarks matni ochilgan nusxada ko'rinmadi (OCHIQ SAVOLLAR).
+- Natija qiymati yo'q (Nothing qaytaradi).
+**Versiya farqlari:** manbada ko'rsatilmagan (sahifa yangilangan sana: 2022-01-19).
+**Manba:** https://learn.microsoft.com/en-us/office/vba/api/word.saveas2
+
+### Hujjatni kod bilan saqlash, yopish va faollashtirish (Save, Close, Activate, ActiveDocument)
+**Nima:** Ochiq hujjatlar bilan ishlashning asosiy VBA amallari: bitta yoki hammasini saqlash/yopish, kerakli hujjatni faollashtirish, ochiq yoki ochiq emasligini tekshirish.
+**Qayerda:** VBE → modul; `Documents` to'plami va `Document` obyekti.
+**Qadamlar:**
+
+**Saqlash**
+1. Bittasi: `Documents("Sales.doc").Save`.
+2. Hammasi: `Documents.Save`.
+3. Yangi nom bilan: `ActiveDocument.SaveAs FileName:="Temp.doc"` (FileName faqat nom yoki to'liq yo'l bo'lishi mumkin; sahifa SaveAs2 ni tavsiya qiladi).
+
+**Yopish**
+1. Saqlab yopish: `Documents("Sales.doc").Close SaveChanges:=wdSaveChanges`.
+2. Hammasini saqlamay yopish: `Documents.Close SaveChanges:=wdDoNotSaveChanges`.
+3. Har biri uchun so'rash: tsiklda `doc.Close SaveChanges:=wdPromptToSaveChanges`.
+
+**Faollashtirish va tekshirish**
+1. `Documents("Sales.doc").Activate`.
+2. Ochiqmi? `For Each doc In Documents` tsiklida `InStr(1, doc.Name, "sample.doc", 1)`; topilsa `doc.Activate`, topilmasa `Documents.Open FileName:="Sample.doc"`.
+3. Nom yoki indeks o'rniga `ActiveDocument` (fokusdagi hujjat) ishlatish mumkin, masalan `MsgBox ActiveDocument.Name`.
+**Klaviatura yorliqlari:** yo'q.
+**Eslatmalar va cheklovlar:**
+- Sahifa misollarida eski `.doc` kengaytmasi ishlatilgan; zamonaviy .docx/.docm uchun kengaytmani o'zingiz almashtiring.
+**Versiya farqlari:** manbada ko'rsatilmagan.
+**Manba:** https://learn.microsoft.com/en-us/office/vba/word/Concepts/Working-with-Word/working-with-document-objects
+
+## REJA
+| Modul | Mavzu | Qisqa tavsif | Manba |
+|---|---|---|---|
+| Developer tabi va content control'lar (boshqaruv elementlari) | Developer tabini yoqish (Show the Developer tab) | Developer (Dasturchi) tabi lentada sukut bo'yicha ko'rinmaydi | https://learn.microsoft.com/en-us/office/vba/library-reference/concepts/getting-started-with-vba-in-office |
+| Developer tabi va content control'lar (boshqaruv elementlari) | Content control nima (What are content controls) | Content control — hujjat ichidagi chegaralangan, sarlavha (yorliq) qo'yish mumkin bo'lgan soha; u ma'lum turdagi mazmun (sana, ro'yxat, form | https://learn.microsoft.com/en-us/office/vba/word/concepts/working-with-word/working-with-content-controls |
+| Developer tabi va content control'lar (boshqaruv elementlari) | Content control turlari (Types of content controls) | Word bir necha turdagi content control'ni taklif qiladi; har biri VBA da `WdContentControlType` sanab o'tilgan qiymati bilan ifodalanadi. | https://learn.microsoft.com/en-us/office/vba/api/word.wdcontentcontroltype |
+| Developer tabi va content control'lar (boshqaruv elementlari) | Content control xossalari: Title, Tag, placeholder matn, Temporary (Content Control Properties) | Har bir content control'ning umumiy xossalari bor: foydalanuvchiga ko'rinadigan sarlavha (Title), faqat dastur uchun mo'ljallangan yashirin  | https://learn.microsoft.com/en-us/office/vba/word/concepts/working-with-word/working-with-content-controls |
+| Developer tabi va content control'lar (boshqaruv elementlari) | Content control'ni qulflash va hujjat qismlarini himoyalash (Locking content controls, Group) | Content control'ni ikki xil qulflash mumkin: (1) control'ning o'zini o'chirishni taqiqlash, (2) ichidagi mazmunni tahrirlashni taqiqlash | https://learn.microsoft.com/en-us/office/vba/word/concepts/objects-properties-methods/change-the-editability-of-a-content-control |
+| Developer tabi va content control'lar (boshqaruv elementlari) | Content control'ni ma'lumotga bog'lash (XML mapping, custom XML parts) | Content control mazmunini hujjat ichiga joylangan XML bo'lagi (custom XML part) tuguniga bog'lash mumkin | https://learn.microsoft.com/en-us/visualstudio/vsto/content-controls |
+| Developer tabi va content control'lar (boshqaruv elementlari) | Content control'larning VBA obyekt modeli (ContentControl, ContentControls, ContentControlListEntry) | Word obyekt modelida content control'lar bilan ishlash uchun to'rtta obyekt bor: `ContentControl` (bitta control), `ContentControls` (kollek | https://learn.microsoft.com/en-us/office/vba/api/word.contentcontrol |
+| Developer tabi va content control'lar (boshqaruv elementlari) | To'ldiriladigan forma yaratish va himoyalash (Fillable form, Restrict Editing → Filling in forms) | To'ldiriladigan forma — shablon yoki hujjatga content control'lar (yoki eski forma maydonlari) qo'yib, foydalanuvchi faqat shu maydonlarni t | https://learn.microsoft.com/en-us/office/vba/api/word.document.protect |
+| Developer tabi va content control'lar (boshqaruv elementlari) | Eski forma maydonlari (Legacy form fields: FormField) | Content control'lardan oldingi avlod forma elementlari: matn maydoni, belgilash katagi va ochiluvchi ro'yxat | https://learn.microsoft.com/en-us/office/vba/api/word.formfield |
+| Developer tabi va content control'lar (boshqaruv elementlari) | ActiveX boshqaruv elementlari (ActiveX controls) | ActiveX control'lar (tugma, matn qutisi, spin-tugma va h.k.) hujjatning o'ziga qo'yilib, hodisalariga VBA kodi yoziladi | https://learn.microsoft.com/en-us/office/vba/word/concepts/objects-properties-methods/using-activex-controls-on-word-documents |
+| Makroslar | Makros yozib olish (Record Macro) | Record Macro siz bajargan amallarni avtomatik VBA kodiga aylantiradi | https://learn.microsoft.com/en-us/office/vba/word/concepts/miscellaneous/recording-a-macro-to-generate-code |
+| Makroslar | Makrosni ishga tushirish, tahrirlash va o'chirish (Macros dialog: Run, Edit, Delete) | Macros dialogi joriy hujjat yoki shablonlardan foydalanish mumkin bo'lgan barcha makroslar (VBA protseduralari) ro'yxatini ko'rsatadi va ula | https://learn.microsoft.com/en-us/office/vba/library-reference/concepts/getting-started-with-vba-in-office |
+| Makroslar | Makrosni qayerda saqlash: Normal.dotm, hujjat, shablon; .docm va .dotm (Where macros are stored) | Makros uch joydan birida saqlanadi: Normal shabloni (barcha hujjatlar uchun), boshqa shablon (shu shablonga asoslangan hujjatlar uchun) yoki | https://learn.microsoft.com/en-us/office/vba/library-reference/concepts/getting-started-with-vba-in-office |
+| Makroslar | Visual Basic Editor (VBE) | Visual Basic Editor — VBA kodini yozish, tahrirlash va sozlash (debug) muhiti | https://learn.microsoft.com/en-us/office/vba/library-reference/concepts/getting-started-with-vba-in-office |
+| Makroslar | Yozib olingan makrosni takomillashtirish (Revising recorded macros) | Yozuvchi hosil qilgan kod ishlaydi, lekin ortiqcha va mo'rt bo'ladi | https://learn.microsoft.com/en-us/office/vba/word/concepts/customizing-word/revising-recorded-visual-basic-macros |
+| Makroslar | Word buyrug'ini makros bilan almashtirish (Modifying a Word command) | Word ning deyarli har bir ichki buyrug'ini shu nomdagi makros yozib o'zgartirish mumkin | https://learn.microsoft.com/en-us/office/vba/word/concepts/miscellaneous/modifying-a-word-command |
+| Makroslar | Makros xavfsizligi sozlamalari (Macro Settings, Trust Center) | Trust Center dagi Macro Settings ishonchli joyda bo'lmagan hujjatlardagi makroslar bilan nima qilinishini belgilaydi | https://learn.microsoft.com/en-us/office/troubleshoot/word/save-changes-to-global-template |
+| Makroslar | Internetdan kelgan fayllarda makroslarning bloklanishi (Macros from the internet are blocked by default) | VBA makroslari zararli dasturlarni tarqatishning keng tarqalgan yo'li bo'lgani uchun Office sukut bo'yicha internetdan kelgan fayllardagi ma | https://learn.microsoft.com/en-us/microsoft-365-apps/security/internet-macros-blocked |
+| Makroslar | Ishonchli joylar va ishonchli nashriyotchilar (Trusted Locations, Trusted Publishers) | Trusted Location — ichidagi fayllar xavfsiz deb hisoblanadigan papka: bunday fayllar tahdid tekshiruvlaridan, File Block sozlamalaridan o'tk | https://learn.microsoft.com/en-us/microsoft-365-apps/security/trusted-locations |
+| Word obyekt modeli (VBA) | Document obyekti va Documents to'plami (Document object) | Document — ochiq Word hujjati; Documents to'plamida hozir ochiq barcha hujjatlar bor | https://learn.microsoft.com/en-us/office/vba/api/word.document |
+| Word obyekt modeli (VBA) | Yangi hujjat yaratish: Documents.Add (Documents.Add method) | Bo'sh yangi hujjat qo'shadi va Document obyektini qaytaradi; shablonga asoslash yoki shablonning o'zini ochish mumkin. | https://learn.microsoft.com/en-us/office/vba/api/word.documents.add |
+| Word obyekt modeli (VBA) | Mavjud hujjatni ochish: Documents.Open (Documents.Open method) | Ko'rsatilgan faylni ochib Documents to'plamiga qo'shadi va Document qaytaradi. | https://learn.microsoft.com/en-us/office/vba/api/word.documents.open |
+| Word obyekt modeli (VBA) | Range obyekti (Range object) | Hujjatning uzluksiz bo'lagi — boshlanish va tugash belgi o'rni bilan aniqlanadi | https://learn.microsoft.com/en-us/office/vba/api/word.range |
+| Word obyekt modeli (VBA) | Selection obyekti (Selection object) | Oynadagi joriy tanlov yoki hech narsa tanlanmagan bo'lsa — kursor (insertion point) | https://learn.microsoft.com/en-us/office/vba/api/word.selection |
+| Word obyekt modeli (VBA) | Kodda qidirish va almashtirish (Find and Replacement objects) | Find obyekti Selection yoki Range'dan olinadi | https://learn.microsoft.com/en-us/office/vba/word/concepts/customizing-word/finding-and-replacing-text-or-formatting |
+| Word obyekt modeli (VBA) | Jadval obyekti (Table object) | Bitta jadval; Tables to'plami tanlov, Range yoki hujjatdagi jadvallarni o'z ichiga oladi. | https://learn.microsoft.com/en-us/office/vba/api/word.table |
+| Word obyekt modeli (VBA) | Hujjatni VBA bilan himoyalash (Document.Protect) | Hujjatni ruxsatsiz o'zgartirishdan himoyalaydi; himoya turi WdProtectionType bilan beriladi (masalan, faqat forma maydonlari uchun wdAllowOn | https://learn.microsoft.com/en-us/office/vba/api/word.document.protect |
+| Shablonlar | Shablon yaratish va ishlatish (Create a template) | Tez-tez kerak bo'ladigan hujjat turini (oylik hisobot, kompaniya logotipli taqdimot) shablon sifatida saqlab, har safar noldan boshlamaslik. | https://support.microsoft.com/en-us/word/create-a-template |
+| Hujjatni saqlash va yopish (VBA) | Hujjatni kod bilan saqlash: Document.SaveAs2 | Argumentlar (FileName, FileFormat, Password, WritePassword...), RTF/TXT/parol misollari | https://learn.microsoft.com/en-us/office/vba/api/word.saveas2 |
+| Hujjatni saqlash va yopish (VBA) | Hujjatni kod bilan saqlash, yopish va faollashtirish (Save, Close, Activate) | Save/Close/Activate, ochiqligini tekshirish, ActiveDocument | https://learn.microsoft.com/en-us/office/vba/word/Concepts/Working-with-Word/working-with-document-objects |
+
+## MANBALAR
+| URL | Sahifa nomi | Ko'rilgan sana |
+|---|---|---|
+| https://learn.microsoft.com/en-us/office/vba/library-reference/concepts/getting-started-with-vba-in-office | getting started with vba in office | 2026-12-12 |
+| https://learn.microsoft.com/en-us/visualstudio/vsto/how-to-show-the-developer-tab-on-the-ribbon | how to show the developer tab on the ribbon | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/troubleshoot/word/save-changes-to-global-template | save changes to global template | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/word/concepts/working-with-word/working-with-content-controls | working with content controls | 2026-12-12 |
+| https://learn.microsoft.com/en-us/visualstudio/vsto/content-controls | content controls | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/api/word.contentcontrols.add | word.contentcontrols.add | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/api/word.wdcontentcontroltype | word.wdcontentcontroltype | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/api/word.contentcontrol.repeatingsectionitems | word.contentcontrol.repeatingsectionitems | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/api/word.contentcontrol | word.contentcontrol | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/api/word.contentcontrol.tag | word.contentcontrol.tag | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/api/word.contentcontrol.temporary | word.contentcontrol.temporary | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/api/word.contentcontrol.lockcontents | word.contentcontrol.lockcontents | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/api/word.contentcontrol.lockcontentcontrol | word.contentcontrol.lockcontentcontrol | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/word/concepts/objects-properties-methods/change-the-editability-of-a-content-control | change the editability of a content control | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/word/concepts/objects-properties-methods/bind-a-content-control-to-a-node-in-the-data-store | bind a content control to a node in the data store | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/api/word.document | word.document | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/api/word.document.protect | word.document.protect | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/api/word.wdprotectiontype | word.wdprotectiontype | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/api/word.formfield | word.formfield | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/api/word.formfields | word.formfields | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/word/concepts/objects-properties-methods/using-activex-controls-on-word-documents | using activex controls on word documents | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/word/concepts/objects-properties-methods/using-activex-controls-on-a-document-word | using activex controls on a document word | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/word/concepts/miscellaneous/recording-a-macro-to-generate-code | recording a macro to generate code | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/word/concepts/customizing-word/revising-recorded-visual-basic-macros | revising recorded visual basic macros | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/word/concepts/miscellaneous/modifying-a-word-command | modifying a word command | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/api/word.application.run | word.application.run | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/api/word.wdsaveformat | word.wdsaveformat | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/word/concepts/customizing-word/auto-macros | auto macros | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/troubleshoot/word/reset-options-and-settings-in-word | reset options and settings in word | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/word/concepts/objects-properties-methods/using-events-with-the-document-object | using events with the document object | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/word/concepts/working-with-word/working-with-range-objects | working with range objects | 2026-12-12 |
+| https://learn.microsoft.com/en-us/microsoft-365-apps/security/internet-macros-blocked | internet macros blocked | 2026-12-12 |
+| https://learn.microsoft.com/en-us/microsoft-365-apps/security/trusted-locations | trusted locations | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/vba/api/word.documents.add | word.documents.add | 2026-12-15 |
+| https://learn.microsoft.com/en-us/office/vba/api/word.documents.open | word.documents.open | 2026-12-15 |
+| https://learn.microsoft.com/en-us/office/vba/api/word.range | word.range | 2026-12-15 |
+| https://learn.microsoft.com/en-us/office/vba/api/word.selection | word.selection | 2026-12-15 |
+| https://learn.microsoft.com/en-us/office/vba/word/concepts/customizing-word/finding-and-replacing-text-or-formatting | finding and replacing text or formatting | 2026-12-15 |
+| https://learn.microsoft.com/en-us/office/vba/api/word.find.text | word.find.text | 2026-12-15 |
+| https://learn.microsoft.com/en-us/office/vba/api/word.table | word.table | 2026-12-15 |
+| https://support.microsoft.com/en-us/word/create-a-template | create a template | 2026-12-15 |
+| https://learn.microsoft.com/en-us/office/vba/api/word.saveas2 | Document.SaveAs2 method (Word) | 2026-12-15 |
+| https://learn.microsoft.com/en-us/office/vba/word/Concepts/Working-with-Word/working-with-document-objects | Working with Document Objects | 2026-12-15 |
+
+## OCHIQ SAVOLLAR
+- Mavzu soni 30 (maqsad ≥30 bajarildi). Topilmagan/o'qilmagan: UserForm (VBA formalar), Word hodisalari (Application events), AutoNew/AutoOpen avtomakroslar, Building Blocks/Quick Parts — rasmiy sahifalari ochilmadi.
+- SaveAs2 sahifasidagi Remarks (parol haqida) ochilgan matnda yo'q edi; Working with Document Objects sahifasi eski .doc misollari bilan.
+- VBA sahifalarida "Applies to" versiya ma'lumoti ko'rsatilmagan.
+- Documents.Add misoli eski .dot yo'lini ko'rsatadi; .dotx/.dotm bilan rasmiy misol topilmadi.
+- Selection obyekti: izohli tanlovdagi o'zgarish haqida ogohlantirish bor; Range ni afzal ko'rish tavsiyasi bizning xulosamiz (rasmiy sahifa bunday demaydi).
+- "Create a template" sahifasi katta (11278 belgi), faqat boshi o'qildi; macOS qismi o'qilmadi.
+- Eski mavzularda (2026-12-12) ba'zi manba sanalari fayl bo'yicha taxminan belgilanadi.

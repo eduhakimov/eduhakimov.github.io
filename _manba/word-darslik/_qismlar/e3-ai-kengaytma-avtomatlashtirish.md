@@ -353,3 +353,398 @@
 **Versiya farqlari:** manbada ko'rsatilmagan.
 **Manba:** https://support.microsoft.com/en-us/word/dictate-your-documents-in-word-for-the-web ; https://support.microsoft.com/en-us/office/transcribe-your-recordings-7fc2efec-245e-45f0-b053-2a97531ecf57 ; https://support.microsoft.com/en-us/topic/supported-languages-for-microsoft-copilot-94518d61-644b-4118-9492-617eea4801d8
 
+
+## Modul: C. Kengaytmalar (add-in'lar) va avtomatlashtirish
+
+### Office Add-ins platformasi nima (Office Add-ins platform)
+**Nima:** Office Add-ins — HTML, CSS va JavaScript yordamida Word (va Excel, PowerPoint, Outlook, OneNote, Project) imkoniyatlarini kengaytiradigan yechimlar platformasi. Bir xil kod Windows, Mac, iPad va brauzerda ishlay oladi.
+**Qayerda:** Dasturchilar uchun: learn.microsoft.com → Office Add-ins. Oddiy foydalanuvchi uchun: Word'dagi Add-ins tugmasi (e'lon qilingan add-in'lar do'konidan; Excel sahifasida Home → Add-ins ko'rsatilgan, Word uchun tasdiqlanmadi).
+**Qadamlar:**
+1. Add-in ikki qismdan iborat: **app package** (manifest, ikkita ikonka, ba'zan sozlama/lokalizatsiya fayllari — zip) va sizning **veb-ilovangiz** (veb-serverda, masalan Azure'da joylashadi).
+2. Manifest add-in qanday sozlamalar bilan Office mijozlariga ulanishini belgilaydi; tavsiya etilgan tur — Microsoft 365 uchun **unified manifest**.
+3. Paketni tashkilot administratoriga (tashkilotda tarqatish) yoki Partner Center'ga (Microsoft Marketplace) topshiriladi.
+**Klaviatura yorliqlari:** yo'q.
+**Eslatmalar va cheklovlar:**
+- Imkoniyatlar: Office mijozlariga yangi funksiya qo'shish (tashqi ma'lumot, hujjatni avtomatlashtirish; Microsoft Graph API); hujjatga joylanadigan interaktiv obyektlar (xarita, grafik — Excel/PowerPoint uchun misol); hujjatni o'qib yoza oladigan maxsus Copilot agentlari (preview).
+- Dasturlash tilidan bexabar o'quvchi uchun: bu "tayyor add-in'ni o'rnatish" emas, balki yaratish platformasi tavsifi.
+**Versiya farqlari:** Windows, Mac, iPad, brauzer (manbada shunday).
+**Manba:** https://learn.microsoft.com/en-us/office/dev/add-ins/overview/office-add-ins
+
+### Word add-in'lar va Word JavaScript API (Word add-ins programming)
+**Nima:** Word add-in'i task pane (yon panel)da JavaScript ishga tushirib, hujjat tarkibi bilan ishlaydi: abzasni o'zgartirish, o'chirish, ko'chirish; hujjatni boshqa ma'lumot manbalari bilan bog'lash, hujjatni avtomatik yig'ish.
+**Qayerda:** Dasturchi muhitida (kod); foydalanuvchi uchun add-in buyruqlari lentada, task pane yonda.
+**Qadamlar:**
+
+**Misol: birinchi abzas oxiriga gap qo'shish (sahifadagi kod mohiyati)**
+1. `Word.run` ichida `context.document.body.paragraphs` ni oling va `load()` qiling.
+2. `await context.sync()` bilan ma'lumotni yuklang.
+3. `paragraphs.items[0].insertText(' New sentence in the paragraph.', Word.InsertLocation.end)` bilan oxiriga matn qo'shing.
+4. Yana `await context.sync()`.
+
+**Qaysi API'lar**
+1. **Word JavaScript API** — Word 2016 dan boshlab; qat'iy tiplangan obyekt modeli, promise'lar; body, content control, inline rasm, paragraph kabi obyektlar.
+2. **Common API** — Office 2013 dan; ko'p hostlar uchun umumiy (sahifaning davomi o'qilmadi).
+**Klaviatura yorliqlari:** yo'q.
+**Eslatmalar va cheklovlar:**
+- Maqsadli mijozlar: Word veb, Word 2016 va undan keyingilari (Windows), Word Mac, Word iPad — bir marta yozib hamma joyda.
+- Hosting: istalgan veb-texnologiya (ASP.NET, NodeJS, Python), istalgan mijoz freymvorki (React, Angular...); autentifikatsiya va hosting uchun Microsoft Entra va Azure ishlatish mumkin.
+- Marketplace'ga joylasangiz, sertifikatlash siyosatiga (masalan 1120.3-band) muvofiq bo'lishi va barcha qo'llab-quvvatlanadigan platformalarda ishlashi shart.
+**Versiya farqlari:** yuqorida.
+**Manba:** https://learn.microsoft.com/en-us/office/dev/add-ins/word/word-add-ins-programming-overview
+
+### COM add-in'larni yoqish/o'chirish (COM Add-ins)
+**Nima:** COM add-in — eski turdagi (dasturchi yozgan) kengaytma; Office'da yoqish yoki o'chirishning umumiy tartibi Options → Add-ins orqali.
+**Qayerda:** File → Options → Add-ins → **Manage** ro'yxati → **COM Add-ins** → **Go**.
+**Qadamlar:**
+
+**Yoqish**
+1. File → Options → Add-ins.
+2. Manage ro'yxatidan **COM Add-ins** ni tanlang, **Go**.
+3. **Add-Ins available** ro'yxatida kerakli add-in yonidagi katakni belgilab OK. Ro'yxatda yo'q bo'lsa **Add** orqali faylni toping.
+
+**O'chirish**
+1. Xuddi shu dialogda katakni olib tashlang, OK — add-in xotiradan olinadi, lekin ro'yxatda nomi qoladi, kompyuterdan o'chmaydi.
+2. Ro'yxatdan va kompyuterdan butunlay o'chirish: nomini tanlab **Remove**.
+**Klaviatura yorliqlari:** manbada ko'rsatilmagan.
+**Eslatmalar va cheklovlar:**
+- DIQQAT: ochilgan rasmiy sahifa Excel uchun ("Add or remove add-ins in Excel"). Word uchun bu yo'l shu sahifada tasdiqlanmagan (qidiruvda faqat forum javobi — Word 2019 uchun File → Options → Add-ins → Manage → COM Add-ins/Word Add-ins — chiqdi, bu taqiqlangan manba, shuning uchun qat'iy tasdiq sifatida berilmadi).
+- Sahifaning aytishicha: dasturchi bo'lmasangiz, COM add-in o'rnatish/o'chirish uchun tizim administratoriga murojaat qiling.
+- Excel'da yangi Office Add-in: Home → Add-ins → My Add-ins / More Add-ins → kategoriya → Add; o'chirish: add-in ustida o'ng tugma → Remove Add-in.
+**Versiya farqlari:** Excel 2016–2024 va Microsoft 365 (sahifa Excel uchun); Word uchun alohida sahifa topilmadi.
+**Manba:** https://support.microsoft.com/en-us/office/add-or-remove-add-ins-0af570c4-5cf3-4fa9-9b88-403625a0b460
+
+### Power Automate: bulutli oqimlar (Cloud flows)
+**Nima:** Power Automate cloud flows — ilovalar va xizmatlarni bog'lab vazifalarni avtomatlashtiradigan ish oqimlari. Hodisa (masalan, kelgan xat) yoki vaqt bilan ishga tushadi.
+**Qayerda:** Power Automate → **Create** tugmasi (bo'sh oqim yoki shablon; yangi va klassik dizayner).
+**Qadamlar:**
+
+**Oqim turlari**
+1. **Automated cloud flow** — hodisa bilan ishga tushadi (masalan, ma'lum odamdan xat kelishi).
+2. **Instant cloud flow** — tugma bosilganda (masalan, jamoaga eslatma yoki Teams/SharePoint'da tasdiqlash).
+3. **Scheduled cloud flow** — jadval bo'yicha (masalan, har kuni SharePoint'ga ma'lumot yuklash).
+**Klaviatura yorliqlari:** yo'q.
+**Eslatmalar va cheklovlar:**
+- Tabiiy til bilan oqim yaratish/tahrirlash uchun qo'llab-quvvatlanadigan AI yordamchisida **Power Automate plugin** ishlatiladi (sahifada shunday deyilgan).
+- Bu sahifa Word'ga xos emas; Word bilan bog'lanishi keyingi mavzuda.
+**Versiya farqlari:** manbada ko'rsatilmagan.
+**Manba:** https://learn.microsoft.com/en-us/power-automate/overview-cloud
+
+### Power Automate bilan Word shablonini to'ldirish (Word Online (Business) connector)
+**Nima:** Word Online (Business) konnektori OneDrive for Business, SharePoint Online va Office 365 Groups kutubxonalaridagi Word fayllari bilan ishlaydi. Content control'li Word shabloni ma'lumot bilan avtomatik to'ldirilishi mumkin.
+**Qayerda:** Word'da Developer tab → Controls; Power Automate'da **Populate a Microsoft Word template** amali.
+**Qadamlar:**
+1. Developer tabini yoqing (Windows yoki Mac) va Controls guruhidan kerakli content control'larni qo'shing.
+2. Har bir control **Properties**'ida qulay nom bering — Power Automate'da shu nom ko'rinadi.
+3. Hujjatni Microsoft Graph qo'llab-quvvatlaydigan kutubxonaga saqlang: OneDrive for Business, SharePoint saytlari yoki Office 365 Groups.
+4. Oqimda **Populate a Microsoft Word template** amalini qo'shing; faylni tanlasangiz, undagi barcha content control'lar ro'yxati chiqadi.
+**Klaviatura yorliqlari:** yo'q.
+**Eslatmalar va cheklovlar:**
+- Konnektor sinfi: Power Automate, Power Apps, Copilot Studio uchun **Premium**; Logic Apps uchun Standard (sahifa jadvali).
+- Qo'llab-quvvatlanadigan content control turlari ro'yxati sahifada alohida; shu qismda o'qilmadi.
+- c2 qismidagi content control mavzulari bilan bog'langan.
+**Versiya farqlari:** manbada ko'rsatilmagan.
+**Manba:** https://learn.microsoft.com/en-us/connectors/wordonlinebusiness/
+## Modul: D. Qayta ishlatiladigan mazmun, tekshiruv va hamkorlik vositalari
+
+### Quick Parts: tayyor bo'laklarni saqlash va qo'yish (Quick Parts, Building Blocks)
+**Nima:** Quick Part Gallery — tez-tez ishlatiladigan matn, hujjat xossalari (sarlavha, muallif) va maydonlarni saqlab, qayta qo'yish galereyasi. Bunday bo'laklar "building block" deyiladi; AutoText — ularning eng ko'p uchraydigan turi (matn va grafika saqlaydi).
+**Qayerda:** Insert → Text → Quick Parts.
+**Qadamlar:**
+**Saqlash:**
+1. Saqlanadigan ibora, gap yoki bo'lakni belgilang.
+2. Insert → Text → Quick Parts → Save Selection to Quick Part Gallery.
+3. Create New Building Block oynasida nom va (xohlasangiz) izoh yozing → OK.
+4. AutoText sifatida saqlash: Quick Parts → AutoText → Save Selection to AutoText Gallery.
+**Hujjatga qo'yish:**
+1. Kursorni kerakli joyga qo'ying.
+2. Insert → Text → Quick Parts va saqlangan bo'lakni tanlang. AutoText sifatida saqlagan bo'lsangiz — Quick Parts → AutoText dan toping.
+**Klaviatura yorliqlari:** manbada ko'rsatilmagan (AutoText saqlash uchun Alt+F3 — keyingi mavzuga qarang).
+**Eslatmalar va cheklovlar:**
+- Sahifa asosan Word for Windows uchun; Outlook'ning yangi versiyasida ham Quick Parts bor, lekin ba'zi qadamlar farq qiladi.
+- Amaliy g'oya (ish yuritish uchun): ariza/xizmat xatining doimiy qismlari, tashkilot rekvizitlari yoki imzo bloki shunday saqlanadi.
+**Versiya farqlari:** Word for Microsoft 365, 2024, 2021, 2019, 2016 (Outlook ham).
+**Manba:** https://support.microsoft.com/en-us/word/use-quick-parts-and-autotext-in-word-and-outlook
+
+### Quick Part'ni o'zgartirish, qayta nomlash va o'chirish (Building Blocks Organizer)
+**Nima:** Saqlangan bo'lakni Building Blocks Organizer orqali topib o'zgartirish, nomini almashtirish yoki o'chirish.
+**Qayerda:** Insert → Text → Quick Parts → Building Blocks Organizer.
+**Qadamlar:**
+**Mazmunini o'zgartirish (bo'lakni almashtirish):**
+1. O'zgartirmoqchi bo'lgan joyni bosing.
+2. Insert → Quick Parts → Building Blocks Organizer; nomi ma'lum bo'lsa Name ustuni bo'yicha saralang.
+3. Bo'lakni tanlab Insert bosing.
+4. Hujjatda kerakli o'zgartirishlarni qiling va yangilangan matnni belgilang. Abzas formatini (chekinish, tekislash, qator oralig'i, sahifalash) ham saqlash uchun belgilashga abzas belgisi (¶) ni kiriting (ko'rish: Home → Paragraph → Show/Hide).
+5. Insert → Quick Parts → Save Selection to Quick Part Gallery.
+6. Create New Building Block oynasiga ASL nom, kategoriya va galereyani aynan yozing → OK; qayta ta'riflashni so'rasa — Yes.
+**Qayta nomlash:** Organizer → bo'lak nomini tanlang → Edit Properties → Modify Building Block oynasida yangi nom → OK → Yes.
+**O'chirish:** Bo'lakni o'z ichiga olgan hujjatni oching → Organizer → bo'lakni tanlang → Delete → Yes.
+**Klaviatura yorliqlari:** manbada ko'rsatilmagan.
+**Eslatmalar va cheklovlar:**
+- Galereyadagi asl yozuv almashishi uchun nom, kategoriya va galereya asl bilan bir xil bo'lishi shart.
+- O'chirilgan bo'lak galereyalardan yo'qoladi, lekin hujjatdagi mazmuni qolishi mumkin.
+**Versiya farqlari:** Word for Microsoft 365, 2024, 2021, 2019, 2016.
+**Manba:** https://support.microsoft.com/en-us/word/use-quick-parts-and-autotext-in-word-and-outlook
+
+### AutoText va AutoCorrect bilan qisqa yozuv (Reusable text snippets)
+**Nima:** Ikki usul: AutoText — katta matn bo'laklari, Word shabloniga saqlanadi; AutoCorrect — bir necha belgini 255 belgigacha matnga almashtiradi va barcha Office ilovalarida ishlaydi.
+**Qayerda:** AutoText: Insert → Quick Parts → AutoText; AutoCorrect: File → Options → Proofing → AutoCorrect Options.
+**Qadamlar:**
+**AutoText yaratish:**
+1. Matnni belgilang.
+2. Alt+F3 bosing.
+3. Create New Building Block oynasida noyob nom va izoh yozing (boshqa qiymatlar odatda mos) → OK.
+4. Ishlatish: Insert → Quick Parts → AutoText → yozuvni tanlang.
+**AutoCorrect yozuvi yaratish:**
+1. Hujjatda 255 belgigacha matnni belgilang.
+2. File → Options → Proofing → AutoCorrect Options.
+3. AutoCorrect yorlig'ida Replace text as you type belgilanganini tekshiring.
+4. Replace maydoniga qisqa kalit (trigger) yozing; belgilangan matn With maydonida turadi.
+5. Add → OK → OK.
+6. Ishlatish: kalitni yozib Spacebar yoki Enter bosing — u matnga aylanadi.
+**Klaviatura yorliqlari:** Alt+F3 — belgilangan matnni AutoText sifatida saqlash (Windows); Mac: manbada ko'rsatilmagan.
+**Eslatmalar va cheklovlar:**
+- Web'da: AutoText mavjud emas, AutoCorrect ham matn almashtirish yozuvlarini qo'llab-quvvatlamaydi; Open in Word bilan desktopda tahrirlang.
+- Aniq buyruq yo'lini avvalgi mavzuda keltirilgan AutoCorrect yoqish/o'chirishdan ham ko'ring (a2 qismi).
+**Versiya farqlari:** Word for Microsoft 365, Word for the web (cheklangan), 2024, 2021, 2019, 2016.
+**Manba:** https://support.microsoft.com/en-us/word/create-reusable-text-snippets
+
+### O'xshashlikni tekshirish (Similarity checker in Editor)
+**Nima:** Hujjatdagi matnning onlayn manbalarga o'xshash qismlarini topadi; qaysi qism qancha foiz mos kelishini ko'rsatadi va iqtibos qo'yishga yordam beradi.
+**Qayerda:** Home → Editor → Similarity → Check for similarity.
+**Qadamlar:**
+1. Home → Editor.
+2. Editor panelida pastga aylantirib Similarity ga o'ting va Check for similarity ni bosing.
+3. Tekshiruv tugagach Editor topilgan mos matn foizini va ko'rib chiqiladigan alohida parchalar sonini ko'rsatadi.
+4. O'xshashliklar topilsa, Similarities reviewed ni bosing. Har bo'limda iqtibos qo'yish (insert citation) imkoni bor; asl manbaga havola qaror qabul qilishga yordam beradi. Iqtibos kerak bo'lmasa — Ignore.
+5. Ko'rib chiqilgan parcha nuqta-nuqta chiziq bilan tagiga chiziladi; manbaga qaytish yoki iqtibos qo'yish uchun parchani bosing.
+**Iqtibos qo'yish:** Iqtibos matndan keyin qo'shiladi, Editor kerak joyga qo'shtirnoq qo'yadi; ortiqchasini o'chiring. Adabiyotlar ro'yxati uchun Copy full citation bilan nusxalab hujjatga qo'ying.
+**Klaviatura yorliqlari:** manbada ko'rsatilmagan.
+**Eslatmalar va cheklovlar:**
+- Sahifada "bir necha tilda tekshiruv ishlamasa nima qilish kerak" degan savol sarlavhasi bor; javobi bu sessiyada o'qilmadi. O'zbek tili qo'llab-quvvatlanishi tasdiqlanmagan.
+- Bu vosita ilmiy ishda faqat dastlabki tekshiruv; rasmiy antiplagiat tizimi o'rnini bosmaydi (bu muallifning izohi, manbada aytilmagan).
+**Versiya farqlari:** Word for Microsoft 365 (Windows, Mac), Word for the web (sahifaning "Applies to" ro'yxati shu uchtasi).
+**Manba:** https://support.microsoft.com/en-us/word/check-your-document-for-similarity-to-online-sources
+
+### Add-in'larni ko'rish, o'rnatish va olib tashlash (View, manage, install add-ins)
+**Nima:** Add-in — Word'ga qo'shimcha buyruq va imkoniyat qo'shadigan dastur. O'rnatilganlarini ko'rish, yangisini qo'shish va keraksizini olib tashlash mumkin.
+**Qayerda:** File → Get Add-ins yoki Home → Add-ins.
+**Qadamlar:**
+**Ko'rish:**
+1. File → Get Add-ins (yoki Home → Add-ins).
+2. Office Add-ins oynasida My Add-ins yorlig'i.
+3. Add-in ustida o'ng tugma → Add-in details.
+**Yangi qo'shish:** shu sahifadan to'g'ridan-to'g'ri o'rnatish yoki More Add-ins bilan do'konni ko'rish.
+**O'chirish:** File → Get Add-ins (yoki Home → Add-ins) → My Add-ins → add-in ustida o'ng tugma → Remove.
+**Kategoriyalar (tushuntirish):** Active Application Add-ins (ishlayotgan), Inactive (kompyuterda bor, lekin yuklanmagan; COM add-in belgisi olingan bo'lsa), Document Related (ochiq hujjatlar murojaat qilgan shablon fayllar), Disabled (Office'ni ishdan chiqargani uchun avtomatik o'chirilgan). Ma'lumot ustunlari: Add-in, Publisher, Compatibility, Location, Description.
+**Klaviatura yorliqlari:** manbada ko'rsatilmagan.
+**Eslatmalar va cheklovlar:**
+- Sahifa faqat Windows'dagi Microsoft 365 ilovalari uchun.
+- Add-in'lar hujumchilar tomonidan zarar yetkazish uchun ishlatilishi mumkin; ishonchli manbalardan o'rnating.
+**Versiya farqlari:** Microsoft 365 (Windows), Word 2024, 2021 va boshqalar (sahifada ro'yxat qisqartirilgan holda ko'rindi).
+**Manba:** https://support.microsoft.com/en-us/office/add-ins/view-manage-and-install-add-ins-for-excel-powerpoint-and-word
+
+### Add-in xavfsizlik sozlamalari (Trust Center → Add-ins)
+**Nima:** Trust Center'da add-in'lar uchun xavfsizlik qoidalari belgilanadi: imzolanmagan add-in'larni bloklash yoki hammasini o'chirish.
+**Qayerda:** File → Options → Trust Center → Trust Center Settings → Add-ins.
+**Qadamlar:**
+1. File → Options.
+2. Trust Center → Trust Center Settings → Add-ins.
+3. Kerakli katakchalarni belgilang yoki belgisini oling.
+**Sozlamalar:**
+- Require Application Add-ins to be signed by Trusted Publisher — ishonchli nashriyotchi imzosi bo'lmagan add-in yuklanmaydi; Trust Bar xabar beradi.
+- Disable notification for unsigned add-ins (code will remain disabled) — yuqoridagi variant belgilangach faollashadi; imzolangan add-in'lar yoqiladi, imzosizlari o'chiq qoladi.
+- Disable all Application Add-ins (may impair functionality) — hech bir add-in'ga ishonmasangiz; hammasi xabarsiz o'chadi.
+**Klaviatura yorliqlari:** manbada ko'rsatilmagan.
+**Eslatmalar va cheklovlar:**
+- Tashkilot sozlamalari bu parametrlarni cheklashi mumkin, hamma variant o'zgartirilmasligi mumkin.
+- Outlook'da bitta variant bor (makro xavfsizlik sozlamalarini add-in'larga qo'llash).
+**Versiya farqlari:** Windows'dagi Microsoft 365 ilovalari.
+**Manba:** https://support.microsoft.com/en-us/office/add-ins/view-manage-and-install-add-ins-for-excel-powerpoint-and-word
+
+### Global shablon va add-in'ni yuklash/yuklamaslik (Load or unload a template or add-in)
+**Nima:** Shablon yoki add-in'ni yuklasangiz, u boshqa shablonlarga asoslangan hujjatlarda ham ishlaydigan global shablon bo'ladi. Ishlatilmaydiganlarini yuklamaslik Word'ni tezlashtiradi.
+**Qayerda:** File → Options → Add-Ins → Manage: Word Add-ins → Go → Templates yorlig'i.
+**Qadamlar:**
+**Yuklash:**
+1. File → Options → Add-Ins.
+2. Manage ro'yxatida Word Add-ins → Go.
+3. Templates yorlig'i → Global templates and add-ins ostida kerakli yozuv yonidagi katakchani belgilang. Ro'yxatda bo'lmasa — Add, papkani toping, tanlang → OK.
+**Yuklamaslik:** katakchani olib tashlang (ro'yxatda qoladi) yoki yozuvni tanlab Remove (ro'yxatdan chiqadi).
+**Har ishga tushishda mavjud qilish:** shablon yoki add-in'ni Startup papkasiga saqlang. Joyini bilish: File → Options → Advanced → General → File Locations → Startup.
+**Klaviatura yorliqlari:** manbada ko'rsatilmagan.
+**Eslatmalar va cheklovlar:**
+- Yuklangan shablon/add-in faqat joriy Word seansi uchun yuklanadi; Word'ni qayta ishga tushirsangiz avtomatik qayta yuklanmaydi (Startup papkasidagilar bundan mustasno).
+- Startup papkasidagini yuklamaslik faqat joriy seans uchun; keyingi ishga tushishda qayta yuklanadi; bunday yozuvda Remove tugmasi ishlamaydi.
+- Yuklamaslik faylni kompyuterdan o'chirmaydi.
+**Versiya farqlari:** Word for Microsoft 365, 2024, 2021, 2019, 2016 (Windows).
+**Manba:** https://support.microsoft.com/en-us/word/load-or-unload-a-template-or-add-in-program
+
+### Copilot bilan matnni o'zgartirish: qayta yozish, jadval, tasvir (Transform your content with Copilot)
+**Nima:** Copilot hujjatdagi tanlangan matnni qayta yozish, qayta tartiblash, formatlash, qisqartirish yoki jadvalga aylantirish uchun ishlatiladi.
+**Qayerda:** Matnni belgilang → mini asboblar paneli yoki hujjat chetidagi Copilot belgisi.
+**Qadamlar:**
+1. Tahrir qilinadigan matnni belgilang.
+2. Mini asboblar panelidan Copilot ni tanlang yoki Copilot'ni hujjatdan oching.
+3. Auto Rewrite ni tanlang yoki matn qanday qayta yozilishi/tartiblanishi/formatlanishi/xulosa qilinishini so'z bilan yozing.
+4. Natijani ko'rib chiqing, so'ng: Replace — o'rniga qo'yish; Insert below — asl matn ostiga qo'shish; Regenerate — yana bir variant.
+**Prompt namunalari (manbada berilgan):**
+- Ohangni o'zgartirish: "Make this section sound concise and professional for an executive audience."
+- Xulosa: "Summarize this document in five bullet points and add a short conclusion."
+- Jadvalga: "Turn this text into a table with columns for task, owner, due date, and status."
+- Tasvir: "Create and add an infographic image about [mavzu] in [joy]."
+**Klaviatura yorliqlari:** manbada ko'rsatilmagan.
+**Eslatmalar va cheklovlar:**
+- Copilot Microsoft 365 obunangizga kiritilmagan yoki tashkilot sozlamalari tufayli mavjud bo'lmasligi mumkin.
+- Natijani har doim tekshiring; akademik ishda manba va faktlarni o'zingiz tasdiqlang (muallif izohi).
+**Versiya farqlari:** Word for Microsoft 365 (Windows va Mac).
+**Manba:** https://support.microsoft.com/en-gb/office/transform-your-content-with-copilot-in-word-923d9763-f896-4da7-8a3f-5b12c3bfc475
+
+### Telefon va planshetda Word'da Copilot (Copilot in Word on mobile devices)
+**Nima:** Mobil Word'da Copilot hujjatni tez ko'rib chiqish uchun xulosa yaratadi, savollar taklif qiladi va hujjat haqida suhbatlashadi.
+**Qayerda:** Word for iPad / iPhone / Android; Copilot belgisi.
+**Qadamlar:**
+**iPad: qoralama yozish:** hujjat oching → kanvasdagi Draft with Copilot belgisi → tayyor promptlardan birini tanlang yoki tavsif yozing → Generate strelkasi.
+**iPad: qayta yozish:** matnni belgilang → Auto rewrite yoki Visualize as a table yoki o'z promptingiz → < va > bilan variantlar orasida o'ting.
+**Bir nechta fayl bilan:** Draft with Copilot oynasida Reference a file bilan 3 tagacha fayl tanlang; yoki Compose maydoniga "/" va fayl nomini yozing (SharePoint/OneDrive'dan; ruxsat kerak). Bu faqat Microsoft Copilot obunasi bor mijozlarga.
+**iPad: suhbat va xulosa:** kamida 200 so'zli hujjat oching → Copilot belgisi → prompt yozing yoki Summarize ni tanlang.
+**iPhone:** hujjat ostidagi "Get a Summary from Copilot" ni bosing; tavsiya etilgan savolni tanlang, yozing yoki mikrofon bilan ovozli so'rang; javobda hujjatdagi manbalarga havolalar ko'rsatiladi.
+**Klaviatura yorliqlari:** manbada ko'rsatilmagan.
+**Eslatmalar va cheklovlar:**
+- Android telefon uchun qadamlar sahifada alohida bo'lim, bu sessiyada to'liq o'qilmadi.
+- Copilot Microsoft 365 obunasi yoki tashkilot sozlamalariga bog'liq.
+**Versiya farqlari:** Word for iPad, iPhone, Android phones.
+**Manba:** https://support.microsoft.com/en-us/office/copilot-in-word-on-mobile-devices-6b578cc5-5c45-47a9-9cf6-06c4b51cbc87
+
+### Excel diagrammasini Word'ga qo'yish: bog'langan yoki ichiga joylangan (Insert an Excel chart into Word)
+**Nima:** Excel'dagi diagrammani Word hujjatiga nusxalab qo'yish; u asl jadval bilan bog'langan holda yoki ish kitobi nusxasi bilan ichiga joylangan holda bo'lishi mumkin.
+**Qayerda:** Excel: Home → Copy; Word: Home → Paste (Paste Options).
+**Qadamlar:**
+**Oddiy usul:**
+1. Excel'da diagrammani belgilang va Ctrl+C (yoki Home → Copy).
+2. Word'da qo'ymoqchi joyni bosing va Ctrl+V (yoki Home → Paste). Diagramma asl jadval bilan bog'lanadi; Excel'da ma'lumot o'zgarsa u avtomatik yangilanadi.
+**Yangilash:** diagrammani belgilang → Chart Design (Chart Tools Design) → Data → Refresh Data.
+**Word'da tahrirlash:** diagrammani belgilang → Chart Design → Data → Edit Data; Edit Data (Word'da) yoki Edit Data in Excel'ni tanlang. Diagramma belgilanganda to'rt tugma chiqadi: Layout Options, Chart Elements, Chart Styles, Chart Filters.
+**Boshqa qo'yish usullari:** Excel'dan Ctrl+C, Word'da Home → Paste ro'yxatidan besh variantdan birini tanlang. Ikkitasi butun ish kitobi nusxasini joylaydi, ikkitasi asl ish kitobi bilan bog'langan holda qoldiradi, bittasi diagrammani rasmga aylantiradi. Tekshirilgan variantlar: Use Destination Theme & Embed Workbook (Word mavzusiga moslashadi, ish kitobi nusxasi joylanadi, asl fayl bilan bog'lanmaydi) va Keep Source Formatting & Embed Workbook (Excel mavzusi saqlanadi, ish kitobi nusxasi joylanadi, bog'lanmaydi). Bog'langan variantlarning aniq nomlari sahifaning o'qilgan qismida chiqmadi.
+**Klaviatura yorliqlari:** Ctrl+C, Ctrl+V.
+**Eslatmalar va cheklovlar:**
+- Rasm sifatida qo'yilgan diagrammani tahrirlab bo'lmaydi, lekin Picture Format orqali sozlash mumkin.
+- Bog'langan obyektda ma'lumot manba faylda turadi (fayl hajmi kichik bo'ladi); joylangan obyekt o'zgarishlarni aks ettirmaydi.
+**Versiya farqlari:** Excel va Word for Microsoft 365, 2024, 2021, 2019, 2016.
+**Manba:** https://support.microsoft.com/en-us/office/insert-a-chart-from-an-excel-spreadsheet-into-word-0b4d40a5-3544-4dcd-b28f-ba82a9b9f1e1
+
+### Stock Images va Icons (Insert stock images and icons)
+**Nima:** Microsoft 365 obunachilariga minglab royalty-free (mualliflik to'lovisiz) rasm, ikona, illyustratsiya, stiker va boshqalar kutubxonasi ochiq.
+**Qayerda:** Insert → Pictures → Stock Images.
+**Qadamlar:**
+1. Insert → Pictures → Stock Images.
+2. Images, Icons, Cutout People, Stickers, Illustrations yoki Cartoon People (Videos — faqat PowerPoint) bo'limlaridan bir yoki bir nechta elementni tanlang. Qidirish oynasi bilan mosini toping.
+3. Insert.
+**Klaviatura yorliqlari:** manbada ko'rsatilmagan.
+**Eslatmalar va cheklovlar:**
+- Office 2021 va obuna bo'lmagan Office for the web foydalanuvchilariga kutubxonaning bir qismi ochiq; to'liq kutubxona uchun Microsoft 365 hisobi kerak.
+- Qidiruv natijasidagi xulosaga ko'ra: kontent Microsoft 365/SharePoint fayllarida, jumladan tijoriy hujjatlarda ishlatilishi mumkin, lekin undan tashqarida alohida rasm sifatida ishlatish cheklangan (ruxsat sahifasi: https://support.microsoft.com/en-gb/office/what-am-i-allowed-to-use-premium-creative-content-for-0de69c76-ff2b-473e-b715-4d245e39e895 — bu sessiyada ochilmadi).
+- Eski Word versiyalarida Pictures yonida Online Pictures bo'lishi mumkin (qidiruv xulosasi).
+**Versiya farqlari:** Word for Microsoft 365 (Windows, Mac), Word for the web; icon qo'yish web ilovalarida faqat PowerPoint'da (qidiruv xulosasi, sahifa o'qilgan qismida tasdiqlanmadi).
+**Manba:** https://support.microsoft.com/en-us/office/insert-images-icons-and-more-in-microsoft-365-c7b78cdf-2503-4993-8664-851085c30fce
+
+### AutoSave va versiyalar tarixi (AutoSave, Version History)
+**Nima:** OneDrive, OneDrive for Business yoki SharePoint Online'dagi fayllar Microsoft 365'da ish vaqtida har bir necha soniyada avtomatik saqlanadi; xatolikni Version History orqali ortga qaytarish mumkin.
+**Qayerda:** Sarlavha satridagi AutoSave o'chirgichi; fayl nomi → Version History.
+**Qadamlar:**
+**Eski versiyaga qaytish (Windows):**
+1. Oyna tepasidagi fayl nomini bosing → Version History.
+2. Sana va vaqtlar bo'yicha kerakli versiyani toping → Open version.
+3. Ochilgan ikkinchi oynada shu versiyani ko'ring; qaytish uchun Restore.
+**Faylni tasodifan o'zgartirishdan himoyalash:** egasi File → Info → Protect Document → Always Open Read-Only; OneDrive'da ruxsatlarni o'zgartirish; SharePoint'da kutubxonada check-out talab qilish.
+**Klaviatura yorliqlari:** manbada ko'rsatilmagan.
+**Eslatmalar va cheklovlar:**
+- AutoSave faqat OneDrive/SharePoint Online'da sukut bo'yicha yoqiladi. Boshqa joyda (mahalliy yo'l, fayl serveri, SharePoint on-premises, boshqa bulut) o'chiq (qidiruv natijasi xulosasi).
+- Shablon yoki asl fayl ustida File → Save As o'rniga o'zgartirishdan oldin File → Save a Copy tavsiya etiladi — aks holda AutoSave asl faylni ustidan yozadi. OneDrive'dan ochilgan hujjatda File menyusida Save As o'rniga Save a Copy chiqadi.
+- Birinchi o'zgartirishda versiya tarixiga yangi versiya qo'shiladi; keyin AutoSave saqlayversa ham yangi versiyalar vaqti-vaqti bilan (taxminan har 10 daqiqada) qo'shiladi.
+- Versiya soni: shaxsiy hisobda oxirgi 25 ta (qidiruv xulosasi), ishchi/o'quv hisobida kutubxona sozlamasiga bog'liq.
+**Versiya farqlari:** Windows va macOS bo'limlari alohida; Microsoft 365 obunachilari uchun Excel, Word, PowerPoint.
+**Manba:** https://support.microsoft.com/en-us/office/collab-files/what-is-autosave
+
+## REJA
+| Modul | Mavzu | Qisqa tavsif | Manba |
+|---|---|---|---|
+| A. Word ichidagi AI va aqlli vositalar | Copilot bilan qoralama yaratish (Draft with Copilot) | Copilot in Word bo'sh sahifadan tayyor qoralamaga tez o'tishga yordam beradi: oddiy so'rov, batafsil prompt, reja (outline), qaydlar yoki ko | https://support.microsoft.com/en-us/word/copilot/draft-and-add-content-with-copilot-in-word |
+| A. Word ichidagi AI va aqlli vositalar | Copilot bilan tahrirlash va qayta yozish (Edit content and rewrite) | Tanlangan matnni Copilot yordamida qayta yozish, qisqartirish, ohangini o'zgartirish, qayta tartiblash, formatlash, xulosalash yoki jadval/r | https://support.microsoft.com/en-us/word/copilot/rewrite-text-with-copilot-in-word |
+| A. Word ichidagi AI va aqlli vositalar | Copilot bilan hujjat haqida suhbat va xulosa (Chat with Copilot / Summarize) | Copilot o'qilayotgan hujjat bo'yicha savollarga javob beradi, xulosa chiqaradi va javobda hujjatning qaysi joyidan olganini ko'rsatuvchi hav | https://support.microsoft.com/en-us/office/chat-with-copilot-about-your-word-document-4482c688-a495-4571-bfcd-4a9fc6608090 |
+| A. Word ichidagi AI va aqlli vositalar | Copilot'ni faylga tayantirish (Reference a file, "/") | Copilot'ga qoralama yoki javob uchun aniq manba — hujjat, xat yoki uchrashuvni ko'rsatish | https://support.microsoft.com/en-us/word/copilot/draft-and-add-content-with-copilot-in-word |
+| A. Word ichidagi AI va aqlli vositalar | Copilot Chat va litsenziya darajalari (Copilot Chat, Microsoft 365 Copilot Basic/Premium) | Microsoft Copilot tajribasi litsenziyaga qarab farqlanadi | https://learn.microsoft.com/en-us/copilot/overview |
+| A. Word ichidagi AI va aqlli vositalar | Microsoft Editor — imlo, grammatika va uslub (Microsoft Editor) | Microsoft Editor — 20 dan ortiq tilda yozishga yordam beruvchi AI xizmati | https://support.microsoft.com/en-us/office/microsoft-editor-checks-grammar-and-more-in-documents-mail-and-the-web-91ecbe1b-d021-4e9e-a82e-abc4cd7163d7 |
+| A. Word ichidagi AI va aqlli vositalar | Editor brauzer kengaytmasi va Edge'dagi Editor (Microsoft Editor browser extension) | Editor Microsoft Edge va Chrome uchun brauzer kengaytmasi sifatida mavjud: Gmail xatlari, ijtimoiy tarmoq postlari va vebdagi har qanday yoz | https://support.microsoft.com/en-us/office/microsoft-editor-checks-grammar-and-more-in-documents-mail-and-the-web-91ecbe1b-d021-4e9e-a82e-abc4cd7163d7 |
+| A. Word ichidagi AI va aqlli vositalar | Matn bashorati (Editor text predictions) | Editor yozayotganingizda keyingi so'z yoki iborani taxmin qilib, kulrang taklif ko'rsatadi. | https://support.microsoft.com/en-us/office/editor-text-predictions-in-word-7afcb4f3-4aa2-443a-9b08-125a5d692576 |
+| A. Word ichidagi AI va aqlli vositalar | Ovoz bilan yozish (Dictate) | Dictate — nutqni matnga aylantirish: mikrofon va barqaror internet bilan Word'da gapirib yozish | https://support.microsoft.com/en-us/word/dictate-your-documents-in-word-for-the-web |
+| A. Word ichidagi AI va aqlli vositalar | Audio yozuvni matnga aylantirish (Transcribe) | Transcribe nutqni har bir so'zlovchi alohida ajratilgan transkriptga aylantiradi | https://support.microsoft.com/en-us/office/transcribe-your-recordings-7fc2efec-245e-45f0-b053-2a97531ecf57 |
+| A. Word ichidagi AI va aqlli vositalar | Ovoz chiqarib o'qitish (Read Aloud, Speak) | Word qurilmaning text-to-speech (TTS) imkoniyati orqali matnni ovoz chiqarib o'qiydi — tahrir (proofreading), bir vaqtda bir necha ish qilis | https://support.microsoft.com/en-us/word/listen-to-your-word-documents |
+| A. Word ichidagi AI va aqlli vositalar | Immersive Reader (Immersive Reader) | O'qish va yozishni yengillashtiruvchi vositalar to'plami: matnni tinglash yoki uning ko'rinishini (oraliq, rang va h.k.) o'zgartirish | https://support.microsoft.com/en-us/accessibility/word/use-immersive-reader-in-word |
+| A. Word ichidagi AI va aqlli vositalar | Tarjima (Translate) | Word'ga o'rnatilgan Translator: tanlangan matnni yoki butun hujjatni boshqa tilga mashina tarjimasi qiladi. | https://support.microsoft.com/en-us/office/translate-text-into-a-different-language-287380e4-a56c-48a1-9977-f2dca89ce93f |
+| A. Word ichidagi AI va aqlli vositalar | Accessibility Assistant — hujjatni hamma uchun qulay qilish (Accessibility Assistant) | Accessibility Assistant yozish jarayonida fonda ishlab, qulaylik (accessibility) muammolarini aniqlaydi va holat satrida eslatma beradi: ras | https://support.microsoft.com/en-us/topic/make-your-word-documents-accessible-to-everyone-with-accessibility-assistant-e3221a99-e448-4770-9513-6e68ce9bd91a |
+| A. Word ichidagi AI va aqlli vositalar | Tasdiqlanmagan vositalar: Researcher, Rewrite suggestions, Designer (topilmadi) | Topshiriqda so'ralgan uchta vosita bo'yicha rasmiy sahifa bu sessiyada o'qilmadi, shuning uchun ular haqida fakt yozilmadi. | https://support.microsoft.com/en-us/word/copilot/rewrite-text-with-copilot-in-word |
+| B. O'zbek tili qo'llab-quvvatlanishi | Office uchun o'zbek tili paketi (Language Accessory Pack — Uzbek (Latin)) | Language Accessory Pack Microsoft 365'ga qo'shimcha interfeys tili, yordam va proofing tools (imlo tekshiruvi vositalari) qo'shadi | https://support.microsoft.com/en-us/office/languages/language-accessory-pack-for-microsoft-365 |
+| B. O'zbek tili qo'llab-quvvatlanishi | Translator'da o'zbek tili (Azure Translator language support) | Microsoft Translator (Azure Translator in Foundry Tools) til jadvalida **Uzbek (Latin)**, til kodi **uz** mavjud. | https://learn.microsoft.com/en-us/azure/ai-services/translator/language-support |
+| B. O'zbek tili qo'llab-quvvatlanishi | Dictate, Transcribe va Copilot tillarida o'zbek tili (yo'q) | Rasmiy ro'yxatlar bo'yicha (2026-12-12): Dictate, Transcribe va Microsoft Copilot qo'llaydigan tillar ro'yxatida o'zbek tili yo'q. | https://support.microsoft.com/en-us/word/dictate-your-documents-in-word-for-the-web |
+| C. Kengaytmalar (add-in'lar) va avtomatlashtirish | Office Add-ins platformasi nima (Office Add-ins platform) | Office Add-ins — HTML, CSS va JavaScript yordamida Word (va Excel, PowerPoint, Outlook, OneNote, Project) imkoniyatlarini kengaytiradigan ye | https://learn.microsoft.com/en-us/office/dev/add-ins/overview/office-add-ins |
+| C. Kengaytmalar (add-in'lar) va avtomatlashtirish | Word add-in'lar va Word JavaScript API (Word add-ins programming) | Word add-in'i task pane (yon panel)da JavaScript ishga tushirib, hujjat tarkibi bilan ishlaydi: abzasni o'zgartirish, o'chirish, ko'chirish; | https://learn.microsoft.com/en-us/office/dev/add-ins/word/word-add-ins-programming-overview |
+| C. Kengaytmalar (add-in'lar) va avtomatlashtirish | COM add-in'larni yoqish/o'chirish (COM Add-ins) | COM add-in — eski turdagi (dasturchi yozgan) kengaytma; Office'da yoqish yoki o'chirishning umumiy tartibi Options → Add-ins orqali. | https://support.microsoft.com/en-us/office/add-or-remove-add-ins-0af570c4-5cf3-4fa9-9b88-403625a0b460 |
+| C. Kengaytmalar (add-in'lar) va avtomatlashtirish | Power Automate: bulutli oqimlar (Cloud flows) | Power Automate cloud flows — ilovalar va xizmatlarni bog'lab vazifalarni avtomatlashtiradigan ish oqimlari | https://learn.microsoft.com/en-us/power-automate/overview-cloud |
+| C. Kengaytmalar (add-in'lar) va avtomatlashtirish | Power Automate bilan Word shablonini to'ldirish (Word Online (Business) connector) | Word Online (Business) konnektori OneDrive for Business, SharePoint Online va Office 365 Groups kutubxonalaridagi Word fayllari bilan ishlay | https://learn.microsoft.com/en-us/connectors/wordonlinebusiness/ |
+| D. Qayta ishlatish va hamkorlik | Quick Parts | Bo'lakni saqlash va qo'yish | https://support.microsoft.com/en-us/word/use-quick-parts-and-autotext-in-word-and-outlook |
+| D. Qayta ishlatish va hamkorlik | Building Blocks Organizer | O'zgartirish, qayta nomlash, o'chirish | https://support.microsoft.com/en-us/word/use-quick-parts-and-autotext-in-word-and-outlook |
+| D. Qayta ishlatish va hamkorlik | AutoText va AutoCorrect snippet | Alt+F3, 255 belgi | https://support.microsoft.com/en-us/word/create-reusable-text-snippets |
+| D. Qayta ishlatish va hamkorlik | O'xshashlikni tekshirish | Editor → Similarity | https://support.microsoft.com/en-us/word/check-your-document-for-similarity-to-online-sources |
+| D. Qayta ishlatish va hamkorlik | Add-in ko'rish/o'rnatish/olib tashlash | File → Get Add-ins | https://support.microsoft.com/en-us/office/add-ins/view-manage-and-install-add-ins-for-excel-powerpoint-and-word |
+| D. Qayta ishlatish va hamkorlik | Add-in xavfsizlik sozlamalari | Trust Center → Add-ins | https://support.microsoft.com/en-us/office/add-ins/view-manage-and-install-add-ins-for-excel-powerpoint-and-word |
+| D. Qayta ishlatish va hamkorlik | Global shablon/add-in yuklash | Templates yorlig'i, Startup | https://support.microsoft.com/en-us/word/load-or-unload-a-template-or-add-in-program |
+| D. Qayta ishlatish va hamkorlik | Copilot bilan matnni o'zgartirish | Replace/Insert below/Regenerate | https://support.microsoft.com/en-gb/office/transform-your-content-with-copilot-in-word-923d9763-f896-4da7-8a3f-5b12c3bfc475 |
+| D. Qayta ishlatish va hamkorlik | Mobil Word'da Copilot | iPad/iPhone | https://support.microsoft.com/en-us/office/copilot-in-word-on-mobile-devices-6b578cc5-5c45-47a9-9cf6-06c4b51cbc87 |
+| D. Qayta ishlatish va hamkorlik | Excel diagrammasini Word'ga qo'yish | Bog'langan/joylangan | https://support.microsoft.com/en-us/office/insert-a-chart-from-an-excel-spreadsheet-into-word-0b4d40a5-3544-4dcd-b28f-ba82a9b9f1e1 |
+| D. Qayta ishlatish va hamkorlik | Stock Images va Icons | Insert → Pictures → Stock Images | https://support.microsoft.com/en-us/office/insert-images-icons-and-more-in-microsoft-365-c7b78cdf-2503-4993-8664-851085c30fce |
+| D. Qayta ishlatish va hamkorlik | AutoSave va Version History | OneDrive/SharePoint | https://support.microsoft.com/en-us/office/collab-files/what-is-autosave |
+
+## MANBALAR
+| URL | Sahifa nomi | Ko'rilgan sana |
+|---|---|---|
+| https://support.microsoft.com/en-us/word/copilot/draft-and-add-content-with-copilot-in-word | draft and add content with copilot in word | 2026-12-12 |
+| https://support.microsoft.com/en-us/word/welcome-to-copilot-in-word | welcome to copilot in word | 2026-12-12 |
+| https://support.microsoft.com/en-us/word/copilot/rewrite-text-with-copilot-in-word | rewrite text with copilot in word | 2026-12-12 |
+| https://support.microsoft.com/en-us/office/chat-with-copilot-about-your-word-document-4482c688-a495-4571-bfcd-4a9fc6608090 | chat with copilot about your word document 4482c688 a495 4571 bfcd 4a9fc6608090 | 2026-12-12 |
+| https://learn.microsoft.com/en-us/copilot/overview | overview | 2026-12-12 |
+| https://support.microsoft.com/en-us/topic/how-copilot-chat-works-in-microsoft-365-apps-676db5e8-9568-4bdb-bf0b-e207e29e056b | how copilot chat works in microsoft 365 apps 676db5e8 9568 4bdb bf0b e207e29e056b | 2026-12-12 |
+| https://support.microsoft.com/en-us/office/microsoft-editor-checks-grammar-and-more-in-documents-mail-and-the-web-91ecbe1b-d021-4e9e-a82e-abc4cd7163d7 | microsoft editor checks grammar and more in documents mail and the web 91ecbe1b d021 4e9e a82e abc4cd7163d7 | 2026-12-12 |
+| https://support.microsoft.com/en-us/office/editor-text-predictions-in-word-7afcb4f3-4aa2-443a-9b08-125a5d692576 | editor text predictions in word 7afcb4f3 4aa2 443a 9b08 125a5d692576 | 2026-12-12 |
+| https://support.microsoft.com/en-us/word/dictate-your-documents-in-word-for-the-web | dictate your documents in word for the web | 2026-12-12 |
+| https://support.microsoft.com/en-us/office/transcribe-your-recordings-7fc2efec-245e-45f0-b053-2a97531ecf57 | transcribe your recordings 7fc2efec 245e 45f0 b053 2a97531ecf57 | 2026-12-12 |
+| https://support.microsoft.com/en-us/word/listen-to-your-word-documents | listen to your word documents | 2026-12-12 |
+| https://support.microsoft.com/en-us/accessibility/word/use-immersive-reader-in-word | use immersive reader in word | 2026-12-12 |
+| https://support.microsoft.com/en-us/office/translate-text-into-a-different-language-287380e4-a56c-48a1-9977-f2dca89ce93f | translate text into a different language 287380e4 a56c 48a1 9977 f2dca89ce93f | 2026-12-12 |
+| https://support.microsoft.com/en-us/topic/make-your-word-documents-accessible-to-everyone-with-accessibility-assistant-e3221a99-e448-4770-9513-6e68ce9bd91a | make your word documents accessible to everyone with accessibility assistant e3221a99 e448 4770 9513 6e68ce9bd91a | 2026-12-12 |
+| https://support.microsoft.com/en-us/office/languages/language-accessory-pack-for-microsoft-365 | language accessory pack for microsoft 365 | 2026-12-12 |
+| https://learn.microsoft.com/en-us/microsoft-365-apps/deploy/overview-deploying-languages-microsoft-365-apps | overview deploying languages microsoft 365 apps | 2026-12-12 |
+| https://learn.microsoft.com/en-us/azure/ai-services/translator/language-support | language support | 2026-12-12 |
+| https://support.microsoft.com/en-us/topic/supported-languages-for-microsoft-copilot-94518d61-644b-4118-9492-617eea4801d8 | supported languages for microsoft copilot 94518d61 644b 4118 9492 617eea4801d8 | 2026-12-12 |
+| https://learn.microsoft.com/en-us/office/dev/add-ins/overview/office-add-ins | office add ins | 2026-12-15 |
+| https://learn.microsoft.com/en-us/office/dev/add-ins/word/word-add-ins-programming-overview | word add ins programming overview | 2026-12-15 |
+| https://support.microsoft.com/en-us/office/add-or-remove-add-ins-0af570c4-5cf3-4fa9-9b88-403625a0b460 | add or remove add ins 0af570c4 5cf3 4fa9 9b88 403625a0b460 | 2026-12-15 |
+| https://learn.microsoft.com/en-us/power-automate/overview-cloud | overview cloud | 2026-12-15 |
+| https://learn.microsoft.com/en-us/connectors/wordonlinebusiness/ | wordonlinebusiness | 2026-12-15 |
+| https://support.microsoft.com/en-us/word/use-quick-parts-and-autotext-in-word-and-outlook | Use Quick Parts and AutoText in Word and Outlook | 2026-12-15 |
+| https://support.microsoft.com/en-us/word/create-reusable-text-snippets | Create reusable text snippets | 2026-12-15 |
+| https://support.microsoft.com/en-us/word/check-your-document-for-similarity-to-online-sources | Check your document for similarity to online sources | 2026-12-15 |
+| https://support.microsoft.com/en-us/office/add-ins/view-manage-and-install-add-ins-for-excel-powerpoint-and-word | View, manage, and install add-ins | 2026-12-15 |
+| https://support.microsoft.com/en-us/word/load-or-unload-a-template-or-add-in-program | Load or unload a template or add-in program | 2026-12-15 |
+| https://support.microsoft.com/en-gb/office/transform-your-content-with-copilot-in-word-923d9763-f896-4da7-8a3f-5b12c3bfc475 | Transform your content with Copilot in Word | 2026-12-15 |
+| https://support.microsoft.com/en-us/office/copilot-in-word-on-mobile-devices-6b578cc5-5c45-47a9-9cf6-06c4b51cbc87 | Copilot in Word on mobile devices | 2026-12-15 |
+| https://support.microsoft.com/en-us/office/insert-a-chart-from-an-excel-spreadsheet-into-word-0b4d40a5-3544-4dcd-b28f-ba82a9b9f1e1 | Insert a chart from an Excel spreadsheet into Word | 2026-12-15 |
+| https://support.microsoft.com/en-us/office/insert-images-icons-and-more-in-microsoft-365-c7b78cdf-2503-4993-8664-851085c30fce | Insert images, icons, and more in Microsoft 365 | 2026-12-15 |
+| https://support.microsoft.com/en-us/office/collab-files/what-is-autosave | What is AutoSave? | 2026-12-15 |
+
+## OCHIQ SAVOLLAR
+- Mavzu soni 23 (maqsad ≥35): yetishmaydi — Get an Office Add-in for Word (support sahifasi topilmadi), Quick Parts/Building Blocks/AutoText, Word'dagi macros → Power Automate o'rtasidagi tanlov, Excel/Word bog'lash (Paste Special link), Copilot Studio, Word uchun COM add-in rasmiy sahifasi (Excel sahifasi ochildi), Copilot imkoniyatlarining yangi versiyalari.
+- COM add-in mavzusi Excel sahifasiga tayanadi; Word uchun tasdiq yo'q.
+- Power Automate sahifasi Word'ga xos emas; "Populate a Microsoft Word template" amalining to'liq tafsiloti va qo'llab-quvvatlanadigan control turlari o'qilmadi.
+- Eski mavzularning sanalari taxminiy (fayl bo'yicha 2026-12-12); Copilot/Editor litsenziya va tillar tez o'zgaradi — nashr oldidan qayta tekshiring.
+- (2026-12-15, 3-tur) e3 ga 12 mavzu qo'shildi (jami 35). Hali ochilmagan: Copilot Studio / agentlar (WebSearch topmadi), Word for the web vs Desktop imkoniyatlar taqqoslash sahifasi, Copilot'ning screen reader sahifasi, Excel diagrammasining bog'langan paste variantlari to'liq nomi, "premium creative content" ruxsat sahifasi, Android'da Copilot.
+- Similarity checker'ning til qo'llab-quvvatlashi (o'zbek) manbada tasdiqlanmagan.
