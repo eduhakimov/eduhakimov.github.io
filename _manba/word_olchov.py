@@ -98,6 +98,61 @@ DOCS = [
          note="Rezyumeda <b>davlat yoki OTM me'yori yo'q</b>: raqamlar amaliy tavsiya. Referat va kurs ishi uchun OTM talablari alohida (ularning sahifasiga qarang)."),
 ]
 
+# ---------------------------------------------------------------- qolgan hujjatlar (generator orqali)
+ASOS_ISH = ("Asos: OAK rayosatining rasmiylashtirish qoidalari (lex.uz/docs/2622518, 18-band): maydonlar 2/2/3/1,5 sm, xatboshi 1,27 sm, Times New Roman 14. "
+            "Ish hujjatlari uchun alohida me'yor lex.uz da topilmadi: shu o'lcham amaliyot sifatida qo'llanadi, <b>tashkilot yoki OTM ko'rsatmasi bo'yicha farq qilishi mumkin</b>. "
+            "Interval bu hujjatda baholanmaydi (manbada aniq raqam yo'q).")
+ASOS_TEZIS = ASOS + " <b>Tezis, maqola va annotatsiyada konferensiya yoki jurnal talabi ustun</b>: bu dars o'lchamlarni mashq qilish uchun, buyurtmachi talabini albatta o'qing."
+NOINT = [k for k in ORDER if k != "spacing"]
+CHECK_ISH = [r for r in CHECK_BASE if r[0] != "Interval"]
+QUIZ_ISH = [q for q in QUIZ_BASE if "interval" not in q["q"]]
+
+
+def mk(id_, tag, title, goal, task, struct_t, struct, struct_n, extra_q=None, ish=False, tez=False, check_extra=None):
+    d = dict(id=id_, tag=tag, file=title.split(":")[0] + ".docx", title=title, goal=goal, task=task, terms=COMMON_TERMS,
+             order=NOINT if ish else ORDER, init=INIT, rule=RULE, wrong=WRONG, say=SAY, hint=HINT, why=WHY,
+             check=(CHECK_ISH if ish else CHECK_BASE) + (check_extra or []),
+             structTitle=struct_t, struct=struct, structNote=struct_n,
+             quiz=(QUIZ_ISH if ish else QUIZ_BASE) + (extra_q or []), note=ASOS_ISH if ish else (ASOS_TEZIS if tez else ASOS))
+    return d
+
+
+DOCS += [
+    mk("mustaqil-ish", "Mustaqil ish", "Mustaqil ish: sahifa o'lchamlari", "Mustaqil ish matnini aniq o'lchamlar bilan sozlang.",
+       "Mustaqil ish uchun sahifani sozlang: maydonlar, shrift, kegl, interval, xatboshi, tekislash.",
+       "Mustaqil ish tuzilishi (odatda)", [("Titul varaq", "c big"), ("Reja yoki mundarija", ""), ("Kirish", ""), ("Asosiy qism", ""), ("Xulosa", ""), ("Adabiyotlar", "")],
+       "Tuzilish va titul fan o'qituvchisi shabloniga qarab <b>farq qilishi mumkin</b>."),
+    mk("annotatsiya", "Annotatsiya", "Annotatsiya: matn o'lchamlari", "Annotatsiya matnini aniq o'lchamlar bilan sozlang.",
+       "Annotatsiya matni uchun sahifani sozlang.", "Annotatsiya nimadan iborat", [("Mavzu nomi", "c big"), ("Muallif (F.I.O.)", "c"), ("Annotatsiya: 1 abzas, maqsad va natija", ""), ("Kalit so'zlar", "")],
+       "Hajm (so'z soni) va tillar soni (o'zbek, rus, ingliz) <b>jurnal yoki konferensiya talabiga bog'liq</b>: bu yerda raqam berilmadi.", tez=True,
+       extra_q=[dict(q="Annotatsiya hajmini kim belgilaydi?", o=["Word", "Jurnal yoki konferensiya talabi", "Hamma joyda 100 so'z", "Hech kim"], a=1)]),
+    mk("tezis", "Tezis", "Tezis: matn o'lchamlari", "Konferensiya tezisini aniq o'lchamlar bilan sozlang.",
+       "Tezis uchun sahifani sozlang.", "Tezis tuzilishi (odatda)", [("Sarlavha (o'rtada, bosh harflar)", "c big"), ("Muallif, tashkilot", "c"), ("Matn (1–2 sahifa)", ""), ("Adabiyotlar", "")],
+       "Sahifa soni, maydonlar va shrift <b>konferensiya talabnomasida</b> belgilanadi: avvalo shuni o'qing.", tez=True,
+       extra_q=[dict(q="Tezis o'lchamlari bo'yicha qaysi talab ustun?", o=["Konferensiya talabnomasi", "Word standarti", "Do'st maslahati", "Hech biri"], a=0)]),
+    mk("maqola", "Ilmiy maqola", "Ilmiy maqola: matn o'lchamlari", "Ilmiy maqola matnini aniq o'lchamlar bilan sozlang.",
+       "Ilmiy maqola uchun sahifani sozlang.", "Maqola tuzilishi (odatda)", [("Sarlavha", "c big"), ("Mualliflar, tashkilot", "c"), ("Annotatsiya va kalit so'zlar", ""), ("Kirish", ""), ("Usullar va natijalar", ""), ("Xulosa", ""), ("Adabiyotlar", "")],
+       "Bo'limlar nomi va tartibi <b>jurnal qoidalariga qarab farq qiladi</b>.", tez=True,
+       extra_q=[dict(q="Maqola o'lchamlari jurnal talabidan farq qilsa?", o=["Word standartini qoldiraman", "Jurnal talabiga o'tkazaman", "Bari bir", "Maqolani bekor qilaman"], a=1)]),
+    mk("ariza", "Ariza", "Ariza: sahifa o'lchamlari", "Ariza matnini aniq o'lchamlar bilan sozlang.",
+       "Ariza uchun sahifani sozlang: maydonlar, shrift, kegl, xatboshi, tekislash.", "Ariza qismlari (tartib)", [("Kimga (o'ngda)", "r"), ("Kimdan (o'ngda)", "r"), ("ARIZA (o'rtada)", "c big"), ("Matn", ""), ("Sana va imzo", "")],
+       "Tartib shu, lekin <b>tashkilot shabloni farq qilishi mumkin</b>. Matn terish qoidalari: Hujjat namunalari bo'limiga qarang.", ish=True),
+    mk("tushuntirish-xati", "Tushuntirish xati", "Tushuntirish xati: sahifa o'lchamlari", "Tushuntirish xati matnini aniq o'lchamlar bilan sozlang.",
+       "Tushuntirish xati uchun sahifani sozlang.", "Tushuntirish xati qismlari", [("Kimga (o'ngda)", "r"), ("Kimdan (o'ngda)", "r"), ("TUSHUNTIRISH XATI (o'rtada)", "c big"), ("Nima bo'ldi, sababi", ""), ("Sana va imzo", "")],
+       "<b>Tashkilot shabloni farq qilishi mumkin.</b>", ish=True),
+    mk("hisobot", "Hisobot", "Hisobot: sahifa o'lchamlari", "Hisobot matnini aniq o'lchamlar bilan sozlang.",
+       "Hisobot uchun sahifani sozlang.", "Hisobot qismlari (odatda)", [("Sarlavha: HISOBOT, davr", "c big"), ("Kirish qismi: maqsad", ""), ("Bajarilgan ishlar", ""), ("Natija va xulosa", ""), ("Sana va imzo", "")],
+       "Qismlar <b>tashkilot talabiga qarab farq qilishi mumkin</b>.", ish=True),
+    mk("bmi", "Bitiruv malakaviy ishi", "Bitiruv malakaviy ishi: o'lchamlar", "BMI matnini aniq o'lchamlar bilan sozlang va tuzilishini eslab qoling.",
+       "BMI matni uchun sahifani sozlang.", "BMI tuzilishi (odatda)", [("Titul varaq", "c big"), ("Annotatsiya", ""), ("Mundarija", ""), ("Kirish", ""), ("Boblar", ""), ("Xulosa va takliflar", ""), ("Foydalanilgan adabiyotlar", ""), ("Ilovalar", "")],
+       "Bo'limlar, hajm va titul <b>OTM va kafedra ko'rsatmasiga qarab farq qiladi</b>: aniq mm uchun o'sha hujjatni oling.",
+       extra_q=[dict(q="BMI da Xulosadan keyin qaysi qism keladi?", o=["Kirish", "Foydalanilgan adabiyotlar", "Titul", "Annotatsiya"], a=1)]),
+    mk("adabiyotlar", "Adabiyotlar ro'yxati", "Adabiyotlar ro'yxati: o'lchamlar", "Adabiyotlar ro'yxatining sahifa o'lchamlarini sozlang.",
+       "Adabiyotlar ro'yxati uchun sahifani sozlang.", "Bir yozuv tarkibi (odatda)", [("Tartib raqami", ""), ("Muallif, F.I.O.", ""), ("Asar nomi", ""), ("Shahar: nashriyot, yil", ""), ("Sahifalar soni yoki betlar", "")],
+       "Yozuv shakli va ro'yxat tartibi (alifbo yoki ishlatilish) <b>OTM va kafedra talabiga qarab farq qiladi</b>: namunani kafedradan oling.",
+       extra_q=[dict(q="Ro'yxat yozuvining shakli qayerdan olinadi?", o=["Kafedra talabidan", "Tasodifan", "Word beradi", "Internetdan istalgan"], a=0)]),
+]
+
 
 def cfg_of(d):
     c = {k: d[k] for k in ("id", "file", "title", "task", "terms", "order", "init", "rule", "wrong", "say", "hint", "why", "structTitle", "structNote", "quiz", "note")}
