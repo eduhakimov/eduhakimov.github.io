@@ -121,8 +121,156 @@ HUJJATLAR = [
             "<b>Ctrl+S</b> bilan saqlang va faylni tekshirgichga tashlang.",
         ],
     ),
+
+    dict(
+        id="tushuntirish", nom="Tushuntirish xati", guruh="Talaba hujjatlari",
+        mazmun="Tushuntirish xati — biror voqea, kechikish yoki qoida buzilishi sababini rahbarga yozma tushuntiradigan hujjat.",
+        qachon="Darsga kechikish, dars qoldirish, topshiriqni vaqtida bajarmaslik kabi holatlarda, odatda rahbar talabi bilan.",
+        asos=KITOB + " Tushuntirish xatining olti zaruriy qismi shu qo'llanmadan olingan.",
+        qism=[
+            ("Kimga", "Iqtisodiyot fakulteti dekani\nS.~T.~Qodirovga", "ong",
+             "Xat yo'llangan mansabdor shaxs, -ga qo'shimchasi bilan. Bitta abzas: satrlar Shift+Enter bilan.", 0, 0,
+             "Tushuntirishni kim talab qilgan bo'lsa, xat o'sha rahbarga yoziladi.", KITOB),
+            ("Kimdan", "2-kurs 204-guruh talabasi\nNodira Rustamovadan", "ong",
+             "Kim yozayotgani: bo'linma, lavozim yoki kurs, ism-familiya, -dan qo'shimchasi bilan.", 6, 0,
+             "Ichki xatda to'liq nom deganda o'qiydigan bo'linma, kurs va ism-familiya tushuniladi.", KITOB),
+            ("Hujjat nomi", "TUSHUNTIRISH XATI", "orta",
+             "Alohida abzas, o'rtada (Ctrl+E), bosh harflarda. Oldin 18 pt, keyin 12 pt.", 18, 12,
+             "Arizadan farqi shu nomda: bu iltimos emas, sabab bayoni.", KITOB),
+            ("Matn", "Men 2026-yil 7-dekabr kuni birinchi juftlikdagi «Iqtisodiyot nazariyasi» darsiga 30 daqiqa kechikib keldim. Bunga yo'lda avtobusning buzilib qolgani sabab bo'ldi. Bundan keyin darslarga o'z vaqtida kelaman.", "matn",
+             "Uch narsa: nima bo'ldi (sana bilan), sababi, bundan keyin nima qilasiz. Bitta abzas, xatboshi 1,25 sm, Ctrl+J.", 0, 0,
+             "Rahbar chora ko'rish yoki ko'rmaslikni shu matnga qarab hal qiladi: fakt va sabab aniq bo'lishi kerak.", KITOB),
+            ("Sana va imzo", "2026-yil 8-dekabr\t(imzo)\tN.~Rustamova", "past",
+             "Bitta satr: sana, Tab, imzo joyi, Tab, familiya. Oldin 24 pt.", 24, 0,
+             "Imzo matn sizniki ekanini tasdiqlaydi, sana esa xat qachon berilganini ko'rsatadi.", KITOB),
+        ],
+    ),
+    dict(
+        id="bildirgi", nom="Bildirgi", guruh="Talaba hujjatlari",
+        mazmun="Bildirgi — rahbarga biror holat yoki muammo haqida xabar berib, taklif bildiradigan hujjat.",
+        qachon="Jihoz buzilganda, dars jadvalida muammo chiqqanda, guruh nomidan taklif kiritilganda.",
+        asos=KITOB,
+        qism=[
+            ("Kimga", "Iqtisodiyot fakulteti dekani\nS.~T.~Qodirovga", "ong",
+             "Bildirgi yo'llangan rahbar, -ga qo'shimchasi bilan.", 0, 0,
+             "Muammoni hal qila oladigan rahbarga yoziladi: noto'g'ri manzil javobni kechiktiradi.", KITOB),
+            ("Kimdan", "204-guruh sardori\nNodira Rustamovadan", "ong",
+             "Kim xabar berayotgani: lavozim yoki vazifa, ism-familiya, -dan qo'shimchasi bilan.", 6, 0,
+             "Rahbar qo'shimcha savol bilan kimga murojaat qilishni bilishi kerak.", KITOB),
+            ("Hujjat nomi", "BILDIRGI", "orta",
+             "Alohida abzas, o'rtada, bosh harflarda. Oldin 18 pt, keyin 12 pt.", 18, 12,
+             "Arizada o'zingiz uchun so'raysiz, bildirgida ish yuzasidan xabar berasiz: nom shuni ajratadi.", KITOB),
+            ("Matn", "Sizga shuni ma'lum qilamanki, 204-guruh o'qiydigan 312-xonadagi proyektor 2026-yil 1-dekabrdan buyon ishlamayapti. Shu sababli taqdimotli darslarni o'tkazish imkoni bo'lmayapti. Proyektorni ta'mirlash choralarini ko'rishingizni so'rayman.", "matn",
+             "Avval holat (nima, qayerda, qachondan), keyin oqibati, oxirida taklif.", 0, 0,
+             "Faqat shikoyat emas, yechim ham taklif qilinsa, rahbar tezroq qaror qiladi.", KITOB),
+            ("Sana va imzo", "2026-yil 15-dekabr\t(imzo)\tN.~Rustamova", "past",
+             "Bitta satr: sana, Tab, imzo joyi, Tab, familiya. Oldin 24 pt.", 24, 0,
+             "Sana muammo qachon xabar qilinganini isbotlaydi.", KITOB),
+        ],
+    ),
+    dict(
+        id="tilxat", nom="Tilxat", guruh="Fuqarolik hujjatlari",
+        mazmun="Tilxat — pul, hujjat yoki buyum olganingizni tasdiqlab, bergan shaxsga yozib beriladigan hujjat.",
+        qachon="Qarz olganda, vaqtincha jihoz yoki hujjat olganda, birovning buyumini saqlashga olganda.",
+        asos=KITOB + " Tilxatning zaruriy qismlari shu qo'llanmadan olingan.",
+        qism=[
+            ("Hujjat nomi", "TILXAT", "orta",
+             "Birinchi satr, o'rtada, bosh harflarda. Keyin 12 pt. Tilxatda kimga-kimdan bloki bo'lmaydi.", 0, 12,
+             "Tilxat rahbarga emas, buyum bergan shaxsga beriladi: hamma ma'lumot matn ichida yoziladi.", KITOB),
+            ("Matn", "Men, Iqtisodiyot fakulteti 2-kurs talabasi Nodira Rustamova, fakultet kutubxonachisi Dilnoza Ahmedovadan 2026-yil 30-dekabrgacha foydalanish uchun bitta «Lenovo» noutbukini (inventar raqami 00457) soz holatda oldim.", "matn",
+             "Kim oldi, kimdan oldi, nima oldi (soni, belgisi, holati), qachongacha. Pul bo'lsa, summa raqamda va qavs ichida so'z bilan yoziladi.", 0, 0,
+             "Nizo chiqsa, tilxat dalil bo'ladi: nima va qancha olingani ikki xil o'qilmasligi kerak.", KITOB),
+            ("Sana va imzo", "2026-yil 15-dekabr\t(imzo)\tN.~Rustamova", "past",
+             "Bitta satr: sana, Tab, imzo joyi, Tab, familiya. Oldin 24 pt.", 24, 0,
+             "Imzosiz tilxat hech narsani tasdiqlamaydi; sana qaytarish muddatini hisoblash uchun kerak.", KITOB),
+        ],
+    ),
+    dict(
+        id="ishonchnoma", nom="Ishonchnoma", guruh="Fuqarolik hujjatlari",
+        mazmun="Ishonchnoma — o'z nomingizdan biror ishni bajarishni boshqa shaxsga topshiradigan hujjat.",
+        qachon="Stipendiya, hujjat yoki jo'natmani o'zingiz ololmaganda, o'rningizga boshqa kishi olishi uchun.",
+        asos=KITOB + " Shaxsiy ishonchnomaning zaruriy qismlari shu qo'llanmadan olingan. Katta bitimlar uchun ishonchnoma notarial tasdiqlanadi.",
+        qism=[
+            ("Hujjat nomi", "ISHONCHNOMA", "orta",
+             "Birinchi satr, o'rtada, bosh harflarda. Keyin 12 pt.", 0, 12,
+             "Kassa yoki idora xodimi hujjat turini bir qarashda tanishi kerak.", KITOB),
+            ("Matn", "Men, Zarafshon davlat universiteti Iqtisodiyot fakulteti 2-kurs talabasi Nodira Rustamova, kursdoshim Jasur Tohirovga 2026-yil dekabr oyi uchun menga tegishli stipendiyani universitet kassasidan olishga ishonch bildiraman.", "matn",
+             "Kim ishonch bildiryapti, kimga, aynan qaysi ishni va qayerda bajarishga. Amalda ikkala shaxsning pasport ma'lumoti ham yoziladi.", 0, 0,
+             "Vakolat aniq yozilmasa, ishonchli shaxs ortiqcha ish qilishi yoki idora hujjatni qabul qilmasligi mumkin.", KITOB),
+            ("Muddat", "Ishonchnoma 2026-yil 31-dekabrgacha amal qiladi.", "matn",
+             "Ishonchnoma qachongacha kuchda ekani alohida jumlada yoziladi.", 6, 0,
+             "Muddat ko'rsatilsa, hujjatdan keyinchalik boshqa maqsadda foydalanib bo'lmaydi.", KITOB),
+            ("Sana va imzo", "2026-yil 15-dekabr\t(imzo)\tN.~Rustamova", "past",
+             "Ishonch bildiruvchining imzosi va sana. Oldin 24 pt.", 24, 0,
+             "Imzo ishonch aynan sizdan chiqqanini ko'rsatadi.", KITOB),
+            ("Imzoni tasdiqlash", "N.~Rustamovaning imzosini tasdiqlayman. 2026-yil 15-dekabr.", "matn",
+             "Imzoni o'qish yoki ish joyingiz rahbari tasdiqlaydi: tasdiq jumlasi va sana.", 18, 0,
+             "Kassa xodimi sizni tanimaydi: imzo haqiqiy ekanini uchinchi shaxs tasdiqlashi kerak.", KITOB),
+            ("Tasdiqlovchi imzosi", "Fakultet dekani\t(imzo, muhr)\tS.~T.~Qodirov", "past",
+             "Tasdiqlagan shaxsning lavozimi, imzosi, muhr va familiyasi.", 12, 0,
+             "Lavozim va muhr tasdiq rasmiy ekanini ko'rsatadi.", KITOB),
+        ],
+    ),
+    dict(
+        id="tarjimayihol", nom="Tarjimayi hol", guruh="Talaba hujjatlari",
+        mazmun="Tarjimayi hol — shaxs o'z hayoti va faoliyatini birinchi shaxs nomidan, vaqt tartibida bayon qiladigan hujjat.",
+        qachon="O'qishga, ishga, stipendiya yoki tanlovga hujjat topshirganda.",
+        asos=KITOB + " Tarjimayi hol matnidagi bandlar tartibi shu qo'llanmadan olingan.",
+        qism=[
+            ("Hujjat nomi", "TARJIMAYI HOL", "orta",
+             "Birinchi satr, o'rtada, bosh harflarda. Keyin 12 pt.", 0, 12,
+             "Shaxsiy hujjatlar yig'masida bu hujjat shu nom bilan turadi.", KITOB),
+            ("Shaxs va tug'ilish", "Men, Rustamova Nodira Anvar qizi, 2006-yil 14-martda Zarafshon shahrida xizmatchi oilasida tug'ilganman. Millatim o'zbek.", "matn",
+             "Familiya, ism, otasining ismi; tug'ilgan sana va joy; millat. Har mavzu alohida abzas (Enter).", 0, 0,
+             "Matn doim shaxsni aniqlashdan boshlanadi: qolgan ma'lumot shunga bog'lanadi.", KITOB),
+            ("Ota-ona", "Otam Rustamov Anvar Karimovich Zarafshon shahridagi 5-maktabda o'qituvchi, onam Rustamova Dilbar Salimovna shifokor bo'lib ishlaydi.", "matn",
+             "Ota-onaning to'liq ismi va ish joyi, qisqacha.", 0, 0,
+             "Qo'llanmadagi tartib bo'yicha shaxsdan keyin oila haqida ma'lumot beriladi.", KITOB),
+            ("Ta'lim", "2013–2024-yillarda Zarafshon shahridagi 12-umumta'lim maktabida o'qidim. 2024-yilda Zarafshon davlat universitetining Iqtisodiyot fakultetiga o'qishga kirdim, hozir 2-kurs talabasiman.", "matn",
+             "Qayerda va qachon o'qigansiz, vaqt tartibida: avval eskisi, keyin hozirgisi.", 0, 0,
+             "Vaqt tartibi buzilsa, o'quvchi yillar orasidagi bo'shliqni payqamaydi yoki noto'g'ri tushunadi.", KITOB),
+            ("Faoliyat va yutuqlar", "Fakultet talabalar kengashi a'zosiman. 2025-yilda fan olimpiadasining universitet bosqichida ikkinchi o'rinni olganman. Turmushga chiqmaganman.", "matn",
+             "Jamoat ishlari, mukofotlar, oilaviy ahvol.", 0, 0,
+             "Tanlov yoki ishga qabulda aynan shu abzas sizni boshqalardan ajratadi.", KITOB),
+            ("Manzil", "Yashash manzilim: Zarafshon shahri, Bog'ishamol ko'chasi, 15-uy. Telefon: +998 90 000-00-00.", "matn",
+             "Turar joy va telefon. Matn shu bilan tugaydi.", 0, 0,
+             "Siz bilan bog'lanish uchun kerak.", KITOB),
+            ("Sana va imzo", "2026-yil 15-dekabr\t(imzo)\tN.~Rustamova", "past",
+             "Bitta satr: sana, Tab, imzo joyi, Tab, familiya. Oldin 24 pt.", 24, 0,
+             "Ma'lumotlar shu sanagacha to'g'ri ekanini imzoingiz bilan tasdiqlaysiz.", KITOB),
+        ],
+    ),
+    dict(
+        id="tavsifnoma", nom="Tavsifnoma", guruh="Talaba hujjatlari",
+        mazmun="Tavsifnoma — muassasa rahbariyati talaba yoki xodimning o'qishi, ishi va xulqiga beradigan rasmiy baho.",
+        qachon="Stipendiya, tanlov, magistratura, ish joyi yoki boshqa tashkilot talab qilganda. Uni rahbariyat imzolaydi, loyihasini ko'pincha o'zingiz tayyorlaysiz.",
+        asos=KITOB + " Tavsifnomaning zaruriy qismlari va matnning uch qismi (faoliyat, baho, maqsad) shu qo'llanmadan olingan.",
+        qism=[
+            ("Hujjat nomi", "TAVSIFNOMA", "orta",
+             "Birinchi satr, o'rtada, bosh harflarda. Keyin 6 pt.", 0, 6,
+             "Rasmiy baho hujjati ekanini ko'rsatadi.", KITOB),
+            ("Kimga berilgan", "Zarafshon davlat universiteti Iqtisodiyot fakulteti\n2-kurs talabasi Nodira Anvar qizi Rustamovaga", "orta",
+             "Tavsiflanayotgan shaxs: muassasa, kurs yoki lavozim, to'liq ism. Bitta abzas, o'rtada, satrlar Shift+Enter bilan. Keyin 12 pt.", 0, 12,
+             "Tavsifnoma aniq bir shaxsga beriladi: boshqa odam undan foydalana olmasligi kerak.", KITOB),
+            ("Asosiy ma'lumot", "Nodira Rustamova 2006-yilda tug'ilgan, millati o'zbek. 2024-yildan buyon Iqtisodiyot fakultetining «Iqtisodiyot» yo'nalishida davlat granti asosida o'qiydi.", "matn",
+             "Birinchi qism: tug'ilgan yili, millati, qachondan beri va qayerda o'qiydi yoki ishlaydi. Uchinchi shaxs nomidan yoziladi.", 0, 0,
+             "Baho berishdan oldin kim haqida gap ketayotgani aniqlanadi.", KITOB),
+            ("Baho", "O'qish davomida o'zini bilimli, mas'uliyatli va intizomli talaba sifatida ko'rsatdi. Fanlarni asosan a'lo baholarga o'zlashtiradi, 2025-yilda fan olimpiadasining universitet bosqichida ikkinchi o'rinni egalladi.", "matn",
+             "Ikkinchi qism: o'qishi yoki ishiga baho, yutuqlar, jamoadagi o'rni. Aniq fakt bilan.", 0, 0,
+             "Umumiy maqtov ishonch uyg'otmaydi: fakt va natija tavsifnomani kuchli qiladi.", KITOB),
+            ("Maqsad", "Tavsifnoma talab qilingan joyga taqdim etish uchun berildi.", "matn",
+             "Uchinchi qism: tavsifnoma nima maqsadda berilgani.", 0, 0,
+             "Hujjat qayerga mo'ljallangani ko'rsatilsa, undan boshqa maqsadda foydalanilmaydi.", KITOB),
+            ("Imzo", "Fakultet dekani\t(imzo, muhr)\tS.~T.~Qodirov", "past",
+             "Imzolovchining lavozimi, imzo va muhr joyi, familiyasi. Oldin 24 pt.", 24, 0,
+             "Tavsifnomani muassasa nomidan rahbar beradi: muhrsiz u shaxsiy fikr bo'lib qoladi.", KITOB),
+            ("Sana", "2026-yil 15-dekabr", "past",
+             "Tavsifnoma berilgan sana, alohida satrda. Oldin 6 pt.", 6, 0,
+             "Baho shu sanadagi holatga tegishli.", KITOB),
+        ],
+    ),
 ]
-KEYINGI = ["Tushuntirish xati", "Bildirgi", "Ma'lumotnoma", "Tavsifnoma", "Tarjimayi hol", "Rezyume", "Tilxat", "Ishonchnoma",
+KEYINGI = ["Ma'lumotnoma", "Rezyume",
            "Referat tituli", "Kurs ishi va BMI", "Hisobot", "Buyruq", "Bayonnoma", "Dalolatnoma", "Xizmat xati", "Shartnoma", "Da'vo arizasi"]
 
 
@@ -168,8 +316,10 @@ def docx_yoz(h, buzuq):
             elif joy == "matn":
                 d.add_paragraph("\t" + matn.replace(", ", " , ", 1))
             else:
-                d.add_paragraph(""); d.add_paragraph("")
-                d.add_paragraph("                                                  (imzo)      N. Rustamova")
+                bol = matn.split("\t")
+                if len(bol) > 1:   # sana (birinchi bo'lak) tushirib qoldiriladi
+                    d.add_paragraph(""); d.add_paragraph("")
+                    d.add_paragraph(" " * 50 + "      ".join(bol[1:]))
             continue
         p = abzas(d, matn.replace("~", NB))
         f = p.paragraph_format
@@ -193,7 +343,7 @@ BOSH = """<!doctype html>
 <link rel="icon" href="../panel/belgi-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../panel/panel.css?v=3"><link rel="stylesheet" href="hujjat.css?v=2"></head><body class="hj">
+<link rel="stylesheet" href="../panel/panel.css?v=3"><link rel="stylesheet" href="hujjat.css?v=3"></head><body class="hj">
 <header class="bosh"><img src="../panel/belgi-64.png" alt="" width="36" height="36">
 <div><h1>{h1}</h1><p>{sub}</p></div><a class="sayt" href="{orqa}">{orqanom}</a></header>
 """
@@ -204,9 +354,37 @@ def varaq_matn(matn):
     """Varaqdagi matn: yashirin formatlash belgilari bilan (¶ tugmasi yoqilganda ko'rinadi)."""
     s = E(matn)
     s = s.replace("~", '<em class="m nb">°</em><span class="nbs">&nbsp;</span>')
+    if "	" in matn:   # har bo'lak bitta blok: flex ichida so'zlar sochilib ketmasin
+        s = "<u>" + s.replace("	", "</u>	<u>") + "</u>"
     s = s.replace("\t", '<em class="tb"><em class="m">→</em></em>')
     s = s.replace("\n", '<em class="m">↵</em><br>')
     return s + '<em class="m pm">¶</em>'
+
+
+def qadam_tuz(h):
+    """Qismlardan Word'da tayyorlash qadamlarini tuzadi (maxsus 'qadam' berilmagan hujjatlar uchun)."""
+    q = ["Word'da yangi hujjat oching: <b>Ctrl+N</b>. <b>Home</b> \u2192 <b>\u00b6</b> tugmasini yoqing: Enter, probel va Tab ko'rinib turadi.",
+         "<b>Layout</b> \u2192 <b>Margins</b> \u2192 <b>Custom Margins</b>: yuqori 2, pastki 2, chap 3, o'ng 1,5 sm.",
+         "Shrift <b>Times New Roman</b>, o'lcham <b>14</b>."]
+    def orl(o, k):
+        x = [("Before: <b>%d pt</b>" % o) if o else "", ("After: <b>%d pt</b>" % k) if k else ""]
+        x = ", ".join(y for y in x if y)
+        return (" " + x + ".") if x else ""
+    for kalit, matn, joy, _, oldin, keyin, _n, _a in h["qism"]:
+        kop = "\n" in matn
+        if joy == "ong":
+            q.append("<b>%s</b> blokini yozing: satr oxirida <b>Shift+Enter</b>, blok oxirida <b>Enter</b>. Paragraph oynasi \u2192 Left: <b>9 sm</b>.%s" % (E(kalit), orl(oldin, keyin)))
+        elif joy == "orta":
+            q.append("<b>%s</b>: %s. <b>Ctrl+E</b> (o'rtaga), Left: 0, First line: yo'q.%s Bo'sh Enter bosmang."
+                     % (E(kalit), "satrlar <b>Shift+Enter</b> bilan" if kop else "<b>" + E(matn) + "</b> deb yozing", orl(oldin, keyin)))
+        elif joy == "matn":
+            q.append("<b>Enter</b> bosib <b>%s</b> abzasini yozing: satr oxirida Enter bosilmaydi. <b>Ctrl+J</b>, Special: First line <b>1,25 sm</b>.%s" % (E(kalit), orl(oldin, keyin)))
+        elif "\t" in matn:
+            q.append("<b>Enter</b> \u2192 <b>%s</b>: bo'laklar orasida <b>Tab</b>. First line: yo'q.%s Lineykada 9 sm ga chap, 16,5 sm ga o'ng tab qo'ying. Ism va familiya orasida <b>Ctrl+Shift+Space</b>." % (E(kalit), orl(oldin, keyin)))
+        else:
+            q.append("<b>Enter</b> \u2192 <b>%s</b>ni yozing. First line: yo'q.%s" % (E(kalit), orl(oldin, keyin)))
+    q.append("<b>Ctrl+S</b> bilan saqlang va faylni tekshirgichga tashlang.")
+    return q
 
 
 def sahifa(h):
@@ -217,7 +395,7 @@ def sahifa(h):
         varaq.append('<button type="button" class="q q-%s" data-i="%d" aria-label="%s" style="margin-top:%.2fem;margin-bottom:%.2fem">%s<i>%d</i><span>%s</span></button>'
                      % (joy, i, E(kalit), oldin / 14.0, keyin / 14.0, ('<small class="m sp">%s</small>' % orl) if orl else "", i + 1, varaq_matn(matn)))
     izohlar = json.dumps([[q[0], q[3], q[6], q[7]] for q in qs], ensure_ascii=False)
-    qadamlar = json.dumps(h["qadam"], ensure_ascii=False)
+    qadamlar = json.dumps(h.get("qadam") or qadam_tuz(h), ensure_ascii=False)
     s = BOSH.format(title=h["nom"] + ": namuna va tayyorlash qadamlari", desc=E(h["mazmun"]), h1=h["nom"], sub=h["guruh"], orqa="./", orqanom="Hujjatlar")
     s += '<main>\n<section class="kirish"><h2>%s</h2><p>%s</p><p class="izoh">Asosi: %s</p></section>\n' % (E(h["mazmun"]), E("Qachon yoziladi: " + h["qachon"]), E(h["asos"]))
     s += ('<section class="vb"><h3>Varaqda nima qayerda turadi</h3><p class="izoh">Raqamni bosing: shu qism nima ekani va nima uchun kerakligini ko\'rasiz.</p>'
@@ -255,6 +433,7 @@ def qoidalar():
     for h in HUJJATLAR:
         for q in h["qism"]:
             n[h["id"] + ":" + q[0]] = [q[6], q[7]]
+            n.setdefault(h["id"] + ":" + q[2], [q[6], q[7]])
     open(os.path.join(OUT, "..", "panel", "nega.js"), "w", encoding="utf-8").write("window.WNega=" + json.dumps(n, ensure_ascii=False) + ";\n")
 
 
