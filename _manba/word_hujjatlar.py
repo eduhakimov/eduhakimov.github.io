@@ -20,19 +20,22 @@ XATBOSHI = 1.25                                        # sm
 NB = " "
 WORD = "Word'ning ishlash tamoyili: formatlash abzasga beriladi, abzas esa Enter bilan tugaydi."
 KITOB = "\"Davlat tilida ish yuritish\" amaliy qo'llanmasi (2021)."
+OAK_ASOS = ("OAK rayosatining \"Doktorlik dissertatsiyasi va dissertatsiya avtoreferatini rasmiylashtirish qoidalari\" "
+            "(ro'yxat raqami 2665, 14.04.2015; 2017-yil tahriri), 18-band. Ariza kabi ish hujjatlari uchun alohida me'yor lex.uz da topilmadi: shu o'lcham amaliyot sifatida qo'llanadi.")
+MUROJAAT = "\"Jismoniy va yuridik shaxslarning murojaatlari to'g'risida\"gi Qonun (O'RQ-445, 11.09.2017)"
 
 # O'lcham talablari: (nom, qiymat, nega, asos)
 OLCHAM = [
     ("Chap hoshiya", "3 sm", "Hujjat chap tomonidan tikiladi yoki papkaga teshib solinadi. Keng hoshiya bo'lmasa matn tikuv ostida qoladi.",
-     "OAK dissertatsiya rasmiylashtirish qoidalari va OTM bitiruv ishi talablarida aynan shunday; ish hujjatlarida amaliyotda qabul qilingan."),
+     OAK_ASOS),
     ("O'ng hoshiya", "1,5 sm", "O'ng tomonda tikuv yo'q, shuning uchun tor: satrga ko'proq matn sig'adi, lekin matn varaq chetiga yopishmaydi.",
-     "OAK qoidalari va OTM bitiruv ishi talablari."),
+     OAK_ASOS),
     ("Yuqori va pastki hoshiya", "2 sm", "Printer varaq chetiga bosa olmaydi; kolontitul va sahifa raqamiga joy kerak.",
-     "OAK qoidalari va OTM bitiruv ishi talablari."),
+     OAK_ASOS),
     ("Shrift", "Times New Roman, 14", "Rasmiy hujjatlarda eng ko'p ishlatiladigan, har kompyuterda bor shrift: boshqa joyda ochilganda hujjat buzilmaydi.",
-     "OAK qoidalarida tavsiya etilgan. Ariza uchun qat'iy me'yor topilmadi: umumiy amaliyot sifatida olindi."),
+     OAK_ASOS),
     ("Xatboshi", "1,25 sm", "Abzas boshlanishini ko'z darrov topadi; butun hujjatda bir xil bo'lishi kerak.",
-     "Word'dagi standart qadam (1,25 sm). OAK qoidasida dissertatsiya uchun 1,27 sm ko'rsatilgan."),
+     "Word'dagi standart qadam 1,25 sm. OAK qoidalarining 18-bandida dissertatsiya uchun 1,27 sm va bir xil bo'lishi talab qilingan."),
 ]
 
 # Terish qoidalari: (id, klavish, nom, jumla, noto'g'ri, to'g'ri, nega, asos)
@@ -75,32 +78,35 @@ QOIDA = [
      "Belgi oldida probel bo'lsa, u satr boshiga yolg'iz tushib qolishi mumkin.", "O'zbek tili imlo va tinish belgilari qoidalari."),
 ]
 
-# qism: (kalit, matn, joy, izoh, oldin_pt, keyin_pt, nega) ; joy: ong | orta | matn | past
+# qism: (kalit, matn, joy, izoh, oldin_pt, keyin_pt, nega, asos) ; joy: ong | orta | matn | past
 HUJJATLAR = [
     dict(
         id="ariza", nom="Ariza", guruh="Talaba hujjatlari",
         mazmun="Ariza — muassasa yoki mansabdor shaxsga iltimos, taklif yoki shikoyat bilan yoziladigan rasmiy hujjat.",
         qachon="Ta'til so'rash, o'qishni ko'chirish, yotoqxona olish, ishga kirish kabi har qanday rasmiy iltimosda.",
-        asos=KITOB + " Arizaning yetti zaruriy qismi shu qo'llanmadan olingan.",
+        asos=MUROJAAT + ": imzo, familiya va ko'rib chiqish muddatlari. Arizaning yetti zaruriy qismi: " + KITOB,
         qism=[
             ("Kimga", "Zarafshon davlat universiteti\nrektori A.~B.~Karimovga", "ong",
              "Ariza yo'llangan muassasa va mansabdor shaxs, -ga qo'shimchasi bilan. Bitta abzas: satrlar Shift+Enter bilan.", 0, 0,
-             "Ariza aniq bir rahbarga yoziladi: usiz hujjat kimga tegishli ekani va kim hal qilishi noma'lum."),
+             "Ariza aniq bir rahbarga yoziladi: usiz hujjat kimga tegishli ekani va kim hal qilishi noma'lum.", KITOB),
             ("Kimdan", "Iqtisodiyot fakulteti 2-kurs\n204-guruh talabasi\nNodira Rustamovadan", "ong",
              "Kim yozayotgani, -dan qo'shimchasi bilan. Bitta abzas, chap chekinish 9 sm, oldin 6 pt.", 6, 0,
-             "Rahbar arizachini topib javob bera olishi kerak. O'z muassasangizga yozsangiz yashash manzili shart emas, bo'lim va lavozim yetarli."),
+             "Javob aynan sizga qaytishi kerak. Familiyasi va yashash joyi ko'rsatilmagan murojaat anonim hisoblanadi va ko'rib chiqilmaydi. Boshqa tashkilotga yozsangiz manzilingizni ham qo'shing.",
+             MUROJAAT + ", 3-modda (anonim murojaat ta'rifi) va 29-modda."),
             ("Hujjat nomi", "ARIZA", "orta",
              "Alohida abzas, o'rtada (Ctrl+E), bosh harflarda. Bo'sh Enter yo'q: oldin 18 pt, keyin 12 pt.", 18, 12,
-             "Hujjat turi bir qarashda ko'rinishi kerak: ish yurituvchi uni shu nom bo'yicha ro'yxatga oladi."),
+             "Hujjat turi bir qarashda ko'rinishi kerak: ish yurituvchi uni shu nom bo'yicha ro'yxatga oladi.", KITOB),
             ("Asosiy matn", "Oilaviy sharoitim tufayli menga 2026-yil 21-dekabrdan 25-dekabrgacha besh kunga darslardan ruxsat berishingizni so'rayman.", "matn",
              "Nima so'ralayotgani, qachondan va nima sababdan. Bitta abzas: Enter faqat oxirida. Xatboshi 1,25 sm, ikki chetga (Ctrl+J).", 0, 0,
-             "Rahbar bir o'qishda qaror qila olishi uchun: aniq iltimos, muddat va sabab. Ortiqcha gap qarorni kechiktiradi."),
+             "Rahbar bir o'qishda qaror qila olishi uchun: aniq iltimos, muddat va sabab. Ortiqcha gap qarorni kechiktiradi.",
+             "Vazirlar Mahkamasining 29.03.1999 yildagi 140-son qarori bilan tasdiqlangan ish yuritish yo'riqnomasi: hujjat mazmuni lo'nda, qisqa iboralar bilan bayon etiladi."),
             ("Ilova", "Ilova: ota-onam arizasi, 1~varaq.", "matn",
              "Faqat hujjat qo'shilsa yoziladi. Bo'lmasa bu qism tushib qoladi.", 6, 0,
-             "Qo'shilgan hujjat yo'qolsa, nima topshirilgani shu satrdan isbotlanadi."),
+             "Qo'shilgan hujjat yo'qolsa, nima topshirilgani shu satrdan isbotlanadi.", KITOB),
             ("Sana va imzo", "2026-yil 15-dekabr\t(imzo)\tN.~Rustamova", "past",
              "Bitta satr: sana, Tab, imzo joyi, Tab, familiya. Oldin 24 pt. Ism va familiya orasida ajralmas probel.", 24, 0,
-             "Imzosiz ariza hujjat kuchiga ega emas. Sana ko'rib chiqish muddati shu kundan hisoblanishi uchun kerak."),
+             "Imzo bilan tasdiqlanmagan yozma murojaat anonim hisoblanadi va ko'rib chiqilmaydi. Ariza kelib tushgan kundan 15 kun ichida (qo'shimcha o'rganish kerak bo'lsa bir oygacha) ko'rib chiqiladi.",
+             MUROJAAT + ", 3-, 28- va 29-moddalar."),
         ],
         qadam=[
             "Word'da yangi hujjat oching: <b>Ctrl+N</b>. <b>Home</b> → <b>¶</b> tugmasini yoqing: Enter, probel va Tab ko'rinib turadi.",
@@ -148,7 +154,7 @@ def abzas(d, matn):
 
 def docx_yoz(h, buzuq):
     d = asos(buzuq)
-    for kalit, matn, joy, _, oldin, keyin, _n in h["qism"]:
+    for kalit, matn, joy, _, oldin, keyin, _n, _a in h["qism"]:
         if buzuq:   # ataylab xato: har satr alohida abzas, Tab va bo'sh Enter bilan surish, oddiy probel, sana yo'q
             matn = matn.replace("~", " ")
             if joy == "ong":
@@ -206,11 +212,11 @@ def varaq_matn(matn):
 def sahifa(h):
     qs = h["qism"]
     varaq = []
-    for i, (kalit, matn, joy, izoh, oldin, keyin, nega) in enumerate(qs):
+    for i, (kalit, matn, joy, izoh, oldin, keyin, nega, qasos) in enumerate(qs):
         orl = " · ".join(x for x in (("oldin %d pt" % oldin) if oldin else "", ("keyin %d pt" % keyin) if keyin else "") if x)
         varaq.append('<button type="button" class="q q-%s" data-i="%d" aria-label="%s" style="margin-top:%.2fem;margin-bottom:%.2fem">%s<i>%d</i><span>%s</span></button>'
                      % (joy, i, E(kalit), oldin / 14.0, keyin / 14.0, ('<small class="m sp">%s</small>' % orl) if orl else "", i + 1, varaq_matn(matn)))
-    izohlar = json.dumps([[q[0], q[3], q[6]] for q in qs], ensure_ascii=False)
+    izohlar = json.dumps([[q[0], q[3], q[6], q[7]] for q in qs], ensure_ascii=False)
     qadamlar = json.dumps(h["qadam"], ensure_ascii=False)
     s = BOSH.format(title=h["nom"] + ": namuna va tayyorlash qadamlari", desc=E(h["mazmun"]), h1=h["nom"], sub=h["guruh"], orqa="./", orqanom="Hujjatlar")
     s += '<main>\n<section class="kirish"><h2>%s</h2><p>%s</p><p class="izoh">Asosi: %s</p></section>\n' % (E(h["mazmun"]), E("Qachon yoziladi: " + h["qachon"]), E(h["asos"]))
@@ -223,7 +229,7 @@ def sahifa(h):
     s += ('<section class="kirish"><h3>Topshiriq</h3><p>Buzilgan nusxani yuklab oling, Word\'da tuzating va tekshirgichga tashlang: nechta xato qolgani chiqadi.</p>'
           '<div class="qt"><a class="tugma" href="%s-xato.docx" download>Buzilgan nusxa</a><a class="tugma ikkinchi" href="%s.docx" download>To\'g\'ri namuna</a></div>'
           '<a class="tugma katta" href="../panel/?tur=%s">Tekshirgichni ochish</a></section>\n' % (h["id"], h["id"], h["id"]))
-    s += "</main>\n<script>var IZOH=%s,QADAM=%s;</script><script src=\"hujjat.js?v=2\"></script></body></html>\n" % (izohlar, qadamlar)
+    s += "</main>\n<script>var IZOH=%s,QADAM=%s;</script><script src=\"hujjat.js?v=3\"></script></body></html>\n" % (izohlar, qadamlar)
     open(os.path.join(OUT, h["id"] + ".html"), "w", encoding="utf-8").write(s)
 
 
@@ -248,7 +254,7 @@ def qoidalar():
               "xatboshi": [OLCHAM[4][2], OLCHAM[4][3]]})
     for h in HUJJATLAR:
         for q in h["qism"]:
-            n[h["id"] + ":" + q[0]] = [q[6], h["asos"]]
+            n[h["id"] + ":" + q[0]] = [q[6], q[7]]
     open(os.path.join(OUT, "..", "panel", "nega.js"), "w", encoding="utf-8").write("window.WNega=" + json.dumps(n, ensure_ascii=False) + ";\n")
 
 
