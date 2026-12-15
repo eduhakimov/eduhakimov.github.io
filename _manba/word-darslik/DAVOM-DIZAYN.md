@@ -64,3 +64,13 @@ DIQQAT klass nomlari: sim.css dagi nomlar word.css/dizayn.css/ww-ichki nomlar bi
 Hamma word sahifalari (module a1..e4, index, lugat, yorliqlar, loyihalar, amaliy) 320/360/390/768 px da tekshirildi: gorizontal siljish yo'q.
 Tuzatilgan: uzun `code`/URL matnlar o'raladi, grid bolalari qisila oladi (`min-width:0`), lugat/yorliqlar/oldingi-keyingi tugmalar. word.css?v=7.
 Tekshirish usuli: sahifani iframe (kenglik w) da ochib, `details` larni ochib, documentElement.scrollWidth > w bo'lsa — tugunlarni bittalab yashirib, sababchisini topish.
+
+## HUJJAT O'LCHAMLARI (aniq mm/pt/px simulyatori) 2026-12-15 — yangi ustuvor yo'nalish
+- Fayllar: `word/olchov/olchov.js` (dvigatel), `olchov.css`, `_manba/word_olchov.py` (DOCS ro'yxati -> `word/olchov/<id>.html` + indeks). Ishga tushirish: `python _manba/word_olchov.py` (sayt ildizidan). word/index.html navigatsiyasida "Hujjat o'lchamlari" (word_v2.py ham yangilangan).
+- Tayyor 3 ta: referat, kurs-ishi, rezyume. Bosqichlar: Tanish (termin kartalari, sahifada sariq bo'lib yonadi) > Ko'rsat (avto) > Bajar (qadamma-qadam) > Sina (yordamsiz, 3 yulduz) > Takror (3 ta xatoni top) > Tekshiruv varaqasi (jadval + tuzilma sxemasi + mini test). Progress localStorage `word.olchov`.
+- Sahifa A4 masshtabda chiziladi: chap/o'ng maydonlar yuqorida, yuqori/quyi chapda o'lchov chiziqlari va mm yorliqlari; pastda jadval (qiymat, mm, px 96 dpi). Maket (Layout > Margins > Custom), Abzats (Home > Paragraph), Shrift (Home > Font) oynalari.
+- Qiymatlar manbasi: OAK qoidalari (lex.uz/docs/2622518, 18-band): A4, interval 1,5, maydonlar 2/2/3/1,5 sm, xatboshi 1,25-1,27 sm, TNR 14. Referat/kurs ishi uchun shu amaliyot, har sahifada "OTM va kafedra bo'yicha farq qilishi mumkin" belgilangan. REZYUME: rasmiy me'yor YO'Q, 2 sm / Arial 11 / 1,15 / chapga — "amaliy tavsiya" deb belgilangan.
+- Titul mm joylari O'YLAB TOPILMAGAN: faqat tartib va tekislash berilgan (kafedra shabloni bo'yicha). Sarlavha kegllari ham raqamsiz. Manba topilsa DOCS dagi structNote ga qo'shing.
+- Yangi hujjat turi: DOCS ga dict (order — baholanadigan maydonlar; rule — to'g'ri qiymatlar, ro'yxat = qabul qilinadigan variantlar; init; say/hint/why; check; struct; quiz). Navbat: mustaqil ish, annotatsiya, tezis, maqola, taqdimot, ariza, tushuntirish xati, hisobot, BMI.
+- Mobilda (<820 px) sahifa chizmasi yopishqoq (sticky), kichraytirilgan: maydon qiymati yozilganda o'zgarishi ko'rinib turadi.
+- Tekshirildi: 3 dars to'liq skript bilan o'tdi (bajar/sina/takror/varaq, 6/6 test), 360 px va 1100 px da gorizontal siljish yo'q. Push: faqat asosiy sessiya (main), men zaxira shoxchaga.

@@ -520,7 +520,7 @@ def main():
         lvh.append("<section class='lv l%d' data-lv='%d' data-n='%d'><div class='lh'><b>%s</b><div><h2>%s</h2><p>%s</p></div><span class='lp'>0%%</span></div>"
                    "<div class='bar'><i></i></div>%s</section>" % (lv, lv, ln, badge, ("%d-daraja · " % lv if lv else "") + esc(nm), esc(ds), "".join(rows)))
     hero = ribbon(["Home", "Paragraph", "Show/Hide ¶"])
-    ih = ("<nav class='bk'><a href='../'>← Bosh sahifa</a><a href='loyihalar.html'>Mini-loyihalar</a><a href='lugat.html'>Lug'at</a><a href='hujjatlar/'>Hujjat namunalari</a><a href='panel/'>Hujjat tekshirgich</a><a href='yorliqlar.html'>Yorliqlar</a></nav>"
+    ih = ("<nav class='bk'><a href='../'>← Bosh sahifa</a><a href='loyihalar.html'>Mini-loyihalar</a><a href='lugat.html'>Lug'at</a><a href='hujjatlar/'>Hujjat namunalari</a><a href='olchov/'>Hujjat o'lchamlari</a><a href='panel/'>Hujjat tekshirgich</a><a href='yorliqlar.html'>Yorliqlar</a></nav>"
           "<section class='whero'><div class='ht'><span class='tag'>Microsoft Word · 3 daraja</span>"
           "<h1>Word'ni ko'rib, bosib, o'rgan</h1>"
           "<p class='lead'>%d ta qisqa kartochka. Har birida qayerga bosish, qadamlar, tugmalar va mini-test. Natijang shu brauzerda saqlanadi.</p>"
