@@ -2601,7 +2601,8 @@ function submitAnswerValue(value){
 
   if(correct){
     state.posRevealed[pos] = true; persistSession(); render();
-    setTimeout(()=>{ if(state.screen==='exam' && state.qi===pos) advanceQuestion(); }, 700);
+    /* to'g'ri javob: so'z to'liq eshitilib bo'lgandan keyingina keyingi savolga o'tiladi */
+    lxAfterSay(()=>{ if(state.screen==='exam' && state.qi===pos) advanceQuestion(); }, 700, 250);
   } else if(cfg.onWrong === 'retryNow'){
     state.wrongFlashPos = pos; render();
     setTimeout(()=>{ if(state.wrongFlashPos===pos){ state.wrongFlashPos=null; state.answers[pos]=undefined; render(); } }, 500);
@@ -3501,7 +3502,8 @@ function renderExam(){
   const wq = wordOf(q);
   const showIpa = cfg.showIpa!==false;
   const enStem = wq && ((q.stem||'').trim()===(wq.en||'').trim() || q._syn);
-  const ipaBlock = (wq && showIpa && enStem) ? `<div class="q-ipa">${ipaHtml(wq.en, true)}</div>` : '';
+  /* transkripsiya o'chiq bo'lsa ham inglizcha so'zda tinglash tugmasi doim bor */
+  const ipaBlock = (wq && enStem) ? `<div class="q-ipa">${showIpa ? ipaHtml(wq.en, true) : sayBtn(wq.en, true)}</div>` : '';
   const sayBig = q._say ? `<div class="say-big">${sayBtn(q._say, true, 'big')}</div>` : '';
   const inLib = wq && typeof libHas==='function' && libHas(wq);
   const starBtn = (wq && !tst._learn) ? `<button type="button" class="say-btn star ${inLib?'on':''}" title="${L({uz:"Lug'atimga qo'shish",ru:'В мой словарь',en:'Save to my library', zh:'保存到我的词库'})}" onclick="libToggleCurrent()">${inLib?'★':'☆'}</button>` : '';
@@ -3650,9 +3652,9 @@ function renderExam(){
   const sayKey = state.qi+':'+(revealedNow?1:0);
   if(state.saidPos!==sayKey && !state.paused && !state.finishAsk){
     state.saidPos = sayKey;
-    if(!revealedNow && q._say) setTimeout(()=>lxSay(q._say), 150);
-    else if(!revealedNow && cfg.autoSay && wq && enStem) setTimeout(()=>lxSay(wq.en), 150);
-    else if(revealedNow && wq && (q._sayAfter || cfg.autoSay)) setTimeout(()=>lxSay(wq.en), 250);
+    if(!revealedNow && q._say) lxSayLater(q._say, 150);
+    else if(!revealedNow && cfg.autoSay && wq && enStem) lxSayLater(wq.en, 150);
+    else if(revealedNow && wq && (q._sayAfter || cfg.autoSay)) lxSayLater(wq.en, 250);
   }
 }
 
@@ -3949,18 +3951,39 @@ function sayText(en){
   return String(en||'').replace(/\((n|v|adj|adv|phr v|pl)\)/gi,'').replace(/\bsth\b/g,'something').replace(/\bsb's\b/g,"somebody's")
     .replace(/\bsb\b/g,'somebody').replace(/\bswh\b/g,'somewhere').replace(/…|\.\.\./g,' ').replace(/\s*\/\s*/g,', ').trim();
 }
+/* Audio "band" belgisi: so'z to'liq eshitilib bo'lmaguncha keyingi savolga o'tilmaydi */
+let lxBusy = false, lxBusyT = 0, lxSeq = 0;
+function lxFree(seq){ if(seq===undefined || seq===lxSeq){ lxBusy = false; clearTimeout(lxBusyT); } }
 function lxSay(text, rate){
-  if(!text || !('speechSynthesis' in window)) return;
+  const say = sayText(text);
+  if(!say || !('speechSynthesis' in window)){ lxFree(); return; }
   try{
     speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(sayText(text));
+    const seq = ++lxSeq, u = new SpeechSynthesisUtterance(say);
     if(!lxVoice) lxPickVoice();
     u.lang = lxVoice ? lxVoice.lang : 'en-GB'; if(lxVoice) u.voice = lxVoice;
     u.rate = rate || 0.95;
+    u.onend = u.onerror = () => lxFree(seq);
+    lxBusy = true; clearTimeout(lxBusyT); lxBusyT = setTimeout(() => lxFree(seq), 9000);   /* zaxira: hech qachon qotib qolmasin */
     speechSynthesis.speak(u);
-  }catch(e){}
+    if(speechSynthesis.paused) speechSynthesis.resume();
+  }catch(e){ lxFree(); }
 }
-window.lxSay = lxSay;
+/* biroz kutib eshittirish (sahifa chizilgandan keyin); kutish davomida ham "band" hisoblanadi */
+function lxSayLater(text, ms){
+  lxBusy = true; clearTimeout(lxBusyT); lxBusyT = setTimeout(() => lxFree(), 9000);
+  setTimeout(() => lxSay(text), ms || 0);
+}
+/* eshittirish tugagach (kamida `min` ms o'tgach, tugagandan so'ng yana `gap` ms) cb ni chaqiradi */
+function lxAfterSay(cb, min, gap){
+  const t0 = Date.now();
+  (function wait(){
+    const busy = lxBusy || (('speechSynthesis' in window) && (speechSynthesis.speaking || speechSynthesis.pending));
+    if(Date.now() - t0 > 10000 || (!busy && Date.now() - t0 >= (min||0))) setTimeout(cb, busy ? 0 : (gap||0));
+    else setTimeout(wait, 100);
+  })();
+}
+window.lxSay = lxSay; window.lxSayLater = lxSayLater; window.lxAfterSay = lxAfterSay;
 function attr(s){ return escapeHtml(String(s||'')).replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
 function sayBtn(text, slow, cls){
   if(!text) return '';
