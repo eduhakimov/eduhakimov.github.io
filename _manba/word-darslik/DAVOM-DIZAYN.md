@@ -89,3 +89,12 @@ Tekshirish usuli: sahifani iframe (kenglik w) da ochib, `details` larni ochib, d
 - `word/olchov/taqdimot.html` + `slayd.js`: PowerPoint maketi (Design › Slide Size › Widescreen/Custom Slide Size), 16:9 = 33,867×19,05 sm = 1280×720 px; slayd soni/kegl uchun rasmiy me'yor yo'q deb belgilangan. word_olchov.py da `engine="slayd"`.
 - hujjatlar/index: "tayyorlanmoqda" kartochkalari olib tashlandi, Rezyume/Referat/Kurs ishi/BMI o'lcham darslariga yo'naltirildi.
 - Qolgan: a1 simulyatorini olchov bilan birlashtirish; a1 qolgan mavzular; mobil dialog varaq chizmasini yopadi.
+
+## 2026-12-16 — a1 yana 6 dars + mobil dialog (parent so'rovi)
+- sim.js kengaytirildi (yangi holatlar: kt, opened, newdoc, exp; yangi hodisalar new:/open:, key:alt/h/n/p/w/f, ctrl+n; RTF/.doc saqlash turi; darkgray temasi). sim.css: .bfl, .kt, mobil dialog pastga.
+- Yangi darslar (18 ta jami): a1-3.t1 (Yangi hujjat), a1-3.t2 (Ochish, Compatibility Mode), a1-3.t5 (RTF/.doc), a1-9.t4 (Holat satri), a1-9.t5 (Office Theme), a1-8.t4 (Alt klaviatura). Hammasi bajar/sina/takror skript bilan o'tdi, 360 va 390 px da gorizontal siljish yo'q.
+- Mobil dialog (olchov): <820 px da dialog ekran pastiga fixed bo'ldi; varaq chizmasi va jadval (qiymat OK dan oldin ham, jonli) tepada ko'rinadi. olchov.js: dialog ochilganda varaq ko'rinishga suriladi. V=4.
+- Taqdimot: Ko'rsat va Takror (4:3 -> 16:9, dialog 33,867 x 19,05 sm) sinaldi, ishladi.
+- sim.js ni olchov bilan BIRLASHTIRISH qilinmadi (sabab: sim.js allaqachon maketda ishlaydi, qayta yozish 18 ishlaydigan darsni buzish xavfi); alohida ish.
+- Qolgan a1 mavzular (~24): a1-1 (1), a1-2 (t2-t4), a1-3 (t6-t8), a1-4 (1,2,3,5), a1-5 (2), a1-6 (t4), a1-7 (1), a1-8 (t3), a1-9 (t6), a1-10 (3), a1-11 (4). Ularning ko'pi yangi maket elementlarini talab qiladi (QAT, Help paneli, jadval, ro'yxat, oynalar).
+- Tasdiqlanmagan manbalar (titul mm, GOST, Fuqarolik kodeksi moddalari): to'qima raqam yozilmadi, "OTM bo'yicha farq qilishi mumkin" belgisi qoldi.

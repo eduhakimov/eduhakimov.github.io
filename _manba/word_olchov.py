@@ -11,7 +11,7 @@ from word_amaliy import head_footer, esc, SITE
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "word", "olchov")
-V = "3"
+V = "4"
 
 ASOS = ("Asos: OAK rayosatining dissertatsiya rasmiylashtirish qoidalari (lex.uz/docs/2622518, 18-band): A4, 1,5 interval, maydonlar 2/2/3/1,5 sm, "
         "xatboshi 1,27 sm, Times New Roman 14. OTM referat/kurs ishi talablari shu amaliyotga tayanadi, lekin <b>OTM va kafedra metodik ko'rsatmasi bo'yicha farq qilishi mumkin</b>: "

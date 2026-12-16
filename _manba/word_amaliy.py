@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORD = os.path.join(ROOT, "word")
 OUT = os.path.join(WORD, "amaliy")
 SITE = "https://eduhakimov.github.io"
-V = "7"
+V = "8"
 
 
 def T(n, t, sel, st=None):
@@ -347,6 +347,152 @@ MAVZULAR = [
         cmp=dict(a=dict(ruler=False), b=dict(ruler=True), la="Qidiruvdan oldin", lb="Buyruq bajarildi"),
         recap="Qidiruv: lupa yoki Alt+Q. Buyruq nomini yozing va natijani bosing.",
     ),
+
+    # ------------------------------------------------------------ yangi hujjat
+    dict(
+        id="a1-3.t1", mod="a1-3", t="t1", tag="A1 · Fayllar",
+        title="Yangi hujjat yaratish",
+        goal="Bo'sh yangi hujjat ochishni o'rganasiz.",
+        terms=[
+            T("Blank document", "Hech narsa yozilmagan bo'sh hujjat. Eng ko'p ishlatiladigan boshlanish.", ".ww-title b"),
+            T("Shablon (template)", "Tayyor andoza: resume, hisobot va hokazo. Matn va dizayni oldindan tayyor.", ".ww-title b"),
+            T("Ctrl + N", "Yangi bo'sh hujjatni bir zumda ochadigan tugmalar birikmasi.", ".ww-title b"),
+        ],
+        show=[dict(say="File menyusini ochamiz.", ev="tab:File"),
+              dict(say="New bo'limiga o'tamiz.", ev="bs:new"),
+              dict(say="Blank document ni tanlaymiz: bo'sh hujjat ochiladi.", ev="new:blank")],
+        bajar=[dict(say="<b>File</b> ni bosing.", ev="tab:File"),
+               dict(say="<b>New</b> bo'limini oching.", ev="bs:new"),
+               dict(say="<b>Blank document</b> ni bosing.", ev="new:blank")],
+        sina=dict(goal="Yangi bo'sh hujjat oching.", want=dict(newdoc="blank"), from_=dict(),
+                  ok=["tab:File", "bs:new", "new:blank", "key:ctrl+n"], help="File › New › Blank document.", need="tab:File"),
+        takror=dict(goal="Endi tugmalar birikmasi bilan yangi hujjat oching.", want=dict(newdoc="blank"), from_=dict(),
+                    ok=["key:ctrl+n"], help="Ctrl+N tugmalarini bosing.", need="key:ctrl+n"),
+        keys=[["Ctrl + N", "key:ctrl+n"]],
+        cmp=dict(a=dict(), b=dict(newdoc="blank", name="Hujjat2"), la="Eski hujjat", lb="Yangi hujjat"),
+        recap="Yangi hujjat: File › New › Blank document yoki Ctrl+N.",
+    ),
+    # ------------------------------------------------------------ ochish
+    dict(
+        id="a1-3.t2", mod="a1-3", t="t2", tag="A1 · Fayllar",
+        title="Hujjatni ochish va Compatibility Mode",
+        goal="Mavjud hujjatni ochish va eski format fayl belgisini ko'rishni o'rganasiz.",
+        terms=[
+            T("Recent", "Yaqinda ochilgan fayllar ro'yxati. Tez ochish uchun qulay.", ".ww-title b"),
+            T("Compatibility Mode", "Eski (.doc) formatdagi fayl ochilganda sarlavhada shu yozuv paydo bo'ladi. Ba'zi yangi imkoniyatlar o'chirilgan bo'ladi.", ".ww-title b"),
+        ],
+        show=[dict(say="File menyusini ochamiz.", ev="tab:File"),
+              dict(say="Open bo'limiga o'tamiz.", ev="bs:open"),
+              dict(say="Eski .doc faylni tanlaymiz: sarlavhada Compatibility Mode paydo bo'ladi.", ev="open:f2")],
+        bajar=[dict(say="<b>File</b> ni bosing.", ev="tab:File"),
+               dict(say="<b>Open</b> bo'limini oching.", ev="bs:open"),
+               dict(say="<b>Eski_hisobot.doc</b> faylni tanlang.", ev="open:f2")],
+        sina=dict(goal="Eski formatdagi faylni oching: Compatibility Mode paydo bo'lsin.", want=dict(opened="doc"), from_=dict(),
+                  ok=["tab:File", "bs:open", "open:f2", "open:f1"], help="File › Open › Eski_hisobot.doc.", need="tab:File"),
+        takror=dict(goal="Endi oddiy .docx faylni oching (Compatibility Mode bo'lmaydi).", want=dict(opened="docx"), from_=dict(),
+                    ok=["tab:File", "bs:open", "open:f1", "open:f2"], help="File › Open › Hisobot.docx.", need="tab:File"),
+        keys=[],
+        cmp=dict(a=dict(), b=dict(opened="doc", name="Eski_hisobot", saved=True), la="Oldin", lb="Eski fayl ochildi"),
+        recap="Eski .doc fayl ochilsa, sarlavhada [Compatibility Mode] chiqadi. Yangi .docx faylda bu yozuv bo'lmaydi.",
+    ),
+    # ------------------------------------------------------------ boshqa format
+    dict(
+        id="a1-3.t5", mod="a1-3", t="t5", tag="A1 · Fayllar",
+        title="Boshqa formatda saqlash",
+        goal="Hujjatni RTF yoki eski Word formatida saqlashni o'rganasiz.",
+        init=dict(saved=True, name="Hisobot"),
+        terms=[
+            T("RTF", "Ko'p dasturlar ocha oladigan oddiy matn formati. Dizayn qisman saqlanadi.", ".ww-title b"),
+            T("Word 97-2003 (.doc)", "Eski Word versiyalari uchun format. Yangi imkoniyatlar yo'qolishi mumkin.", ".ww-title b"),
+            T("Turi (Save as type)", "Saqlash oynasidagi ro'yxat: shu yerdan format tanlanadi.", ".ww-title b"),
+        ],
+        show=[dict(say="File menyusini ochamiz.", ev="tab:File"),
+              dict(say="Save a Copy ni tanlaymiz.", ev="bs:copy"),
+              dict(say="Turi ro'yxatidan RTF ni tanlaymiz.", ev="sel:dlg:type:rtf"),
+              dict(say="Save bosilsa, hujjat shu formatda saqlanadi.", ev="dlg:save")],
+        bajar=[dict(say="<b>File</b> ni bosing.", ev="tab:File"),
+               dict(say="<b>Save a Copy</b> ni tanlang.", ev="bs:copy"),
+               dict(say="<b>Turi</b> ro'yxatidan <b>Rich Text Format</b> ni tanlang.", ev="dlg:type", ftype="rtf", low="RTF tanlanmadi. Ro'yxatdan Rich Text Format (*.rtf) ni tanlang.", need="Turi ro'yxati"),
+               dict(say="<b>Save</b> tugmasini bosing.", ev="dlg:save")],
+        sina=dict(goal="Hujjatni RTF formatida saqlang.", want=dict(exp="rtf"), from_=dict(),
+                  ok=["tab:File", "bs:copy", "bs:saveas", "dlg:type", "dlg:save", "key:f12"], help="File › Save a Copy, Turi: Rich Text Format, Save.", need="tab:File"),
+        takror=dict(goal="Endi Word 97-2003 (.doc) formatida saqlang.", want=dict(exp="doc"), from_=dict(),
+                    ok=["tab:File", "bs:copy", "bs:saveas", "dlg:type", "dlg:save", "key:f12"], help="F12, Turi: Word 97-2003 Document, Save.", need="key:f12"),
+        keys=[["F12", "key:f12"]],
+        cmp=dict(a=dict(exp=""), b=dict(exp="rtf"), la="Oldin", lb="RTF saqlandi"),
+        recap="Boshqa format: File › Save a Copy › Turi ro'yxatidan RTF yoki Word 97-2003 ni tanlang.",
+    ),
+    # ------------------------------------------------------------ holat satri
+    dict(
+        id="a1-9.t4", mod="a1-9", t="t4", tag="A1 · Navigatsiya",
+        title="Holat satri",
+        goal="Oynaning pastki satridagi ko'rinish tugmalari va masshtabdan foydalanishni o'rganasiz.",
+        terms=[
+            T("Holat satri (Status Bar)", "Oynaning eng pastki qatori: sahifa soni, so'zlar, ko'rinish tugmalari va masshtab.", ".ww-status"),
+            T("Ko'rinish tugmalari", "Read Mode, Print Layout, Web Layout: bir bosishda ko'rinishni almashtiradi.", ".ww-status .sr"),
+            T("Masshtab slayderi", "Sahifani kattalashtiradi yoki kichraytiradi.", ".ww-zoomc"),
+        ],
+        show=[dict(say="Pastdagi holat satrida ko'rinish tugmalari bor. Web Layout ni bosamiz.", ev="view:web"),
+              dict(say="Print Layout ga qaytamiz.", ev="view:print"),
+              dict(say="Masshtab slayderini 150% ga suramiz.", ev="zoomto:150")],
+        bajar=[dict(say="Holat satridagi <b>Web Layout</b> tugmasini bosing (o'ng tomonda).", ev="view:web"),
+               dict(say="Endi <b>Print Layout</b> tugmasini bosing.", ev="view:print"),
+               dict(say="Masshtab slayderini taxminan <b>150%</b> ga suring (130-200%).", ev="zoom", z=[130, 200], low="Masshtab 130-200% orasida bo'lsin. Slayderni yoki + tugmasini ishlating.", need="Masshtab slayderi")],
+        sina=dict(goal="Holat satridan Read Mode ni yoqing.", want=dict(view="read"), from_=dict(),
+                  ok=["view:read", "view:print", "view:web", "zoom"], help="Holat satrida ▤ belgisi Read Mode.", need="view:read"),
+        takror=dict(goal="Endi Print Layout ga qayting va masshtabni 130-200% qiling.", want=dict(view="print", zoom=[130, 200]), from_=dict(view="read"),
+                    ok=["view:print", "zoom", "view:read", "view:web"], help="Holat satrida ▥ Print Layout, so'ng slayder.", need="view:print"),
+        keys=[],
+        cmp=dict(a=dict(), b=dict(zoom=160), la="100%", lb="160%"),
+        recap="Holat satri: pastda ko'rinish tugmalari (Read, Print, Web) va masshtab slayderi.",
+    ),
+    # ------------------------------------------------------------ office mavzusi
+    dict(
+        id="a1-9.t5", mod="a1-9", t="t5", tag="A1 · Navigatsiya",
+        title="Office mavzusi (tashqi ko'rinish)",
+        goal="Word rangini Office Theme orqali o'zgartirishni o'rganasiz.",
+        terms=[
+            T("Office Theme", "Office dasturlarining umumiy rang ko'rinishi. Colorful, Dark Gray, Black, White.", ".ww-title"),
+            T("Account", "File menyusidagi bo'lim. Mavzu shu yerda tanlanadi.", ".ww-title"),
+        ],
+        show=[dict(say="File menyusini ochamiz.", ev="tab:File"),
+              dict(say="Account bo'limiga o'tamiz.", ev="bs:account"),
+              dict(say="Office Theme ro'yxatidan Dark Gray ni tanlaymiz.", ev="sel:theme:darkgray"),
+              dict(say="Hujjatga qaytamiz.", ev="bs:back")],
+        bajar=[dict(say="<b>File</b> ni bosing.", ev="tab:File"),
+               dict(say="<b>Account</b> bo'limini oching.", ev="bs:account"),
+               dict(say="<b>Office Theme</b> ro'yxatidan <b>Dark Gray</b> ni tanlang.", ev="theme", theme="darkgray", low="Dark Gray tanlanmadi. Ro'yxatdan Dark Gray ni tanlang.", need="Office Theme ro'yxati"),
+               dict(say="Orqaga strelkani bosing.", ev="bs:back")],
+        sina=dict(goal="Office Theme ni Dark Gray qiling.", want=dict(theme="darkgray", backstage=False), from_=dict(),
+                  ok=["tab:File", "bs:account", "theme", "bs:back"], help="File › Account › Office Theme › Dark Gray, so'ng orqaga.", need="tab:File"),
+        takror=dict(goal="Endi mavzuni White qilib qaytaring.", want=dict(theme="white", backstage=False), from_=dict(theme="darkgray"),
+                    ok=["tab:File", "bs:account", "theme", "bs:back"], help="File › Account › Office Theme › White, so'ng orqaga.", need="tab:File"),
+        keys=[],
+        cmp=dict(a=dict(), b=dict(theme="darkgray"), la="Colorful", lb="Dark Gray"),
+        recap="Mavzu: File › Account › Office Theme. U barcha Office dasturlariga ta'sir qiladi.",
+    ),
+    # ------------------------------------------------------------ klaviatura
+    dict(
+        id="a1-8.t4", mod="a1-8", t="t4", tag="A1 · Klaviatura",
+        title="Lentada klaviatura bilan ishlash",
+        goal="Sichqonchasiz, Alt tugmasi bilan yorliqlarga o'tishni o'rganasiz.",
+        terms=[
+            T("Alt tugmasi", "Bosilsa, har yorliq ustida kichik harf (kirish tugmasi) paydo bo'ladi.", ".ww-tabs"),
+            T("Kirish tugmasi (KeyTip)", "Yorliq ustidagi harf: shu harfni bossangiz, yorliq ochiladi.", ".ww-tabs"),
+        ],
+        show=[dict(say="Alt tugmasini bosamiz: yorliqlarda harflar paydo bo'ladi.", ev="key:alt", cap="Alt"),
+              dict(say="W harfi View yorlig'i uchun.", ev="key:w", cap="W")],
+        bajar=[dict(say="<b>Alt</b> tugmasini bosing (pastdagi tugma ham bo'ladi).", ev="key:alt", need="Alt"),
+               dict(say="Endi <b>W</b> harfini bosing: View yorlig'i ochiladi.", ev="key:w", need="W")],
+        sina=dict(goal="Faqat klaviatura bilan Insert yorlig'iga o'ting.", want=dict(tab="Insert"), from_=dict(),
+                  ok=["key:alt", "key:n"], help="Alt, so'ng N harfi.", need="key:alt"),
+        takror=dict(goal="Endi Layout yorlig'iga o'ting.", want=dict(tab="Layout"), from_=dict(),
+                    ok=["key:alt", "key:p"], help="Alt, so'ng P harfi.", need="key:alt"),
+        keys=[["Alt", "key:alt"], ["W", "key:w"], ["N", "key:n"], ["P", "key:p"], ["H", "key:h"]],
+        cmp=dict(a=dict(tab="Home"), b=dict(tab="View"), la="Home", lb="Alt › W: View"),
+        recap="Alt tugmasi yorliqlarga harf beradi: H Home, N Insert, P Layout, W View, F File.",
+    ),
+
 ]
 
 
