@@ -639,8 +639,9 @@ def indeks():
           '<a class="tugma ikkinchi" href="qoidalar.html">Avval: terish qoidalari va asoslari</a></section>\n<div class="rst">')
     for h in HUJJATLAR:
         s += '<a class="hk" href="%s.html"><b>%s</b><span>%s</span></a>' % (h["id"], E(h["nom"]), E(h["guruh"]))
-    for n in KEYINGI:
-        s += '<div class="hk kut"><b>%s</b><span>tayyorlanmoqda</span></div>' % E(n)
+    # tayyor bo'lmagan hujjatlar kartochkasi ko'rsatilmaydi (va'da emas); o'lcham darsi bor turlar o'sha darsga olib boradi
+    for n, href in (("Rezyume", "../olchov/rezyume.html"), ("Referat", "../olchov/referat.html"), ("Kurs ishi", "../olchov/kurs-ishi.html"), ("Bitiruv malakaviy ishi", "../olchov/bmi.html")):
+        s += '<a class="hk" href="%s"><b>%s</b><span>Aniq o&#39;lchamlar darsi (simulyator)</span></a>' % (href, E(n))
     s += "</div>\n</main></body></html>\n"
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(s)
 

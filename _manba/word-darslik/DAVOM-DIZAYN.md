@@ -84,3 +84,8 @@ Tekshirish usuli: sahifani iframe (kenglik w) da ochib, `details` larni ochib, d
 - Yangi oyna (masalan Columns, Header) qo'shish: render() ga tugma/dialog, act() ga qoida, buildSteps() ga qadam guruhi.
 - Hamma 12 hujjat darsida bajar rejimi skript bilan oxirigacha o'tkazildi (11 tasi tasdiqlandi, adabiyotlar shu dvigatelda). a1 darslari (sim.js) allaqachon maketda ajratish bilan ishlaydi; umumiy komponentga birlashtirish qilinmagan.
 - word_v2.py: "Tezkor tugmalar" bloki manbada ma'lumot bo'lmasa yashiriladi (ma'lumot bo'lsa faqat o'sha qismi).
+
+## Taqdimot darsi va bo'sh kartochkalar (2026-12-16)
+- `word/olchov/taqdimot.html` + `slayd.js`: PowerPoint maketi (Design › Slide Size › Widescreen/Custom Slide Size), 16:9 = 33,867×19,05 sm = 1280×720 px; slayd soni/kegl uchun rasmiy me'yor yo'q deb belgilangan. word_olchov.py da `engine="slayd"`.
+- hujjatlar/index: "tayyorlanmoqda" kartochkalari olib tashlandi, Rezyume/Referat/Kurs ishi/BMI o'lcham darslariga yo'naltirildi.
+- Qolgan: a1 simulyatorini olchov bilan birlashtirish; a1 qolgan mavzular; mobil dialog varaq chizmasini yopadi.

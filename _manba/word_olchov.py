@@ -11,7 +11,7 @@ from word_amaliy import head_footer, esc, SITE
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "word", "olchov")
-V = "2"
+V = "3"
 
 ASOS = ("Asos: OAK rayosatining dissertatsiya rasmiylashtirish qoidalari (lex.uz/docs/2622518, 18-band): A4, 1,5 interval, maydonlar 2/2/3/1,5 sm, "
         "xatboshi 1,27 sm, Times New Roman 14. OTM referat/kurs ishi talablari shu amaliyotga tayanadi, lekin <b>OTM va kafedra metodik ko'rsatmasi bo'yicha farq qilishi mumkin</b>: "
@@ -153,9 +153,32 @@ DOCS += [
        extra_q=[dict(q="Ro'yxat yozuvining shakli qayerdan olinadi?", o=["Kafedra talabidan", "Tasodifan", "Word beradi", "Internetdan istalgan"], a=0)]),
 ]
 
+DOCS.append(dict(
+    id="taqdimot", engine="slayd", tag="Taqdimot", file="Taqdimot.pptx", title="Taqdimot: slayd o'lchamlari",
+    goal="PowerPoint slaydini 16:9 (keng ekran) qilib sozlang: sm, dyuym va px o'lchamlari bilan.",
+    task="Slaydni Widescreen (16:9) o'lchamiga keltiring.",
+    terms=[dict(n="Slayd o'lchami (Slide Size)", t="Slaydning eni va bo'yi. Design yorlig'idagi Slide Size tugmasidan o'zgartiriladi."),
+           dict(n="Widescreen (16:9)", t="Keng ekran: eni 13,333 dyuym, bo'yi 7,5 dyuym. 96 dpi da 1280 × 720 px.", em="33,867 × 19,05 sm"),
+           dict(n="Standard (4:3)", t="Eski, kvadratroq shakl: eni 10 dyuym, bo'yi 7,5 dyuym. 96 dpi da 960 × 720 px.", em="25,4 × 19,05 sm"),
+           dict(n="Nisbat (aspect ratio)", t="Eni bo'yiga nisbati. 16:9 va 4:3 ikkalasida bo'yi bir xil (19,05 sm), faqat eni farq qiladi.")],
+    check=[("Slayd o'lchami", "Widescreen 16:9: 33,867 × 19,05 sm (13,333 × 7,5 dyuym)", "Design › Slide Size › Widescreen"),
+           ("Ekrandagi o'lcham", "1280 × 720 px (96 dpi)", "Slide Size › Custom (sm dan hisoblang)"),
+           ("Yo'nalish", "Landscape (yotiq)", "Slide Size oynasi"),
+           ("Matn kegli", "o'qiladigan bo'lsin: rasmiy me'yor yo'q, kafedra talabini so'rang", "Home › Font Size")],
+    structTitle="Taqdimot tuzilishi (odatda)", struct=[("Titul slayd: mavzu, muallif", "c big"), ("Reja", ""), ("Asosiy slaydlar (har slaydda bitta fikr)", ""), ("Xulosa", ""), ("E'tiboringiz uchun / Savollar", "c")],
+    structNote="Slaydlar soni, kegl va dizayn talabi <b>OTM va kafedraga qarab farq qiladi</b>: bu yerda raqam berilmadi.",
+    quiz=[dict(q="16:9 slayd eni necha sm?", o=["25,4", "33,87", "29,7", "21"], a=1),
+          dict(q="16:9 slayd bo'yi necha sm?", o=["19,05", "21", "15", "29,7"], a=0),
+          dict(q="16:9 slayd 96 dpi da necha px?", o=["1280 × 720", "1920 × 1080", "960 × 720", "800 × 600"], a=0),
+          dict(q="4:3 slayd 96 dpi da necha px?", o=["1280 × 720", "960 × 720", "1024 × 576", "720 × 720"], a=1),
+          dict(q="Slayd o'lchami qaysi yorliqda?", o=["Design", "Home", "Insert", "View"], a=0)],
+    note="Asos: Microsoft PowerPoint standart slayd o'lchamlari (Widescreen 13,333 × 7,5 dyuym, Standard 4:3 10 × 7,5 dyuym). Slayd soni va matn kegli bo'yicha <b>rasmiy me'yor yo'q</b>, talabni o'qituvchidan so'rang."))
+
 
 def cfg_of(d):
-    c = {k: d[k] for k in ("id", "file", "title", "task", "terms", "order", "init", "rule", "wrong", "say", "hint", "why", "structTitle", "structNote", "quiz", "note")}
+    c = {k: d[k] for k in ("id", "file", "title", "task", "terms", "structTitle", "structNote", "quiz", "note")}
+    for k in ("order", "init", "rule", "wrong", "say", "hint", "why"):
+        c[k] = d.get(k, {} if k not in ("order",) else [])
     c["check"] = [list(r) for r in d["check"]]
     c["struct"] = [list(r) for r in d["struct"]]
     return c
@@ -183,8 +206,8 @@ def page(d, hd):
 <section class="ol" id="ol"><noscript><p>Bu dars JavaScript bilan ishlaydi.</p></noscript></section>
 </main>
 <script type="application/json" id="cfg">%(cfg)s</script>
-<script src="../../i18n.js"></script><script src="../../mavzu.js"></script><script src="olchov.js?v=%(v)s"></script><script>OlchovSim.start(document.getElementById('ol'),JSON.parse(document.getElementById('cfg').textContent))</script>
-</body></html>""" % dict(tag=esc(d["tag"]), h1=esc(d["title"]), goal=esc(d["goal"]), cfg=cfg, v=V)
+<script src="../../i18n.js"></script><script src="../../mavzu.js"></script><script src="%(js)s.js?v=%(v)s"></script><script>%(sim)s.start(document.getElementById('ol'),JSON.parse(document.getElementById('cfg').textContent))</script>
+</body></html>""" % dict(tag=esc(d["tag"]), h1=esc(d["title"]), goal=esc(d["goal"]), cfg=cfg, v=V, js="slayd" if d.get("engine") == "slayd" else "olchov", sim="SlaydSim" if d.get("engine") == "slayd" else "OlchovSim")
 
 
 def index(hd):
