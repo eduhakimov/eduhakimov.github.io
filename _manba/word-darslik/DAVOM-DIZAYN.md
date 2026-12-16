@@ -111,3 +111,8 @@ Tekshirish usuli: sahifani iframe (kenglik w) da ochib, `details` larni ochib, d
 - Hammasi bajar/sina/takror skript bilan o'tdi; 37 sahifa 360 px da siljimaydi.
 - QOLGAN (5, o'zaro konseptual, simulyatorga mos emas): a1-1.t1 (Word nima), a1-4.t3 (ODT va DOCX farqi jadvali), a1-11.t1 (Open XML), t2 (Word for the web), t3 (nashrlar). Ular matnli darsligida qoladi; xohlansa, ularni "tanishuv" kartochkasi sifatida alohida yozish mumkin.
 - sim.js <-> olchov birlashtirish: qilinmadi (ishlaydigan 37 darsni buzish xavfi).
+
+## 2026-12-16 (4) — a1 hammasi: 42/42 mavzu
+- Oxirgi 5: a1-1.t1 (yorliqlar sayohati), a1-4.t3 (ODT eslatmasi), a1-11.t1 (.docx/.doc), a1-11.t2 (Word for the web), a1-11.t3 (About Word / nashrlar). Bajar/sina/takror skript bilan o'tdi; a1-4.t2 va a1-3.t5 qayta tekshirildi. V=13.
+- Eslatma: t3/t1(11) soddalashtirilgan mock; ODT jadvalidagi aniq yo'qotishlar uydirilmadi, Microsoft jadvaliga havola qilingan.
+- sim.js <-> olchov BIRLASHTIRILMADI: ikki dvigatel turli modelda (sim.js: bir maket + hodisalar; olchov: deklarativ qadamlar + mm hisob). Qayta yozish 42+13 darsni buzish xavfi; kerak bo'lsa alohida ish sifatida, to'liq regressiya bilan.

@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORD = os.path.join(ROOT, "word")
 OUT = os.path.join(WORD, "amaliy")
 SITE = "https://eduhakimov.github.io"
-V = "12"
+V = "13"
 
 
 def T(n, t, sel, st=None):
@@ -746,6 +746,74 @@ MAVZULAR = [
         keys=[],
         cmp=dict(a=dict(), b=dict(pop='acc'), la='Oldin', lb='Natijalar'),
         recap='Review › Check Accessibility. Rasmlarga alt matn yozing, jadvalga sarlavha qatorini belgilang.',
+    ),
+    dict(
+        id='a1-1.t1', mod='a1-1', t='t1', tag='A1 · Tanishuv',
+        title='Word nima va unda nima qilish mumkin',
+        goal='Word yorliqlarini aylanib, qaysi biri nima uchunligini bilib olasiz.',
+        terms=[T('Home', 'Matn va abzasni formatlash.', '.ww-tabs'), T('Insert', "Rasm, jadval va boshqa narsalarni qo'shish.", '.ww-tabs'), T('Layout', "Sahifa tuzilishi: maydon, yo'nalish.", '.ww-tabs'), T('View', "Hujjatni qanday ko'rish.", '.ww-tabs')],
+        show=[dict(say="Insert: rasm va jadval qo'shiladi.", ev='tab:Insert'), dict(say='Layout: sahifa sozlanadi.', ev='tab:Layout'), dict(say="View: ko'rinish sozlanadi.", ev='tab:View')],
+        bajar=[dict(say='<b>Insert</b>: rasm va jadval shu yerda.', ev='tab:Insert'), dict(say='<b>Layout</b>: sahifa sozlamalari shu yerda.', ev='tab:Layout'), dict(say="<b>View</b>: ko'rinish sozlamalari shu yerda.", ev='tab:View')],
+        sina=dict(goal='Sahifa maydonlari tugmasi (Margins) qaysi yorliqda? Shu yorliqni oching.', want=dict(tab='Layout'), from_=dict(), ok=['tab:Layout', 'tab:Insert', 'tab:View', 'tab:Home'], help='Maydonlar sahifa tuzilishiga tegishli.', need='tab:Layout'),
+        takror=dict(goal="Jadval qo'shish tugmasi qaysi yorliqda? Shu yorliqni oching.", want=dict(tab='Insert'), from_=dict(tab='View'), ok=['tab:Insert', 'tab:Layout', 'tab:Home', 'tab:View'], help="Jadval qo'shiladigan narsa.", need='tab:Insert'),
+        keys=[],
+        cmp=dict(a=dict(tab='Home'), b=dict(tab='Insert'), la='Home', lb='Insert'),
+        recap="Word: Home formatlash, Insert qo'shish, Layout sahifa, View ko'rinish uchun.",
+    ),
+    dict(
+        id='a1-4.t3', mod='a1-4', t='t3', tag='A1 · Formatlar',
+        title='ODT va DOCX farqlari',
+        goal="ODT da saqlaganda chiqadigan eslatmani ko'rasiz.",
+        init=dict(saved=True, name='Hisobot'),
+        terms=[T('ODT va DOCX', "Ikki xil format: ba'zi imkoniyatlar ODT da to'liq saqlanmaydi.", '.ww-title')],
+        show=[dict(say='File menyusini ochamiz.', ev='tab:File'), dict(say='Save a Copy ni tanlaymiz.', ev='bs:copy'), dict(say='Turi: ODT.', ev='sel:dlg:type:odt'), dict(say='Save: farq haqida eslatma chiqadi.', ev='dlg:save')],
+        bajar=[dict(say='<b>File</b> ni bosing.', ev='tab:File'), dict(say='<b>Save a Copy</b> ni tanlang.', ev='bs:copy'), dict(say='Turini <b>OpenDocument Text</b> qiling.', ev='dlg:type', ftype='odt', low='ODT tanlanmadi.', need='Turi ro\'yxati'), dict(say='<b>Save</b> ni bosing.', ev='dlg:save')],
+        sina=dict(goal='Hujjatni .odt qilib saqlang va farq haqidagi eslatmani oching.', want=dict(pop='odtdiff'), from_=dict(), ok=['tab:File', 'bs:copy', 'bs:saveas', 'dlg:type', 'dlg:save', 'key:f12'], help='Save a Copy, Turi: ODT, Save.', need='tab:File'),
+        takror=dict(goal='Eslatmani yoping.', want=dict(pop=''), from_=dict(pop='odtdiff'), ok=['pop:close'], help='Close tugmasi.', need='pop:close'),
+        keys=[['F12','key:f12']],
+        cmp=dict(a=dict(), b=dict(exp='odt', pop='odtdiff'), la='Oldin', lb='Eslatma'),
+        recap="ODT: ba'zi imkoniyatlar yo'qolishi mumkin. Aniq ro'yxat Microsoft jadvalida; asl .docx ni ham saqlang.",
+    ),
+    dict(
+        id='a1-11.t1', mod='a1-11', t='t1', tag='A1 · Formatlar',
+        title='Open XML formatlari va kengaytmalar',
+        goal="Yangi (.docx) va eski (.doc) format farqini saqlashda ko'rasiz.",
+        init=dict(saved=True, name='Hisobot'),
+        terms=[T('.docx', 'Open XML asosidagi zamonaviy Word formati.', '.ww-title'), T('.doc', 'Eski, Word 97-2003 formati.', '.ww-title')],
+        show=[dict(say='File menyusini ochamiz.', ev='tab:File'), dict(say='Save a Copy ni tanlaymiz.', ev='bs:copy'), dict(say="Turi o'zgarmaydi: .docx. Save bosamiz.", ev='dlg:save')],
+        bajar=[dict(say='<b>File</b> ni bosing.', ev='tab:File'), dict(say='<b>Save a Copy</b> ni tanlang.', ev='bs:copy'), dict(say='Turi <b>.docx</b> turibdi. <b>Save</b> ni bosing.', ev='dlg:save')],
+        sina=dict(goal='Hujjatni zamonaviy .docx formatida saqlang.', want=dict(lastext='docx'), from_=dict(), ok=['tab:File', 'bs:copy', 'bs:saveas', 'dlg:type', 'dlg:save', 'key:f12'], help='Save a Copy, Turi: Word Document (.docx), Save.', need='tab:File'),
+        takror=dict(goal='Endi eski .doc formatida saqlang.', want=dict(lastext='doc'), from_=dict(), ok=['tab:File', 'bs:copy', 'bs:saveas', 'dlg:type', 'dlg:save', 'key:f12'], help='Turi: Word 97-2003 Document.', need='tab:File'),
+        keys=[['F12','key:f12']],
+        cmp=dict(a=dict(lastext=''), b=dict(lastext='docx'), la='Oldin', lb='.docx saqlandi'),
+        recap="Open XML: .docx. Eski .doc ni faqat kerak bo'lsa ishlating.",
+    ),
+    dict(
+        id='a1-11.t2', mod='a1-11', t='t2', tag='A1 · Qurilmalar',
+        title='Word for the web va desktop Word',
+        goal="Brauzerdagi Word dan kompyuter Word iga o'tishni o'rganasiz.",
+        init=dict(web=True, cloud=True, saved=True, name='Hisobot'),
+        terms=[T('Word for the web', 'Brauzerda ishlaydigan, qisqartirilgan imkoniyatli Word.', '.ww-title'), T('Open in Desktop App', "Hujjatni kompyuterdagi to'liq Word da ochadi.", '.ww-title')],
+        show=[dict(say='Yuqoridagi chiziqda Open in Desktop App tugmasi bor. Uni bosamiz.', ev='web:desktop')],
+        bajar=[dict(say='<b>Open in Desktop App</b> ni bosing.', ev='web:desktop', need='Open in Desktop App')],
+        sina=dict(goal='Hujjatni kompyuterdagi Word da oching.', want=dict(web=False), from_=dict(web=True), ok=['web:desktop'], help='Yuqoridagi chiziqdagi tugma.', need='web:desktop'),
+        takror=dict(goal="Yana desktop Word ga o'ting.", want=dict(web=False), from_=dict(web=True), ok=['web:desktop'], help='Open in Desktop App.', need='web:desktop'),
+        keys=[],
+        cmp=dict(a=dict(web=True), b=dict(web=False), la='Brauzer', lb='Desktop Word'),
+        recap="Murakkab ish uchun desktop Word, tez ko'rish va birga tahrir uchun veb-versiya.",
+    ),
+    dict(
+        id='a1-11.t3', mod='a1-11', t='t3', tag='A1 · Qurilmalar',
+        title='Word nashrlari va platformalari',
+        goal="Qaysi Word nashri o'rnatilganini About oynasidan ko'rishni o'rganasiz.",
+        terms=[T('Nashr', 'Microsoft 365, Word 2021, Word 2019 va boshqalar. Imkoniyatlar nashrga qarab farq qiladi.', '.ww-title'), T('About Word', 'Versiya va nashr haqidagi oyna.', '.ww-title')],
+        show=[dict(say='File menyusini ochamiz.', ev='tab:File'), dict(say="Account bo'limiga o'tamiz.", ev='bs:account'), dict(say='About Word ni bosamiz.', ev='acc:about')],
+        bajar=[dict(say='<b>File</b> ni bosing.', ev='tab:File'), dict(say='<b>Account</b> ni oching.', ev='bs:account'), dict(say='<b>About Word</b> ni bosing.', ev='acc:about', need='About Word')],
+        sina=dict(goal='Word nashri haqidagi oynani oching.', want=dict(pop='about'), from_=dict(), ok=['tab:File', 'bs:account', 'acc:about'], help='File › Account › About Word.', need='tab:File'),
+        takror=dict(goal='Oynani yoping.', want=dict(pop=''), from_=dict(pop='about'), ok=['pop:close'], help='Close tugmasi.', need='pop:close'),
+        keys=[],
+        cmp=dict(a=dict(), b=dict(pop='about'), la='Oldin', lb='About'),
+        recap="Nashr: File › Account › About Word. Yordam sahifalaridagi «Applies to» ro'yxatiga qarang.",
     ),
 
 ]
