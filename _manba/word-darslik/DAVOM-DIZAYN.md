@@ -116,3 +116,7 @@ Tekshirish usuli: sahifani iframe (kenglik w) da ochib, `details` larni ochib, d
 - Oxirgi 5: a1-1.t1 (yorliqlar sayohati), a1-4.t3 (ODT eslatmasi), a1-11.t1 (.docx/.doc), a1-11.t2 (Word for the web), a1-11.t3 (About Word / nashrlar). Bajar/sina/takror skript bilan o'tdi; a1-4.t2 va a1-3.t5 qayta tekshirildi. V=13.
 - Eslatma: t3/t1(11) soddalashtirilgan mock; ODT jadvalidagi aniq yo'qotishlar uydirilmadi, Microsoft jadvaliga havola qilingan.
 - sim.js <-> olchov BIRLASHTIRILMADI: ikki dvigatel turli modelda (sim.js: bir maket + hodisalar; olchov: deklarativ qadamlar + mm hisob). Qayta yozish 42+13 darsni buzish xavfi; kerak bo'lsa alohida ish sifatida, to'liq regressiya bilan.
+
+## 2026-12-16 (5) — yakuniy tekshiruv
+- 42 a1 darsning hammasi 360 px da iframe ichida bajar bosqichi skript bilan oxirigacha o'tkazildi: 42/42 muvaffaqiyatli, konsol xatosi yo'q, gorizontal siljish yo'q. Hujjat (olchov) 13 dars va hujjatlar sahifasi oldin 360/390 da tekshirilgan.
+- sim.js <-> olchov.js birlashtirish BAJARILMADI (ongli qaror): ikki dvigatel ikki xil model (sim.js: bitta Word maketi + hodisa holati; olchov: deklarativ qadamlar + mm hisob + varaq chizmasi). Birlashtirish = 42 darslik konfiguratsiyani qayta yozish; o'quvchi uchun foyda yo'q, buzilish xavfi yuqori. Qolgan texnik qarz shu.
