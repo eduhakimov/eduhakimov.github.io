@@ -104,3 +104,10 @@ Tekshirish usuli: sahifani iframe (kenglik w) da ochib, `details` larni ochib, d
 - sim.js: yangi holatlar cloud, autosave, qat, pop (vh/help/rec), split, sbs; View > Window guruhi; sarlavhada AutoSave va fayl nomi tugmasi; mobil sarlavha ixchamlandi. V=10.
 - Qolgan a1 (~17): a1-1 (1), a1-2 (t2, t4), a1-4 (1,2,3,5), a1-5 (2), a1-7 (1), a1-10 (3), a1-11 (4) va boshqalar; ko'pi format/jadval/ro'yxat maketini talab qiladi (Home yorlig'i tugmalari hozir bezak).
 - sim.js ni olchov bilan birlashtirish: hali qilinmagan (xavfli qayta yozish).
+
+## 2026-12-16 (3) — a1 yana 12 dars (jami 37)
+- Yangi: a1-10.t1 (OneDrive), t2 (Document Recovery), t3 (Protected View); a1-2.t2 (Developer yorlig'i), t4 (¶ belgilari); a1-4.t1 (.txt), t2 (.odt), t5 (PDF ochish); a1-5.t1 (Share), t2 (Birgalikda); a1-7.t1 (Title xossasi); a1-11.t4 (Accessibility Checker).
+- sim.js: Review va Developer yorliqlari, Options oynasi tugmalari, Protected View chizig'i, Joy (Bu kompyuter/OneDrive) ro'yxati, PDF/Shared/Recovery oynalari; tablar mobil 360 px ga sig'adi. V=12.
+- Hammasi bajar/sina/takror skript bilan o'tdi; 37 sahifa 360 px da siljimaydi.
+- QOLGAN (5, o'zaro konseptual, simulyatorga mos emas): a1-1.t1 (Word nima), a1-4.t3 (ODT va DOCX farqi jadvali), a1-11.t1 (Open XML), t2 (Word for the web), t3 (nashrlar). Ular matnli darsligida qoladi; xohlansa, ularni "tanishuv" kartochkasi sifatida alohida yozish mumkin.
+- sim.js <-> olchov birlashtirish: qilinmadi (ishlaydigan 37 darsni buzish xavfi).
