@@ -98,3 +98,9 @@ Tekshirish usuli: sahifani iframe (kenglik w) da ochib, `details` larni ochib, d
 - sim.js ni olchov bilan BIRLASHTIRISH qilinmadi (sabab: sim.js allaqachon maketda ishlaydi, qayta yozish 18 ishlaydigan darsni buzish xavfi); alohida ish.
 - Qolgan a1 mavzular (~24): a1-1 (1), a1-2 (t2-t4), a1-3 (t6-t8), a1-4 (1,2,3,5), a1-5 (2), a1-6 (t4), a1-7 (1), a1-8 (t3), a1-9 (t6), a1-10 (3), a1-11 (4). Ularning ko'pi yangi maket elementlarini talab qiladi (QAT, Help paneli, jadval, ro'yxat, oynalar).
 - Tasdiqlanmagan manbalar (titul mm, GOST, Fuqarolik kodeksi moddalari): to'qima raqam yozilmadi, "OTM bo'yicha farq qilishi mumkin" belgisi qoldi.
+
+## 2026-12-16 (2) — a1 yana 7 dars (jami 25)
+- Yangi: a1-2.t3 (Tezkor panel), a1-3.t6 (AutoSave), a1-3.t7 (Versiyalar tarixi), a1-3.t8 (AutoRecover), a1-8.t3 (F1 yordam), a1-9.t6 (Split), a1-6.t4 (Yonma-yon). Hammasi bajar/sina/takror skript bilan o'tdi; 360/390 px da siljish yo'q.
+- sim.js: yangi holatlar cloud, autosave, qat, pop (vh/help/rec), split, sbs; View > Window guruhi; sarlavhada AutoSave va fayl nomi tugmasi; mobil sarlavha ixchamlandi. V=10.
+- Qolgan a1 (~17): a1-1 (1), a1-2 (t2, t4), a1-4 (1,2,3,5), a1-5 (2), a1-7 (1), a1-10 (3), a1-11 (4) va boshqalar; ko'pi format/jadval/ro'yxat maketini talab qiladi (Home yorlig'i tugmalari hozir bezak).
+- sim.js ni olchov bilan birlashtirish: hali qilinmagan (xavfli qayta yozish).
