@@ -12,26 +12,13 @@
 html{scroll-behavior:smooth}
 body{margin:0;min-height:100vh;color:var(--tx);font:18px/1.55 "Segoe UI",system-ui,sans-serif;background:radial-gradient(1100px 560px at 8% -10%,#1b2142 0,transparent 60%),radial-gradient(900px 500px at 100% 0,#2c1a3d 0,transparent 55%),var(--bg);background-attachment:fixed}
 button{font:inherit;color:inherit;cursor:pointer}
-.dock{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:8;display:flex;flex-direction:column;gap:12px}
-.db{position:relative;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(18,21,31,.9);border:1px solid var(--line);color:#cfd4e6;padding:0;text-decoration:none;backdrop-filter:blur(8px);transition:transform .15s,border-color .15s,color .15s}
-.db:hover{transform:scale(1.07);border-color:#7c8cff;color:#fff}
-.db.on{border-color:#7c8cff;color:#9fb0ff;background:#1b2144}
-.db .sv{width:24px;height:24px}
-.db img{width:42px;height:42px;border-radius:50%;object-fit:cover}
-.db.lg{border:2px solid #d9a441}
-.db .dot{position:absolute;right:-2px;bottom:2px;width:13px;height:13px;border-radius:50%;background:#2fd36b;border:2px solid #0b0d14}
-.pop{position:fixed;left:80px;top:50%;transform:translateY(-50%);z-index:9;width:270px;padding:16px;border-radius:18px;background:#12151f;border:1px solid var(--line);box-shadow:0 14px 40px #000a}
+.pop{position:fixed;right:16px;top:64px;z-index:2147483500;width:270px;padding:16px;border-radius:18px;background:#12151f;border:1px solid var(--line);box-shadow:0 14px 40px #000a}
 .pop[hidden]{display:none}
 .pop h5{margin:0 0 10px;font-size:17px}
 .pop label{display:block;color:var(--mut);font-size:16px;margin:10px 0 4px}
 .pop input[type=range]{width:100%;accent-color:#7c8cff}
 .pop .pb{width:100%;margin-top:14px;padding:11px;border-radius:12px;border:1px solid var(--line);background:#171b2b}
 .pop .pb:hover{border-color:var(--bad);color:#ffb3c3}
-@media(min-width:641px) and (max-width:1300px){body main{padding-left:92px}}
-#snow{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
-#snow i{position:absolute;top:-12px;border-radius:50%;background:#dfe6ff;opacity:.7;animation:fall linear infinite}
-@keyframes fall{to{transform:translate3d(var(--dx),110vh,0)}}
-@media(max-width:640px){.dock{left:50%;top:auto;bottom:12px;transform:translateX(-50%);flex-direction:row;padding:8px 12px;border-radius:99px;background:rgba(11,13,20,.88);border:1px solid var(--line)}.db{width:46px;height:46px}.db img{width:36px;height:36px}.pop{left:50%;top:auto;bottom:78px;transform:translateX(-50%)}}
 .hb{margin-top:10px;display:inline-flex;gap:8px;align-items:center;padding:9px 14px;border-radius:12px;border:1px dashed hsl(var(--h) 70% 55%);background:transparent;color:hsl(var(--h) 90% 80%);font-size:17px}
 .hb:hover{background:hsl(var(--h) 60% 22%)}
 .hbox{margin-top:10px;padding:12px 14px;border-radius:14px;background:hsl(var(--h) 55% 18%);border:1px solid hsl(var(--h) 60% 35%);font-size:18px}
@@ -40,13 +27,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .note b{color:var(--tx)}
 .note .sv{color:hsl(var(--h) 85% 72%)}
 .tabhelp{margin:-8px 0 18px;color:var(--mut);font-size:17px;max-width:70ch}
-.modal{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(5,7,12,.7);backdrop-filter:blur(4px);padding:16px}
+.modal{position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;background:rgba(5,7,12,.7);backdrop-filter:blur(4px);padding:16px}
 .modal[hidden]{display:none}
 .mp{max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:22px;border-radius:22px;background:#12151f;border:1px solid var(--line)}
 .mp h3{margin:0 0 12px;font-size:24px}
 .mp dl{margin:0}.mp dt{display:flex;gap:8px;align-items:center;font-weight:700;margin-top:12px;color:#aab6ff}
 .mp dd{margin:2px 0 0 28px;color:var(--mut);font-size:17px}
 .mp .go{margin-top:18px}
+@media(max-width:1250px){body main{padding-left:64px}}
 .sv{width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .tc .ic,.th .ic{color:hsl(var(--h) 85% 72%)}
 .tc .ic .sv{width:34px;height:34px;stroke-width:1.7}
@@ -147,22 +135,15 @@ h4{margin:26px 0 10px;font-size:17px;color:hsl(var(--h) 80% 72%)}
 </style>
 </head>
 <body>
-<div class="top"><a class="logo" href="#home">Grammatika 16</a><span class="sp"></span><button class="chip" id="hq" title="Yordam" aria-label="Yordam" style="cursor:pointer"></button><span class="chip" id="cs"></span><span class="chip" id="cx"></span><span class="lv" title="Daraja"><i id="lv"></i></span></div>
+<div class="top"><a class="logo" href="#home">Grammatika 16</a><span class="sp"></span><button class="chip" id="bst" title="Sozlamalar" aria-label="Sozlamalar" style="cursor:pointer"></button><button class="chip" id="hq" title="Yordam" aria-label="Yordam" style="cursor:pointer"></button><span class="chip" id="cs"></span><span class="chip" id="cx"></span><span class="lv" title="Daraja"><i id="lv"></i></span></div>
 <main id="app"></main>
-<nav class="dock" aria-label="Tezkor menyu">
-<a class="db lg" href="../" title="Asosiy sayt"><img src="../logo/icon-192.png" alt="HB"><i class="dot"></i></a>
-<button class="db" id="bsn" title="Qor effekti" aria-label="Qor effekti"></button>
-<button class="db" id="bst" title="Sozlamalar" aria-label="Sozlamalar"></button>
-<button class="db" id="bhq" title="Yordam" aria-label="Yordam"></button>
-<button class="db" id="bhm" title="Bosh sahifa" aria-label="Bosh sahifa"></button>
-</nav>
 <div class="modal" id="hm" hidden><div class="mp" role="dialog" aria-label="Yordam"><h3>Qisqa yordam</h3><dl>
 <dt data-i="book">Qoida</dt><dd>Formulalar rang bo'yicha bo'lingan: har rang gapning bir bo'lagi. Qizil kartalar odatiy xatolar.</dd>
 <dt data-i="cards">Kartalar</dt><dd>Avval o'zingiz eslang, keyin javobni oching va "Bildim" yoki "Bilmadim" deng. Bilmaganlar tezroq qaytadi (1, 3, 7, 14 kundan keyin).</dd>
 <dt data-i="pencil">Mashq</dt><dd>Gapni to'ldirib yozing. Qiynalsangiz "Maslahat" tugmasi bor: birinchi bosishda eslatma, ikkinchisida javobning bosh harfi (XP kamroq beriladi).</dd>
 <dt data-i="refresh">Bugungi takrorlash</dt><dd>Qaytarish vaqti kelgan kartalar shu yerda chiqadi.</dd>
 <dt data-i="bolt">Aralash blits va XP</dt><dd>16 mavzudan 10 ta tasodifiy savol. To'g'ri javob +10 XP, har kuni mashq qilsangiz seriya o'sadi.</dd>
-<dt data-i="sliders">Chap panel</dt><dd>Asosiy sayt, qor effekti, sozlamalar (matn o'lchami, progressni tozalash), bosh sahifa va yordam.</dd>
+<dt data-i="sliders">Sozlamalar</dt><dd>Yuqoridagi tugma: matn o'lchami va progressni tozalash. Pastki chapdagi umumiy panel: asosiy saytga qaytish, qor va fasl effekti, yorug' yoki qorong'i rejim.</dd>
 <dt data-i="check">Klaviatura</dt><dd>Enter: tekshirish yoki keyingisi. 1: bilmadim, 2: bildim.</dd>
 </dl><button class="go sec" id="hc">Tushunarli</button></div></div>
 <div class="pop" id="pop" hidden><h5>Sozlamalar</h5><label for="zr">Matn o'lchami</label><input type="range" id="zr" min="90" max="140" step="5"><button class="pb" id="rs">Progressni tozalash</button></div>
@@ -627,33 +608,22 @@ document.addEventListener('keydown',e=>{
   else if(cur.revealed&&(e.key=='1'||e.key=='2')&&rev.querySelector('.gr button.w')){rev.querySelectorAll('.gr button')[e.key=='1'?0:1].click()}
 });
 window.addEventListener('hashchange',route);route();
-/* dock */
+/* sozlamalar va yordam (qor, mavzu va bosh sahifa tugmasi: umumiy eh-uy.js, mavzu.js orqali) */
 const $=id=>document.getElementById(id);
-$('bsn').innerHTML=ic('snow');$('bst').innerHTML=ic('sliders');$('bhm').innerHTML=ic('home');
-$('hq').innerHTML=ic('help');$('bhq').innerHTML=ic('help');
+$('bst').innerHTML=ic('sliders');$('hq').innerHTML=ic('help');
 document.querySelectorAll('#hm dt').forEach(d=>d.innerHTML=ic(d.dataset.i)+' '+d.textContent);
-const hm=$('hm'),hopen=()=>{hm.hidden=false;$('pop').hidden=true};
-$('hq').onclick=$('bhq').onclick=hopen;$('hc').onclick=()=>hm.hidden=true;
+const hm=$('hm');
+$('hq').onclick=()=>{hm.hidden=false;$('pop').hidden=true};
+$('hc').onclick=()=>hm.hidden=true;
 hm.addEventListener('click',e=>{if(e.target===hm)hm.hidden=true});
-document.addEventListener('keydown',e=>{if(e.key=='Escape')hm.hidden=true});
-$('bhm').onclick=()=>{location.hash='#home';$('pop').hidden=true};
-let snowOn=localStorage.getItem('g16snow')=='1';
-function snow(){
-  const old=$('snow');if(old)old.remove();$('bsn').classList.toggle('on',snowOn);
-  if(!snowOn||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  const d=document.createElement('div');d.id='snow';
-  for(let i=0;i<42;i++){const s=document.createElement('i'),z=2+Math.random()*4;
-    s.style.cssText='left:'+Math.random()*100+'%;width:'+z+'px;height:'+z+'px;animation-duration:'+(7+Math.random()*9)+'s;animation-delay:-'+Math.random()*12+'s;--dx:'+(Math.random()*80-40)+'px';d.appendChild(s)}
-  document.body.appendChild(d);
-}
-$('bsn').onclick=()=>{snowOn=!snowOn;localStorage.setItem('g16snow',snowOn?'1':'0');snow()};
-snow();
+document.addEventListener('keydown',e=>{if(e.key=='Escape'){hm.hidden=true;$('pop').hidden=true}});
 let zm=+(localStorage.getItem('g16zoom')||100);
 function zoomSet(v){zm=v;app.style.zoom=v/100;$('zr').value=v;localStorage.setItem('g16zoom',v)}
 zoomSet(zm);$('zr').oninput=e=>zoomSet(+e.target.value);
-$('bst').onclick=()=>{const p=$('pop');p.hidden=!p.hidden;$('bst').classList.toggle('on',!p.hidden)};
-$('rs').onclick=()=>{if(confirm("Barcha progress (XP, seriya, kartalar) o'chiriladi. Davom etasizmi?")){localStorage.removeItem('gram16v2');S={srs:{},xp:0,streak:0,last:''};head();route();$('pop').hidden=true;$('bst').classList.remove('on')}};
-document.addEventListener('click',e=>{if(!e.target.closest('#pop,#bst')){$('pop').hidden=true;$('bst').classList.remove('on')}});
+$('bst').onclick=e=>{e.stopPropagation();const p=$('pop');p.hidden=!p.hidden};
+$('rs').onclick=()=>{if(confirm("Barcha progress (XP, seriya, kartalar) o'chiriladi. Davom etasizmi?")){localStorage.removeItem('gram16v2');S={srs:{},xp:0,streak:0,last:''};head();route();$('pop').hidden=true}};
+document.addEventListener('click',e=>{if(!e.target.closest('#pop,#bst'))$('pop').hidden=true});
 </script>
+<script src="../mavzu.js"></script>
 </body>
 </html>
