@@ -139,6 +139,7 @@ h4{margin:26px 0 10px;font-size:17px;color:hsl(var(--h) 85% var(--tl))}
 <main id="app"></main>
 <div class="modal" id="hm" hidden><div class="mp" role="dialog" aria-label="Yordam"><h3>Qisqa yordam</h3><dl>
 <dt data-i="book">Qoida</dt><dd>Formulalar rang bo'yicha bo'lingan: har rang gapning bir bo'lagi. Qizil kartalar odatiy xatolar.</dd>
+<dt data-i="sound">So'z va ovoz</dt><dd>Misoldagi ingliz so'zini bosing: tarjima, boshqa ma'nolari, sinonimlari va talaffuzi chiqadi. Dinamik tugma gapni o'qiydi, "Sekin" tugmasi so'zni sekin aytadi. Ma'lumotlar internetdan olinadi.</dd>
 <dt data-i="cards">Kartalar</dt><dd>Avval o'zingiz eslang, keyin javobni oching va "Bildim" yoki "Bilmadim" deng. Bilmaganlar tezroq qaytadi (1, 3, 7, 14 kundan keyin).</dd>
 <dt data-i="pencil">Mashq</dt><dd>Gapni to'ldirib yozing. Qiynalsangiz "Maslahat" tugmasi bor: birinchi bosishda eslatma, ikkinchisida javobning bosh harfi (XP kamroq beriladi).</dd>
 <dt data-i="refresh">Bugungi takrorlash</dt><dd>Qaytarish vaqti kelgan kartalar shu yerda chiqadi.</dd>
@@ -147,6 +148,7 @@ h4{margin:26px 0 10px;font-size:17px;color:hsl(var(--h) 85% var(--tl))}
 <dt data-i="check">Klaviatura</dt><dd>Enter: tekshirish yoki keyingisi. 1: bilmadim, 2: bildim.</dd>
 </dl><button class="go sec" id="hc">Tushunarli</button></div></div>
 <div class="pop" id="pop" hidden><h5>Matn va progress</h5><label for="zr">Matn o'lchami</label><input type="range" id="zr" min="90" max="140" step="5"><button class="pb" id="rs">Progressni tozalash</button></div>
+<script src="g16-extra.js?v=4"></script>
 <script>
 const T=[
 {t:"Present: simple, continuous, perfect, perfect continuous",
@@ -448,6 +450,7 @@ left:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
 right:'<path d="M5 12h14M13 6l6 6-6 6"/>'};
 const ICN=["clock","rewind","repeat","target","rocket","shuffle","link","puzzle","smile","scale","ticket","pin","shield","user","layers","bridge"];
 const ic=n=>`<svg class="sv" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+IC.sound='<path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>';
 IC.help='<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"/><path d="M12 17h.01"/>';
 IC.snow='<path d="M12 2v20M4.9 7l14.2 10M19.1 7 4.9 17"/><path d="M9.5 4 12 6l2.5-2M9.5 20 12 18l2.5 2"/>';
 IC.sliders='<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>';
@@ -496,21 +499,22 @@ function tlHtml(rows){
 }
 function fHtml(f){
   return `<div class="fm">`+f.map(([l,fo,e])=>{const parts=fo.split(' + ');
-    return `<div class="fb"><div class="lb">${esc(l)}</div><div class="pills">${parts.map((p,i)=>`<span class="pill" style="--o:${i*38}">${esc(p)}</span>`).join('<span class="plus">+</span>')}</div><div class="e">${esc(e)}</div></div>`}).join('')+`</div>`;
+    return `<div class="fb"><div class="lb">${esc(l)}</div><div class="pills">${parts.map((p,i)=>`<span class="pill" style="--o:${i*38}">${esc(p)}</span>`).join('<span class="plus">+</span>')}</div><div class="e">${rich(e)}</div></div>`}).join('')+`</div>`;
 }
 function ruleBlock(r,cls){
   const k=r[0].indexOf(': ');const has=k>0&&k<60;
-  return `<div class="rl ${cls||''}"><div class="lt">${esc(has?r[0].slice(0,k):'')}</div><p>${esc(has?r[0].slice(k+2):r[0])}</p><div class="ex">${esc(r[1])}</div></div>`;
+  return `<div class="rl ${cls||''}"><div class="lt">${esc(has?r[0].slice(0,k):'')}</div><p>${esc(has?r[0].slice(k+2):r[0])}</p><div class="ex">${rich(r[1])}</div></div>`;
 }
 function topic(ti,tab){
   const t=T[ti],v=V[ti];
   let h=`<button class="back" onclick="location.hash='#home'">${ic('left')} Barcha mavzular</button>
   <div class="th" style="--h:${v.h}"><span class="ic">${ic(ICN[ti])}</span><h2>${ti+1}. ${esc(t.t)}</h2></div>
-  <div class="tabs" style="--h:${v.h}">${[['rule',ic('book')+' Qoida'],['cards',ic('cards')+' Kartalar'],['quiz',ic('pencil')+' Mashq']].map(([k,l])=>`<button class="tab ${k==tab?'on':''}" onclick="location.hash='#t/${ti}/${k}'">${l}</button>`).join('')}</div><p class="tabhelp">${({rule:'Formulalarni rang bo\'yicha eslab qoling, so\'ng kartalarga o\'ting.',cards:'Avval o\'zingiz eslang, keyin javobni oching va baholang.',quiz:'Gapni to\'ldiring. Qiynalsangiz Maslahat tugmasini bosing.'})[tab]}</p>`;
+  <div class="tabs" style="--h:${v.h}">${[['rule',ic('book')+' Qoida'],['cards',ic('cards')+' Kartalar'],['quiz',ic('pencil')+' Mashq']].map(([k,l])=>`<button class="tab ${k==tab?'on':''}" onclick="location.hash='#t/${ti}/${k}'">${l}</button>`).join('')}</div><p class="tabhelp">${({rule:'Formulalarni rang bo\'yicha eslab qoling. Ingliz so\'zini bossangiz tarjimasi, sinonimlari va talaffuzi chiqadi, dinamik tugma gapni o\'qib beradi.',cards:'Avval o\'zingiz eslang, keyin javobni oching va baholang.',quiz:'Gapni to\'ldiring. Qiynalsangiz Maslahat tugmasini bosing.'})[tab]}</p>`;
   if(tab=='rule'){
     h+=`<div style="--h:${v.h}"><div class="mn">${ic('bulb')} ${v.m}</div><h4>Formulalar (ranglar = gap bo'laklari)</h4>${fHtml(v.f)}`;
     if(v.tl)h+=`<h4>Vaqt chizig'i</h4>${tlHtml(v.tl)}`;
-    h+=`<h4>Qoidalar va misollar</h4>${t.r.map(r=>ruleBlock(r)).join('')}<h4>${ic('alert')} Odatiy xatolar</h4>${t.x.map(x=>ruleBlock(x,'x')).join('')}
+    h+=gHtml(ti);
+    h+=`<h4>Qoidalar va misollar ${listenAll(ti)}</h4>${t.r.map(r=>ruleBlock(r)).join('')}<h4>${ic('alert')} Odatiy xatolar</h4>${t.x.map(x=>ruleBlock(x,'x')).join('')}
     <button class="go" onclick="location.hash='#t/${ti}/cards'">${ic('cards')} Endi o'zingizni sinang</button></div>`;
     app.innerHTML=h;return;
   }
@@ -532,7 +536,7 @@ function card(){
   const c=cur.q[cur.i],box=document.getElementById('sess')||app;
   if(!c){return done()}
   const pct=cur.i/cur.total*100;
-  const fr=esc(c.kind=='q'?c.front:c.front+(c.kind=='r'?' — formula va qachon ishlatiladi?':' — qanday to\'g\'rilanadi?')).replace(/_{3,}/g,'<span class="blank">______</span>');
+  const fr=(c.kind=='q'?tw(c.front):esc(c.front+(c.kind=='r'?' — formula va qachon ishlatiladi?':' — qanday to\'g\'rilanadi?'))).replace(/_{3,}/g,'<span class="blank">______</span>');
   const tag=c.kind=='q'?ic('pencil')+' To\'ldiring':c.kind=='r'?ic('book')+' Qoida: eslang':ic('alert')+' Odatiy xato: eslang';
   box.innerHTML=`<div class="sess" style="--h:${cur.hue}"><div class="meta"><span>${cur.title?esc(cur.title)+' · ':''}${cur.i+1} / ${cur.total}</span><span>${ic('check')} ${cur.ok}</span></div><div class="sp2"><i style="width:${pct}%"></i></div>
   <div class="cd"><span class="tag ${c.kind=='x'?'x':''}">${tag}</span><div class="fr">${fr}</div>
@@ -555,7 +559,7 @@ function reveal(){
     auto=t==a||alts.includes(t)||t==alts.join(' ');
   }
   document.getElementById('show').style.display='none';if(inp)inp.disabled=true;
-  const back=c.kind=='q'?`<div class="ans">${esc(c.ans)}</div>`:`<div>${esc(c.back)}</div><div class="ex">${esc(c.ex)}</div>`;
+  const back=c.kind=='q'?`<div class="ans">${esc(c.ans)}</div><div class="ex">${rich(fillAns(c.front,c.ans))}</div>`:`<div>${esc(c.back)}</div><div class="ex">${rich(c.ex)}</div>`;
   let h=`<div class="bk">${back}</div>`+(c.kind=='q'?`<div class="note">${ic('bulb')} <b>Eslatma:</b> ${V[c.ti].m}</div>`:'');
   if(auto){h+=`<div class="msg ok">${ic('check')} To'g'ri!</div><div class="gr" style="grid-template-columns:1fr"><button class="r" id="nx" onclick="grade(true)">Keyingisi ${ic('right')}</button></div>`}
   else{
