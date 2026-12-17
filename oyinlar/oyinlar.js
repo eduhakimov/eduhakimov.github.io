@@ -104,7 +104,7 @@
     med={screens:(med.screens||[]).map(ok).filter(Boolean),youtube:/^[\w-]{11}$/.test(med.youtube||'')?med.youtube:''};
     var ach='';if(g.ach){var p=g.ach.split('/');ach='<span><b>'+esc(g.ach)+'</b> yutuq ('+Math.round(100*p[0]/p[1])+'%)</span>'}
     var cs=g.cols.map(function(c){return '<a class="og-chip" href="./?k='+c.slug+'">'+esc(cname(c))+'</a>'}).join('');
-    var mine=g.mine.map(function(i){return '<a href="/oyinlar/img/'+g.id+'/'+i+'.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/oyinlar/img/'+g.id+'/t'+i+'.jpg" alt="'+esc(g.name)+' skrinshoti"></a>'}).join('');
+    var mine=g.mine.map(function(i){return '<a href="/oyinlar/img/'+g.id+'/'+i+'.jpg"><img loading="lazy" src="/oyinlar/img/'+g.id+'/t'+i+'.jpg" alt="'+esc(g.name)+' skrinshoti"></a>'}).join('');
     var shots=med.screens.map(function(u){return '<a href="'+esc(u)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+esc(u)+'" alt="'+esc(g.name)+' skrinshoti"></a>'}).join('')+
       g.shots.map(function(p){return '<a href="'+SB+esc(p)+'.1920x1080.jpg" target="_blank" rel="noopener"><img loading="lazy" src="'+SB+esc(p)+'.600x338.jpg" alt="'+esc(g.name)+' rasmi"></a>'}).join('');
     var yt=med.youtube?'<div class="og-vid"><iframe src="https://www.youtube-nocookie.com/embed/'+esc(med.youtube)+'" title="'+esc(g.name)+' video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>':'';
@@ -116,6 +116,26 @@
       '<section class="og-blk"><h2>Skrinshot va videolar</h2>'+(yt||shots||mine?yt+(mine?'<h3 class="og-h3">Mening skrinshotlarim <small>'+g.mine.length+'</small></h3><div class="og-shots">'+mine+'</div>':'')+(shots?'<h3 class="og-h3">Do\'kon rasmlari</h3><div class="og-shots">'+shots+'</div>':'')+(g.shots.length?'<p class="og-nt">Rasmlar Steam do\'koni sahifasidan.</p>':''):'<p class="og-nt">Bu o\'yin uchun rasm va video hali qo\'shilmagan.</p>')+'</section>'+
       '<p class="og-nt">Statistika Steam profilidan olingan ('+esc(D.date)+').</p>';
   }
+
+  /* Galereya: rasm yangi sahifada emas, shu yerning o'zida ochiladi */
+  (function(){
+    var box,img,cnt,items=[],cur=0,tx=null;
+    function build(){if(box)return;box=document.createElement('div');box.className='og-lb';box.hidden=true;box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');
+      box.innerHTML='<button type="button" class="og-lbx" aria-label="Yopish">&times;</button><button type="button" class="og-lbn prev" aria-label="Oldingi">&lsaquo;</button><figure><img alt=""><figcaption></figcaption></figure><button type="button" class="og-lbn next" aria-label="Keyingi">&rsaquo;</button>';
+      document.body.appendChild(box);img=box.querySelector('img');cnt=box.querySelector('figcaption');
+      box.addEventListener('click',function(e){if(e.target===box||e.target.closest('.og-lbx'))close();else if(e.target.closest('.prev'))go(-1);else if(e.target.closest('.next'))go(1)});
+      box.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+      box.addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>50)go(d<0?1:-1)});
+      document.addEventListener('keydown',function(e){if(box.hidden)return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')go(-1);else if(e.key==='ArrowRight')go(1)});}
+    function show(){var a=items[cur];img.src=a.href;img.alt=(a.querySelector('img')||{}).alt||'';cnt.textContent=(cur+1)+' / '+items.length;
+      box.querySelector('.prev').hidden=box.querySelector('.next').hidden=items.length<2;
+      var n=items[(cur+1)%items.length];if(n)(new Image()).src=n.href}
+    function go(d){cur=(cur+d+items.length)%items.length;show()}
+    function open(i){build();cur=i;box.hidden=false;document.documentElement.classList.add('og-lock');show();box.querySelector('.og-lbx').focus()}
+    function close(){box.hidden=true;img.removeAttribute('src');document.documentElement.classList.remove('og-lock')}
+    document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.og-shots a');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;
+      e.preventDefault();items=[].slice.call(document.querySelectorAll('.og-shots a'));open(items.indexOf(a))});
+  })();
 
   window.OY={load:load};
   document.addEventListener('DOMContentLoaded',function(){
