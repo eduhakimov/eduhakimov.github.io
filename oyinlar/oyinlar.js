@@ -22,11 +22,12 @@
       fetch('/data/steam/latest.json').then(function(r){return r.json()}),
       fetch('/data/oyinlar.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}),
       fetch('/data/steam/screens.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}),
-      fetch('/data/steam/headers.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return {}})
-    ]).then(function(a){HD=a[3]||{};
+      fetch('/data/steam/headers.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}),
+      fetch('/data/steam/mine.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return {}})
+    ]).then(function(a){HD=a[3]||{};var mine=a[4]||{};
       var d=a[0],cfg=a[1]||{},scr=a[2]||{},used={},games=d.games.map(function(r){
         var s=slug(r[0]);while(used[s])s+='-2';used[s]=1;
-        return {name:r[0],min:r[1],last:r[2],ach:r[3],id:r[4],slug:s,cols:[],fav:false,shots:scr[r[4]]||[]};
+        return {name:r[0],min:r[1],last:r[2],ach:r[3],id:r[4],slug:s,cols:[],fav:false,shots:scr[r[4]]||[],mine:mine[r[4]]||[]};
       });
       var by={};games.forEach(function(g){by[g.name]=g});
       var cols=[];
@@ -78,14 +79,20 @@
       '<div class="og-bar2"><input class="og-q" type="search" placeholder="O\'yin nomi..." aria-label="O\'yin qidirish">'+
       '<select class="og-s og-k" aria-label="Kategoriya">'+opt+'</select>'+
       '<select class="og-s og-o" aria-label="Saralash"><option value="min">Ko\'p o\'ynalgan</option><option value="last">Yaqinda o\'ynalgan</option><option value="name">Nom bo\'yicha</option></select>'+
-      '<button type="button" class="og-t og-fv" aria-pressed="false">★ Sevimlilar</button></div><p class="og-cnt"></p><div class="og-grid"></div><p class="og-none" hidden>Hech narsa topilmadi.</p>';
-    var inp=root.querySelector('.og-q'),sk=root.querySelector('.og-k'),so=root.querySelector('.og-o'),fv=root.querySelector('.og-fv'),grid=root.querySelector('.og-grid'),none=root.querySelector('.og-none'),cnt=root.querySelector('.og-cnt');
+      '<button type="button" class="og-t og-fv" aria-pressed="false">★ Sevimlilar</button></div><p class="og-cnt"></p><div class="og-lst"></div><p class="og-none" hidden>Hech narsa topilmadi.</p>';
+    var inp=root.querySelector('.og-q'),sk=root.querySelector('.og-k'),so=root.querySelector('.og-o'),fv=root.querySelector('.og-fv'),grid=root.querySelector('.og-lst'),none0=root.querySelector('.og-none'),cnt=root.querySelector('.og-cnt');
     inp.value=q.get('q')||'';var k0=q.get('k')||'all';sk.value=D.cols.some(function(c){return c.slug===k0})?k0:'all';
     if(sk.value==='favorites'){fv.setAttribute('aria-pressed','true');fv.classList.add('on');sk.value='all'}
     function pick(){var k=sk.value,L=D.games;if(k!=='all')D.cols.forEach(function(c){if(c.slug===k)L=c.games});
       if(fv.getAttribute('aria-pressed')==='true')L=L.filter(function(g){return g.fav});return L}
-    function draw(){var t=inp.value.trim().toLowerCase(),L=sortG(pick(),so.value).filter(function(g){return !t||g.name.toLowerCase().indexOf(t)>-1});
-      grid.innerHTML=L.map(function(g){return card(g,'./')}).join('');none.hidden=!!L.length;cnt.textContent=L.length+' ta o\'yin';
+    function draw(){var t=inp.value.trim().toLowerCase(),by=so.value,L=sortG(pick(),by).filter(function(g){return !t||g.name.toLowerCase().indexOf(t)>-1}),h='';
+      if(sk.value==='all'&&fv.getAttribute('aria-pressed')!=='true'){
+        var seen={},grp=D.cols.map(function(c){return {c:c,l:[]}}),none=[];
+        L.forEach(function(g){var k=g.cols.length?g.cols[0]:null;if(k){grp.forEach(function(x){if(x.c===k)x.l.push(g)})}else none.push(g)});
+        if(none.length){var ku=grp.filter(function(x){return x.c.name==='Kategoriyasiz'})[0];if(ku)ku.l=ku.l.concat(none);else grp.push({c:{name:'Kategoriyasiz'},l:none})}
+        grp.forEach(function(x){if(x.l.length)h+='<section class="og-grp"><h2 class="og-gh">'+esc(x.c.name==='Favorites'?'Sevimlilar':x.c.name)+'<small>'+x.l.length+'</small></h2><div class="og-grid">'+x.l.map(function(g){return card(g,'./')}).join('')+'</div></section>'});
+      }else h='<div class="og-grid">'+L.map(function(g){return card(g,'./')}).join('')+'</div>';
+      grid.innerHTML=h;none0.hidden=!!L.length;cnt.textContent=L.length+" ta o'yin";
       var u=new URL(location.href);u.searchParams.delete('o');sk.value==='all'?u.searchParams.delete('k'):u.searchParams.set('k',sk.value);history.replaceState(null,'',u)}
     fv.onclick=function(){var on=fv.getAttribute('aria-pressed')!=='true';fv.setAttribute('aria-pressed',on);fv.classList.toggle('on',on);draw()};
     [inp,sk,so].forEach(function(e){e.addEventListener('input',draw)});draw();
@@ -97,6 +104,7 @@
     med={screens:(med.screens||[]).map(ok).filter(Boolean),youtube:/^[\w-]{11}$/.test(med.youtube||'')?med.youtube:''};
     var ach='';if(g.ach){var p=g.ach.split('/');ach='<span><b>'+esc(g.ach)+'</b> yutuq ('+Math.round(100*p[0]/p[1])+'%)</span>'}
     var cs=g.cols.map(function(c){return '<a class="og-chip" href="./?k='+c.slug+'">'+esc(cname(c))+'</a>'}).join('');
+    var mine=g.mine.map(function(i){return '<a href="/oyinlar/img/'+g.id+'/'+i+'.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/oyinlar/img/'+g.id+'/t'+i+'.jpg" alt="'+esc(g.name)+' skrinshoti"></a>'}).join('');
     var shots=med.screens.map(function(u){return '<a href="'+esc(u)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+esc(u)+'" alt="'+esc(g.name)+' skrinshoti"></a>'}).join('')+
       g.shots.map(function(p){return '<a href="'+SB+esc(p)+'.1920x1080.jpg" target="_blank" rel="noopener"><img loading="lazy" src="'+SB+esc(p)+'.600x338.jpg" alt="'+esc(g.name)+' rasmi"></a>'}).join('');
     var yt=med.youtube?'<div class="og-vid"><iframe src="https://www.youtube-nocookie.com/embed/'+esc(med.youtube)+'" title="'+esc(g.name)+' video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>':'';
@@ -105,7 +113,7 @@
       '<div class="og-hero" style="--h:'+h+'">'+(g.id?'<img class="og-bg og-img" alt="" src="'+hurl(g)+'">':'')+'<div class="og-hin"><i class="og-i big">'+esc(glyph(g.name))+'</i><div><h1>'+esc(g.name)+(g.fav?' <em class="og-f big" title="Sevimli">'+STAR+'</em>':'')+'</h1>'+
       '<div class="og-meta"><span><b>'+esc(hrs(g.min))+'</b> o\'ynalgan</span>'+(g.last?'<span>oxirgi marta: <b>'+esc(when(g.last))+'</b></span>':'')+ach+'</div><div class="og-chips">'+cs+'</div></div></div></div>'+
       '<section class="og-blk"><h2>Discord guruhi</h2>'+dis+'</section>'+
-      '<section class="og-blk"><h2>Skrinshot va videolar</h2>'+(yt||shots?yt+'<div class="og-shots">'+shots+'</div>'+(g.shots.length?'<p class="og-nt">Rasmlar Steam do\'koni sahifasidan.</p>':''):'<p class="og-nt">Bu o\'yin uchun rasm va video hali qo\'shilmagan.</p>')+'</section>'+
+      '<section class="og-blk"><h2>Skrinshot va videolar</h2>'+(yt||shots||mine?yt+(mine?'<h3 class="og-h3">Mening skrinshotlarim <small>'+g.mine.length+'</small></h3><div class="og-shots">'+mine+'</div>':'')+(shots?'<h3 class="og-h3">Do\'kon rasmlari</h3><div class="og-shots">'+shots+'</div>':'')+(g.shots.length?'<p class="og-nt">Rasmlar Steam do\'koni sahifasidan.</p>':''):'<p class="og-nt">Bu o\'yin uchun rasm va video hali qo\'shilmagan.</p>')+'</section>'+
       '<p class="og-nt">Statistika Steam profilidan olingan ('+esc(D.date)+').</p>';
   }
 
