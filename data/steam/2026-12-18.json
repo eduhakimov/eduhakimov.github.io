@@ -6,12 +6,15 @@
   "level": 17,
   "steam_id64": "76561199881196968",
   "games_in_library": 159,
-  "currently_in_game": "Pony Island"
+  "currently_in_game": "Pony Island",
+  "collections_count": 11
  },
  "notes": [
   "Playtime is in minutes. last_played is ISO date; null = never launched.",
-  "'Favorite' games are not marked on the Steam profile; they are to be chosen by the owner.",
-  "Several Nov 24 entries share ~636 min: a bundle/idle session, kept as Steam shows it."
+  "'Favorites' is the owner's own Steam collection (not shown on the public profile).",
+  "Several Nov 24 entries share ~636 min: a bundle/idle session, kept as Steam shows it.",
+  "Collections and Favorites were read from the Steam desktop client library (Collections view).",
+  "A game can belong to several collections. Names not present in the web 'All Games' list have no playtime: Resident Evil 3: Raccoon City Demo."
  ],
  "columns": [
   "name",
@@ -974,5 +977,277 @@
    null,
    null
   ]
+ ],
+ "collections": {
+  "Favorites": {
+   "count": 33,
+   "games": [
+    "93, Kuindzhi",
+    "AdVenture Capitalist",
+    "ARC Raiders",
+    "Arena Breakout: Infinite",
+    "Asphalt Legends",
+    "Battlefield™ 6",
+    "Bunker Tidy Up",
+    "Call of Duty®",
+    "Call of Juarez Gunslinger",
+    "Chained Together",
+    "Counter-Strike 2",
+    "Cry of Fear",
+    "Dead by Daylight",
+    "Fever Meme",
+    "Hogwarts Legacy",
+    "Killing Floor 3",
+    "Left 4 Dead 2",
+    "LOCKDOWN Protocol",
+    "Marvel Rivals",
+    "MECCHA CHAMELEON",
+    "MIMESIS",
+    "Mortal Kombat 1",
+    "Mortal Kombat 11",
+    "Obey the Voice™",
+    "Once Human",
+    "Poppy Playtime",
+    "Quarantine Lab Sort",
+    "Red Dead Redemption 2",
+    "R.E.P.O.",
+    "RV There Yet?",
+    "SCRAPSCRAP",
+    "SHRED A BILLION",
+    "Side Effects"
+   ]
+  },
+  "MMO va RPG": {
+   "count": 11,
+   "games": [
+    "AION 2",
+    "Blue Protocol: Star Resonance",
+    "Book of Yog Idle RPG",
+    "EVE Online",
+    "Hogwarts Legacy",
+    "Palia",
+    "Path of Exile",
+    "RuneScape",
+    "Terminull Brigade™",
+    "Torchlight: Infinite",
+    "Where Winds Meet"
+   ]
+  },
+  "Karta o'yinlari": {
+   "count": 2,
+   "games": [
+    "Magic: The Gathering Arena",
+    "Yu-Gi-Oh! Master Duel"
+   ]
+  },
+  "Anime va Gacha": {
+   "count": 13,
+   "games": [
+    "Aniimo",
+    "Arknights: Endfield",
+    "Blue Archive",
+    "Jujutsu Kaisen Phantom Parade",
+    "KAIJU NO. 8 THE GAME",
+    "Limbus Company",
+    "MY HERO ULTRA RUMBLE",
+    "NTE: Neverness to Everness",
+    "[Riichi City] × [Kaiji: Against All Rules] Collab Confirmed!",
+    "Summoners War",
+    "Umamusume: Pretty Derby",
+    "Wuthering Waves",
+    "Zenless Zone Zero"
+   ]
+  },
+  "Shooter va PvP": {
+   "count": 26,
+   "games": [
+    "Aimlabs",
+    "Apex Legends",
+    "ARC Raiders",
+    "Arena Breakout: Infinite",
+    "Battlefield™ 6",
+    "Call of Duty®",
+    "Counter-Strike 2",
+    "Delta Force",
+    "Destiny 2",
+    "Eternal Return",
+    "THE FINALS",
+    "The First Descendant",
+    "FragPunk",
+    "Highguard",
+    "Marvel Rivals",
+    "NARAKA: BLADEPOINT",
+    "Overwatch®",
+    "SMITE 2",
+    "STALZONE",
+    "Tom Clancy's Rainbow Six Siege",
+    "Tom Clancy's Rainbow Six Siege - Test Server",
+    "War Thunder",
+    "Warframe",
+    "World of Tanks",
+    "World of Tanks Blitz",
+    "World of Warships"
+   ]
+  },
+  "Kichik o'yinlar": {
+   "count": 54,
+   "games": [
+    "AdVenture Capitalist",
+    "Airline Manager",
+    "Bit Heroes",
+    "Bloons TD Battles",
+    "Bongo Cat",
+    "Brawlhalla",
+    "Cell to Singularity - Evolution Never Ends",
+    "Clicker Heroes",
+    "Coloring Pixels",
+    "Cube Escape: Paradox",
+    "DPS IDLE 2",
+    "Farm Manager",
+    "Farmer Against Potatoes Idle",
+    "Firestone – Idle Clicker Online RPG",
+    "Flats Full of Cats",
+    "Gems of War",
+    "GeoGuessr Steam Edition",
+    "Goose Goose Duck",
+    "Grim Clicker",
+    "Hades' Star",
+    "HoloCure - Save the Fans!",
+    "Idle Hero TD - Tower Defense RPG",
+    "Idle Slayer – Incremental RPG",
+    "Idle Wizard",
+    "IdleOn - The Incremental MMO",
+    "Idling to Rule the Gods",
+    "Leaf Blower Revolution - Idle Game",
+    "Miscrits: World of Creatures",
+    "Mizi NO!",
+    "Mr.Mine",
+    "NGU IDLE",
+    "One-armed cook",
+    "Phobies",
+    "Pixel Starships",
+    "Pixel Worlds",
+    "Puzzle Pirates",
+    "Realm of the Mad God Exalt",
+    "Revolution Idle",
+    "RISK: Global Domination",
+    "SAS: Zombie Assault 4",
+    "Shop Titans",
+    "Spiral Knights",
+    "Star Chef: Cooking & Restaurant Game",
+    "Stumble Guys",
+    "Super Animal Royale",
+    "Super Auto Pets",
+    "Tanki Online",
+    "Tap Ninja",
+    "Transformice",
+    "Unnamed Space Idle",
+    "UpGun",
+    "Upload Labs",
+    "Warspear Online",
+    "World of Guns: Gun Disassembly"
+   ]
+  },
+  "Do'stlar bilan": {
+   "count": 12,
+   "games": [
+    "Chained Together",
+    "Dub Together",
+    "Echo Mates",
+    "Fever Meme",
+    "LOCKDOWN Protocol",
+    "MECCHA CHAMELEON",
+    "MIMESIS",
+    "R.E.P.O.",
+    "ROB RUN",
+    "RV There Yet?",
+    "Side Effects",
+    "VRChat"
+   ]
+  },
+  "Horror va Survival": {
+   "count": 5,
+   "games": [
+    "Dead by Daylight",
+    "Left 4 Dead 2",
+    "Once Human",
+    "Pony Island",
+    "Poppy Playtime"
+   ]
+  },
+  "Dasturlar va demolar": {
+   "count": 4,
+   "games": [
+    "OBS Studio",
+    "PRAGMATA SKETCHBOOK - DEMO",
+    "Resident Evil 3: Raccoon City Demo",
+    "Typing Farmer(Demo)"
+   ]
+  },
+  "Simulyator va sport": {
+   "count": 7,
+   "games": [
+    "Bunker Tidy Up",
+    "Drift Legends 2",
+    "eFootball™",
+    "Heartopia",
+    "Quarantine Lab Sort",
+    "Russian Fishing 4",
+    "The Sims™ 4"
+   ]
+  },
+  "Kategoriyasiz": {
+   "count": 13,
+   "games": [
+    "20 Small Mazes",
+    "An Arcade Full of Cats",
+    "Helltaker",
+    "Iron Snout",
+    "The Lord of the Rings Online™",
+    "Monster Hunter Stories 3: Twisted Reflection Trial Version",
+    "One-armed robber",
+    "Please, Touch The Artwork 2",
+    "Poco",
+    "Purrgatory",
+    "The Supper",
+    "Travellin Cats in Jingle Jam",
+    "The WereCleaner"
+   ]
+  }
+ },
+ "favorites": [
+  "93, Kuindzhi",
+  "AdVenture Capitalist",
+  "ARC Raiders",
+  "Arena Breakout: Infinite",
+  "Asphalt Legends",
+  "Battlefield™ 6",
+  "Bunker Tidy Up",
+  "Call of Duty®",
+  "Call of Juarez Gunslinger",
+  "Chained Together",
+  "Counter-Strike 2",
+  "Cry of Fear",
+  "Dead by Daylight",
+  "Fever Meme",
+  "Hogwarts Legacy",
+  "Killing Floor 3",
+  "Left 4 Dead 2",
+  "LOCKDOWN Protocol",
+  "Marvel Rivals",
+  "MECCHA CHAMELEON",
+  "MIMESIS",
+  "Mortal Kombat 1",
+  "Mortal Kombat 11",
+  "Obey the Voice™",
+  "Once Human",
+  "Poppy Playtime",
+  "Quarantine Lab Sort",
+  "Red Dead Redemption 2",
+  "R.E.P.O.",
+  "RV There Yet?",
+  "SCRAPSCRAP",
+  "SHRED A BILLION",
+  "Side Effects"
  ]
 }
