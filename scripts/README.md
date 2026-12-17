@@ -14,12 +14,13 @@ Avtomatik (ixtiyoriy):
 - Har kuni 21:00 da o'zi ishga tushadi. Kompyuter o'chiq bo'lsa, yoqilganda bajaradi.
 - O'chirish: `Unregister-ScheduledTask -TaskName "Sayt-skrinshot" -Confirm:$false`
 
-## 2. Qayta o'rnatgandan keyin
+## 2. Qayta o'rnatgandan keyin yoki boshqa kompyuterda
 
-1. Git o'rnating va GitHub'ga kiring (eduhakimov@gmail.com).
-2. `git clone https://github.com/eduhakimov/eduhakimov.github.io` (papka nomi shunday bo'lsin).
-3. `pip install pillow`
-4. Steam'ga kiring. Skript qaytadan ishlaydi.
+Bitta buyruq hammasini tiklaydi (Git, Python, kutubxona, sayt papkasi, avtomatik ishga tushirish):
+
+    powershell -ExecutionPolicy Bypass -File yangi-kompyuter.ps1
+
+Fayl `scripts/yangi-kompyuter.ps1` da. Sayt hali yuklanmagan bo'lsa, faylni GitHub'dan alohida yuklab oling (repo: https://github.com/eduhakimov/eduhakimov.github.io). GitHub'ga birinchi yuborishda brauzer orqali kirishni o'zingiz qilasiz. Steam'ga ham kirgan bo'lishingiz kerak.
 
 ## 3. Boshqa avtomatlashtirishlarni zahiralash
 

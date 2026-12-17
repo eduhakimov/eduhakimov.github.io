@@ -8,3 +8,5 @@ __pycache__/
 
 # Kitob matni: mualliflik huquqi, omborga chiqmaydi
 /_manba/word-darslik/_kitob/
+
+scripts/_libs/

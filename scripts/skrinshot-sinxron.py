@@ -9,9 +9,10 @@ Nima qiladi:
   3. data/steam/mine.json (o'yin -> rasm raqamlari) ni yangilaydi
 Yashirish: data/steam/hide.json ichiga rasm fayl nomini (masalan "20261218020446_1.jpg") yozing,
   keyingi ishga tushirishda u saytdan olib tashlanadi.
-Kerak: pip install pillow
+Kerak: pip install --target scripts/_libs pillow   (yangi-kompyuter.ps1 buni o'zi qiladi)
 """
 import json, os, sys, glob, subprocess
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '_libs'))  # pillow shu papkada (rejalashtirilgan vazifada ham ishlaydi)
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
