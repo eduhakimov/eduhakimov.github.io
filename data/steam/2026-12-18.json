@@ -14,968 +14,1129 @@
   "'Favorites' is the owner's own Steam collection (not shown on the public profile).",
   "Several Nov 24 entries share ~636 min: a bundle/idle session, kept as Steam shows it.",
   "Collections and Favorites were read from the Steam desktop client library (Collections view).",
-  "A game can belong to several collections. Names not present in the web 'All Games' list have no playtime: Resident Evil 3: Raccoon City Demo."
+  "A game can belong to several collections. Names not present in the web 'All Games' list have no playtime: Resident Evil 3: Raccoon City Demo.",
+  "appid = Steam application id; images: https://cdn.akamai.steamstatic.com/steam/apps/<appid>/header.jpg"
  ],
  "columns": [
   "name",
   "minutes",
   "last_played",
-  "achievements"
+  "achievements",
+  "appid"
  ],
  "games": [
   [
    "Counter-Strike 2",
    12276,
    "2026-12-17",
-   "1/1"
+   "1/1",
+   730
   ],
   [
    "Left 4 Dead 2",
    360,
    "2026-12-12",
-   "5/101"
+   "5/101",
+   550
   ],
   [
    "AdVenture Capitalist",
    3,
    "2026-11-22",
-   null
+   null,
+   346900
   ],
   [
    "Asphalt Legends",
    1,
    "2026-11-29",
-   null
+   null,
+   1815780
   ],
   [
    "Cry of Fear",
    0,
    null,
-   null
+   null,
+   223710
   ],
   [
    "SCRAPSCRAP",
    0,
    null,
-   null
+   null,
+   5279840
   ],
   [
    "Pony Island",
    11316,
    "2026-12-18",
-   null
+   null,
+   405640
   ],
   [
    "Poco",
    11118,
    "2026-12-04",
-   null
+   null,
+   3454610
   ],
   [
    "R.E.P.O.",
    10404,
    "2026-12-06",
-   null
+   null,
+   3241660
   ],
   [
    "Dead by Daylight",
    4326,
    "2026-11-14",
-   "57/318"
+   "57/318",
+   381210
   ],
   [
    "SHRED A BILLION",
    648,
    "2026-12-18",
-   "98/100"
+   "98/100",
+   5472080
   ],
   [
    "Helltaker",
    642,
    "2026-11-24",
-   null
+   null,
+   1289310
   ],
   [
    "OBS Studio",
    642,
    "2026-12-18",
-   null
+   null,
+   1905180
   ],
   [
    "An Arcade Full of Cats",
    636,
    "2026-11-24",
-   null
+   null,
+   2368470
   ],
   [
    "Purrgatory",
    636,
    "2026-11-24",
-   null
+   null,
+   1713610
   ],
   [
    "Travellin Cats in Jingle Jam",
    636,
    "2026-11-24",
-   null
+   null,
+   2608050
   ],
   [
    "20 Small Mazes",
    636,
    "2026-11-24",
-   null
+   null,
+   2570630
   ],
   [
    "Please, Touch The Artwork 2",
    636,
    "2026-11-24",
-   null
+   null,
+   2600140
   ],
   [
    "The WereCleaner",
    636,
    "2026-11-24",
-   null
+   null,
+   2795000
   ],
   [
    "Iron Snout",
    636,
    "2026-11-24",
-   null
+   null,
+   424280
   ],
   [
    "The Supper",
    636,
    "2026-11-24",
-   null
+   null,
+   1171370
   ],
   [
    "Where Winds Meet",
    504,
    "2026-11-22",
-   null
+   null,
+   3564740
   ],
   [
    "MECCHA CHAMELEON",
    294,
    "2026-09-01",
-   null
+   null,
+   4704690
   ],
   [
    "Dub Together",
    276,
    "2026-11-23",
-   null
+   null,
+   5020310
   ],
   [
    "LOCKDOWN Protocol",
    264,
    "2026-11-23",
-   null
+   null,
+   2780980
   ],
   [
    "Hogwarts Legacy",
    252,
    "2026-08-31",
-   "2/45"
+   "2/45",
+   990080
   ],
   [
    "Bunker Tidy Up",
    240,
    "2026-11-16",
-   "3/14"
+   "3/14",
+   5212940
   ],
   [
    "Marvel Rivals",
    192,
    "2026-01-18",
-   "2/49"
+   "2/49",
+   2767030
   ],
   [
    "Chained Together",
    180,
    "2026-04-22",
-   "4/16"
+   "4/16",
+   2567870
   ],
   [
    "PUBG: BATTLEGROUNDS",
    174,
    "2026-01-05",
-   "5/37"
+   "5/37",
+   578080
   ],
   [
    "Torchlight: Infinite",
    162,
    "2026-01-23",
-   null
+   null,
+   1974050
   ],
   [
    "IdleOn - The Incremental MMO",
    144,
    "2026-11-23",
-   null
+   null,
+   1476970
   ],
   [
    "93, Kuindzhi",
    132,
    "2026-12-07",
-   "9/9"
+   "9/9",
+   4275420
   ],
   [
    "Goose Goose Duck",
    120,
    "2026-11-23",
-   null
+   null,
+   1568590
   ],
   [
    "STALZONE",
    119,
    "2026-12-12",
-   null
+   null,
+   1818450
   ],
   [
    "RV There Yet?",
    115,
    "2026-12-11",
-   null
+   null,
+   3949040
   ],
   [
    "Delta Force",
    103,
    "2026-02-07",
-   null
+   null,
+   2507950
   ],
   [
    "Super Auto Pets",
    98,
    "2026-11-23",
-   null
+   null,
+   1714040
   ],
   [
    "Red Dead Redemption 2",
    94,
    "2026-12-02",
-   "1/51"
+   "1/51",
+   1174180
   ],
   [
    "Mortal Kombat 1",
    89,
    "2026-12-13",
-   "1/50"
+   "1/50",
+   1971870
   ],
   [
    "ARC Raiders",
    84,
    "2026-10-31",
-   "1/50"
+   "1/50",
+   1808500
   ],
   [
    "Fever Meme",
    64,
    "2026-11-13",
-   "1/6"
+   "1/6",
+   3110070
   ],
   [
    "Poppy Playtime",
    58,
    "2026-03-27",
-   null
+   null,
+   1721470
   ],
   [
    "Arena Breakout: Infinite",
    50,
    "2026-01-19",
-   null
+   null,
+   2073620
   ],
   [
    "Bongo Cat",
    50,
    "2026-11-22",
-   "4/28"
+   "4/28",
+   3419430
   ],
   [
    "Clicker Heroes",
    49,
    "2026-11-22",
-   null
+   null,
+   363970
   ],
   [
    "Idle Slayer – Incremental RPG",
    49,
    "2026-11-22",
-   null
+   null,
+   1353300
   ],
   [
    "HoloCure - Save the Fans!",
    48,
    "2026-11-22",
-   null
+   null,
+   2420510
   ],
   [
    "Jujutsu Kaisen Phantom Parade",
    48,
    "2026-03-02",
-   null
+   null,
+   4224240
   ],
   [
    "Umamusume: Pretty Derby",
    34,
    "2026-07-28",
-   null
+   null,
+   3224770
   ],
   [
    "Once Human",
    32,
    "2026-12-13",
-   null
+   null,
+   2139460
   ],
   [
    "RuneScape",
    32,
    "2026-07-28",
-   null
+   null,
+   1343400
   ],
   [
    "EVE Online",
    29,
    "2026-07-28",
-   null
+   null,
+   8500
   ],
   [
    "Killing Floor 3",
    29,
    "2026-12-08",
-   null
+   null,
+   1430190
   ],
   [
    "Echo Mates",
    22,
    "2026-11-16",
-   null
+   null,
+   5113760
   ],
   [
    "Summoners War",
    19,
    "2026-02-07",
-   null
+   null,
+   2426960
   ],
   [
    "Terminull Brigade™",
    19,
    "2025-12-13",
-   null
+   null,
+   3104410
   ],
   [
    "Battlefield™ 6",
    18,
    "2026-01-24",
-   null
+   null,
+   2807960
   ],
   [
    "MIMESIS",
    17,
    "2026-03-19",
-   null
+   null,
+   2827200
   ],
   [
    "Blue Protocol: Star Resonance",
    16,
    "2026-01-18",
-   null
+   null,
+   3681810
   ],
   [
    "PRAGMATA SKETCHBOOK - DEMO",
    16,
    "2025-12-14",
-   null
+   null,
+   4003800
   ],
   [
    "Gems of War",
    14,
    "2026-11-23",
-   null
+   null,
+   329110
   ],
   [
    "Side Effects",
    14,
    "2026-08-13",
-   null
+   null,
+   3799100
   ],
   [
    "Airline Manager",
    10,
    "2026-11-23",
-   null
+   null,
+   1641650
   ],
   [
    "Bit Heroes",
    10,
    "2026-11-23",
-   null
+   null,
+   666860
   ],
   [
    "Bloons TD Battles",
    10,
    "2026-11-23",
-   null
+   null,
+   444640
   ],
   [
    "Brawlhalla",
    10,
    "2026-11-23",
-   null
+   null,
+   291550
   ],
   [
    "Coloring Pixels",
    10,
    "2026-11-23",
-   null
+   null,
+   897330
   ],
   [
    "Cube Escape: Paradox",
    10,
    "2026-11-23",
-   null
+   null,
+   909080
   ],
   [
    "DPS IDLE 2",
    10,
    "2026-11-23",
-   null
+   null,
+   2402710
   ],
   [
    "Drift Legends 2",
    10,
    "2026-09-03",
-   "3/28"
+   "3/28",
+   3664010
   ],
   [
    "Farm Manager",
    10,
    "2026-11-22",
-   null
+   null,
+   3759820
   ],
   [
    "Farmer Against Potatoes Idle",
    10,
    "2026-11-23",
-   null
+   null,
+   1535560
   ],
   [
    "Firestone – Idle Clicker Online RPG",
    10,
    "2026-11-23",
-   "2/75"
+   "2/75",
+   1013320
   ],
   [
    "GeoGuessr Steam Edition",
    10,
    "2026-11-23",
-   null
+   null,
+   3478870
   ],
   [
    "Grim Clicker",
    10,
    "2026-11-23",
-   null
+   null,
+   1160750
   ],
   [
    "Hades' Star",
    10,
    "2026-11-23",
-   null
+   null,
+   755800
   ],
   [
    "Idle Hero TD - Tower Defense RPG",
    10,
    "2026-11-22",
-   null
+   null,
+   2897580
   ],
   [
    "Idle Wizard",
    10,
    "2026-11-23",
-   null
+   null,
+   992070
   ],
   [
    "Idling to Rule the Gods",
    10,
    "2026-11-23",
-   null
+   null,
+   466170
   ],
   [
    "Leaf Blower Revolution - Idle Game",
    10,
    "2026-11-23",
-   null
+   null,
+   1468260
   ],
   [
    "Miscrits: World of Creatures",
    10,
    "2026-11-23",
-   null
+   null,
+   3628960
   ],
   [
    "Mizi NO!",
    10,
    "2026-11-23",
-   null
+   null,
+   2654860
   ],
   [
    "Mr.Mine",
    10,
    "2026-11-23",
-   null
+   null,
+   1397920
   ],
   [
    "NGU IDLE",
    10,
    "2026-11-23",
-   null
+   null,
+   1147690
   ],
   [
    "One-armed cook",
    10,
    "2026-11-23",
-   null
+   null,
+   1977530
   ],
   [
    "Phobies",
    10,
    "2026-11-23",
-   null
+   null,
+   1254130
   ],
   [
    "Pixel Starships",
    10,
    "2026-11-23",
-   null
+   null,
+   378760
   ],
   [
    "Pixel Worlds",
    10,
    "2026-11-23",
-   null
+   null,
+   636040
   ],
   [
    "Puzzle Pirates",
    10,
    "2026-11-23",
-   null
+   null,
+   99910
   ],
   [
    "Realm of the Mad God Exalt",
    10,
    "2026-11-23",
-   null
+   null,
+   200210
   ],
   [
    "Revolution Idle",
    10,
    "2026-11-22",
-   null
+   null,
+   2763740
   ],
   [
    "RISK: Global Domination",
    10,
    "2026-11-23",
-   null
+   null,
+   1128810
   ],
   [
    "SAS: Zombie Assault 4",
    10,
    "2026-11-23",
-   null
+   null,
+   678800
   ],
   [
    "Shop Titans",
    10,
    "2026-11-23",
-   "1/94"
+   "1/94",
+   1258080
   ],
   [
    "Spiral Knights",
    10,
    "2026-11-23",
-   null
+   null,
+   99900
   ],
   [
    "Star Chef: Cooking & Restaurant Game",
    10,
    "2026-11-23",
-   null
+   null,
+   1028860
   ],
   [
    "Stumble Guys",
    10,
    "2026-11-23",
-   null
+   null,
+   1677740
   ],
   [
    "Super Animal Royale",
    10,
    "2026-11-23",
-   null
+   null,
+   843380
   ],
   [
    "Tanki Online",
    10,
    "2026-11-23",
-   null
+   null,
+   562010
   ],
   [
    "Tap Ninja",
    10,
    "2026-11-23",
-   null
+   null,
+   1891700
   ],
   [
    "Transformice",
    10,
    "2026-11-23",
-   null
+   null,
+   335240
   ],
   [
    "Unnamed Space Idle",
    10,
    "2026-11-22",
-   null
+   null,
+   2471100
   ],
   [
    "UpGun",
    10,
    "2026-11-23",
-   "1/110"
+   "1/110",
+   1575870
   ],
   [
    "Warspear Online",
    10,
    "2026-11-23",
-   null
+   null,
+   326360
   ],
   [
    "World of Guns: Gun Disassembly",
    10,
    "2026-11-23",
-   null
+   null,
+   262410
   ],
   [
    "One-armed robber",
    9,
    "2026-12-13",
-   "1/43"
+   "1/43",
+   2551020
   ],
   [
    "Quarantine Lab Sort",
    9,
    "2026-11-24",
-   null
+   null,
+   5345490
   ],
   [
    "KAIJU NO. 8 THE GAME",
    5,
    "2026-01-08",
-   null
+   null,
+   3393070
   ],
   [
    "Live Wallpaper",
    3,
    "2025-12-21",
-   null
+   null,
+   4056970
   ],
   [
    "Palia",
    2,
    "2026-01-26",
-   null
+   null,
+   2707930
   ],
   [
    "Apex Legends",
    1,
    "2026-01-18",
-   null
+   null,
+   1172470
   ],
   [
    "Blue Archive",
    1,
    "2026-01-05",
-   null
+   null,
+   3557620
   ],
   [
    "Cell to Singularity - Evolution Never Ends",
    1,
    "2026-11-22",
-   null
+   null,
+   977400
   ],
   [
    "Typing Farmer(Demo)",
    1,
    "2026-12-08",
-   null
+   null,
+   4294230
   ],
   [
    "Aimlabs",
    0,
    null,
-   null
+   null,
+   714010
   ],
   [
    "AION 2",
    0,
    null,
-   null
+   null,
+   3393110
   ],
   [
    "Aniimo",
    0,
    null,
-   null
+   null,
+   4126040
   ],
   [
    "Arknights: Endfield",
    0,
    null,
-   null
+   null,
+   4732690
   ],
   [
    "Book of Yog Idle RPG",
    0,
    null,
-   null
+   null,
+   1097430
   ],
   [
    "Call of Duty®",
    0,
    null,
-   null
+   null,
+   1938090
   ],
   [
    "Call of Juarez Gunslinger",
    0,
    null,
-   null
+   null,
+   204450
   ],
   [
    "Destiny 2",
    0,
    null,
-   null
+   null,
+   1085660
   ],
   [
    "eFootball™",
    0,
    null,
-   null
+   null,
+   1665460
   ],
   [
    "Eternal Return",
    0,
    null,
-   null
+   null,
+   1049590
   ],
   [
    "THE FINALS",
    0,
    null,
-   null
+   null,
+   2073850
   ],
   [
    "The First Descendant",
    0,
    null,
-   null
+   null,
+   2074920
   ],
   [
    "Flats Full of Cats",
    0,
    null,
-   null
+   null,
+   4098230
   ],
   [
    "FragPunk",
    0,
    null,
-   null
+   null,
+   2943650
   ],
   [
    "Heartopia",
    0,
    null,
-   null
+   null,
+   4025700
   ],
   [
    "Highguard",
    0,
    null,
-   null
+   null,
+   4128260
   ],
   [
    "Limbus Company",
    0,
    null,
-   null
+   null,
+   1973530
   ],
   [
    "The Lord of the Rings Online™",
    0,
    null,
-   null
+   null,
+   212500
   ],
   [
    "Magic: The Gathering Arena",
    0,
    null,
-   null
+   null,
+   2141910
   ],
   [
    "Monster Hunter Stories 3: Twisted Reflection Trial Version",
    0,
    null,
-   null
+   null,
+   3470630
   ],
   [
    "Mortal Kombat 11",
    0,
    null,
-   null
+   null,
+   976310
   ],
   [
    "MY HERO ULTRA RUMBLE",
    0,
    null,
-   null
+   null,
+   1607250
   ],
   [
    "NARAKA: BLADEPOINT",
    0,
    null,
-   null
+   null,
+   1203220
   ],
   [
    "NTE: Neverness to Everness",
    0,
    null,
-   null
+   null,
+   4508340
   ],
   [
    "Obey the Voice™",
    0,
    null,
-   null
+   null,
+   3919190
   ],
   [
    "Overwatch®",
    0,
    null,
-   null
+   null,
+   2357570
   ],
   [
    "Path of Exile",
    0,
    null,
-   null
+   null,
+   238960
   ],
   [
    "[Riichi City] × [Kaiji: Against All Rules] Collab Confirmed!",
    0,
    null,
-   null
+   null,
+   1954420
   ],
   [
    "ROB RUN",
    0,
    null,
-   null
+   null,
+   4262460
   ],
   [
    "Russian Fishing 4",
    0,
    null,
-   null
+   null,
+   766570
   ],
   [
    "The Sims™ 4",
    0,
    null,
-   null
+   null,
+   1222670
   ],
   [
    "SMITE 2",
    0,
    null,
-   null
+   null,
+   2437170
   ],
   [
    "Tom Clancy's Rainbow Six Siege",
    0,
    null,
-   null
+   null,
+   359550
   ],
   [
    "Tom Clancy's Rainbow Six Siege - Test Server",
    0,
    null,
-   null
+   null,
+   623990
   ],
   [
    "Upload Labs",
    0,
    null,
-   null
+   null,
+   3606890
   ],
   [
    "VRChat",
    0,
    null,
-   null
+   null,
+   438100
   ],
   [
    "War Thunder",
    0,
    null,
-   null
+   null,
+   236390
   ],
   [
    "Warframe",
    0,
    null,
-   null
+   null,
+   230410
   ],
   [
    "World of Tanks",
    0,
    null,
-   null
+   null,
+   1407200
   ],
   [
    "World of Tanks Blitz",
    0,
    null,
-   null
+   null,
+   444200
   ],
   [
    "World of Warships",
    0,
    null,
-   null
+   null,
+   552990
   ],
   [
    "Wuthering Waves",
    0,
    null,
-   null
+   null,
+   3513350
   ],
   [
    "Yu-Gi-Oh! Master Duel",
    0,
    null,
-   null
+   null,
+   1449850
   ],
   [
    "Zenless Zone Zero",
    0,
    null,
-   null
+   null,
+   4162040
   ]
  ],
  "collections": {
