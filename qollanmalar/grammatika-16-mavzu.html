@@ -4,76 +4,109 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aniq bilishingiz kerak bo'lgan 16 grammatika mavzusi</title>
-<meta name="description" content="16 ta aniq grammatika mavzusi: qisqa qoidalar, misollar, tipik xatolar va 80 ta mashq.">
+<meta name="description" content="16 ta grammatika mavzusi interaktiv: rangli formulalar, vaqt chizig'i, kartalar, takrorlash tizimi va mashqlar.">
 <link rel="canonical" href="https://eduhakimov.github.io/qollanmalar/grammatika-16-mavzu.html">
 <style>
-:root{--bg:#0b0d14;--card:#12151f;--line:#232838;--tx:#e8eaf2;--mut:#8b92a8;--a:#7c8cff;--b:#c07cff;--ok:#5fd6a0;--bad:#ff7a90}
+:root{--bg:#0b0d14;--card:#12151f;--line:#262b3f;--tx:#eef0f8;--mut:#9aa2bb;--ok:#5fd6a0;--bad:#ff7a90;--h:230}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#1a1f3a 0,transparent 60%),radial-gradient(900px 500px at 100% 0,#2a1a3a 0,transparent 55%),var(--bg);color:var(--tx);font:16px/1.6 "Segoe UI",system-ui,sans-serif}
-.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 80px;display:grid;grid-template-columns:230px 1fr;gap:32px}
-header{grid-column:1/-1;padding:28px 0 8px}
-h1{margin:0 0 8px;font-size:clamp(26px,4vw,40px);line-height:1.15;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
-header p{margin:0;color:var(--mut);max-width:70ch}
-nav{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;padding-right:6px}
-nav a{display:flex;gap:10px;align-items:center;padding:7px 10px;border-radius:10px;color:var(--mut);text-decoration:none;font-size:14px}
-nav a:hover{background:#171b29;color:var(--tx)}
-nav a.done{color:var(--ok)}
-nav b{min-width:22px;color:var(--a);font-weight:600}
-.plan{margin:0 0 22px;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,#141833,#1c1430)}
-.plan h3{margin:0 0 8px;font-size:16px}
-.plan ol{margin:0;padding-left:20px;color:var(--mut);font-size:15px}
-.plan li b{color:var(--tx);font-weight:600}
-section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 26px;margin-bottom:20px;scroll-margin-top:16px}
-section h2{margin:0 0 4px;font-size:22px;display:flex;align-items:center;gap:12px}
-section h2 .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--a),var(--b));color:#0b0d14;font-size:16px;font-weight:700}
-.sub{color:var(--mut);margin:0 0 14px;font-size:14px}
-h4{margin:18px 0 8px;font-size:13px;color:var(--a);letter-spacing:.3px}
-.rule{padding:10px 0;border-top:1px solid var(--line)}
-.rule:first-of-type{border-top:0}
-.rule p{margin:0 0 4px}
-.ex{color:var(--ok);font-style:italic;font-size:15px}
-.trap{padding:8px 12px;margin:6px 0;border-left:3px solid var(--bad);background:#1b141c;border-radius:0 10px 10px 0;font-size:15px}
-.trap s{color:var(--bad)}
-.trap i{color:var(--ok);font-style:normal}
-details{margin:8px 0;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#0f121b}
-summary{cursor:pointer;list-style:none}
-summary::-webkit-details-marker{display:none}
-details[open] summary{color:var(--tx)}
-details .ans{margin-top:6px;color:var(--ok);font-weight:600}
-.done-btn{margin-top:16px;border:1px solid var(--line);background:transparent;color:var(--mut);padding:8px 14px;border-radius:10px;cursor:pointer;font:inherit;font-size:14px}
-.done-btn:hover{border-color:var(--a);color:var(--tx)}
-.done-btn.on{background:linear-gradient(135deg,var(--a),var(--b));color:#0b0d14;border-color:transparent;font-weight:600}
-.bar{height:6px;background:#1a1e2d;border-radius:6px;overflow:hidden;margin:14px 0 0}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b));transition:width .3s}
-@media(max-width:820px){.wrap{grid-template-columns:1fr}nav{position:static;max-height:none;display:flex;flex-wrap:wrap;gap:4px}nav a{padding:5px 9px;background:#12151f;border:1px solid var(--line)}nav a span{display:none}}
-@media print{body{background:#fff;color:#000}section,.plan{background:#fff;border-color:#bbb;break-inside:avoid}nav,.done-btn,.bar{display:none}.wrap{display:block}.ex,.ans{color:#064}h1{color:#000;-webkit-text-fill-color:#000}details{display:block}}
+body{margin:0;min-height:100vh;color:var(--tx);font:18px/1.55 "Segoe UI",system-ui,sans-serif;background:radial-gradient(1100px 560px at 8% -10%,#1b2142 0,transparent 60%),radial-gradient(900px 500px at 100% 0,#2c1a3d 0,transparent 55%),var(--bg);background-attachment:fixed}
+button{font:inherit;color:inherit;cursor:pointer}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:12px 20px;background:rgba(11,13,20,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top a.logo{white-space:nowrap;font-weight:800;font-size:19px;text-decoration:none;color:var(--tx);background:linear-gradient(90deg,#7c8cff,#c07cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top .sp{flex:1}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:#171b2b;border:1px solid var(--line);font-size:16px;font-weight:600}
+.lv{width:90px;height:8px;background:#1d2236;border-radius:8px;overflow:hidden}
+.lv i{display:block;height:100%;background:linear-gradient(90deg,#7c8cff,#c07cff);width:0;transition:width .4s}
+main{max-width:1100px;margin:0 auto;padding:22px 18px 90px}
+h1{margin:6px 0 6px;font-size:clamp(28px,5vw,44px);line-height:1.12;background:linear-gradient(90deg,#7c8cff,#c07cff,#ff7ab8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);margin:0 0 18px;max-width:62ch}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0 0 26px}
+.act{border:1px solid var(--line);border-radius:18px;padding:16px 18px;text-align:left;background:linear-gradient(135deg,#171c35,#1f1634);transition:transform .15s,border-color .15s}
+.act:hover{transform:translateY(-2px);border-color:#7c8cff}
+.act b{display:block;font-size:20px}
+.act span{color:var(--mut);font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px}
+.tc{position:relative;text-align:left;border:1px solid var(--line);border-radius:20px;padding:18px;background:linear-gradient(160deg,hsl(var(--h) 55% 16%),var(--card) 70%);transition:transform .15s,border-color .15s;overflow:hidden}
+.tc:hover{transform:translateY(-3px);border-color:hsl(var(--h) 80% 65%)}
+.tc .ic{font-size:34px;line-height:1}
+.tc .n{position:absolute;right:14px;top:10px;font-size:15px;font-weight:700;color:hsl(var(--h) 80% 72%)}
+.tc h3{margin:10px 0 12px;font-size:18px;line-height:1.25;min-height:46px}
+.pbar{height:7px;border-radius:7px;background:#1d2236;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:hsl(var(--h) 80% 62%);transition:width .4s}
+.tc small{color:var(--mut);font-size:15px}
+.back{display:inline-flex;gap:8px;align-items:center;border:0;background:none;color:var(--mut);padding:6px 0;font-size:17px}
+.back:hover{color:var(--tx)}
+.th{display:flex;gap:14px;align-items:center;margin:6px 0 16px}
+.th .ic{font-size:44px}
+.th h2{margin:0;font-size:clamp(22px,3.6vw,32px);line-height:1.2;color:hsl(var(--h) 85% 76%)}
+.tabs{display:flex;gap:8px;margin:0 0 20px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:#12151f;border-radius:14px;padding:10px 18px;font-weight:600}
+.tab.on{background:hsl(var(--h) 60% 30%);border-color:hsl(var(--h) 80% 62%)}
+.mn{padding:14px 18px;border-radius:16px;background:hsl(var(--h) 60% 20%/.55);border:1px dashed hsl(var(--h) 80% 62%);margin:0 0 18px;font-size:19px}
+.mn b{color:hsl(var(--h) 90% 78%)}
+h4{margin:26px 0 10px;font-size:17px;color:hsl(var(--h) 80% 72%)}
+.fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.fb{padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.fb .lb{font-weight:700;margin-bottom:8px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pill{padding:5px 11px;border-radius:10px;font-weight:700;font-size:17px;color:#0b0d14;background:hsl(calc(var(--h) + var(--o)) 85% 72%)}
+.plus{color:var(--mut)}
+.fb .e{margin-top:9px;color:var(--ok);font-style:italic}
+.tl{display:grid;grid-template-columns:130px 1fr;gap:8px 14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.tl:first-of-type{border-top:0}
+.tln{font-weight:700}
+.ax{position:relative;height:30px}
+.ax:before{content:"";position:absolute;left:0;right:0;top:14px;height:3px;background:#2a3047;border-radius:3px}
+.ax .now{position:absolute;left:50%;top:2px;height:26px;width:2px;background:#fff;opacity:.55}
+.ax .sp{position:absolute;top:10px;height:11px;border-radius:8px;background:hsl(var(--h) 85% 62%)}
+.ax u{position:absolute;top:7px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:hsl(var(--h) 90% 72%);border:3px solid #0b0d14}
+.tlt{grid-column:2;color:var(--mut);font-size:16px;margin-top:-4px}
+.axl{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;padding-left:144px;margin-bottom:4px}
+.rl{padding:14px 18px;margin:10px 0;border-radius:16px;background:var(--card);border:1px solid var(--line);border-left:5px solid hsl(var(--h) 80% 62%)}
+.rl .lt{font-weight:700;font-size:19px;color:hsl(var(--h) 90% 78%)}
+.rl p{margin:4px 0 0}
+.ex{margin-top:8px;padding:8px 12px;border-radius:12px;background:#0f1f1a;color:var(--ok);font-style:italic;font-size:19px}
+.rl.x{border-left-color:var(--bad);background:#1a1319}
+.rl.x .lt{color:#ff9db0}
+.rl.x .ex{background:#1f1118;color:#ffc2cd}
+.go{margin-top:22px;width:100%;border:0;border-radius:16px;padding:16px;font-weight:700;font-size:19px;color:#0b0d14;background:linear-gradient(135deg,hsl(var(--h) 85% 70%),#c07cff)}
+.go.sec{background:#171b2b;color:var(--tx);border:1px solid var(--line)}
+.go:hover{filter:brightness(1.1)}
+.sess{max-width:720px;margin:0 auto}
+.sp2{height:10px;border-radius:10px;background:#1d2236;overflow:hidden;margin:8px 0 6px}
+.sp2 i{display:block;height:100%;width:0;background:linear-gradient(90deg,hsl(var(--h) 85% 62%),#c07cff);transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--mut);font-size:16px}
+.cd{margin:16px 0;padding:26px 24px;border-radius:24px;background:linear-gradient(160deg,hsl(var(--h) 50% 17%),var(--card) 75%);border:1px solid hsl(var(--h) 60% 38%);animation:pop .25s ease}
+@keyframes pop{from{transform:scale(.97);opacity:.4}to{transform:none;opacity:1}}
+.cd .tag{display:inline-block;padding:3px 11px;border-radius:99px;font-size:15px;font-weight:700;background:hsl(var(--h) 70% 28%);color:hsl(var(--h) 90% 82%)}
+.cd .tag.x{background:#4a1d2b;color:#ffb3c3}
+.cd .fr{font-size:clamp(22px,4vw,28px);line-height:1.35;margin:14px 0 4px;font-weight:600}
+.cd .blank{display:inline-block;min-width:80px;border-bottom:3px solid hsl(var(--h) 85% 70%);color:transparent}
+.cd .bk{margin-top:16px;padding:14px 16px;border-radius:14px;background:#0e1118;border:1px solid var(--line);font-size:20px}
+.cd .bk .ans{color:var(--ok);font-weight:700;font-size:23px}
+.cd .bk .ex{margin-top:8px}
+.cd input{width:100%;margin-top:14px;padding:14px 16px;font:inherit;font-size:21px;border-radius:14px;border:2px solid var(--line);background:#0b0e16;color:var(--tx);outline:0}
+.cd input:focus{border-color:hsl(var(--h) 85% 68%)}
+.msg{margin-top:10px;font-weight:700;font-size:20px}
+.msg.ok{color:var(--ok)}.msg.no{color:var(--bad)}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.gr button{padding:15px;border-radius:14px;border:0;font-weight:700;font-size:19px}
+.gr .w{background:#3b1a25;color:#ffb3c3}.gr .r{background:#12372b;color:#8cf0c4}
+.gr button:hover{filter:brightness(1.2)}
+.sum{text-align:center;padding:28px 10px}
+.sum .big{font-size:64px;line-height:1}
+.sum h3{font-size:28px;margin:10px 0 4px}
+.sum p{color:var(--mut);margin:4px 0}
+.cb{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);padding:10px 20px;border-radius:99px;background:linear-gradient(90deg,#ff9d5c,#ff5c8a);color:#0b0d14;font-weight:800;box-shadow:0 8px 30px #0008;animation:pop .25s;z-index:9}
+.empty{padding:30px;text-align:center;color:var(--mut)}
+@media(max-width:640px){body{font-size:17px}.tl{grid-template-columns:1fr}.tlt{grid-column:1}.axl{padding-left:0}.lv{display:none}.gr{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-<h1>Aniq bilishingiz kerak bo'lgan 16 grammatika mavzusi</h1>
-<p>Har mavzuda: qoida, misollar, odatiy xatolar va javobli mashqlar. Tartib bilan o'qing, mashqni avval o'zingiz yeching, keyin javobni oching.</p>
-<div class="bar"><i id="pb"></i></div>
-</header>
-<nav id="nav"></nav>
-<main>
-<div class="plan">
-<h3>Takrorlash rejasi (7 kun)</h3>
-<ol>
-<li><b>1-kun:</b> 1, 2, 3 (zamonlar va o'tgan zamon iboralari)</li>
-<li><b>2-kun:</b> 4, 5, 6 (majhul nisbat, kelasi zamon, shart gaplar)</li>
-<li><b>3-kun:</b> 7, 8, 9 (qo'shma gap bo'laklari, so'z yasalishi, sifatdosh)</li>
-<li><b>4-kun:</b> 10, 11, 12 (gerund/infinitiv, artikl, predlog)</li>
-<li><b>5-kun:</b> 13, 14 (modal fe'llar, olmoshlar)</li>
-<li><b>6-kun:</b> 15, 16 (gap turlari, bog'lovchilar)</li>
-<li><b>7-kun:</b> barcha mashqlarni qayta yeching, xato qilganlaringizni daftarga yozing</li>
-</ol>
-</div>
-<div id="out"></div>
-</main>
-</div>
+<div class="top"><a class="logo" href="#home">Grammatika 16</a><span class="sp"></span><span class="chip" id="cs">🔥 0</span><span class="chip" id="cx">⚡ 0 XP</span><span class="lv" title="Daraja"><i id="lv"></i></span></div>
+<main id="app"></main>
 <script>
 const T=[
 {t:"Present: simple, continuous, perfect, perfect continuous",
@@ -303,24 +336,192 @@ x:[
 ],
 q:[["___ it was raining, we went out. (Although / Despite)","Although"],["___ the rain, we went out.","Despite"],["He was tired; ___, he kept working. (however / because)","however"],["She failed ___ she didn't study.","because"],["He studied hard, ___ he passed. (so / but)","so"]]}
 ];
+const V=[
+{i:"⏰",h:215,m:"<b>since</b> = nuqta 📍, <b>for</b> = chiziq ➖. Perfect: ish o'tgan, lekin <b>natijasi hozir</b> ko'rinadi.",
+f:[["Simple","S + V1(s)","She works in a bank."],["Continuous","S + am/is/are + V-ing","I am working now."],["Perfect","S + have/has + V3","I have lost my keys."],["Perfect Continuous","S + have/has + been + V-ing","I have been waiting for 2 hours."]],
+tl:[["Simple",[15,30,45,60,75],[],"odat va doimiy fakt: takrorlanadi"],["Continuous",[],[[44,56]],"aynan hozir yoki vaqtincha"],["Perfect",[28],[[28,50]],"ish o'tdi, natija hozir ko'rinadi"],["Perfect Cont.",[],[[12,50]],"boshlangan va hozirgacha davom etmoqda"]]},
+{i:"⏪",h:265,m:"<b>did</b> kelsa, fe'l <b>V1</b>ga qaytadi: did not <b>go</b>. Uzun ish = <b>was/were + V-ing</b>, uni uzgan qisqa ish = <b>V2</b>.",
+f:[["Past Simple","S + V2","I visited Samarkand."],["inkor / so'roq","did (not) + V1","Did you see him?"],["Past Continuous","S + was/were + V-ing","I was watching TV."],["when / while","was V-ing + when + V2","I was cooking when she called."]],
+tl:[["Simple",[25],[],"tugagan ish, aniq vaqt (yesterday, ago)"],["Continuous",[],[[14,36]],"o'sha paytda davom etayotgan edi"],["when / while",[28],[[12,38]],"uzun ish davomida qisqa ish bo'ldi"]]},
+{i:"🔁",h:300,m:"<b>used to + V1</b> = bo'lardi (endi yo'q). <b>be used to + V-ing</b> = ko'nikkan. Bir marta eplash = <b>managed to</b>.",
+f:[["o'tgan odat","used to + V1","I used to play chess."],["ko'nikkan","be / get used to + V-ing","I am used to getting up early."],["eplagan (1 marta)","managed to + V1","I managed to catch the bus."],["kelajak qobiliyat","will be able to + V1","She will be able to drive."]]},
+{i:"🎯",h:335,m:"Faqat <b>harakat qiluvchi emas, natija</b> muhim bo'lsa. Formula: <b>be + V3</b>. 'be' zamonni ko'rsatadi, V3 hamisha o'zgarmaydi.",
+f:[["Present","am/is/are + V3","The letter is written."],["Past","was/were + V3","The letter was written."],["Perfect","has/have been + V3","It has been finished."],["Continuous","is/are being + V3","The bridge is being built."],["Modal","can/must + be + V3","It must be submitted."]]},
+{i:"🚀",h:10,m:"<b>will</b> = shu paytda qaror. <b>going to</b> = oldindan reja yoki ko'z oldidagi belgi. <b>Present Continuous</b> = kelishilgan uchrashuv.",
+f:[["will","will + V1","I will help you."],["going to","am/is/are going to + V1","Look at the clouds! It is going to rain."],["Continuous","will be + V-ing","This time tomorrow I will be flying."],["Perfect","will have + V3","By 2030 I will have graduated."],["jadval","Present Simple","The train leaves at 9."]],
+tl:[["will",[72],[],"qaror, bashorat"],["going to",[],[[50,72]],"reja yoki belgi: allaqachon boshlangan harakat"],["Future Cont.",[],[[62,82]],"kelajakdagi paytda davom etadi"],["Future Perfect",[88],[[56,88]],"o'sha paytgacha tugagan bo'ladi"]]},
+{i:"🔀",h:35,m:"<b>If + Present, will</b> (haqiqiy). <b>If + Past, would</b> (xayol). <b>If + Past Perfect, would have</b> (afsus). Zero: fakt.",
+f:[["Zero (fakt)","If + Present, Present","If you heat ice, it melts."],["1st (real)","If + Present, will + V1","If it rains, we will stay."],["2nd (xayol)","If + Past, would + V1","If I were you, I would study."],["3rd (afsus)","If + Past Perfect, would have + V3","If she had studied, she would have passed."]]},
+{i:"🔗",h:55,m:"Odam: <b>who</b>. Narsa: <b>which</b>. Egalik: <b>whose</b>. Joy: <b>where</b>. <b>that</b> ikkalasiga ham, lekin vergul orasida emas.",
+f:[["odam","who / that","The man who lives next door"],["narsa","which / that","The book which I bought"],["egalik","whose + ot","The girl whose bag was stolen"],["joy","where","The city where I was born"],["vergulli","ot, who/which ...,","My sister, who lives in Paris, ..."]]},
+{i:"🧩",h:95,m:"Qo'shimchaga qarang: <b>-ly</b> = ravish, <b>-tion/-ment/-ness</b> = ot, <b>-ful/-less/-ous</b> = sifat.",
+f:[["ravish","sifat + -ly","beautiful → beautifully"],["ot","fe'l + -tion / -ment / -ness","decide → decision"],["sifat","ot + -ful / -less / -ous / -able","help → helpful"],["inkor","un- / im- / in- / dis-","possible → impossible"]]},
+{i:"🎭",h:140,m:"<b>-ing</b> = ta'sir qiladi (boring film). <b>-ed</b> = his qiladi (I am bored). Sifatdosh gapini qisqartiradi.",
+f:[["-ing","ta'sir qiluvchi / bir vaqtda","The film was boring."],["-ed","his qilgan / ta'sirlangan","I was bored."],["-ed (sifat)","V3 + ot","a broken window"],["Perfect","Having + V3","Having finished, he went home."]]},
+{i:"⚖️",h:165,m:"<b>enjoy, avoid, finish + V-ing</b>. <b>decide, want, hope + to V</b>. <b>Predlogdan keyin</b> hamisha V-ing.",
+f:[["+ V-ing","enjoy, avoid, finish, mind","She enjoys swimming."],["+ to V","decide, want, hope, plan","He decided to leave."],["predlog + V-ing","look forward to / interested in","I look forward to seeing you."],["modaldan keyin","can / must + V1 (to yo'q)","She can play the piano."],["stop","stop + V-ing / stop + to V","I stopped smoking."]]},
+{i:"🎫",h:185,m:"<b>a/an</b> = birinchi marta, <b>the</b> = ikkalamiz biladigan. Tovush muhim: <b>an</b> hour, <b>a</b> university.",
+f:[["a","undosh tovushdan oldin","a car, a university"],["an","unli tovushdan oldin","an engineer, an hour"],["the","aniq / yagona / ilgari aytilgan","The sun rises in the east."],["—","umumiy, ko'plik, mavhum","Life is beautiful."]]},
+{i:"📍",h:200,m:"<b>IN</b> = ichida (oy, yil). <b>ON</b> = sirt (kun, sana). <b>AT</b> = nuqta (soat). Oldin bu uchtani yodlang.",
+f:[["in","oy, yil, fasl, katta joy","in May, in 2020"],["on","kun, sana, sirt","on Monday, on 5 May"],["at","soat, nuqta","at 5 pm, at the door"],["since / for","nuqta / muddat","since 2015 / for 5 years"],["fe'l + predlog","good at, afraid of, depend on","She is good at math."]]},
+{i:"🛡️",h:230,m:"<b>must</b> = majbur. <b>mustn't</b> = TAQIQ. <b>don't have to</b> = shart emas. Bu uchtasini aralashtirmang!",
+f:[["majburiyat","must / have to + V1","You must wear a seatbelt."],["taqiq","mustn't + V1","You mustn't smoke here."],["shart emas","don't have to + V1","You don't have to come."],["maslahat","should + V1","You should study more."],["pushaymon","should have + V3","I should have called her."],["muloyim so'rov","could / would you ...?","Could you open the window?"]]},
+{i:"👤",h:250,m:"Zanjir: <b>I → me → my → mine → myself</b>. Har bir olmosh o'z o'rnida ishlaydi.",
+f:[["ega","I, you, he, she, it, we, they","She works."],["to'ldiruvchi","me, him, her, us, them","Show me."],["egalik","my / mine","This book is mine."],["o'zini","-self / -selves","She hurt herself."],["some / any","tasdiq / inkor + so'roq","Is there any milk?"],["o'zaro","each other","They love each other."]]},
+{i:"🧱",h:285,m:"<b>Simple</b> = 1 gap. <b>Compound</b> = ikki teng gap (and/but/so). <b>Complex</b> = asosiy + ergash (because/although).",
+f:[["Simple","S + V","He plays football."],["Compound","gap , and/but/so gap","She studied hard, so she passed."],["Complex","gap + because/although gap","I stayed home because it rained."]]},
+{i:"🌉",h:320,m:"<b>Although + GAP</b>, <b>Despite + OT</b>. <b>Because + GAP</b>, <b>because of + OT</b>. Gap yoki ot ekanligini tekshiring.",
+f:[["qarama-qarshi (gap)","although + S + V","Although it rained, we went out."],["qarama-qarshi (ot)","despite + ot / V-ing","Despite the rain, we went out."],["sabab","because + gap","She failed because she didn't study."],["natija","so / therefore","He studied hard, so he passed."],["lekin","however (nuqtali vergul bilan)","He was tired; however, he kept working."]]}
+];
+const DAY=864e5,GAP=[0,1,3,7,14,30];
+let S=Object.assign({srs:{},xp:0,streak:0,last:''},JSON.parse(localStorage.getItem('gram16v2')||'{}'));
+const save=()=>localStorage.setItem('gram16v2',JSON.stringify(S));
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/n't/g," not").replace(/'m/g," am").replace(/[^a-z0-9' ]+/g," ").replace(/\s+/g," ").trim();
 
-const nav=document.getElementById('nav'),out=document.getElementById('out'),pb=document.getElementById('pb');
-let done=JSON.parse(localStorage.getItem('gram16')||'[]');
-function upd(){pb.style.width=(done.length/16*100)+'%';document.querySelectorAll('nav a').forEach((a,i)=>a.classList.toggle('done',done.includes(i)));document.querySelectorAll('.done-btn').forEach((b,i)=>{b.classList.toggle('on',done.includes(i));b.textContent=done.includes(i)?'O‘rgandim ✓':'O‘rgandim deb belgilash'})}
-T.forEach((m,i)=>{
- const n=i+1;
- nav.insertAdjacentHTML('beforeend',`<a href="#m${n}"><b>${n}</b><span>${m.t.split(':')[0].split('(')[0]}</span></a>`);
- let h=`<section id="m${n}"><h2><span class="n">${n}</span>${m.t}</h2><p class="sub">Qoida va misollar</p>`;
- m.r.forEach(r=>{h+=`<div class="rule"><p>${r[0]}</p>${r[1]?`<div class="ex">${r[1]}</div>`:''}</div>`});
- h+=`<h4>Odatiy xatolar</h4>`;
- m.x.forEach(x=>{h+=`<div class="trap">${x[0]}${x[1]?`<br><i>${x[1]}</i>`:''}</div>`});
- h+=`<h4>Mashq (avval o'zingiz yeching)</h4>`;
- m.q.forEach(q=>{h+=`<details><summary>${q[0]}</summary><div class="ans">${q[1]}</div></details>`});
- h+=`<button class="done-btn" data-i="${i}"></button></section>`;
- out.insertAdjacentHTML('beforeend',h);
+function cardsOf(ti){
+  const t=T[ti],c=[];
+  const split=txt=>{const k=txt.indexOf(': ');return k>0&&k<60?[txt.slice(0,k),txt.slice(k+2)]:[txt.length>55?txt.slice(0,52)+'…':txt,txt]};
+  t.r.forEach((r,i)=>{const [a,b]=split(r[0]);c.push({id:ti+'r'+i,ti,kind:'r',front:a,back:b,ex:r[1]})});
+  t.x.forEach((x,i)=>{const [a,b]=split(x[0]);c.push({id:ti+'x'+i,ti,kind:'x',front:a,back:b,ex:x[1]})});
+  t.q.forEach((q,i)=>c.push({id:ti+'q'+i,ti,kind:'q',front:q[0],ans:q[1]}));
+  return c;
+}
+const allCards=()=>T.flatMap((_,i)=>cardsOf(i));
+const box=id=>(S.srs[id]||{b:0}).b;
+const mastery=ti=>{const c=cardsOf(ti);return c.filter(x=>box(x.id)>=3).length/c.length};
+const level=()=>Math.floor(S.xp/100)+1;
+function head(){
+  document.getElementById('cs').textContent='🔥 '+S.streak;
+  document.getElementById('cx').textContent='⚡ '+S.xp+' XP · Lv '+level();
+  document.getElementById('lv').style.width=(S.xp%100)+'%';
+}
+function dueCards(){const n=Date.now();return allCards().filter(c=>S.srs[c.id]&&S.srs[c.id].due<=n)}
+
+/* ---------- views ---------- */
+function home(){
+  const due=dueCards().length,seen=Object.keys(S.srs).length;
+  let h=`<h1>16 ta asosiy grammatika</h1><p class="lead">Matn o'qib chiqish yetmaydi. Bu yerda ko'rasiz, o'zingiz eslaysiz va tizim xatolaringizni kerakli kunda qayta so'raydi.</p>
+  <div class="acts">
+  <button class="act" onclick="location.hash='#review'"><b>🔁 Bugungi takrorlash</b><span>${due?due+' ta karta vaqti keldi':(seen?'Hammasi joyida, yangi mavzu o\'rganing':'Avval biror mavzuni mashq qiling')}</span></button>
+  <button class="act" onclick="location.hash='#mix'"><b>⚡ Aralash blits</b><span>16 mavzudan 10 ta tasodifiy savol</span></button>
+  </div><div class="grid">`;
+  T.forEach((t,i)=>{const p=Math.round(mastery(i)*100);
+    h+=`<button class="tc" style="--h:${V[i].h}" onclick="location.hash='#t/${i}/rule'"><span class="n">${i+1}</span><div class="ic">${V[i].i}</div><h3>${esc(t.t)}</h3><div class="pbar"><i style="width:${p}%"></i></div><small>${p}% o'zlashtirildi</small></button>`});
+  app.innerHTML=h+'</div>';
+}
+function tlHtml(rows){
+  return `<div class="axl"><span>o'tgan</span><span>hozir</span><span>kelasi</span></div>`+rows.map(([n,pts,sp,note])=>
+   `<div class="tl"><div class="tln">${esc(n)}</div><div class="ax"><i class="now"></i>${sp.map(([a,b])=>`<b class="sp" style="left:${a}%;width:${b-a}%"></b>`).join('')}${pts.map(p=>`<u style="left:${p}%"></u>`).join('')}</div><div class="tlt">${esc(note)}</div></div>`).join('');
+}
+function fHtml(f){
+  return `<div class="fm">`+f.map(([l,fo,e])=>{const parts=fo.split(' + ');
+    return `<div class="fb"><div class="lb">${esc(l)}</div><div class="pills">${parts.map((p,i)=>`<span class="pill" style="--o:${i*38}">${esc(p)}</span>`).join('<span class="plus">+</span>')}</div><div class="e">${esc(e)}</div></div>`}).join('')+`</div>`;
+}
+function ruleBlock(r,cls){
+  const k=r[0].indexOf(': ');const has=k>0&&k<60;
+  return `<div class="rl ${cls||''}"><div class="lt">${esc(has?r[0].slice(0,k):'')}</div><p>${esc(has?r[0].slice(k+2):r[0])}</p><div class="ex">${esc(r[1])}</div></div>`;
+}
+function topic(ti,tab){
+  const t=T[ti],v=V[ti];
+  let h=`<button class="back" onclick="location.hash='#home'">← Barcha mavzular</button>
+  <div class="th" style="--h:${v.h}"><span class="ic">${v.i}</span><h2>${ti+1}. ${esc(t.t)}</h2></div>
+  <div class="tabs" style="--h:${v.h}">${[['rule','📖 Qoida'],['cards','🃏 Kartalar'],['quiz','✍️ Mashq']].map(([k,l])=>`<button class="tab ${k==tab?'on':''}" onclick="location.hash='#t/${ti}/${k}'">${l}</button>`).join('')}</div>`;
+  if(tab=='rule'){
+    h+=`<div style="--h:${v.h}"><div class="mn">💡 ${v.m}</div><h4>Formulalar (ranglar = gap bo'laklari)</h4>${fHtml(v.f)}`;
+    if(v.tl)h+=`<h4>Vaqt chizig'i</h4>${tlHtml(v.tl)}`;
+    h+=`<h4>Qoidalar va misollar</h4>${t.r.map(r=>ruleBlock(r)).join('')}<h4>⚠️ Odatiy xatolar</h4>${t.x.map(x=>ruleBlock(x,'x')).join('')}
+    <button class="go" onclick="location.hash='#t/${ti}/cards'">🃏 Endi o'zingizni sinang</button></div>`;
+    app.innerHTML=h;return;
+  }
+  app.innerHTML=h+`<div id="sess" style="--h:${v.h}"></div>`;
+  const all=cardsOf(ti),n=Date.now();
+  let list=tab=='quiz'?all.filter(c=>c.kind=='q'):all.filter(c=>c.kind!='q');
+  list=shuf(list).sort((a,b)=>(S.srs[a.id]&&S.srs[a.id].due>n?1:0)-(S.srs[b.id]&&S.srs[b.id].due>n?1:0));
+  run(list,ti);
+}
+/* ---------- session engine ---------- */
+let cur=null;
+function run(list,hue,title,custom){
+  const ti=typeof hue=='number'&&custom!==true?hue:null;
+  cur={q:list.slice(),i:0,ok:0,bad:[],combo:0,gain:0,hue:custom?hue:V[hue].h,ti,title,total:list.length};
+  card();
+}
+function card(){
+  const c=cur.q[cur.i],box=document.getElementById('sess')||app;
+  if(!c){return done()}
+  const pct=cur.i/cur.total*100;
+  const fr=esc(c.kind=='q'?c.front:c.front+(c.kind=='r'?' — formula va qachon ishlatiladi?':' — qanday to\'g\'rilanadi?')).replace(/_{3,}/g,'<span class="blank">______</span>');
+  const tag=c.kind=='q'?'✍️ To\'ldiring':c.kind=='r'?'📖 Qoida: eslang':'⚠️ Odatiy xato: eslang';
+  box.innerHTML=`<div class="sess" style="--h:${cur.hue}"><div class="meta"><span>${cur.title?esc(cur.title)+' · ':''}${cur.i+1} / ${cur.total}</span><span>✅ ${cur.ok}</span></div><div class="sp2"><i style="width:${pct}%"></i></div>
+  <div class="cd"><span class="tag ${c.kind=='x'?'x':''}">${tag}</span><div class="fr">${fr}</div>
+  ${c.kind=='q'?`<input id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Javobingizni yozing...">`:''}
+  <div id="rev"></div><button class="go" id="show" onclick="reveal()">${c.kind=='q'?'Tekshirish (Enter)':'Javobni ko\'rish (Enter)'}</button></div></div>`;
+  const inp=document.getElementById('inp');if(inp)inp.focus();
+}
+function reveal(){
+  const c=cur.q[cur.i],inp=document.getElementById('inp'),rev=document.getElementById('rev');
+  const typed=inp?inp.value:'';let auto=false;
+  if(c.kind=='q'&&typed.trim()){
+    const t=norm(typed),a=norm(c.ans),alts=c.ans.split(' / ').map(norm);
+    auto=t==a||alts.includes(t)||t==alts.join(' ');
+  }
+  document.getElementById('show').style.display='none';if(inp)inp.disabled=true;
+  const back=c.kind=='q'?`<div class="ans">${esc(c.ans)}</div>`:`<div>${esc(c.back)}</div><div class="ex">${esc(c.ex)}</div>`;
+  let h=`<div class="bk">${back}</div>`;
+  if(auto){h+=`<div class="msg ok">✅ To'g'ri!</div><div class="gr" style="grid-template-columns:1fr"><button class="r" id="nx" onclick="grade(true)">Keyingisi →</button></div>`}
+  else{
+    if(c.kind=='q'&&typed.trim())h+=`<div class="msg no">Sizning javobingiz: ${esc(typed)}</div>`;
+    h+=`<div class="gr"><button class="w" onclick="grade(false)">❌ Bilmadim (1)</button><button class="r" id="nx" onclick="grade(true)">✅ Bildim (2)</button></div>`;
+  }
+  rev.innerHTML=h;
+  cur.revealed=true;
+}
+function grade(ok){
+  const c=cur.q[cur.i],r=S.srs[c.id]||{b:0};
+  if(ok){r.b=Math.min(5,r.b+1);cur.ok++;cur.combo++;cur.gain+=10+(cur.combo%3==0?5:0)}
+  else{r.b=1;cur.combo=0;cur.bad.push(c);cur.gain+=2}
+  r.due=Date.now()+GAP[r.b]*DAY;S.srs[c.id]=r;
+  S.xp+=ok?10+(cur.combo%3==0&&cur.combo?5:0):2;save();head();
+  if(ok&&cur.combo>=3&&cur.combo%3==0)toast('🔥 '+cur.combo+' ta ketma-ket! +5 XP');
+  cur.revealed=false;cur.i++;card();
+}
+function toast(m){const d=document.createElement('div');d.className='cb';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),1400)}
+function done(){
+  const box=document.getElementById('sess')||app;
+  const today=new Date().toDateString(),y=new Date(Date.now()-DAY).toDateString();
+  if(S.last!==today){S.streak=S.last===y?S.streak+1:1;S.last=today;save();head()}
+  const p=Math.round(cur.ok/cur.total*100);
+  const emo=p>=90?'🏆':p>=60?'💪':'🌱';
+  const msg=p>=90?'Zo\'r! Bu mavzuni deyarli o\'zlashtirdingiz.':p>=60?'Yaxshi! Xatolaringizni yana bir bor ko\'rib chiqing.':'Hechqisi yo\'q, takrorlash aynan shu uchun.';
+  box.innerHTML=`<div class="sess" style="--h:${cur.hue}"><div class="sum"><div class="big">${emo}</div><h3>${cur.ok} / ${cur.total} to'g'ri (${p}%)</h3><p>${msg}</p><p>+${cur.gain} XP · 🔥 ${S.streak} kunlik seriya</p></div>
+  ${cur.bad.length?`<button class="go" onclick="again()">❌ Xatolarni qayta ishlash (${cur.bad.length})</button>`:''}
+  ${cur.ti!==null?`<button class="go sec" onclick="location.hash='#t/${cur.ti}/rule'">📖 Qoidaga qaytish</button>`:''}
+  <button class="go sec" onclick="location.hash='#home'">🏠 Bosh sahifa</button></div>`;
+}
+function again(){const l=shuf(cur.bad),t=cur.ti,h=cur.hue,ti=cur.title;cur={q:l,i:0,ok:0,bad:[],combo:0,gain:0,hue:h,ti:t,title:ti,total:l.length};card()}
+function simple(list,title,hue){
+  app.innerHTML=`<button class="back" onclick="location.hash='#home'">← Barcha mavzular</button><div id="sess"></div>`;
+  if(!list.length){document.getElementById('sess').innerHTML=`<div class="empty">Hozircha takrorlaydigan karta yo'q.<br><br><button class="go" style="max-width:340px" onclick="location.hash='#mix'">⚡ Aralash blitsni boshlash</button></div>`;return}
+  run(list,hue,title,true);
+}
+function route(){
+  const h=location.hash.slice(1)||'home',p=h.split('/');
+  window.scrollTo(0,0);head();
+  if(p[0]=='t'&&T[+p[1]])return topic(+p[1],p[2]||'rule');
+  if(p[0]=='review')return simple(shuf(dueCards()).slice(0,15),'Takrorlash',265);
+  if(p[0]=='mix')return simple(shuf(allCards().filter(c=>c.kind=='q')).slice(0,10),'Blits',335);
+  home();
+}
+document.addEventListener('keydown',e=>{
+  if(!cur||!document.getElementById('show'))return;
+  const rev=document.getElementById('rev');
+  if(e.key=='Enter'){e.preventDefault();if(document.getElementById('show').style.display!=='none')reveal();else{const n=document.getElementById('nx');if(n)n.click()}}
+  else if(cur.revealed&&(e.key=='1'||e.key=='2')&&rev.querySelector('.gr button.w')){rev.querySelectorAll('.gr button')[e.key=='1'?0:1].click()}
 });
-document.addEventListener('click',e=>{const b=e.target.closest('.done-btn');if(!b)return;const i=+b.dataset.i;done=done.includes(i)?done.filter(v=>v!==i):[...done,i];localStorage.setItem('gram16',JSON.stringify(done));upd()});
-upd();
+window.addEventListener('hashchange',route);route();
 </script>
 </body>
 </html>
