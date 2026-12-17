@@ -12,6 +12,13 @@
 html{scroll-behavior:smooth}
 body{margin:0;min-height:100vh;color:var(--tx);font:18px/1.55 "Segoe UI",system-ui,sans-serif;background:radial-gradient(1100px 560px at 8% -10%,#1b2142 0,transparent 60%),radial-gradient(900px 500px at 100% 0,#2c1a3d 0,transparent 55%),var(--bg);background-attachment:fixed}
 button{font:inherit;color:inherit;cursor:pointer}
+.sv{width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tc .ic,.th .ic{color:hsl(var(--h) 85% 72%)}
+.tc .ic .sv{width:34px;height:34px;stroke-width:1.7}
+.th .ic .sv{width:44px;height:44px;stroke-width:1.6}
+.sum .big{color:hsl(var(--h) 85% 72%)}
+.sum .big .sv{width:64px;height:64px;stroke-width:1.6}
+.gr .w .sv{color:#ff8fa6}.gr .r .sv,.msg.ok .sv{color:var(--ok)}
 .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:12px 20px;background:rgba(11,13,20,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top a.logo{white-space:nowrap;font-weight:800;font-size:19px;text-decoration:none;color:var(--tx);background:linear-gradient(90deg,#7c8cff,#c07cff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .top .sp{flex:1}
@@ -105,7 +112,7 @@ h4{margin:26px 0 10px;font-size:17px;color:hsl(var(--h) 80% 72%)}
 </style>
 </head>
 <body>
-<div class="top"><a class="logo" href="#home">Grammatika 16</a><span class="sp"></span><span class="chip" id="cs">🔥 0</span><span class="chip" id="cx">⚡ 0 XP</span><span class="lv" title="Daraja"><i id="lv"></i></span></div>
+<div class="top"><a class="logo" href="#home">Grammatika 16</a><span class="sp"></span><span class="chip" id="cs"></span><span class="chip" id="cx"></span><span class="lv" title="Daraja"><i id="lv"></i></span></div>
 <main id="app"></main>
 <script>
 const T=[
@@ -337,42 +344,77 @@ x:[
 q:[["___ it was raining, we went out. (Although / Despite)","Although"],["___ the rain, we went out.","Despite"],["He was tired; ___, he kept working. (however / because)","however"],["She failed ___ she didn't study.","because"],["He studied hard, ___ he passed. (so / but)","so"]]}
 ];
 const V=[
-{i:"⏰",h:215,m:"<b>since</b> = nuqta 📍, <b>for</b> = chiziq ➖. Perfect: ish o'tgan, lekin <b>natijasi hozir</b> ko'rinadi.",
+{h:215,m:"<b>since</b> = nuqta, <b>for</b> = chiziq. Perfect: ish o'tgan, lekin <b>natijasi hozir</b> ko'rinadi.",
 f:[["Simple","S + V1(s)","She works in a bank."],["Continuous","S + am/is/are + V-ing","I am working now."],["Perfect","S + have/has + V3","I have lost my keys."],["Perfect Continuous","S + have/has + been + V-ing","I have been waiting for 2 hours."]],
 tl:[["Simple",[15,30,45,60,75],[],"odat va doimiy fakt: takrorlanadi"],["Continuous",[],[[44,56]],"aynan hozir yoki vaqtincha"],["Perfect",[28],[[28,50]],"ish o'tdi, natija hozir ko'rinadi"],["Perfect Cont.",[],[[12,50]],"boshlangan va hozirgacha davom etmoqda"]]},
-{i:"⏪",h:265,m:"<b>did</b> kelsa, fe'l <b>V1</b>ga qaytadi: did not <b>go</b>. Uzun ish = <b>was/were + V-ing</b>, uni uzgan qisqa ish = <b>V2</b>.",
+{h:265,m:"<b>did</b> kelsa, fe'l <b>V1</b>ga qaytadi: did not <b>go</b>. Uzun ish = <b>was/were + V-ing</b>, uni uzgan qisqa ish = <b>V2</b>.",
 f:[["Past Simple","S + V2","I visited Samarkand."],["inkor / so'roq","did (not) + V1","Did you see him?"],["Past Continuous","S + was/were + V-ing","I was watching TV."],["when / while","was V-ing + when + V2","I was cooking when she called."]],
 tl:[["Simple",[25],[],"tugagan ish, aniq vaqt (yesterday, ago)"],["Continuous",[],[[14,36]],"o'sha paytda davom etayotgan edi"],["when / while",[28],[[12,38]],"uzun ish davomida qisqa ish bo'ldi"]]},
-{i:"🔁",h:300,m:"<b>used to + V1</b> = bo'lardi (endi yo'q). <b>be used to + V-ing</b> = ko'nikkan. Bir marta eplash = <b>managed to</b>.",
+{h:300,m:"<b>used to + V1</b> = bo'lardi (endi yo'q). <b>be used to + V-ing</b> = ko'nikkan. Bir marta eplash = <b>managed to</b>.",
 f:[["o'tgan odat","used to + V1","I used to play chess."],["ko'nikkan","be / get used to + V-ing","I am used to getting up early."],["eplagan (1 marta)","managed to + V1","I managed to catch the bus."],["kelajak qobiliyat","will be able to + V1","She will be able to drive."]]},
-{i:"🎯",h:335,m:"Faqat <b>harakat qiluvchi emas, natija</b> muhim bo'lsa. Formula: <b>be + V3</b>. 'be' zamonni ko'rsatadi, V3 hamisha o'zgarmaydi.",
+{h:335,m:"Faqat <b>harakat qiluvchi emas, natija</b> muhim bo'lsa. Formula: <b>be + V3</b>. 'be' zamonni ko'rsatadi, V3 hamisha o'zgarmaydi.",
 f:[["Present","am/is/are + V3","The letter is written."],["Past","was/were + V3","The letter was written."],["Perfect","has/have been + V3","It has been finished."],["Continuous","is/are being + V3","The bridge is being built."],["Modal","can/must + be + V3","It must be submitted."]]},
-{i:"🚀",h:10,m:"<b>will</b> = shu paytda qaror. <b>going to</b> = oldindan reja yoki ko'z oldidagi belgi. <b>Present Continuous</b> = kelishilgan uchrashuv.",
+{h:10,m:"<b>will</b> = shu paytda qaror. <b>going to</b> = oldindan reja yoki ko'z oldidagi belgi. <b>Present Continuous</b> = kelishilgan uchrashuv.",
 f:[["will","will + V1","I will help you."],["going to","am/is/are going to + V1","Look at the clouds! It is going to rain."],["Continuous","will be + V-ing","This time tomorrow I will be flying."],["Perfect","will have + V3","By 2030 I will have graduated."],["jadval","Present Simple","The train leaves at 9."]],
 tl:[["will",[72],[],"qaror, bashorat"],["going to",[],[[50,72]],"reja yoki belgi: allaqachon boshlangan harakat"],["Future Cont.",[],[[62,82]],"kelajakdagi paytda davom etadi"],["Future Perfect",[88],[[56,88]],"o'sha paytgacha tugagan bo'ladi"]]},
-{i:"🔀",h:35,m:"<b>If + Present, will</b> (haqiqiy). <b>If + Past, would</b> (xayol). <b>If + Past Perfect, would have</b> (afsus). Zero: fakt.",
+{h:35,m:"<b>If + Present, will</b> (haqiqiy). <b>If + Past, would</b> (xayol). <b>If + Past Perfect, would have</b> (afsus). Zero: fakt.",
 f:[["Zero (fakt)","If + Present, Present","If you heat ice, it melts."],["1st (real)","If + Present, will + V1","If it rains, we will stay."],["2nd (xayol)","If + Past, would + V1","If I were you, I would study."],["3rd (afsus)","If + Past Perfect, would have + V3","If she had studied, she would have passed."]]},
-{i:"🔗",h:55,m:"Odam: <b>who</b>. Narsa: <b>which</b>. Egalik: <b>whose</b>. Joy: <b>where</b>. <b>that</b> ikkalasiga ham, lekin vergul orasida emas.",
+{h:55,m:"Odam: <b>who</b>. Narsa: <b>which</b>. Egalik: <b>whose</b>. Joy: <b>where</b>. <b>that</b> ikkalasiga ham, lekin vergul orasida emas.",
 f:[["odam","who / that","The man who lives next door"],["narsa","which / that","The book which I bought"],["egalik","whose + ot","The girl whose bag was stolen"],["joy","where","The city where I was born"],["vergulli","ot, who/which ...,","My sister, who lives in Paris, ..."]]},
-{i:"🧩",h:95,m:"Qo'shimchaga qarang: <b>-ly</b> = ravish, <b>-tion/-ment/-ness</b> = ot, <b>-ful/-less/-ous</b> = sifat.",
+{h:95,m:"Qo'shimchaga qarang: <b>-ly</b> = ravish, <b>-tion/-ment/-ness</b> = ot, <b>-ful/-less/-ous</b> = sifat.",
 f:[["ravish","sifat + -ly","beautiful → beautifully"],["ot","fe'l + -tion / -ment / -ness","decide → decision"],["sifat","ot + -ful / -less / -ous / -able","help → helpful"],["inkor","un- / im- / in- / dis-","possible → impossible"]]},
-{i:"🎭",h:140,m:"<b>-ing</b> = ta'sir qiladi (boring film). <b>-ed</b> = his qiladi (I am bored). Sifatdosh gapini qisqartiradi.",
+{h:140,m:"<b>-ing</b> = ta'sir qiladi (boring film). <b>-ed</b> = his qiladi (I am bored). Sifatdosh gapini qisqartiradi.",
 f:[["-ing","ta'sir qiluvchi / bir vaqtda","The film was boring."],["-ed","his qilgan / ta'sirlangan","I was bored."],["-ed (sifat)","V3 + ot","a broken window"],["Perfect","Having + V3","Having finished, he went home."]]},
-{i:"⚖️",h:165,m:"<b>enjoy, avoid, finish + V-ing</b>. <b>decide, want, hope + to V</b>. <b>Predlogdan keyin</b> hamisha V-ing.",
+{h:165,m:"<b>enjoy, avoid, finish + V-ing</b>. <b>decide, want, hope + to V</b>. <b>Predlogdan keyin</b> hamisha V-ing.",
 f:[["+ V-ing","enjoy, avoid, finish, mind","She enjoys swimming."],["+ to V","decide, want, hope, plan","He decided to leave."],["predlog + V-ing","look forward to / interested in","I look forward to seeing you."],["modaldan keyin","can / must + V1 (to yo'q)","She can play the piano."],["stop","stop + V-ing / stop + to V","I stopped smoking."]]},
-{i:"🎫",h:185,m:"<b>a/an</b> = birinchi marta, <b>the</b> = ikkalamiz biladigan. Tovush muhim: <b>an</b> hour, <b>a</b> university.",
+{h:185,m:"<b>a/an</b> = birinchi marta, <b>the</b> = ikkalamiz biladigan. Tovush muhim: <b>an</b> hour, <b>a</b> university.",
 f:[["a","undosh tovushdan oldin","a car, a university"],["an","unli tovushdan oldin","an engineer, an hour"],["the","aniq / yagona / ilgari aytilgan","The sun rises in the east."],["—","umumiy, ko'plik, mavhum","Life is beautiful."]]},
-{i:"📍",h:200,m:"<b>IN</b> = ichida (oy, yil). <b>ON</b> = sirt (kun, sana). <b>AT</b> = nuqta (soat). Oldin bu uchtani yodlang.",
+{h:200,m:"<b>IN</b> = ichida (oy, yil). <b>ON</b> = sirt (kun, sana). <b>AT</b> = nuqta (soat). Oldin bu uchtani yodlang.",
 f:[["in","oy, yil, fasl, katta joy","in May, in 2020"],["on","kun, sana, sirt","on Monday, on 5 May"],["at","soat, nuqta","at 5 pm, at the door"],["since / for","nuqta / muddat","since 2015 / for 5 years"],["fe'l + predlog","good at, afraid of, depend on","She is good at math."]]},
-{i:"🛡️",h:230,m:"<b>must</b> = majbur. <b>mustn't</b> = TAQIQ. <b>don't have to</b> = shart emas. Bu uchtasini aralashtirmang!",
+{h:230,m:"<b>must</b> = majbur. <b>mustn't</b> = TAQIQ. <b>don't have to</b> = shart emas. Bu uchtasini aralashtirmang!",
 f:[["majburiyat","must / have to + V1","You must wear a seatbelt."],["taqiq","mustn't + V1","You mustn't smoke here."],["shart emas","don't have to + V1","You don't have to come."],["maslahat","should + V1","You should study more."],["pushaymon","should have + V3","I should have called her."],["muloyim so'rov","could / would you ...?","Could you open the window?"]]},
-{i:"👤",h:250,m:"Zanjir: <b>I → me → my → mine → myself</b>. Har bir olmosh o'z o'rnida ishlaydi.",
+{h:250,m:"Zanjir: <b>I → me → my → mine → myself</b>. Har bir olmosh o'z o'rnida ishlaydi.",
 f:[["ega","I, you, he, she, it, we, they","She works."],["to'ldiruvchi","me, him, her, us, them","Show me."],["egalik","my / mine","This book is mine."],["o'zini","-self / -selves","She hurt herself."],["some / any","tasdiq / inkor + so'roq","Is there any milk?"],["o'zaro","each other","They love each other."]]},
-{i:"🧱",h:285,m:"<b>Simple</b> = 1 gap. <b>Compound</b> = ikki teng gap (and/but/so). <b>Complex</b> = asosiy + ergash (because/although).",
+{h:285,m:"<b>Simple</b> = 1 gap. <b>Compound</b> = ikki teng gap (and/but/so). <b>Complex</b> = asosiy + ergash (because/although).",
 f:[["Simple","S + V","He plays football."],["Compound","gap , and/but/so gap","She studied hard, so she passed."],["Complex","gap + because/although gap","I stayed home because it rained."]]},
-{i:"🌉",h:320,m:"<b>Although + GAP</b>, <b>Despite + OT</b>. <b>Because + GAP</b>, <b>because of + OT</b>. Gap yoki ot ekanligini tekshiring.",
+{h:320,m:"<b>Although + GAP</b>, <b>Despite + OT</b>. <b>Because + GAP</b>, <b>because of + OT</b>. Gap yoki ot ekanligini tekshiring.",
 f:[["qarama-qarshi (gap)","although + S + V","Although it rained, we went out."],["qarama-qarshi (ot)","despite + ot / V-ing","Despite the rain, we went out."],["sabab","because + gap","She failed because she didn't study."],["natija","so / therefore","He studied hard, so he passed."],["lekin","however (nuqtali vergul bilan)","He was tired; however, he kept working."]]}
 ];
+const IC={
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+rewind:'<path d="M11 19 2 12l9-7v14Z"/><path d="M22 19l-9-7 9-7v14Z"/>',
+repeat:'<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>',
+target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+rocket:'<path d="M12 3c4 2 6 6 6 10l-3 3H9l-3-3c0-4 2-8 6-10Z"/><circle cx="12" cy="10" r="1.5"/><path d="M9 16l-2 4M15 16l2 4"/>',
+shuffle:'<path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/>',
+link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+puzzle:'<path d="M5 8h4V6a2 2 0 1 1 4 0v2h4v4h-2a2 2 0 1 0 0 4h2v4H5v-4h2a2 2 0 1 0 0-4H5V8Z"/>',
+smile:'<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/>',
+scale:'<path d="M12 3v18M7 21h10"/><path d="M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0L5 7ZM19 7l-3 7a3 3 0 0 0 6 0l-3-7Z"/>',
+ticket:'<path d="M3 9a2 2 0 0 0 0 6v3h18v-3a2 2 0 0 1 0-6V6H3v3Z"/><path d="M13 6v12"/>',
+pin:'<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/>',
+shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3Z"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+layers:'<path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="M3 13l9 5 9-5"/>',
+bridge:'<path d="M3 17h18"/><path d="M5 17v-5a7 7 0 0 1 14 0v5"/><path d="M9 17v-6M15 17v-6"/>',
+flame:'<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9Z"/>',
+bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/>',
+book:'<path d="M4 4h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v15h-6a3 3 0 0 0-2 1 3 3 0 0 0-2-1H4V4Z"/><path d="M12 5v15"/>',
+cards:'<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/>',
+pencil:'<path d="M4 20l1-5L16 4l4 4L9 19l-5 1Z"/><path d="M14 6l4 4"/>',
+alert:'<path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/>',
+refresh:'<path d="M20 11a8 8 0 0 0-14-4L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14 4l2-2"/><path d="M20 20v-5h-5"/>',
+home:'<path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/>',
+check:'<path d="M5 12l5 5 9-10"/>',
+x:'<path d="M6 6l12 12M18 6 6 18"/>',
+trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3"/><path d="M12 13v4M8 21h8M10 17h4"/>',
+trend:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+sprout:'<path d="M12 21v-9"/><path d="M12 12c0-4-3-6-7-6 0 4 3 6 7 6Z"/><path d="M12 14c0-3 2-5 6-5 0 3-2 5-6 5Z"/>',
+bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 0 0-4-10Z"/>',
+left:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+right:'<path d="M5 12h14M13 6l6 6-6 6"/>'};
+const ICN=["clock","rewind","repeat","target","rocket","shuffle","link","puzzle","smile","scale","ticket","pin","shield","user","layers","bridge"];
+const ic=n=>`<svg class="sv" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
 const DAY=864e5,GAP=[0,1,3,7,14,30];
 let S=Object.assign({srs:{},xp:0,streak:0,last:''},JSON.parse(localStorage.getItem('gram16v2')||'{}'));
 const save=()=>localStorage.setItem('gram16v2',JSON.stringify(S));
@@ -394,8 +436,8 @@ const box=id=>(S.srs[id]||{b:0}).b;
 const mastery=ti=>{const c=cardsOf(ti);return c.filter(x=>box(x.id)>=3).length/c.length};
 const level=()=>Math.floor(S.xp/100)+1;
 function head(){
-  document.getElementById('cs').textContent='🔥 '+S.streak;
-  document.getElementById('cx').textContent='⚡ '+S.xp+' XP · Lv '+level();
+  document.getElementById('cs').innerHTML=ic('flame')+' '+S.streak;
+  document.getElementById('cx').innerHTML=ic('bolt')+' '+S.xp+' XP · Lv '+level();
   document.getElementById('lv').style.width=(S.xp%100)+'%';
 }
 function dueCards(){const n=Date.now();return allCards().filter(c=>S.srs[c.id]&&S.srs[c.id].due<=n)}
@@ -405,11 +447,11 @@ function home(){
   const due=dueCards().length,seen=Object.keys(S.srs).length;
   let h=`<h1>16 ta asosiy grammatika</h1><p class="lead">Matn o'qib chiqish yetmaydi. Bu yerda ko'rasiz, o'zingiz eslaysiz va tizim xatolaringizni kerakli kunda qayta so'raydi.</p>
   <div class="acts">
-  <button class="act" onclick="location.hash='#review'"><b>🔁 Bugungi takrorlash</b><span>${due?due+' ta karta vaqti keldi':(seen?'Hammasi joyida, yangi mavzu o\'rganing':'Avval biror mavzuni mashq qiling')}</span></button>
-  <button class="act" onclick="location.hash='#mix'"><b>⚡ Aralash blits</b><span>16 mavzudan 10 ta tasodifiy savol</span></button>
+  <button class="act" onclick="location.hash='#review'"><b>${ic('refresh')} Bugungi takrorlash</b><span>${due?due+' ta karta vaqti keldi':(seen?'Hammasi joyida, yangi mavzu o\'rganing':'Avval biror mavzuni mashq qiling')}</span></button>
+  <button class="act" onclick="location.hash='#mix'"><b>${ic('bolt')} Aralash blits</b><span>16 mavzudan 10 ta tasodifiy savol</span></button>
   </div><div class="grid">`;
   T.forEach((t,i)=>{const p=Math.round(mastery(i)*100);
-    h+=`<button class="tc" style="--h:${V[i].h}" onclick="location.hash='#t/${i}/rule'"><span class="n">${i+1}</span><div class="ic">${V[i].i}</div><h3>${esc(t.t)}</h3><div class="pbar"><i style="width:${p}%"></i></div><small>${p}% o'zlashtirildi</small></button>`});
+    h+=`<button class="tc" style="--h:${V[i].h}" onclick="location.hash='#t/${i}/rule'"><span class="n">${i+1}</span><div class="ic">${ic(ICN[i])}</div><h3>${esc(t.t)}</h3><div class="pbar"><i style="width:${p}%"></i></div><small>${p}% o'zlashtirildi</small></button>`});
   app.innerHTML=h+'</div>';
 }
 function tlHtml(rows){
@@ -426,14 +468,14 @@ function ruleBlock(r,cls){
 }
 function topic(ti,tab){
   const t=T[ti],v=V[ti];
-  let h=`<button class="back" onclick="location.hash='#home'">← Barcha mavzular</button>
-  <div class="th" style="--h:${v.h}"><span class="ic">${v.i}</span><h2>${ti+1}. ${esc(t.t)}</h2></div>
-  <div class="tabs" style="--h:${v.h}">${[['rule','📖 Qoida'],['cards','🃏 Kartalar'],['quiz','✍️ Mashq']].map(([k,l])=>`<button class="tab ${k==tab?'on':''}" onclick="location.hash='#t/${ti}/${k}'">${l}</button>`).join('')}</div>`;
+  let h=`<button class="back" onclick="location.hash='#home'">${ic('left')} Barcha mavzular</button>
+  <div class="th" style="--h:${v.h}"><span class="ic">${ic(ICN[ti])}</span><h2>${ti+1}. ${esc(t.t)}</h2></div>
+  <div class="tabs" style="--h:${v.h}">${[['rule',ic('book')+' Qoida'],['cards',ic('cards')+' Kartalar'],['quiz',ic('pencil')+' Mashq']].map(([k,l])=>`<button class="tab ${k==tab?'on':''}" onclick="location.hash='#t/${ti}/${k}'">${l}</button>`).join('')}</div>`;
   if(tab=='rule'){
-    h+=`<div style="--h:${v.h}"><div class="mn">💡 ${v.m}</div><h4>Formulalar (ranglar = gap bo'laklari)</h4>${fHtml(v.f)}`;
+    h+=`<div style="--h:${v.h}"><div class="mn">${ic('bulb')} ${v.m}</div><h4>Formulalar (ranglar = gap bo'laklari)</h4>${fHtml(v.f)}`;
     if(v.tl)h+=`<h4>Vaqt chizig'i</h4>${tlHtml(v.tl)}`;
-    h+=`<h4>Qoidalar va misollar</h4>${t.r.map(r=>ruleBlock(r)).join('')}<h4>⚠️ Odatiy xatolar</h4>${t.x.map(x=>ruleBlock(x,'x')).join('')}
-    <button class="go" onclick="location.hash='#t/${ti}/cards'">🃏 Endi o'zingizni sinang</button></div>`;
+    h+=`<h4>Qoidalar va misollar</h4>${t.r.map(r=>ruleBlock(r)).join('')}<h4>${ic('alert')} Odatiy xatolar</h4>${t.x.map(x=>ruleBlock(x,'x')).join('')}
+    <button class="go" onclick="location.hash='#t/${ti}/cards'">${ic('cards')} Endi o'zingizni sinang</button></div>`;
     app.innerHTML=h;return;
   }
   app.innerHTML=h+`<div id="sess" style="--h:${v.h}"></div>`;
@@ -454,8 +496,8 @@ function card(){
   if(!c){return done()}
   const pct=cur.i/cur.total*100;
   const fr=esc(c.kind=='q'?c.front:c.front+(c.kind=='r'?' — formula va qachon ishlatiladi?':' — qanday to\'g\'rilanadi?')).replace(/_{3,}/g,'<span class="blank">______</span>');
-  const tag=c.kind=='q'?'✍️ To\'ldiring':c.kind=='r'?'📖 Qoida: eslang':'⚠️ Odatiy xato: eslang';
-  box.innerHTML=`<div class="sess" style="--h:${cur.hue}"><div class="meta"><span>${cur.title?esc(cur.title)+' · ':''}${cur.i+1} / ${cur.total}</span><span>✅ ${cur.ok}</span></div><div class="sp2"><i style="width:${pct}%"></i></div>
+  const tag=c.kind=='q'?ic('pencil')+' To\'ldiring':c.kind=='r'?ic('book')+' Qoida: eslang':ic('alert')+' Odatiy xato: eslang';
+  box.innerHTML=`<div class="sess" style="--h:${cur.hue}"><div class="meta"><span>${cur.title?esc(cur.title)+' · ':''}${cur.i+1} / ${cur.total}</span><span>${ic('check')} ${cur.ok}</span></div><div class="sp2"><i style="width:${pct}%"></i></div>
   <div class="cd"><span class="tag ${c.kind=='x'?'x':''}">${tag}</span><div class="fr">${fr}</div>
   ${c.kind=='q'?`<input id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Javobingizni yozing...">`:''}
   <div id="rev"></div><button class="go" id="show" onclick="reveal()">${c.kind=='q'?'Tekshirish (Enter)':'Javobni ko\'rish (Enter)'}</button></div></div>`;
@@ -471,10 +513,10 @@ function reveal(){
   document.getElementById('show').style.display='none';if(inp)inp.disabled=true;
   const back=c.kind=='q'?`<div class="ans">${esc(c.ans)}</div>`:`<div>${esc(c.back)}</div><div class="ex">${esc(c.ex)}</div>`;
   let h=`<div class="bk">${back}</div>`;
-  if(auto){h+=`<div class="msg ok">✅ To'g'ri!</div><div class="gr" style="grid-template-columns:1fr"><button class="r" id="nx" onclick="grade(true)">Keyingisi →</button></div>`}
+  if(auto){h+=`<div class="msg ok">${ic('check')} To'g'ri!</div><div class="gr" style="grid-template-columns:1fr"><button class="r" id="nx" onclick="grade(true)">Keyingisi ${ic('right')}</button></div>`}
   else{
     if(c.kind=='q'&&typed.trim())h+=`<div class="msg no">Sizning javobingiz: ${esc(typed)}</div>`;
-    h+=`<div class="gr"><button class="w" onclick="grade(false)">❌ Bilmadim (1)</button><button class="r" id="nx" onclick="grade(true)">✅ Bildim (2)</button></div>`;
+    h+=`<div class="gr"><button class="w" onclick="grade(false)">${ic('x')} Bilmadim (1)</button><button class="r" id="nx" onclick="grade(true)">${ic('check')} Bildim (2)</button></div>`;
   }
   rev.innerHTML=h;
   cur.revealed=true;
@@ -485,26 +527,26 @@ function grade(ok){
   else{r.b=1;cur.combo=0;cur.bad.push(c);cur.gain+=2}
   r.due=Date.now()+GAP[r.b]*DAY;S.srs[c.id]=r;
   S.xp+=ok?10+(cur.combo%3==0&&cur.combo?5:0):2;save();head();
-  if(ok&&cur.combo>=3&&cur.combo%3==0)toast('🔥 '+cur.combo+' ta ketma-ket! +5 XP');
+  if(ok&&cur.combo>=3&&cur.combo%3==0)toast(ic('flame')+' '+cur.combo+' ta ketma-ket! +5 XP');
   cur.revealed=false;cur.i++;card();
 }
-function toast(m){const d=document.createElement('div');d.className='cb';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),1400)}
+function toast(m){const d=document.createElement('div');d.className='cb';d.innerHTML=m;document.body.appendChild(d);setTimeout(()=>d.remove(),1400)}
 function done(){
   const box=document.getElementById('sess')||app;
   const today=new Date().toDateString(),y=new Date(Date.now()-DAY).toDateString();
   if(S.last!==today){S.streak=S.last===y?S.streak+1:1;S.last=today;save();head()}
   const p=Math.round(cur.ok/cur.total*100);
-  const emo=p>=90?'🏆':p>=60?'💪':'🌱';
+  const emo=p>=90?'trophy':p>=60?'trend':'sprout';
   const msg=p>=90?'Zo\'r! Bu mavzuni deyarli o\'zlashtirdingiz.':p>=60?'Yaxshi! Xatolaringizni yana bir bor ko\'rib chiqing.':'Hechqisi yo\'q, takrorlash aynan shu uchun.';
-  box.innerHTML=`<div class="sess" style="--h:${cur.hue}"><div class="sum"><div class="big">${emo}</div><h3>${cur.ok} / ${cur.total} to'g'ri (${p}%)</h3><p>${msg}</p><p>+${cur.gain} XP · 🔥 ${S.streak} kunlik seriya</p></div>
-  ${cur.bad.length?`<button class="go" onclick="again()">❌ Xatolarni qayta ishlash (${cur.bad.length})</button>`:''}
-  ${cur.ti!==null?`<button class="go sec" onclick="location.hash='#t/${cur.ti}/rule'">📖 Qoidaga qaytish</button>`:''}
-  <button class="go sec" onclick="location.hash='#home'">🏠 Bosh sahifa</button></div>`;
+  box.innerHTML=`<div class="sess" style="--h:${cur.hue}"><div class="sum"><div class="big">${ic(emo)}</div><h3>${cur.ok} / ${cur.total} to'g'ri (${p}%)</h3><p>${msg}</p><p>+${cur.gain} XP · ${ic('flame')} ${S.streak} kunlik seriya</p></div>
+  ${cur.bad.length?`<button class="go" onclick="again()">${ic('x')} Xatolarni qayta ishlash (${cur.bad.length})</button>`:''}
+  ${cur.ti!==null?`<button class="go sec" onclick="location.hash='#t/${cur.ti}/rule'">${ic('book')} Qoidaga qaytish</button>`:''}
+  <button class="go sec" onclick="location.hash='#home'">${ic('home')} Bosh sahifa</button></div>`;
 }
 function again(){const l=shuf(cur.bad),t=cur.ti,h=cur.hue,ti=cur.title;cur={q:l,i:0,ok:0,bad:[],combo:0,gain:0,hue:h,ti:t,title:ti,total:l.length};card()}
 function simple(list,title,hue){
-  app.innerHTML=`<button class="back" onclick="location.hash='#home'">← Barcha mavzular</button><div id="sess"></div>`;
-  if(!list.length){document.getElementById('sess').innerHTML=`<div class="empty">Hozircha takrorlaydigan karta yo'q.<br><br><button class="go" style="max-width:340px" onclick="location.hash='#mix'">⚡ Aralash blitsni boshlash</button></div>`;return}
+  app.innerHTML=`<button class="back" onclick="location.hash='#home'">${ic('left')} Barcha mavzular</button><div id="sess"></div>`;
+  if(!list.length){document.getElementById('sess').innerHTML=`<div class="empty">Hozircha takrorlaydigan karta yo'q.<br><br><button class="go" style="max-width:340px" onclick="location.hash='#mix'">${ic('bolt')} Aralash blitsni boshlash</button></div>`;return}
   run(list,hue,title,true);
 }
 function route(){
