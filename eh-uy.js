@@ -337,6 +337,49 @@
   if (tizim && tizim.addEventListener) { tizim.addEventListener("change", function () { qolla(); }); }
   window.addEventListener("storage", function (e) { if (e.key === K.mavzu || e.key === K.rang || e.key === K.kor || e.key === K.oz || e.key === null) { qolla(); belgila(); } });
 
+  /* ---------- Doimiy kun/tun tugmasi ----------
+     Sahifada o'z kun/tun tugmasi ([data-tema]) bo'lmasa, tepada o'ngda alohida tugma chiqadi (menyuga kirmasdan topiladi).
+     Sahifa o'z tugmasini .eh-kt sinfi bilan qo'ysa, o'sha ishlatiladi. */
+  function qorongi() {
+    var c = getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g) || [];
+    if (c.length >= 3 && (c.length < 4 || +c[3] > 0.5)) { return (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) < 128; }
+    c = getComputedStyle(root).backgroundColor.match(/[\d.]+/g) || [];
+    if (c.length >= 3 && (c.length < 4 || +c[3] > 0.5)) { return (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) < 128; }
+    var th = root.getAttribute("data-theme");
+    if (th === "dark" || th === "light") { return th === "dark"; }
+    return th ? !YORUG.test(th) && !/^(light|day)$/.test(th) : !!(tizim && tizim.matches);
+  }
+  function kunTun() {
+    if (document.querySelector("[data-tema]") || document.getElementById("eh-kt")) { return; }
+    try { if (!imkon().mavzu) { return; } } catch (e) { return; }
+    var b = document.querySelector(".eh-kt"), suzma = !b;
+    var MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>';
+    var SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+    var st = document.createElement("style");
+    st.textContent = ".eh-kt svg{width:1.15em;height:1.15em;vertical-align:-.2em}";
+    document.head.appendChild(st);
+    if (suzma) {
+      st = document.createElement("style");
+      st.textContent = "#eh-kt{position:fixed;top:12px;right:14px;z-index:2147482990;width:40px;height:40px;padding:0;display:grid;place-items:center;border-radius:999px;border:1px solid rgba(127,127,127,.45);background:rgba(127,127,127,.2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:inherit;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.2)}#eh-kt:hover,#eh-kt:focus-visible{border-color:#ff8a4c;outline:none}#eh-kt svg{width:19px;height:19px}@media(max-width:700px){#eh-kt{top:68px;right:10px;width:36px;height:36px}}";
+      document.head.appendChild(st);
+      b = document.createElement("button"); b.type = "button"; b.id = "eh-kt"; document.body.appendChild(b);
+    }
+    function yangila() {
+      var t = qorongi(), w = window.I18N && window.I18N.t, s = t ? (w ? w("tema.light", null, "Yorug' rejim") : "Yorug' rejim") : (w ? w("tema.dark", null, "Qorong'i rejim") : "Qorong'i rejim");
+      b.innerHTML = t ? SUN : MOON; b.setAttribute("aria-label", s); b.title = s;
+    }
+    b.addEventListener("click", function (e) {
+      e.stopPropagation(); bosildi = Date.now();
+      qoy(K.mavzu, qorongi() ? "light" : "dark"); qolla(); belgila();
+      setTimeout(yangila, 60); setTimeout(yangila, 400);
+    });
+    yangila();
+    new MutationObserver(function () { setTimeout(yangila, 30); }).observe(root, { attributes: true, attributeFilter: ["data-theme", "data-eh-ilova"] });
+    if (tizim && tizim.addEventListener) { tizim.addEventListener("change", function () { setTimeout(yangila, 30); }); }
+    window.addEventListener("storage", function () { setTimeout(yangila, 60); });
+  }
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", kunTun); } else { kunTun(); }
+
   /* ---------- Til ---------- */
   function sahifaTili() { var l = (root.getAttribute("lang") || "").slice(0, 2).toLowerCase(); return TILLAR.indexOf(l) >= 0 ? l : "uz"; }
   function havola(l) { return document.querySelector(".ks-panel .ks-til:not(.ks-dt) a[hreflang='" + l + "']"); }   // darsliklarning til tugmalari
