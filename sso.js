@@ -240,7 +240,19 @@
   function schedule() { if (!active) return; clearTimeout(pushT); pushT = setTimeout(function () { saveT(); sync().catch(function (e) { status = 'err'; lastErr = String(e && e.code || e); ui.render(); }); }, DEBOUNCE); }
   var interacted = false;
   ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) { addEventListener(ev, function () { interacted = true; }, { passive: true, capture: true, once: true }); });
+  /* Oxirgi ochilgan dars shu qurilmada ham eslab qolinadi (bosh sahifadagi "Davom eting" uchun). '__' bilan boshlangan kalit bulutga yuborilmaydi */
+  function saveLocalLast() {
+    try {
+      if (isRootPage() || SITE === 'bosh') return;
+      var m = JSON.parse(rawGet.call(LS, '__ehlast') || '{}') || {};
+      m[SITE] = { u: location.pathname + location.search, n: (document.title || '').slice(0, 90), t: Date.now() };
+      var ks = Object.keys(m).sort(function (x, y) { return m[y].t - m[x].t; });
+      for (var i = 8; i < ks.length; i++) delete m[ks[i]];
+      rawSet.call(LS, '__ehlast', JSON.stringify(m));
+    } catch (e) { }
+  }
   function saveLast() {
+    saveLocalLast();
     if (!active || isRootPage() || !user) return;
     loadFb().then(function (f) { return f.fs.setDoc(siteDoc(f), { last: { u: location.pathname + location.search, n: (document.title || '').slice(0, 90), t: Date.now(), p: scrollFrac() }, updated: Date.now() }, { merge: true }); }).catch(function () { });
   }

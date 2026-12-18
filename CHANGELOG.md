@@ -1,5 +1,12 @@
 # O'zgarishlar tarixi
 
+## 2026-12-18
+- Sayt xaritasi: avtomatik generator (scripts/sitemap_qurish.py), sitemap-indeks va 33 ta kurs xaritasi ulandi (252 sahifa asosiy xaritada).
+- Yangi: 404.html, offline.html, manifest.webmanifest va sw.js (internet uzilganda "Internet yo'q" sahifasi).
+- Bosh sahifa: "Davom eting" bo'limi (oxirgi ochilgan darslar, qurilmada saqlanadi).
+- Word: hujjat namunalari sahifalarida kun/tun tugmasi va yorug' rejim.
+- Lingvix Listening: sahifani kattalashtirish ruxsat etildi (qulaylik).
+
 ## 2026-12-11
 - Lingvix: Day 33 ustoz ro'yxati (28 so'z, English/Chinese izohlari bilan).
 - Bosh sahifa: Google qidiruvi uchun kengaytirilgan profil (sarlavha, tavsif, JSON-LD, "Profil" bo'limi: kim, hozir nima qilmoqda, maqsad), barcha tarmoq havolalari sameAs'da; tarmoq va dasturlar uchun rasmiy logotiplar.

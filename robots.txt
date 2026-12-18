@@ -1,3 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /_arxiv/
+Disallow: /_manba/
+Disallow: /scripts/
+Disallow: /word/panel/
 Sitemap: https://eduhakimov.github.io/sitemap.xml
