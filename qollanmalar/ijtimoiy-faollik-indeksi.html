@@ -235,6 +235,34 @@ footer li{margin-bottom:4px}
 .src p{margin:0;color:#cbd5e1;font-size:15px}
 .src a.btn{align-self:flex-start;margin-top:4px;background:var(--grad);color:#05070c;font-weight:800;text-decoration:none;border-radius:12px;padding:10px 16px;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:640px){.srcs{grid-template-columns:minmax(0,1fr)}.grow{grid-template-columns:minmax(0,1fr) 72px 66px 40px}}
+
+/* ikonka, o'lcham */
+.hi{width:18px;height:18px;stroke:var(--a);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;margin-right:7px;flex:none}
+.crit .t .hi{width:20px;height:20px;stroke:var(--mut)}
+.box h4,.th{display:flex;align-items:center}
+.th{margin:4px 0 6px;font-size:13px;color:var(--mut);font-weight:700}
+.tip{display:flex;gap:8px;align-items:flex-start}
+.tip .hi{margin-top:3px}
+ul.ic{list-style:none;padding-left:0}
+ul.ic li{position:relative;padding-left:28px}
+ul.ic li:before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;background:var(--a);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+ul.ic-doc{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h9l4 4v14H6z'/%3E%3Cpath d='M9 13h7M9 17h5'/%3E%3C/svg%3E")}
+ul.ic-ok{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E")}
+ul.ic-i{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v6M12 7.5v.5'/%3E%3C/svg%3E")}
+ul.ic-u{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c.8-4.2 4-6 8-6s7.2 1.8 8 6'/%3E%3C/svg%3E")}
+.chkrow{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.chkrow .chk{flex:1 1 280px}
+.mini{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--a);text-decoration:none;border:1px solid #22d3ee55;border-radius:999px;padding:6px 12px;min-height:36px}
+.mini svg{width:15px;height:15px;stroke:var(--a);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mini:hover{background:#22d3ee14}
+.tl .ti{position:absolute;top:12px;right:14px;width:22px;height:22px;stroke:var(--mut);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+header.hero,section,footer{zoom:var(--zs,1)}
+.fz{flex:none;display:flex;gap:4px;margin-left:6px}
+.fz button{font:700 13px Manrope,sans-serif;color:var(--ink);background:#0b0f19;border:1px solid var(--line);border-radius:10px;min-width:40px;min-height:36px;cursor:pointer}
+.fz button:hover{border-color:var(--a)}
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.chain span{background:#0b0f19;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px;display:flex;align-items:center;gap:6px}
+.chain i{font-style:normal;color:var(--a)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{nav,.prog,.ghost{display:none}body{background:#fff;color:#000}}
 </style>
@@ -257,6 +285,7 @@ footer li{margin-bottom:4px}
   </div>
   <a class="pill" href="#todo">Boshlash</a>
   <div class="nsw" data-i18n-sw></div>
+  <div class="fz" role="group" aria-label="Matn o'lchami"><button type="button" id="fzm" aria-label="Matnni kichraytirish" title="Matnni kichraytirish">A−</button><button type="button" id="fzp" aria-label="Matnni kattalashtirish" title="Matnni kattalashtirish">A+</button></div>
 </div></nav>
 
 <header class="hero"><div class="wrap hgrid">
@@ -304,14 +333,14 @@ footer li{margin-bottom:4px}
 </div></section>
 
 <section id="muddat"><div class="wrap">
-  <h2>Yil davomida yig', iyulda topshir</h2>
-  <p class="lead">Muddatlar 186-son buyruq bilan tasdiqlangan Metodikaning 5–7-bandlarida. Aniq sanani OTMing va HEMIS e'lonlaridan kuzatib bor.</p>
+  <h2>Yil davomida yig'ing, iyulda topshiring</h2>
+  <p class="lead">Muddatlar 186-son buyruq bilan tasdiqlangan Metodikaning 5–7-bandlarida. Aniq sanani OTMing va HEMIS e'lonlaridan kuzatib boring.</p>
   <div class="tl">
-    <div><b>Sentabr – iyun</b><p>Tadbir, to'garak, tanlov, tashrif — har biridan keyin darhol dalilni saqla. Kitoblarni o'qib boring.</p></div>
-    <div class="hot"><b>10-iyulgacha</b><p>Barcha hujjatlarni HEMIS «Ijtimoiy faollik» bo'limiga yuklab bo'ling.</p></div>
-    <div><b>15-iyulgacha</b><p>Tyutor va mas'ullar hujjatlarni tasdiqlaydi yoki izoh bilan rad etadi.</p></div>
-    <div><b>25-iyulgacha</b><p>Ijtimoiy faollik komissiyasi (kamida 9 kishi) baholaydi.</p></div>
-    <div><b>Avgust</b><p>1-avgust — natijalar Maxsus komissiyaga, 25-avgustgacha grant ro'yxati OTM saytida.</p></div>
+    <div><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><b>Sentabr – iyun</b><p>Tadbir, to'garak, tanlov, tashrif — har biridan keyin darhol dalilni saqlang. Kitoblarni o'qib boring.</p></div>
+    <div class="hot"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 20h16"/></svg><b>10-iyulgacha</b><p>Barcha hujjatlarni HEMIS «Ijtimoiy faollik» bo'limiga yuklab bo'ling.</p></div>
+    <div><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><b>15-iyulgacha</b><p>Tyutor va mas'ullar hujjatlarni tasdiqlaydi yoki izoh bilan rad etadi.</p></div>
+    <div><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.7 2.4 3 5.2"/></svg><b>25-iyulgacha</b><p>Ijtimoiy faollik komissiyasi (kamida 9 kishi) baholaydi.</p></div>
+    <div><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M12 13v4M8 20h8"/></svg><b>Avgust</b><p>1-avgust — natijalar Maxsus komissiyaga, 25-avgustgacha grant ro'yxati OTM saytida.</p></div>
   </div>
   <div class="warn" style="margin-top:16px"><b>Norozi bo'lsangiz:</b> grant reytingi natijasi e'lon qilingach — 48 soat ichida OTM sayti orqali apellyatsiya (Nizom, 20-band, 3 kunda ko'riladi). IFI hisobidan norozi bo'lsangiz — 10 ish kuni ichida OTMga yozma yoki elektron shikoyat (Metodika, 8–9-band). Shikoyat ko'rilayotganda qatnashish huquqingiz bor.</div>
 </div></section>
@@ -338,10 +367,10 @@ footer li{margin-bottom:4px}
   <p class="lead">Asosiy qoida: dalil tadbir kuni yig'iladi, iyulda emas. Iyulda hech kim sizga o'tgan yilgi tadbir uchun ma'lumotnoma yozib bermaydi.</p>
   <div class="steps">
     <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10H3z"/></svg></div><b>1. Papka oching</b><p>Telefon yoki Google Drive'da «IFI-oquv-yili» papkasi, ichida 11 ta papka — har mezonga bittadan. Telegram «Saved Messages»ni ham shu maqsadda ishlatsa bo'ladi.</p></div>
-    <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="4"/><path d="M4 7h4l2-3h4l2 3h4v13H4z"/></svg></div><b>2. Tadbir kuni — 3 ta dalil</b><p>O'zingiz ko'ringan foto (joy nomi yoki geolokatsiya bilan), sana, tashkilotchi kimligi. Chipta, ro'yxat, post havolasi bo'lsa — qo'sh.</p></div>
+    <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="4"/><path d="M4 7h4l2-3h4l2 3h4v13H4z"/></svg></div><b>2. Tadbir kuni — 3 ta dalil</b><p>O'zingiz ko'ringan foto (joy nomi yoki geolokatsiya bilan), sana, tashkilotchi kimligi. Chipta, ro'yxat, post havolasi bo'lsa — qo'shib qo'ying.</p></div>
     <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 13h7M9 17h5"/></svg></div><b>3. Ma'lumotnomani o'z vaqtida ol</b><p>To'garak rahbari, murabbiy, kutubxona — semestr oxirida imzo, muhr va sana bilan ma'lumotnoma so'rang.</p></div>
     <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 12l3 3 5-6"/></svg></div><b>4. PDF qiling</b><p>Bir mezon — bitta tiniq PDF. Telefonda: Google Drive → «Skanerlash» yoki iPhone «Notes» → «Hujjatni skanerlash». Bir nechta rasm bo'lsa — Wordga ketma-ket qo'yib, ostiga sanasini yozib, PDF qilib saqlang.</p></div>
-    <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 20h16"/></svg></div><b>5. HEMISga yuklang</b><p>my.hemis.uz yoki HEMIS ilovasi → «Ijtimoiy faollik» → «+ Yaratish» (yiliga bir marta) → mezonda «+ Ma'lumot qo'shish» → mezonni tanla → PDF → «Saqlash».</p></div>
+    <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 20h16"/></svg></div><b>5. HEMISga yuklang</b><p>my.hemis.uz yoki HEMIS ilovasi → «Ijtimoiy faollik» → «+ Yaratish» (yiliga bir marta) → mezonda «+ Ma'lumot qo'shish» → mezonni tanlang → PDF → «Saqlash».</p></div>
     <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/></svg></div><b>6. Holatni kuzat</b><p>Sariq «Kutilmoqda» — tyutor ko'rmoqda. Yashil «Tasdiqlandi» — ball qo'shildi. Qizil «Rad etildi» — izohni o'qing, tuzating, qayta yuboring.</p></div>
   </div>
   <div class="cb" style="padding:0;margin-top:16px">
@@ -353,11 +382,23 @@ footer li{margin-bottom:4px}
       <ul class="dots"><li>F.I.Sh. — pasportdagidek, xatosiz</li><li>Fakultet, kurs, guruh</li><li>Nima qilganingiz — aniq (qaysi to'garak, qaysi o'rin)</li><li>Sana — aynan joriy o'quv yili ichida</li><li>Mas'ul F.I.Sh., imzo, muhr yoki QR-kod</li><li>O'qiladigan sifat: qiyshiq, xira, kesilgan emas</li></ul>
     </div>
   </div>
+  <div class="box" style="margin-top:16px;padding:18px">
+    <h3>Hujjat qanday yo'ldan o'tadi</h3>
+    <div class="chain"><span>Siz</span><i>→</i><span>Tyutor</span><i>→</i><span>Dekan o'rinbosari</span><i>→</i><span>Dekan</span><i>→</i><span>HEMIS</span></div>
+    <p class="note" style="margin-top:10px">To'garak, sport va boshqa mezonlarda bu zanjirga mas'ul shaxslar (rahbar, klub raisi o'rinbosari, TTJ tarbiyachisi) ham qo'shiladi. Namunadagi imzo jadvalida kim imzolashi aniq ko'rsatilgan.</p>
+  </div>
+  <div class="box" style="margin-top:16px;padding:18px">
+    <h3>Rasm ostiga izoh qanday yoziladi</h3>
+    <p style="margin:8px 0 0;font-size:15px">Har bir rasm ostiga bir-ikki gap yoziladi. «Rasm izohlanadi» deb qoldirish kifoya qilmaydi — izohda uchta narsa bo'ladi:</p>
+    <div class="flow" style="margin-top:10px"><span>Sana: kun, oy, yil</span><span>Joy: bino, xona yoki manzil</span><span>Rasmda nima bo'layotgani va kimlar ko'ringani</span></div>
+    <div class="mist"><div><span class="no">✕ «Rasm 1» yoki «Tadbirda ishtirok etdi»</span><span class="ok">✓ 24-mart 2026-yil. Andijon viloyati IIBning «Shon-sharaf muzeyi». Talaba ekspozitsiya oldida.</span></div></div>
+    <p class="note">Har bir namunaning fotolavha sahifasida rasm katagi va ostida shunday izoh namunasi berilgan: namunani o'z ma'lumotingiz bilan almashtiring.</p>
+  </div>
   <div class="box" id="namunalar" style="margin-top:16px;padding:18px">
     <h3>Tayyor namunalar (Word)</h3>
     <p style="margin:8px 0 0;font-size:15px">Yuklab oling, bo'sh joylarni o'zingiz to'ldiring, chop eting va mas'ullarga imzolating. Namunalar Andijon davlat universiteti shakli bo'yicha tayyorlangan.</p>
     <div class="dls" id="dls"></div>
-    <p class="note" style="margin-top:12px"><b style="color:var(--ink)">Eslatma:</b> bular — namuna, rasmiy blanka emas. Hujjatlar rasmiy yozishmalar qoidasiga muvofiq formatlangan: Times New Roman 14, satr oralig'i 1,5, abzas 1,25 sm, sarlavha markazda qalin, izohlar kursiv. Imzolar jadvalda, fotolavha alohida sahifada — Wordda erkin tahrirlash mumkin. OTMingizda o'z shakli bo'lsa, o'shanisidan foydalaning. 1-mezon (oflayn test) va 3-mezon (transkript) uchun alohida shakl yo'q; 5-mezonda diplomni tanlov tashkilotchisi beradi.</p>
+    <p class="note" style="margin-top:12px"><b style="color:var(--ink)">Eslatma:</b> bular — namuna, rasmiy blanka emas. Hujjatlar rasmiy yozishmalar qoidasiga muvofiq formatlangan: Times New Roman 14, satr oralig'i 1,5, abzas 1,25 sm, sarlavha markazda qalin, izohlar kursiv. F.I.Sh. o'rni aniq ko'rsatilgan, imzodan oldin ikki bo'sh qator qoldirilgan, imzolar jadvalda, fotolavha alohida sahifada (rasm katagi markazda, ostida izoh namunasi) — Wordda erkin tahrirlash mumkin. OTMingizda o'z shakli bo'lsa, o'shanisidan foydalaning. 1-mezon (oflayn test) va 3-mezon (transkript) uchun alohida shakl yo'q; 5-mezonda diplomni tanlov tashkilotchisi beradi.</p>
   </div>
   <div class="tip" style="margin-top:16px"><b>Oyiga 10 daqiqa:</b> har oyning oxirgi kuni telefon eslatmasi qo'ying — shu oydagi foto va hujjatlarni papkalarga ajrating, kerakli ma'lumotnomani so'rab qo'ying. Iyulda bosh og'riq bo'lmaydi.</div>
 </div></section>
@@ -583,10 +624,32 @@ document.getElementById('dls').innerHTML=list.map(dl).join('');}
 document.getElementById('bars').innerHTML=C.map(c=>`<div class="brow"><span>${c.n}. ${esc(c.t)}</span><div class="btrack"><i style="width:${c.max*5}%;background:${W[c.w]}"></i></div><b>${c.max}</b></div>`).join('');
 
 /* criteria */
+const IC={
+doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 13h7M9 17h5"/>',
+ok:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
+list:'<path d="M4 6h16M4 12h16M4 18h10"/>',
+flow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+people:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.7 2.4 3 5.2"/>',
+star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+pin:'<path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2"/>',
+1:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',
+2:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.7 2.4 3 5.2"/>',
+3:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/>',
+4:'<path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/>',
+5:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 20h8"/>',
+6:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/>',
+7:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/>',
+8:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+9:'<path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+10:'<path d="M3 12h4l2-5 4 10 2-5h6"/>',
+11:'<path d="M4 10v4h3l8 4V6L7 10z"/><path d="M18 9a4 4 0 0 1 0 6"/>'};
+const svg=k=>`<svg class="hi" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
 document.getElementById('prep').innerHTML=PREP.map((t,i)=>box('p'+i,t)).join('');
 document.getElementById('final').innerHTML=FINAL.map((t,i)=>box('f'+i,t)).join('');
 const li=x=>`<li>${esc(x)}</li>`;
-const gpaBox=`<div class="box full gpab"><h4>GPA kalkulyatori (qo'lda hisoblash)</h4>
+const gpaBox=`<div class="box full gpab"><h4>${svg("calc")}GPA kalkulyatori (qo'lda hisoblash)</h4>
 <p class="note" style="margin:0 0 10px">Har bir fan uchun kreditni va bahoni kiriting. Kredit — HEMISdagi fanlar ro'yxatida ko'rsatilgan son (1 kredit o'rtacha 25–30 soat).</p>
 <div class="grow gh"><span>Fan (ixtiyoriy)</span><span>Kredit</span><span>Baho</span><span></span></div>
 <div id="gRows"></div>
@@ -597,25 +660,33 @@ document.getElementById('crits').innerHTML=C.map(c=>`
 <details class="crit" id="m${c.n}">
  <summary>
   <div class="num" style="background:${W[c.w]}">${c.n}</div>
-  <div><div class="t">${esc(c.t)}</div><div class="who">${WHO[c.w]}</div></div>
+  <div><div class="t">${svg(c.n)}${esc(c.t)}</div><div class="who">${WHO[c.w]}</div></div>
   <div class="mx">${c.max}<small>ball</small><span class="cnt" data-c="${c.n}"></span></div>
  </summary>
  <div class="cb">
-  <div class="box full"><h4>Ball qanday beriladi</h4><div class="pts">${c.pts.map(p=>`<span>${esc(p[0])}${p[1]!==undefined?` · <b>${esc(p[1])}</b>`:''}</span>`).join('')}</div><p style="margin:10px 0 0;font-size:15px">${esc(c.how)}</p></div>
-  ${c.flow?`<div class="box full"><h4>Qadamma-qadam tartib</h4><div class="flow">${c.flow.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`:''}
-  ${c.meet?`<div class="box full"><h4>Kimlar bilan uchrashasiz</h4><ul class="dots">${c.meet.map(m=>`<li><b>${esc(m[0])}</b> — ${esc(m[1])}</li>`).join('')}</ul></div>`:''}
-  <div class="box"><h4>Qanday hujjat kerak</h4><ul class="dots">${c.doc.map(li).join('')}</ul>${c.tpl?`<div class="tplin">${c.tpl.map(dl).join('')}</div>`:''}</div>
-  <div class="box"><h4>Hujjat ichida nima bo'lishi kerak</h4><ul class="dots">${c.inside.map(li).join('')}</ul></div>
-  ${c.know?`<div class="box full"><h4>Avvaldan bilib qo'ying</h4><ul class="dots">${c.know.map(li).join('')}</ul></div>`:''}
-  ${c.places?`<div class="box full"><h4>Qayerga borish mumkin (Andijon va Vodiy misolida)</h4>${c.places.map(g=>`<p class="plh">${esc(g[0])}</p><div class="pl">${g[1].map(x=>`<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join('')}</div>`).join('')}</div>`:''}
+  <div class="box full"><h4>${svg("star")}Ball qanday beriladi</h4><div class="pts">${c.pts.map(p=>`<span>${esc(p[0])}${p[1]!==undefined?` · <b>${esc(p[1])}</b>`:''}</span>`).join('')}</div><p style="margin:10px 0 0;font-size:15px">${esc(c.how)}</p></div>
+  ${c.flow?`<div class="box full"><h4>${svg("flow")}Qadamma-qadam tartib</h4><div class="flow">${c.flow.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`:''}
+  ${c.meet?`<div class="box full"><h4>${svg("people")}Kimlar bilan uchrashasiz</h4><ul class="dots ic ic-u">${c.meet.map(m=>`<li><b>${esc(m[0])}</b> — ${esc(m[1])}</li>`).join('')}</ul></div>`:''}
+  <div class="box"><h4>${svg("doc")}Qanday hujjat kerak</h4><ul class="dots ic ic-doc">${c.doc.map(li).join('')}</ul>${c.tpl?`<div class="tplin">${c.tpl.map(dl).join('')}</div>`:''}</div>
+  <div class="box"><h4>${svg("list")}Hujjat ichida nima bo'lishi kerak</h4><ul class="dots ic ic-ok">${c.inside.map(li).join('')}</ul></div>
+  ${c.know?`<div class="box full"><h4>${svg("bulb")}Avvaldan bilib qo'ying</h4><ul class="dots ic ic-i">${c.know.map(li).join('')}</ul></div>`:''}
+  ${c.places?`<div class="box full"><h4>${svg("pin")}Qayerga borish mumkin (Andijon va Vodiy misolida)</h4>${c.places.map(g=>`<p class="plh">${esc(g[0])}</p><div class="pl">${g[1].map(x=>`<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join('')}</div>`).join('')}</div>`:''}
   ${c.extra==='gpa'?gpaBox:''}
-  <div class="tip full"><b>Fishka:</b> ${esc(c.tip)}</div>
-  <div class="full">${c.todo.map((t,i)=>box('c'+c.n+'_'+i,t)).join('')}</div>
+  <div class="tip full">${svg("bulb")}<b>Maslahat:</b> ${esc(c.tip)}</div>
+  <div class="full"><h4 class="th">${svg("ok")}Bajarilgan ishlar ro'yxati</h4>${(()=>{let j=c.todo.findIndex(t=>/ma'lumotnoma|hisobot|ariza/i.test(t));if(j<0)j=0;return c.todo.map((t,i)=>`<div class="chkrow">${box('c'+c.n+'_'+i,t)}${c.tpl&&i===j?c.tpl.map(x=>`<a class="mini" href="${TDIR}${x[0]}" download>${DLI} Namuna</a>`).join(''):''}</div>`).join('')})()}</div>
  </div>
 </details>`).join('');
 
 document.getElementById('mist').innerHTML=MIST.map(m=>`<div><span class="no">✕ ${esc(m[0])}</span><span class="ok">✓ ${esc(m[1])}</span></div>`).join('');
 document.getElementById('faq').innerHTML=FAQ.map(q=>`<details class="q"><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('');
+
+
+/* matn o'lchami */
+{const Z=[0.9,1,1.12,1.25,1.4];let zi=1;try{const v=+localStorage.getItem('ifi-zi');if(v>=0&&v<Z.length)zi=v}catch(e){}
+const zset=()=>{document.documentElement.style.setProperty('--zs',Z[zi]);try{localStorage.setItem('ifi-zi',zi)}catch(e){}
+document.getElementById('fzm').disabled=zi===0;document.getElementById('fzp').disabled=zi===Z.length-1};
+document.getElementById('fzm').onclick=()=>{if(zi>0){zi--;zset()}};
+document.getElementById('fzp').onclick=()=>{if(zi<Z.length-1){zi++;zset()}};zset()}
 
 /* progress */
 const all=()=>[...document.querySelectorAll('input[data-k]')];
