@@ -36,10 +36,12 @@ section{padding:56px 0;border-top:1px solid var(--line)}
 
 /* nav */
 nav{position:sticky;top:0;z-index:20;background:rgba(7,9,15,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+nav .wrap{display:flex;gap:8px;align-items:center;padding-block:10px}
+.nlinks{display:flex;gap:2px;align-items:center;overflow-x:auto;flex:1 1 0;min-width:0;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-right:20px}
+.nlinks::-webkit-scrollbar{display:none}
 nav a{flex:none;color:var(--mut);text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:999px}
 nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--card)}
-nav .pill{margin-left:auto;background:var(--grad);color:#05070c;font-weight:800}
+nav .pill{flex:none;margin-left:0;background:var(--grad);color:#05070c;font-weight:800}
 
 /* hero */
 .hero{position:relative;padding:56px 0 48px;overflow:hidden}
@@ -206,9 +208,33 @@ footer li{margin-bottom:4px}
 }
 .nlogo{display:inline-flex;align-items:center;gap:9px;color:var(--ink)!important;font-weight:800!important;margin-right:6px}
 .nlogo i{flex:none;width:28px;height:28px;border-radius:9px;background:var(--grad);display:grid;place-items:center;font:700 11px Unbounded,sans-serif;font-style:normal;color:#04101a}
-.nsw{flex:none;margin-left:auto;display:flex;align-items:center}
+.nsw{flex:none;margin-left:0;display:flex;align-items:center}
 .nsw .i18n-sw{position:static;margin:0}
-@media(max-width:640px){.nlogo span{display:none}}
+@media(max-width:1060px){.nlogo span{display:none}}
+.sq-bar{background:var(--bg)!important;border:1px solid #2a3654!important;color:var(--ink)!important;box-shadow:0 10px 30px rgba(0,0,0,.5)!important}
+.sq-bar span,.sq-bar kbd{color:var(--mut)!important}
+@media(max-width:760px){nav .wrap{flex-wrap:wrap;row-gap:4px}.nlinks{order:3;flex:1 1 100%}nav .pill{display:none}.nsw{margin-left:auto}}
+.flow{display:flex;flex-wrap:wrap;gap:8px;counter-reset:f}
+.flow span{position:relative;flex:1 1 150px;background:#0b0f19;border:1px solid var(--line);border-radius:12px;padding:10px 12px 10px 42px;font-size:14px;min-height:46px;display:flex;align-items:center}
+.flow span:before{counter-increment:f;content:counter(f);position:absolute;left:11px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:var(--grad);color:#05070c;font-weight:800;font-size:12px;display:grid;place-items:center}
+.plh{margin:12px 0 6px;font-weight:700;font-size:14px;color:var(--a)}
+.pl{display:flex;flex-wrap:wrap;gap:8px}
+.pl a{background:#0b0f19;border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:13.5px;color:var(--ink);text-decoration:none;line-height:1.35}
+.pl a:hover{border-color:var(--a)}
+.gpab input[type=text],.gpab input[type=number],.gpab select{font:inherit;font-size:15px;background:#0b0f19;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:42px;width:100%}
+.grow{display:grid;grid-template-columns:minmax(0,1fr) 90px 80px 42px;gap:8px;margin-bottom:8px;align-items:center}
+.grow.gh{font-size:12px;color:var(--mut);margin-bottom:4px}
+.grow button{padding:0}
+.grow-btns{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.gres{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.gres span{background:#0b0f19;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px}
+.gres b{color:var(--a);font-family:Unbounded;font-size:15px}
+.srcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.src{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.src b{font-family:Unbounded;font-size:16px;color:var(--ink);line-height:1.25}
+.src p{margin:0;color:#cbd5e1;font-size:15px}
+.src a.btn{align-self:flex-start;margin-top:4px;background:var(--grad);color:#05070c;font-weight:800;text-decoration:none;border-radius:12px;padding:10px 16px;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:640px){.srcs{grid-template-columns:minmax(0,1fr)}.grow{grid-template-columns:minmax(0,1fr) 72px 66px 40px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{nav,.prog,.ghost{display:none}body{background:#fff;color:#000}}
 </style>
@@ -217,15 +243,18 @@ footer li{margin-bottom:4px}
 
 <nav aria-label="Bo'limlar"><div class="wrap">
   <a class="nlogo" href="../" aria-label="Bosh sahifa: Bahtiyorjon Hakimov"><i>BH</i><span>Bahtiyorjon Hakimov</span></a>
-  <a href="./">← Qo'llanmalar</a>
-  <a href="#formula">Formula</a>
-  <a href="#mezonlar">11 mezon</a>
-  <a href="#muddat">Muddatlar</a>
-  <a href="#todo">To-do</a>
-  <a href="#hujjat">Hujjatlashtirish</a>
-  <a href="#xato">Xatolar</a>
-  <a href="#kalk">Kalkulyator</a>
-  <a href="#savol">Savollar</a>
+  <div class="nlinks">
+    <a href="./">← Qo'llanmalar</a>
+    <a href="#formula">Formula</a>
+    <a href="#mezonlar">11 mezon</a>
+    <a href="#muddat">Muddatlar</a>
+    <a href="#todo">To-do</a>
+    <a href="#hujjat">Hujjatlar</a>
+    <a href="#xato">Xatolar</a>
+    <a href="#kalk">Kalkulyator</a>
+    <a href="#savol">Savollar</a>
+    <a href="#manba">Manbalar</a>
+  </div>
   <a class="pill" href="#todo">Boshlash</a>
   <div class="nsw" data-i18n-sw></div>
 </div></nav>
@@ -234,7 +263,7 @@ footer li{margin-bottom:4px}
   <div>
     <span class="tag">Ijtimoiy faollik indeksi · IFI</span>
     <h1>Grant uchun <span class="grad">20 ball</span> — o'quv yili davomida yig'iladi</h1>
-    <p class="lead">Bu sahifa — sening shaxsiy to-do ro'yxating. Har bir mezon bo'yicha nima qilish, qaysi hujjatni olish va uning ichida nima yozilishi kerakligi shu yerda. Bajarganingga galochka qo'y — belgilar telefoningda saqlanib qoladi.</p>
+    <p class="lead">Bu sahifa — sizning shaxsiy to-do ro'yxatingiz. Har bir mezon bo'yicha nima qilish, qaysi hujjatni olish va uning ichida nima yozilishi kerakligi shu yerda. Bajarganingizga galochka qo'ying — belgilar telefoningizda saqlanib qoladi.</p>
     <div class="facts">
       <div class="fact"><b>11</b><span>mezon</span></div>
       <div class="fact"><b>100</b><span>ballik indeks</span></div>
@@ -260,14 +289,14 @@ footer li{margin-bottom:4px}
 
 <section id="mezonlar"><div class="wrap">
   <h2>100 ball kimning qo'lida</h2>
-  <p class="lead">11 ta mezonning 60 balini o'zing hujjat bilan isbotlaysan, 25 balini tyutor (4-kursdan boshlab dekan o'rinbosari) qo'yadi, 15 balini HEMIS o'zi hisoblaydi. Lekin tyutor ham dalilga qarab baho qo'yadi — demak, hammasini sen yig'asan.</p>
+  <p class="lead">11 ta mezonning 60 balini o'zingiz hujjat bilan isbotlaysiz, 25 balini tyutor (4-kursdan boshlab dekan o'rinbosari) qo'yadi, 15 balini HEMIS o'zi hisoblaydi. Lekin tyutor ham dalilga qarab baho qo'yadi — demak, hammasini siz yig'asiz.</p>
   <div class="split" role="img" aria-label="Talaba 60, tyutor 25, tizim 15">
-    <div style="flex:60;background:var(--me)">Sen · 60</div>
+    <div style="flex:60;background:var(--me)">Siz · 60</div>
     <div style="flex:25;background:var(--ty)">Tyutor · 25</div>
     <div style="flex:15;background:var(--sys)">HEMIS · 15</div>
   </div>
   <div class="legend">
-    <span style="--c0:var(--me)">Sen yuklaysan, tyutor tasdiqlaydi</span>
+    <span style="--c0:var(--me)">Siz yuklaysiz, tyutor tasdiqlaydi</span>
     <span style="--c0:var(--ty)">Tyutor / mas'ul qo'yadi</span>
     <span style="--c0:var(--sys)">HEMIS avtomatik</span>
   </div>
@@ -278,18 +307,18 @@ footer li{margin-bottom:4px}
   <h2>Yil davomida yig', iyulda topshir</h2>
   <p class="lead">Muddatlar 186-son buyruq bilan tasdiqlangan Metodikaning 5–7-bandlarida. Aniq sanani OTMing va HEMIS e'lonlaridan kuzatib bor.</p>
   <div class="tl">
-    <div><b>Sentabr – iyun</b><p>Tadbir, to'garak, tanlov, tashrif — har biridan keyin darhol dalilni saqla. Kitoblarni o'qib, test topshir.</p></div>
-    <div class="hot"><b>10-iyulgacha</b><p>Barcha hujjatlarni HEMIS «Ijtimoiy faollik» bo'limiga yuklab bo'l.</p></div>
+    <div><b>Sentabr – iyun</b><p>Tadbir, to'garak, tanlov, tashrif — har biridan keyin darhol dalilni saqla. Kitoblarni o'qib boring.</p></div>
+    <div class="hot"><b>10-iyulgacha</b><p>Barcha hujjatlarni HEMIS «Ijtimoiy faollik» bo'limiga yuklab bo'ling.</p></div>
     <div><b>15-iyulgacha</b><p>Tyutor va mas'ullar hujjatlarni tasdiqlaydi yoki izoh bilan rad etadi.</p></div>
     <div><b>25-iyulgacha</b><p>Ijtimoiy faollik komissiyasi (kamida 9 kishi) baholaydi.</p></div>
     <div><b>Avgust</b><p>1-avgust — natijalar Maxsus komissiyaga, 25-avgustgacha grant ro'yxati OTM saytida.</p></div>
   </div>
-  <div class="warn" style="margin-top:16px"><b>Norozi bo'lsang:</b> grant reytingi natijasi e'lon qilingach — 48 soat ichida OTM sayti orqali apellyatsiya (Nizom, 20-band, 3 kunda ko'riladi). IFI hisobidan norozi bo'lsang — 10 ish kuni ichida OTMga yozma yoki elektron shikoyat (Metodika, 8–9-band). Shikoyat ko'rilayotganda qatnashish huquqing bor.</div>
+  <div class="warn" style="margin-top:16px"><b>Norozi bo'lsangiz:</b> grant reytingi natijasi e'lon qilingach — 48 soat ichida OTM sayti orqali apellyatsiya (Nizom, 20-band, 3 kunda ko'riladi). IFI hisobidan norozi bo'lsangiz — 10 ish kuni ichida OTMga yozma yoki elektron shikoyat (Metodika, 8–9-band). Shikoyat ko'rilayotganda qatnashish huquqingiz bor.</div>
 </div></section>
 
 <section id="todo"><div class="wrap">
   <h2>To-do ro'yxat</h2>
-  <p class="lead">Avval tayyorgarlik, keyin 11 mezon. Kartani bosib och — ichida ball, kerakli hujjat va galochkalar.</p>
+  <p class="lead">Avval tayyorgarlik, keyin 11 mezon. Kartani bosib oching — ichida ball, kerakli hujjat va galochkalar.</p>
   <div class="prog"><div class="pt"><i id="pbar"></i></div><b id="ptxt">0 / 0</b><button class="ghost" id="reset" type="button">Tozalash</button></div>
   <div id="confirm" class="warn" hidden style="margin:-6px 0 16px">Hamma galochkalar o'chiriladi. <button class="ghost" id="yes" type="button">Ha, tozalash</button> <button class="ghost" id="no" type="button">Bekor</button></div>
 
@@ -306,39 +335,39 @@ footer li{margin-bottom:4px}
 
 <section id="hujjat"><div class="wrap">
   <h2>Hujjatlashtirish tartibi</h2>
-  <p class="lead">Asosiy qoida: dalil tadbir kuni yig'iladi, iyulda emas. Iyulda hech kim senga o'tgan yilgi tadbir uchun ma'lumotnoma yozib bermaydi.</p>
+  <p class="lead">Asosiy qoida: dalil tadbir kuni yig'iladi, iyulda emas. Iyulda hech kim sizga o'tgan yilgi tadbir uchun ma'lumotnoma yozib bermaydi.</p>
   <div class="steps">
-    <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10H3z"/></svg></div><b>1. Papka och</b><p>Telefon yoki Google Drive'da «IFI-oquv-yili» papkasi, ichida 11 ta papka — har mezonga bittadan. Telegram «Saved Messages»ni ham shu maqsadda ishlatsa bo'ladi.</p></div>
-    <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="4"/><path d="M4 7h4l2-3h4l2 3h4v13H4z"/></svg></div><b>2. Tadbir kuni — 3 ta dalil</b><p>O'zing ko'ringan foto (joy nomi yoki geolokatsiya bilan), sana, tashkilotchi kimligi. Chipta, ro'yxat, post havolasi bo'lsa — qo'sh.</p></div>
-    <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 13h7M9 17h5"/></svg></div><b>3. Ma'lumotnomani o'z vaqtida ol</b><p>To'garak rahbari, murabbiy, kutubxona — semestr oxirida imzo, muhr va sana bilan ma'lumotnoma so'ra.</p></div>
-    <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 12l3 3 5-6"/></svg></div><b>4. PDF qil</b><p>Bir mezon — bitta tiniq PDF. Telefonda: Google Drive → «Skanerlash» yoki iPhone «Notes» → «Hujjatni skanerlash». Bir nechta rasm bo'lsa — Wordga ketma-ket qo'yib, ostiga sanasini yozib, PDF qilib saqla.</p></div>
-    <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 20h16"/></svg></div><b>5. HEMISga yukla</b><p>my.hemis.uz yoki HEMIS ilovasi → «Ijtimoiy faollik» → «+ Yaratish» (yiliga bir marta) → mezonda «+ Ma'lumot qo'shish» → mezonni tanla → PDF → «Saqlash».</p></div>
-    <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/></svg></div><b>6. Holatni kuzat</b><p>Sariq «Kutilmoqda» — tyutor ko'rmoqda. Yashil «Tasdiqlandi» — ball qo'shildi. Qizil «Rad etildi» — izohni o'qi, tuzat, qayta yubor.</p></div>
+    <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10H3z"/></svg></div><b>1. Papka oching</b><p>Telefon yoki Google Drive'da «IFI-oquv-yili» papkasi, ichida 11 ta papka — har mezonga bittadan. Telegram «Saved Messages»ni ham shu maqsadda ishlatsa bo'ladi.</p></div>
+    <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="4"/><path d="M4 7h4l2-3h4l2 3h4v13H4z"/></svg></div><b>2. Tadbir kuni — 3 ta dalil</b><p>O'zingiz ko'ringan foto (joy nomi yoki geolokatsiya bilan), sana, tashkilotchi kimligi. Chipta, ro'yxat, post havolasi bo'lsa — qo'sh.</p></div>
+    <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 13h7M9 17h5"/></svg></div><b>3. Ma'lumotnomani o'z vaqtida ol</b><p>To'garak rahbari, murabbiy, kutubxona — semestr oxirida imzo, muhr va sana bilan ma'lumotnoma so'rang.</p></div>
+    <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 12l3 3 5-6"/></svg></div><b>4. PDF qiling</b><p>Bir mezon — bitta tiniq PDF. Telefonda: Google Drive → «Skanerlash» yoki iPhone «Notes» → «Hujjatni skanerlash». Bir nechta rasm bo'lsa — Wordga ketma-ket qo'yib, ostiga sanasini yozib, PDF qilib saqlang.</p></div>
+    <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 20h16"/></svg></div><b>5. HEMISga yuklang</b><p>my.hemis.uz yoki HEMIS ilovasi → «Ijtimoiy faollik» → «+ Yaratish» (yiliga bir marta) → mezonda «+ Ma'lumot qo'shish» → mezonni tanla → PDF → «Saqlash».</p></div>
+    <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/></svg></div><b>6. Holatni kuzat</b><p>Sariq «Kutilmoqda» — tyutor ko'rmoqda. Yashil «Tasdiqlandi» — ball qo'shildi. Qizil «Rad etildi» — izohni o'qing, tuzating, qayta yuboring.</p></div>
   </div>
   <div class="cb" style="padding:0;margin-top:16px">
     <div class="box"><h4>Fayl nomlash (lotin harfida)</h4>
       <div class="files"><code>1-Kitobxonlik-Aliyev-Ali.pdf</code><code>2-Togarak-IT-Aliyev-Ali.pdf</code><code>5-Tanlov-Viloyat-2orin-Aliyev-Ali.pdf</code><code>9-Tashrif-Oktabr-Aliyev-Ali.pdf</code></div>
-      <p class="note" style="margin-top:8px">Raqam — mezon tartibi. So'zlar orasida faqat chiziqcha (-), bo'sh joy va maxsus belgilar ishlatma.</p>
+      <p class="note" style="margin-top:8px">Raqam — mezon tartibi. So'zlar orasida faqat chiziqcha (-), bo'sh joy va maxsus belgilar ishlatmang.</p>
     </div>
     <div class="box"><h4>Har qanday hujjatda bo'lishi shart</h4>
-      <ul class="dots"><li>F.I.Sh. — pasportdagidek, xatosiz</li><li>Fakultet, kurs, guruh</li><li>Nima qilganing — aniq (qaysi to'garak, qaysi o'rin)</li><li>Sana — aynan joriy o'quv yili ichida</li><li>Mas'ul F.I.Sh., imzo, muhr yoki QR-kod</li><li>O'qiladigan sifat: qiyshiq, xira, kesilgan emas</li></ul>
+      <ul class="dots"><li>F.I.Sh. — pasportdagidek, xatosiz</li><li>Fakultet, kurs, guruh</li><li>Nima qilganingiz — aniq (qaysi to'garak, qaysi o'rin)</li><li>Sana — aynan joriy o'quv yili ichida</li><li>Mas'ul F.I.Sh., imzo, muhr yoki QR-kod</li><li>O'qiladigan sifat: qiyshiq, xira, kesilgan emas</li></ul>
     </div>
   </div>
   <div class="box" id="namunalar" style="margin-top:16px;padding:18px">
     <h3>Tayyor namunalar (Word)</h3>
-    <p style="margin:8px 0 0;font-size:15px">Yuklab ol, bo'sh joylarni o'zing to'ldir, chop et va mas'ullarga imzolat. Har birida imzo va F.I.Sh. o'rinlari tayyor.</p>
+    <p style="margin:8px 0 0;font-size:15px">Yuklab oling, bo'sh joylarni o'zingiz to'ldiring, chop eting va mas'ullarga imzolating. Har birida imzo va F.I.Sh. o'rinlari tayyor.</p>
     <div class="dls" id="dls"></div>
-    <p class="note" style="margin-top:12px"><b style="color:var(--ink)">Eslatma:</b> bular — namuna, rasmiy blanka emas. Hujjatni talabaning o'zi tayyorlaydi va to'ldiradi; bu murakkab emas, bittasi 5–10 daqiqa oladi. OTMingda o'z shakli bo'lsa, o'shanisidan foydalan. 3, 4 va 7-mezonlarga hujjat kerak emas, 5-mezon diplomini tanlov tashkilotchisi beradi.</p>
+    <p class="note" style="margin-top:12px"><b style="color:var(--ink)">Eslatma:</b> bular — namuna, rasmiy blanka emas. Hujjatni talabaning o'zi tayyorlaydi va to'ldiradi; bu murakkab emas, bittasi 5–10 daqiqa oladi. OTMingizda o'z shakli bo'lsa, o'shanisidan foydalaning. 3, 4 va 7-mezonlarga hujjat kerak emas, 5-mezon diplomini tanlov tashkilotchisi beradi.</p>
   </div>
-  <div class="tip" style="margin-top:16px"><b>Oyiga 10 daqiqa:</b> har oyning oxirgi kuni telefon eslatmasi qo'y — shu oydagi foto va hujjatlarni papkalarga ajrat, kerakli ma'lumotnomani so'rab qo'y. Iyulda bosh og'riq bo'lmaydi.</div>
+  <div class="tip" style="margin-top:16px"><b>Oyiga 10 daqiqa:</b> har oyning oxirgi kuni telefon eslatmasi qo'ying — shu oydagi foto va hujjatlarni papkalarga ajrating, kerakli ma'lumotnomani so'rab qo'ying. Iyulda bosh og'riq bo'lmaydi.</div>
 </div></section>
 
 <section id="xato"><div class="wrap">
   <h2>Qizil chiziqlar</h2>
   <p class="lead">Bular bir zumda butun yillik mehnatni yo'qqa chiqarishi mumkin.</p>
   <div class="g3">
-    <div class="red"><b>GPA 3,5 dan past</b><p>Joriy o'quv yilida GPA 3,5 dan past bo'lsa, grant qayta taqsimotida umuman qatnasha olmaysan (Nizom, 13-band). IFI qancha baland bo'lmasin.</p></div>
-    <div class="red"><b>Intizomiy jazo</b><p>Ichki tartib yoki Odob-axloq kodeksini buzib jazo olsang, IFIdan 15 ballgacha olib tashlanishi mumkin (Metodika ilovasi, izoh).</p></div>
+    <div class="red"><b>GPA 3,5 dan past</b><p>Joriy o'quv yilida GPA 3,5 dan past bo'lsa, grant qayta taqsimotida umuman qatnasha olmaysiz (Nizom, 13-band). IFI qancha baland bo'lmasin.</p></div>
+    <div class="red"><b>Intizomiy jazo</b><p>Ichki tartib yoki Odob-axloq kodeksini buzib jazo olsangiz, IFIdan 15 ballgacha olib tashlanishi mumkin (Metodika ilovasi, izoh).</p></div>
     <div class="red"><b>Dresskod va odob</b><p>Metodikada: bu talablar buzilgan taqdirda talabaning hujjatlari tanlov uchun qabul qilinmaydi (4-mezon).</p></div>
   </div>
   <h2 style="margin-top:40px">Nega hujjat rad etiladi</h2>
@@ -354,7 +383,7 @@ footer li{margin-bottom:4px}
       <div class="row"><input type="range" id="gpaR" min="2" max="5" step="0.01" value="4.2" aria-label="GPA"><input type="number" id="gpa" min="2" max="5" step="0.01" value="4.2"></div>
       <label class="f" for="ifi" style="margin-top:14px">IFI bali (100 dan)</label>
       <div class="row"><input type="range" id="ifiR" min="0" max="100" step="1" value="70" aria-label="IFI"><input type="number" id="ifi" min="0" max="100" step="1" value="70"></div>
-      <p class="note">Esda tut: IFI ichidagi «akademik o'zlashtirish» mezoni ham GPAdan olinadi (maks. 10 ball). Ya'ni yaxshi o'qish ikki joyda ball beradi.</p>
+      <p class="note">Esda tuting: IFI ichidagi «akademik o'zlashtirish» mezoni ham GPAdan olinadi (maks. 10 ball). Ya'ni yaxshi o'qish ikki joyda ball beradi.</p>
     </div>
     <div class="cpanel res">
       <span class="mut">Grant reyting bali</span>
@@ -370,124 +399,153 @@ footer li{margin-bottom:4px}
   <div id="faq"></div>
 </div></section>
 
-<footer><div class="wrap">
-  <p><b style="color:var(--ink)">Manbalar</b> — barcha ball va muddatlar shu hujjatlardan olingan:</p>
-  <ul>
-    <li>Oliy ta'lim, fan va innovatsiyalar vazirining 2025-yil 16-maydagi 186-son buyrug'i va unga ilova «Ijtimoiy faollik indeksi»ni baholash Metodikasi. Vazirlik 2026-yil oktabrdan Ta'lim va ilm-fan vazirligi tarkibiga qo'shilgan; buyruq o'z kuchida.</li>
-    <li>Vazirlar Mahkamasining 2025-yil 10-martdagi 149-son qarori bilan tasdiqlangan grantlarni taqdim etish va qayta taqsimlash Nizomi, 2-ilova — <a href="https://lex.uz/docs/-7429154">lex.uz/docs/-7429154</a></li>
-    <li>HEMIS «Ijtimoiy faollik indeksi» yo'riqnomasi (my.hemis.uz / tyutor.hemis.uz)</li>
-  </ul>
-  <p>OTMing o'z ichki tartibida qo'shimcha talab qo'yishi mumkin — tyutoringdan so'rab tur. Galochkalar faqat shu qurilmada saqlanadi.</p>
+<footer id="manba"><div class="wrap">
+  <h2 style="font-size:24px">Manbalar</h2>
+  <p>Ball, muddat va qoidalar quyidagi rasmiy hujjatlardan olingan. Hujjatlar vaqti-vaqti bilan yangilanadi — muhim qaror qabul qilishdan oldin asl matnni ham ko'rib chiqing.</p>
+  <div class="srcs">
+    <div class="src"><b>Ijtimoiy faollik indeksini baholash Metodikasi</b><p>Oliy ta'lim, fan va innovatsiyalar vazirining 2025-yil 16-maydagi 186-son buyrug'iga ilova. Vazirlik 2026-yil oktabrdan Ta'lim va ilm-fan vazirligi tarkibiga qo'shilgan; buyruq o'z kuchida. 11 mezon, ballar va muddatlar shu hujjatdan.</p></div>
+    <div class="src"><b>Grantlarni taqdim etish va qayta taqsimlash Nizomi</b><p>Vazirlar Mahkamasining 2025-yil 10-martdagi 149-son qarori (kuchga kirgan sana: 14.03.2025). Lex.uz bo'yicha so'nggi tahrir: 2026-yil 29-yanvardagi 35-son qaror bilan 9-band tahriri (02.02.2026). Reyting formulasi (GPA × 16 + IFI ÷ 5) — 14–15-bandlar, ijtimoiy faollik mezonlari — 2-ilova.</p><a class="btn" href="https://lex.uz/docs/-7429154" target="_blank" rel="noopener">Lex.uz da ochish</a></div>
+    <div class="src"><b>Kredit-modul tizimi to'g'risidagi Nizom</b><p>Vazirlar Mahkamasining 2020-yil 31-dekabrdagi 824-son qaroriga 1-ilova. Davomat (25% qoidasi, 41-band), akademik qarzdorlik va kursdan kursga o'tish (42-band), kredit va GPA formulasi shu hujjatdan. Oxirgi tahrir: 2025-yil 29-sentabr.</p><a class="btn" href="https://lex.uz/docs/-5193564" target="_blank" rel="noopener">Lex.uz da ochish</a></div>
+    <div class="src"><b>HEMIS «Ijtimoiy faollik» yo'riqnomasi</b><p>my.hemis.uz va tyutor.hemis.uz da hujjat yuklash tartibi. Davomat jadvalidagi ball oraliqlari shu yo'riqnomadan.</p></div>
+  </div>
+  <p>OTMning o'z ichki tartibida qo'shimcha talab bo'lishi mumkin — tyutoringizdan so'rab turing. Galochkalar faqat shu qurilmada saqlanadi.</p>
 </div></footer>
 
 <script>
 {
-const W={me:'var(--me)',ty:'var(--ty)',sys:'var(--sys)'};
-const WHO={me:'Sen yuklaysan · tyutor tasdiqlaydi',ty:'Tyutor / mas\'ul baholaydi',sys:'HEMIS avtomatik'};
+const W={me:"var(--me)",ty:"var(--ty)",sys:"var(--sys)"};
+const WHO={me:"Siz yuklaysiz · tyutor tasdiqlaydi",ty:"Tyutor / mas'ul baholaydi",sys:"HEMIS avtomatik"};
 
 const C=[
-{n:1,tpl:[['1-kitobxonlik-malumotnoma.docx','Kitobxonlik ma\'lumotnomasi']],t:'Kitobxonlik madaniyati',max:20,w:'me',
- pts:[['10–12 ta kitob',20],['7–9 ta',15],['4–6 ta',10],['0 ta',0]],
- how:'Vazirlik tavsiya etgan 100 ta eng sara badiiy asar ro\'yxatidan o\'qiysan. Metodikaga ko\'ra, har bir o\'qilgan asar bo\'yicha OTMdagi ARMda (axborot-resurs markazi) HEMIS orqali o\'z login-paroling bilan kompyuterda test topshirasan — ijobiy natija avtomatik ball beradi.',
- doc:['ARMdagi test natijalari (asosiy dalil)','OTMing hujjat yuklashni so\'rasa: kutubxona ma\'lumotnomasi yoki kitobxonlik daftari'],
- inside:['F.I.Sh., guruh','O\'qilgan asarlar nomi va soni — faqat 100 talik ro\'yxatdan','Sana (joriy o\'quv yili), kutubxona mas\'ulining imzosi va muhri'],
- tip:'Oyiga bitta kitob = yil oxirida 10 ta = 20 ball. Har kitobni tugatgan haftangda testini topshir — iyulga yig\'ib qo\'yma.',
- todo:['100 talik ro\'yxatni topdim va o\'zimga 10–12 ta kitob tanladim','Kitob o\'qish rejasini tuzdim (oyiga 1 ta)','Har kitobdan keyin ARMda testini topshirib bordim','Kamida 10 ta kitob testidan o\'tdim']},
-{n:2,tpl:[['2-togarak-malumotnoma.docx','To\'garak ma\'lumotnomasi']],t:'«5 muhim tashabbus» to\'garaklari',max:20,w:'me',
- pts:[['Har bir to\'garakda faol ishtirok',10],['Madaniyat va san\'at',10],['Sport seksiyasi',10],['Axborot texnologiyalari',10],['Kitobxonlik va adabiyot',10],['Bandlik',10],['To\'garakni o\'zing tashkil etsang',20]],
- how:'Har bir to\'garak 10 ball, lekin mezon bo\'yicha jami 20 dan oshmaydi. Ya\'ni 2 ta to\'garak yoki o\'zing tashkil qilgan va samarali ishlayotgan 1 ta to\'garak = 20.',
- doc:['To\'garak rahbarining ma\'lumotnomasi','Qatnashish jurnali/varaqasi yoki OTM buyrug\'i'],
- inside:['F.I.Sh., guruh, to\'garak nomi va yo\'nalishi','Qatnashgan davr va «faol ishtirok etdi» degan baho','To\'garak rahbari F.I.Sh. va imzosi','Tasdiq: kafedra mudiri, Iqtidorli talabalar bo\'limi yoki Yoshlar bilan ishlash bo\'limi boshlig\'i (tegishliligiga qarab)','O\'zing tashkil qilgan bo\'lsang: OTM buyrug\'i, reja, a\'zolar ro\'yxati, mashg\'ulot fotolari'],
- tip:'Sport seksiyasi shu yerda ham, 10-mezonda ham ish beradi — ikkalasi uchun alohida hujjat ol.',
- todo:['Kamida 2 ta to\'garakka yozildim (yoki o\'zim to\'garak ochdim)','Mashg\'ulotlarga muntazam qatnashib, fotolarni saqladim','Semestr oxirida rahbardan imzoli ma\'lumotnoma oldim','Ma\'lumotnomani mas\'ul bo\'lim boshlig\'iga tasdiqlatdim']},
-{n:3,t:'Akademik o\'zlashtirish',max:10,w:'sys',
- pts:[['GPA 5,0',10],['4,9',9.7],['4,8',9.3],['4,7',9],['4,6',8.7],['4,5',8.3],['4,4',8],['4,3',7.7],['4,2',7.3],['4,1',7],['4,0',6.7],['3,9',6.3],['3,8',6],['3,7',5.7],['3,6',5.3],['3,5',5]],
- how:'HEMIS GPAni o\'zi oladi va har semestr yakunida ballni avtomatik qo\'yadi. Hujjat yuklanmaydi.',
- doc:['Hech narsa — HEMIS avtomatik'],
- inside:['HEMISdagi baholaring to\'g\'ri kiritilganini o\'zing tekshirib tur'],
- tip:'GPA ikki marta ishlaydi: grant reytingining 80 balli + IFIning 10 balli. Eng katta ta\'sir shu yerda.',
- todo:['HEMISda baholarim va GPA to\'g\'ri chiqayotganini tekshirdim','Xato bo\'lsa — dekanatga darhol murojaat qildim']},
-{n:4,t:'Ichki tartib va Odob-axloq kodeksi',max:5,w:'ty',
- pts:[['Kiyinish madaniyati (dresskod)',2],['Odob-axloq kodeksiga rioya',3]],
- how:'Tyutor (4-kursdan dekan o\'rinbosari) har hafta bir marta platformada baholaydi. Buzilish bo\'yicha farmoyish va buyruqlar ham platformaga yuklanadi.',
- doc:['Talabadan hujjat talab qilinmaydi — kundalik xulq-atvoring dalil'],
- inside:['OTMing dresskod talablarini o\'qib chiq va ularga amal qil'],
- tip:'Bu eng oson 5 ball — va eng xavflisi ham: buzilsa hujjatlaring qabul qilinmasligi, intizomiy jazoda esa 15 ballgacha ayrilish mumkin.',
- todo:['OTM ichki tartib qoidalari va Odob-axloq kodeksini o\'qib chiqdim','Har kuni dresskodga amal qilaman','Bu yil intizomiy jazo olmadim']},
-{n:5,t:'Tanlov, olimpiada, sport musobaqalari',max:10,w:'me',
- pts:[['Xalqaro 1–3-o\'rin',10],['Respublika 1/2/3',9+'/'+8+'/'+7],['Viloyat 1/2/3','6/5/4'],['OTM 1/2/3','3/2/1']],
- how:'Faqat vazirlik va OTMlar tasdiqlagan ro\'yxatdagi tanlovlar hisoblanadi — ro\'yxat platformaga joylanadi. Eng yuqori natijang hisobga olinadi (maks. 10). Har semestr yakunida tyutor hujjatlarni ko\'rib, ball qo\'yadi.',
- doc:['Diplom yoki sertifikat (o\'rin ko\'rsatilgan)'],
- inside:['F.I.Sh. xatosiz','Tanlov nomi va bosqichi (OTM / viloyat / respublika / xalqaro)','Egallangan o\'rin — 1, 2 yoki 3','Sana (joriy o\'quv yili), tashkilotchi imzosi, muhri yoki QR-kod'],
- tip:'Qatnashmoqchi bo\'lgan tanlov ro\'yxatda bormi — oldin tekshir. «Ishtirokchi» sertifikati ball bermaydi.',
- todo:['Platformadagi tanlovlar ro\'yxatini ko\'rdim va o\'zimga mosini tanladim','Kamida bitta tanlov/olimpiadada qatnashdim','O\'rin olgan diplomimni skanerlab PDF qildim','HEMISda aynan diplomdagi darajani tanlab yukladim']},
-{n:6,tpl:[['6-sababli-dars-ariza.docx','Sababli dars uchun ariza']],t:'Darslarga to\'liq va o\'z vaqtida kelish',max:5,w:'sys',
- pts:[['Semestrda 0–10 soat qoldirish',5],['10–20 soat','3–4'],['20–30 soat','2–3'],['30 soatdan ko\'p',0]],
- how:'Davomat HEMISdan kunlik tahlil qilinadi, tyutor tasdiqlaydi. HEMIS yo\'riqnomasidagi jadval: 11–15 soat — 4, 16–25 — 3, 26–30 — 2.',
- doc:['Sababli qoldirsang: ma\'lumotnoma (kasallik — tibbiy ma\'lumotnoma), ariza va boshqa tasdiqlovchi hujjat'],
- inside:['Sana va qoldirilgan kunlar','Sabab va uni bergan tashkilot muhri'],
- tip:'Sababli dars faqat hujjat bilan tasdiqlansa tizimda o\'zgaradi — hujjatni o\'sha haftaning o\'zida dekanatga topshir.',
- todo:['HEMISda NB soatlarimni har oy tekshiraman','Sababli qoldirgan darslarim hujjatini o\'z vaqtida topshirdim']},
-{n:7,t:'«Ma\'rifat darslari»da faol ishtirok',max:10,w:'ty',
- pts:[['Davomat 90–100%',6],['70–80%',4],['60–70%',2],['Faollik',4]],
- how:'Davomat va faollikni mas\'ul professor-o\'qituvchi platformaga kiritadi. Metodikada 80–90% oralig\'i alohida ko\'rsatilmagan — bu holatda ball qanday qo\'yilishini tyutoringdan aniqlashtir.',
- doc:['Talabadan hujjat talab qilinmaydi — darsga kelish va faollik dalil'],
- inside:['Chiqish, taqdimot, savol-javobda qatnashsang — mavzu va sanasini o\'zing ham yozib qo\'y'],
- tip:'Faollik uchun 4 ball — jim o\'tirish emas: kamida bir marta chiqish qil yoki taqdimot tayyorla.',
- todo:['Ma\'rifat darslarining 90% dan ko\'pida qatnashdim','Kamida 1 marta chiqish/taqdimot qildim']},
-{n:8,tpl:[['8-volontyorlik-malumotnoma.docx','Volontyorlik ma\'lumotnomasi'],['yillik-hisobot-shablon.docx','Yillik hisobot (fotolar bilan)']],t:'Volontyorlik va jamoat ishlari',max:5,w:'ty',
- pts:[['Ma\'naviy-ma\'rifiy tadbirlar'],['Umumxalq bayramlari'],['Umumxalq hasharlari'],['OTM jamoatchilik ishlari'],['Volontyorlik, tashkilotchilik']],
- how:'O\'quv yili yakunida tyutor (4-kursdan dekan o\'rinbosari) jami 5 ballgacha baholaydi. Har bir ish tasdiqlovchi hujjat bilan.',
- doc:['Tadbirdagi foto (o\'zing ko\'rinib)','Minnatdorchilik xati, sertifikat yoki ishtirokchilar ro\'yxati','Volontyorlik tashkilotining ma\'lumotnomasi'],
- inside:['Tadbir nomi, sana, joy','Tashkilotchi va sening roling'],
- tip:'Hashar, bayram, aksiya — har biridan keyin o\'sha kuni tyutorga 1–2 ta foto tashlab qo\'y. Yil oxirida u eslab qolmaydi.',
- todo:['Kamida 3 ta jamoat tadbiri/hasharida qatnashdim','Har biridan foto va sana saqladim','Dalillarni tyutorga topshirdim']},
-{n:9,tpl:[['9-tashriflar-hisoboti.docx','Tashriflar hisoboti (fotolar bilan)']],t:'Teatr, muzey, kino, tarixiy joylar',max:5,w:'me',
- pts:[['Har oyda kamida 1 marta',5],['Har 2 oyda 1 marta',3],['Semestrda 1 marta',1]],
- how:'Teatr, muzey, kinozal, xiyobon, Samarqand, Buxoro, Xiva, Qo\'qon, Shahrisabz kabi qadimiy shaharlar (OTMing joylashgan hududdan tashqaridagi), turizm va ekoturizm maskanlari hisoblanadi. Tyutor tasdiqlaydi.',
- doc:['Joyda tushilgan foto — geolokatsiya bilan','Chipta (bo\'lsa)'],
- inside:['Har bir tashrif: joy nomi + sana','Fotoda sen ko\'rinishing va joy tanilishi kerak','Bir nechta tashrif — bitta PDFda, sana tartibida'],
- tip:'Kamera sozlamasida «Joylashuv» (geotag)ni yoq — har foto avtomatik joy va sana bilan saqlanadi. Oyiga bitta = 5 ball.',
- todo:['Kamera geolokatsiyasini yoqdim','Har oy kamida bitta madaniy joyga bordim','Fotolarni oylar bo\'yicha papkada saqladim','Hammasini sana tartibida bitta PDF qilib yukladim']},
-{n:10,tpl:[['10-sport-malumotnoma.docx','Sport ma\'lumotnomasi']],t:'Sport va sog\'lom turmush tarzi',max:5,w:'me',
- pts:[['OTM terma jamoasi / sport klubi a\'zosi',5],['Muntazam sport (seksiya)',3],['OTM musobaqasida ishtirok',1],['Zararli odatlarsiz (ichish, chekish)','≤2'],['Ozodalik (TTJ/ijara tozaligi)','≤2']],
- how:'A\'zolik hujjatini sen yuklaysan, tyutor va sport klubi tasdiqlaydi. Sog\'lom turmush tarzini esa har semestr tyutor (TTJda — tarbiyachi) baholaydi. Jami 5 dan oshmaydi.',
- doc:['Sport klubi / terma jamoa a\'zolik hujjati yoki guvohnomasi','Murabbiy ma\'lumotnomasi'],
- inside:['F.I.Sh., sport turi, klub yoki jamoa nomi','Mashg\'ulot davri','Murabbiy/klub imzosi va muhri, sana'],
- tip:'Terma jamoa = darhol 5 ball. Bo\'lmasa: muntazam seksiya (3) + zararli odatlarsiz (2) ham 5 ga yetadi.',
- todo:['Sport seksiyasi yoki klubiga yozildim','Murabbiydan a\'zolik ma\'lumotnomasini oldim','Yashash joyimni toza tutaman (TTJ/ijara tekshiruvi)']},
-{n:11,tpl:[['11-tadbir-malumotnoma.docx','Tadbir tashkil etish ma\'lumotnomasi'],['yillik-hisobot-shablon.docx','Yillik hisobot (fotolar bilan)']],t:'Boshqa ma\'naviy-ma\'rifiy faollik',max:5,w:'ty',
- pts:[['Hamkor tashkilot bilan o\'z tashabbusingda tadbir',3],['Adiblar va boshqa xiyobonlarda tadbir tashkil etish',2],['Tadbir tashkil etishda faol ishtirok',1]],
- how:'Tengdoshlar orasida va ijtimoiy tarmoqlarda faollik, vatanparvarlik, ilm-ma\'rifat targ\'iboti hisobga olinadi. Har semestr tyutor 5 ballgacha baholaydi.',
- doc:['Tadbir e\'loni, dasturi, fotolar','Hamkor tashkilot xati yoki ma\'lumotnomasi','Ijtimoiy tarmoqdagi post havolalari va skrinshotlar'],
- inside:['Tadbir nomi, sana, joy, sening roling (tashkilotchi / ishtirokchi)','Hamkor tashkilot nomi'],
- tip:'Eng yuqori ball — tashabbus seniki bo\'lganda. Do\'stlar bilan kichik kitob kechasi yoki xiyobonda she\'riyat soati ham hisob.',
- todo:['Kamida bitta ma\'naviy tadbir tashkil etishda qatnashdim','Fotolar va post havolalarini saqladim','Dalillarni tyutorga topshirdim']}
+{n:1,t:"Kitobxonlik madaniyati",max:20,w:"me",
+ pts:[["10–12 ta kitob",20],["7–9 ta",15],["4–6 ta",10],["0 ta",0]],
+ how:"Ball yil davomida o'qigan tavsiya etilgan badiiy asarlaringiz bo'yicha test natijasiga qarab beriladi. Metodikada kitob o'qiganingizni alohida hujjat bilan tasdiqlash yoki har hafta test topshirish talab qilinmagan. Test butun OTM uchun umumiy tartibda, belgilangan vaqtda o'tkaziladi; sanani OTM e'lon qiladi.",
+ doc:["Alohida hujjat talab qilinmaydi — natija test orqali tizimga tushadi","OTM kitoblarni ro'yxatdan o'tkazishni so'rasa: o'qimoqchi bo'lgan asarlaringizni shu tartibda ro'yxatga oling"],
+ inside:["Asarlarni Vazirlik tavsiya etgan ro'yxatdan tanlang","Asar nomi va o'qigan sanangizni o'zingiz yozib boring — testga tayyorgarlik uchun"],
+ know:["Test o'qilgan asarlar mazmuniga oid savollardan iborat bo'ladi — qisqa konspekt yozib borish eslab qolishga yordam beradi","Ballar: 10–12 kitob = 20, 7–9 = 15, 4–6 = 10","Hali hujjat yig'ishni boshlamagan bo'lsangiz ham, kitob o'qishni hoziroq boshlash mumkin"],
+ tip:"Oyiga bitta kitob — yil oxirida 10 ta, ya'ni 20 ball. Testdan bir necha hafta oldin yig'ib o'qishga urinmang.",
+ todo:["Tavsiya etilgan asarlar ro'yxatini topdim","10–12 ta kitob tanlab, oylarga bo'ldim","OTM talab qilsa, kitoblarni ro'yxatdan o'tkazdim","Test sanasini OTM e'lonidan bilib oldim","Kamida 10 ta kitobni o'qib bo'ldim"]},
+{n:2,tpl:[["2-togarak-malumotnoma.docx","To'garak ma'lumotnomasi"]],t:"«5 muhim tashabbus» to'garaklari",max:20,w:"me",
+ pts:[["Har bir to'garakda faol ishtirok",10],["Madaniyat va san'at",10],["Sport",10],["Axborot texnologiyalari",10],["Kitobxonlik va adabiyot",10],["Bandlik yo'nalishi",10],["To'garakni o'zingiz tashkil etsangiz",20]],
+ how:"Har bir to'garak 10 ball, lekin mezon bo'yicha jami 20 dan oshmaydi: 2 ta to'garak yoki o'zingiz tashkil qilgan va samarali ishlayotgan 1 ta to'garak = 20. Yil oxirida to'garak rahbarining ma'lumotnomasi tizimga kiritiladi.",
+ meet:[["To'garak rahbari","to'garakka yozilasiz; yil oxirida sizga ma'lumotnoma beradi"],["Kafedra mudiri","ma'lumotnoma tegishliligini tasdiqlaydi"],["Iqtidorli talabalar bilan ishlash bo'limi boshlig'i","ma'lumotnomani tegishliligi bo'yicha tasdiqlaydi"],["Yoshlar bilan ishlash, ma'naviyat va ma'rifat bo'limi boshlig'i","ma'lumotnomani tegishliligi bo'yicha tasdiqlaydi"]],
+ doc:["To'garak rahbarining ma'lumotnomasi (Metodikada asosiy hujjat shu)","OTM to'garak a'zolarini buyruq bilan tasdiqlasa — shu buyruq nusxasi","Qatnashish jurnali yoki varaqasidan ko'chirma (OTM so'rasa)"],
+ inside:["F.I.Sh., guruh, to'garak nomi va yo'nalishi","Qatnashgan davr va «faol ishtirok etdi» degan xulosa","To'garak rahbari F.I.Sh. va imzosi","Tasdiqlovchi mas'ul imzosi (kafedra mudiri yoki bo'lim boshlig'i)","O'zingiz tashkil qilgan bo'lsangiz: OTM buyrug'i, reja, a'zolar ro'yxati, mashg'ulot fotolari"],
+ flow:["To'garak yo'nalishini tanlang","To'garakka yoziling","Mashg'ulotlarga muntazam qatnashing","Rahbardan ma'lumotnoma oling","Bo'lim boshlig'i tasdiqlaydi","Tizimga kiritiladi"],
+ know:["5 ta tashabbus yo'nalishi: madaniyat va san'at, sport, axborot texnologiyalari, kitobxonlik va adabiyot hamda bandlik","Qaysi to'garaklar borligini tyutor yoki Yoshlar bilan ishlash bo'limidan so'rang"],
+ tip:"Sport seksiyasi shu yerda ham, 10-mezonda ham hisobga olinadi — ikkalasi uchun alohida hujjat oling.",
+ todo:["OTMdagi to'garaklar ro'yxatini ko'rdim","Kamida 2 ta to'garakka yozildim (yoki o'zim to'garak ochdim)","Mashg'ulotlarga muntazam qatnashib, fotolarni saqladim","Semestr yoki yil oxirida rahbardan imzoli ma'lumotnoma oldim","Ma'lumotnoma tasdiqlanganini bilib oldim"]},
+{n:3,t:"Akademik o'zlashtirish",max:10,w:"sys",
+ pts:[["GPA 5,0",10],["4,9",9.7],["4,8",9.3],["4,7",9],["4,6",8.7],["4,5",8.3],["4,4",8],["4,3",7.7],["4,2",7.3],["4,1",7],["4,0",6.7],["3,9",6.3],["3,8",6],["3,7",5.7],["3,6",5.3],["3,5",5]],
+ how:"HEMIS GPAni o'zi oladi va har semestr yakunida ballni avtomatik qo'yadi. Hujjat yuklanmaydi. GPA 3,5 dan past bo'lsa bu mezonda ball berilmaydi.",
+ doc:["Hech narsa — HEMIS avtomatik hisoblaydi"],
+ inside:["HEMISdagi baholaringiz to'g'ri kiritilganini o'zingiz tekshirib turing"],
+ know:["GPA qo'lda hisoblanadi: GPA = (K1·U1 + K2·U2 + … + Kn·Un) ÷ (K1 + K2 + … + Kn). Bu yerda K — fanning krediti, U — shu fan bo'yicha baho (5 ballik)","Misol: 4 kredit — baho 5; 3 kredit — baho 4; 2 kredit — baho 5. GPA = (4·5 + 3·4 + 2·5) ÷ 9 = 42 ÷ 9 = 4,67","1 kredit o'rtacha 25–30 soatlik yuklamaga teng. Odatda semestrda 30, o'quv yilida 60 kredit bo'ladi. Fanning kreditini HEMISdagi fanlar ro'yxatidan oling","GPA ikki joyda ishlaydi: grant reytingining 80 balli (GPA × 16) va shu mezonning 10 balli"],
+ extra:"gpa",
+ tip:"Eng katta ta'sir shu yerda: GPAni 0,1 ga oshirish reytingga 1,6 ball qo'shadi. Quyidagi kalkulyatorda o'z fanlaringizni kiriting.",
+ todo:["HEMISda baholarim va GPA to'g'ri chiqayotganini tekshirdim","GPAni kalkulyatorda qo'lda hisoblab ko'rdim","Xato bo'lsa — dekanatga darhol murojaat qildim"]},
+{n:4,t:"Ichki tartib va Odob-axloq kodeksi",max:5,w:"ty",
+ pts:[["Kiyinish madaniyati (dresskod)",2],["Odob-axloq kodeksiga rioya",3]],
+ how:"Tyutor (4-kursdan dekan o'rinbosari) har hafta bir marta platformada baholaydi. Buzilish bo'yicha farmoyish va buyruqlar ham platformaga yuklanadi. «Odob-axloq komissiyasi» xulosa bergan bo'lsa, baholashda to'liq inobatga olinadi.",
+ doc:["Hujjat talab qilinmaydi — kundalik xulq-atvorigiz va tyutor xulosasi asos"],
+ inside:["OTMning dresskod talablari va Odob-axloq kodeksi bilan tanishib chiqing"],
+ know:["Ballni tyutor qo'yadi, siz hujjat yuklamaysiz","Talablar buzilsa hujjatlaringiz tanlov uchun qabul qilinmasligi mumkin","Intizomiy jazoda IFIdan 15 ballgacha ayrilishi mumkin"],
+ tip:"Bu eng oson 5 ball — va eng xavflisi ham: buzilish hujjatlaringizning qabul qilinmasligiga olib keladi.",
+ todo:["OTM ichki tartib qoidalari va Odob-axloq kodeksini o'qib chiqdim","Har kuni dresskodga amal qilaman","Bu yil intizomiy jazo olmadim"]},
+{n:5,t:"Tanlov, olimpiada, sport musobaqalari",max:10,w:"me",
+ pts:[["Xalqaro 1–3-o'rin",10],["Respublika 1/2/3","9/8/7"],["Viloyat, hududiy 1/2/3","6/5/4"],["OTM bosqichi 1/2/3","3/2/1"]],
+ how:"Faqat Vazirlik va OTMlar o'tkazadigan, platformadagi ro'yxatga kiritilgan tanlovlar hisoblanadi. Eng yuqori natijangiz hisobga olinadi (maks. 10). G'olib bo'lsangiz diplom yoki sertifikatni platformaga yuklaysiz; har semestr yakunida tyutor hujjatlarni ko'rib ball qo'yadi.",
+ meet:[["Tyutor","qaysi tanlov ro'yxatda ekanini va muddatlarini aytadi"],["Iqtidorli talabalar bilan ishlash bo'limi","olimpiada va ko'rik-tanlovlarga yo'naltiradi"],["Yoshlar bilan ishlash bo'limi","ijodiy va ma'naviy ko'rik-tanlovlar haqida ma'lumot beradi"],["OTM sport klubi yoki sport bo'limi","sport musobaqalariga yozadi"]],
+ doc:["Diplom yoki sertifikat (o'rin ko'rsatilgan)"],
+ inside:["F.I.Sh. xatosiz","Tanlov nomi va bosqichi (OTM / viloyat / respublika / xalqaro)","Egallangan o'rin — 1, 2 yoki 3","Sana (joriy o'quv yili), tashkilotchi imzosi, muhri yoki QR-kod"],
+ know:["Turlari: fan olimpiadalari, ko'rik-tanlovlar (ijodiy va bilim tanlovlari) hamda sport musobaqalari","Bosqichlar ketma-ketligi: OTM → viloyat yoki hududiy → respublika → xalqaro. Odatda yuqori bosqichga quyidagi bosqichda o'tgan talaba yo'llanadi","Tanlovlar ro'yxatini Vazirlik va OTMlar shakllantirib platformaga joylaydi — ro'yxatda bo'lmagan tanlov ball bermaydi","Hujjat tayyorlamayotgan bo'lsangiz ham: yil boshida tyutordan shu ro'yxatni so'rab oling"],
+ tip:"Qatnashmoqchi bo'lgan tanlov ro'yxatda bormi — avval tekshiring. «Ishtirokchi» sertifikati ball bermaydi.",
+ todo:["Platformadagi tanlovlar ro'yxatini ko'rdim va o'zimga mosini tanladim","Kamida bitta tanlov yoki olimpiadada qatnashdim","O'rin olgan diplomimni skanerlab PDF qildim","HEMISda aynan diplomdagi darajani tanlab yukladim"]},
+{n:6,tpl:[["6-sababli-dars-ariza.docx","Sababli dars uchun ariza"]],t:"Darslarga to'liq va o'z vaqtida kelish",max:5,w:"sys",
+ pts:[["Semestrda 0–10 soat qoldirish",5],["10–20 soat","3–4"],["20–30 soat","2–3"],["30 soatdan ko'p",0]],
+ how:"Davomat HEMISdan kunlik tahlil qilinadi, tyutor tasdiqlaydi. HEMIS yo'riqnomasidagi jadval: 11–15 soat — 4, 16–25 — 3, 26–30 — 2 ball.",
+ meet:[["Tyutor","sababli qoldirilgan darslar uchun hujjatni uning orqali topshirasiz"],["Dekanat","ma'lumotnoma va arizani qabul qiladi"]],
+ doc:["Sababli qoldirsangiz: ma'lumotnoma (kasallik bo'lsa — tibbiy ma'lumotnoma), ariza va boshqa tasdiqlovchi hujjat"],
+ inside:["Sana va qoldirilgan kunlar","Sabab va uni bergan tashkilot muhri"],
+ know:["Rasmiy qoida (Vazirlar Mahkamasi, 2020-yil 31-dekabr, 824-son, Nizom 41-band): bitta fan bo'yicha auditoriya soatining 25 foizi va undan ko'pini sababsiz qoldirgan talaba shu fandan chetlashtiriladi, yakuniy nazoratga kiritilmaydi va fan kreditini o'zlashtirmagan hisoblanadi","Yakuniy nazoratga kiritilmagan yoki qoniqarsiz baho olgan talaba akademik qarzdor hisoblanadi. Qarzdor fanni ta'til vaqtida yoki keyingi semestrlarda to'lov-kontrakt asosida o'z hisobidan qayta o'qiydi","Kursdan kursga o'tish GPA asosida: OTM o'tish chegarasini 2,4–3,0 oralig'ida belgilaydi; undan past bo'lsa talaba shu kursda qoldiriladi. Semestr yoki yil yakunidagi qarzdorlikning o'zi safdan chetlashtirish sababi sifatida Nizomda ko'rsatilmagan","«3 tadan ortiq fan» kabi aniq chegara umumiy Nizomda topilmadi. Bunday chegara OTMning ichki tartibida bo'lishi mumkin — dekanatdan so'rang","Grant uchun esa GPA 3,5 dan past bo'lmasligi kerak"],
+ tip:"Sababli dars faqat hujjat bilan tasdiqlansa tizimda o'zgaradi — hujjatni o'sha haftaning o'zida dekanatga topshiring.",
+ todo:["HEMISda NB soatlarimni har oy tekshiraman","Fanlar bo'yicha 25% chegarasini hisoblab turaman","Sababli qoldirgan darslarim hujjatini o'z vaqtida topshirdim"]},
+{n:7,t:"«Ma'rifat darslari»da faol ishtirok",max:10,w:"ty",
+ pts:[["Davomat 90–100%",6],["70–80%",4],["60–70%",2],["Faollik",4]],
+ how:"Ma'rifat darslari avtomatik hisobga olinadi: davomat va faollikni mas'ul professor-o'qituvchi platformaga kiritadi. Siz hech qanday hujjat tayyorlamaysiz va yuklamaysiz. Metodikada 80–90% oralig'i alohida ko'rsatilmagan — bu holatda ball qanday qo'yilishini tyutordan aniqlashtiring.",
+ doc:["Hujjat talab qilinmaydi — darsga kelish va faollik asos"],
+ inside:["Chiqish, taqdimot yoki savol-javobda qatnashsangiz — mavzu va sanasini o'zingiz ham yozib qo'ying"],
+ know:["Darslarni odatda OTM rahbariyati — rektor, prorektor yoki dekan — o'tkazadi","Ball davomat (maks. 6) va faollik (maks. 4) dan iborat"],
+ tip:"Faollik uchun 4 ball — jim o'tirish emas: kamida bir marta chiqish qiling yoki taqdimot tayyorlang.",
+ todo:["Ma'rifat darslarining 90% dan ko'pida qatnashdim","Kamida 1 marta chiqish yoki taqdimot qildim"]},
+{n:8,tpl:[["8-volontyorlik-malumotnoma.docx","Volontyorlik ma'lumotnomasi"],["yillik-hisobot-shablon.docx","Yillik hisobot (fotolar bilan)"]],t:"Volontyorlik va jamoat ishlari",max:5,w:"ty",
+ pts:[["Ma'naviy-ma'rifiy tadbirlar"],["Umumxalq bayramlari"],["Umumxalq hasharlari"],["OTM jamoatchilik ishlari"],["Volontyorlik, tashkilotchilik"]],
+ how:"O'quv yili yakunida tyutor (4-kursdan dekan o'rinbosari) jami 5 ballgacha baholaydi (bu baho yilda bir marta qo'yiladi). Har bir ish tasdiqlovchi hujjat bilan bo'lishi kerak.",
+ meet:[["Yoshlar bilan ishlash bo'yicha prorektor","volontyorlik va jamoat ishlari bo'yicha ma'lumotnoma yoki sertifikat beradi"],["Yoshlar ittifoqi boshlang'ich tashkilot yetakchisi","tadbirlarda ishtirokingizni tasdiqlab, ma'lumotnoma beradi"],["Tyutor","hujjatlarni ko'rib, yakuniy bahoni qo'yadi"]],
+ doc:["Volontyorlik va jamoat ishlari bo'yicha ma'lumotnoma yoki sertifikat","Tadbirdagi foto (o'zingiz ko'rinib)","Minnatdorchilik xati yoki ishtirokchilar ro'yxati"],
+ inside:["Tadbir nomi, sana, joy","Tashkilotchi va sizning rolingiz"],
+ know:["Hisobga olinadi: ma'naviy-ma'rifiy tadbirlar, bayramlar, hasharlar, OTM jamoatchilik ishlari va volontyorlik","Yoshlar ittifoqining OTMdagi boshlang'ich tashkilotiga a'zo bo'lish bu hujjatlarni olishni osonlashtiradi"],
+ tip:"Hashar, bayram, aksiya — har biridan keyin o'sha kuni tyutorga 1–2 ta foto tashlab qo'ying. Yil oxirida u eslab qolmaydi.",
+ todo:["Kamida 3 ta jamoat tadbiri yoki hasharida qatnashdim","Har biridan foto va sana saqladim","Yoshlar ittifoqi yetakchisi yoki prorektordan ma'lumotnoma yoki sertifikat oldim","Dalillarni tyutorga topshirdim"]},
+{n:9,tpl:[["9-tashriflar-hisoboti.docx","Tashriflar hisoboti (fotolar bilan)"]],t:"Teatr, muzey, kino, tarixiy joylar",max:5,w:"me",
+ pts:[["Har oyda kamida 1 marta",5],["Har 2 oyda 1 marta",3],["Semestrda 1 marta",1]],
+ how:"Teatr, muzey, kinozal, xiyobon, tarixiy qadamjolar, turizm va ekoturizm maskanlari hisoblanadi. OTM joylashgan hududdan tashqaridagi qadimiy shaharlar (Samarqand, Buxoro, Toshkent, Xiva, Qo'qon, Shahrisabz va shu kabi) ham inobatga olinadi. Hujjatlarni tyutor tasdiqlaydi.",
+ doc:["Joyda tushilgan foto — geolokatsiya bilan (tasdiq sifatida hudud geolokatsiyasi va fotosurat olinadi)","Chipta (bo'lsa)"],
+ inside:["Har bir tashrif: joy nomi + sana","Fotoda siz ko'rinishingiz va joy tanilishi kerak","Bir nechta tashrif — bitta PDFda, sana tartibida"],
+ places:[
+  ["Andijon viloyati",[["Z.M. Bobur nomidagi viloyat musiqiy drama va komediya teatri","https://gov.uz/oz/madaniyat/news/view/235027"],["A. Bakirov nomidagi Andijon davlat yoshlar teatri","https://www.goldenpages.uz/uz/company/?Id=61193"],["Andijon viloyati qo'g'irchoq teatri","https://gov.uz/madaniyat/news/view/7636/"],["Andijon tarixi va madaniyati davlat muzeyi","https://gov.uz/oz/andijan/news/view/209115"],["Andijon Jome majmuasi","https://en.wikipedia.org/wiki/Andijan_Jame_Mosque_Complex"],["Bobur nomidagi milliy istirohat bog'i","https://uza.uz/cn/posts/bogi-bobur-andijon-ramzi_856962"],["O'zbegim Cinema kinoteatri","https://www.afisha.uz/uz/places/ozbegim-cinema"]]],
+  ["Farg'ona viloyati",[["Farg'ona viloyati musiqali drama teatri","https://www.goldenpages.uz/uz/company/?Id=3024"],["Farg'ona viloyat qo'g'irchoq teatri","https://uza.uz/ar/posts/xalqaro-festivallarda-porlayotgan-fargona-qogirchoq-teatri_878473"],["Farg'ona viloyat o'lkashunoslik muzeyi","https://www.goldenpages.uz/uz/company/?Id=3021"],["Qo'qon shahar musiqiy drama teatri","https://www.goldenpages.uz/uz/company/?Id=47143"],["Xudoyorxon o'rdasi (Qo'qon)","https://kun.uz/news/2023/08/17/qoqondagi-xudoyorxon-ordasi-nega-ijaraga-berilmoqda-madaniy-meros-agentligi-izoh-berdi"],["Qo'qon Jome masjidi majmuasi","https://daryo.uz/2019/08/21/qoqondagi-jome-majmuasida-qadimiy-tangalar-topildi"],["Pir Siddiq majmuasi (Marg'ilon)","https://uzbekistan.travel/en/o/pir-siddiq-complex-or-pigeon-mausoleum"],["«Yodgorlik» ipak fabrikasi (Marg'ilon)","https://www.lonelyplanet.com/points-of-interest/yodgorlik-silk-factory/1384100"],["Rishton kulolchilik tarixi muzeyi","https://gov.uz/oz/ferghana/news/view/87229"]]],
+  ["Namangan viloyati",[["A. Navoiy nomidagi viloyat musiqali drama va komediya teatri","https://gov.uz/oz/namangan/news/view/204087"],["Mullo Qirg'iz madrasasi","https://eurasia.travel/uzbekistan/namangan/mullo-kirgiz-madrasah/"],["Axsikent ochiq osmon ostidagi muzey","https://academy.uz/uz/page/pdf/axsikent-ochiq-osmon-ostidagi-muzey"]]]
+ ],
+ know:["Bu ro'yxat misol uchun: havolalar joy mavjudligini tasdiqlaydi, ish vaqti va narxni oldindan tekshiring","Qaysi joylar hisobga olinishini oldindan tyutor bilan kelishib oling","Hali hujjat yig'ishni boshlamagan bo'lsangiz ham, oyiga bir marta borishni hozirdan reja qiling"],
+ tip:"Kamera sozlamasida «Joylashuv» (geotag)ni yoqing — har foto avtomatik joy va sana bilan saqlanadi. Oyiga bitta tashrif = 5 ball.",
+ todo:["Kamera geolokatsiyasini yoqdim","Har oy kamida bitta madaniy joyga bordim","Fotolarni oylar bo'yicha papkada saqladim","Hammasini sana tartibida bitta PDF qilib yukladim"]},
+{n:10,tpl:[["10-sport-malumotnoma.docx","Sport ma'lumotnomasi"]],t:"Sport va sog'lom turmush tarzi",max:5,w:"me",
+ pts:[["OTM terma jamoasi yoki sport klubi a'zosi",5],["Muntazam sport (seksiya yoki to'garak)",3],["OTM musobaqasida faol ishtirok",1],["Zararli odatlarsiz (ichish, chekish)","≤2"],["Ozodalik (TTJ yoki ijara tozaligi)","≤2"]],
+ how:"A'zolik hujjati tizimga kiritiladi, uni guruh tyutori (4-kursdan dekan o'rinbosari) va sport klubi tasdiqlaydi. Sog'lom turmush tarzini esa har semestr yakunida tyutor (TTJda — tarbiyachi) baholaydi. Mezon bo'yicha jami 5 dan oshmaydi.",
+ meet:[["OTM sport klubi yoki sport seksiyasi rahbari","a'zolikka qabul qiladi va a'zolik hujjatini beradi"],["Murabbiy","sport bilan muntazam shug'ullanganingiz bo'yicha ma'lumotnoma beradi"],["Tyutor","hujjatni tasdiqlaydi; sog'lom turmush tarzini baholaydi"]],
+ doc:["Sport klubi yoki OTM terma jamoasi a'zoligini tasdiqlovchi hujjat (a'zolik guvohnomasi)","Murabbiy ma'lumotnomasi — muntazam shug'ullanganingiz haqida"],
+ inside:["F.I.Sh., sport turi, klub yoki jamoa nomi","Mashg'ulot davri","Murabbiy yoki klub imzosi va muhri, sana"],
+ flow:["Sport turini tanlang","Sport klubi yoki seksiyaga a'zo bo'ling","Muntazam mashg'ulotga boring","Murabbiydan ma'lumotnoma / guvohnoma oling","Hujjat tizimga kiritiladi","Tyutor va klub tasdiqlaydi"],
+ know:["Terma jamoa yoki sport klubi a'zoligi = 5 ball; muntazam mashg'ulot = 3; OTM musobaqasida faol ishtirok = 1 ball","Zararli odatlardan xoli bo'lish va ozodalik uchun alohida 2 balldan qo'shiladi, lekin mezon jami 5 dan oshmaydi","Sog'lom turmush tarzi bahosini tyutor har semestr oxirida qo'yadi — hujjat yuklamaysiz"],
+ tip:"Terma jamoa = darhol 5 ball. Bo'lmasa: muntazam seksiya (3) + zararli odatlarsiz (2) ham 5 ga yetadi.",
+ todo:["Sport seksiyasi yoki klubiga yozildim","Murabbiydan a'zolik hujjatini oldim","A'zolik hujjati tizimga kiritilganini tyutordan bilib oldim","Yashash joyimni toza tutaman (TTJ yoki ijara tekshiruvi)"]},
+{n:11,tpl:[["11-tadbir-malumotnoma.docx","Tadbir tashkil etish ma'lumotnomasi"],["yillik-hisobot-shablon.docx","Yillik hisobot (fotolar bilan)"]],t:"Boshqa ma'naviy-ma'rifiy faollik",max:5,w:"ty",
+ pts:[["Hamkor tashkilot bilan o'z tashabbusingizda tadbir",3],["Adiblar xiyoboni va boshqa xiyobonlarda tadbir",2],["Tadbir tashkil etishda faol ishtirok",1]],
+ how:"Tengdoshlar orasida va ijtimoiy tarmoqlarda faollik hamda vatanparvarlik, taraqqiyparvarlik, ilm-ma'rifat va tarbiya yo'nalishidagi targ'ibot ishlari hisobga olinadi. Tyutor (4-kursdan dekan o'rinbosari) har semestr yakunida mezon bo'yicha jami 5 ballgacha baholaydi — bu semestr uchun alohida 5 ball emas.",
+ meet:[["Tyutor","dalillaringizni ko'rib, bahoni qo'yadi"],["Hamkor tashkilot (mahalla, kutubxona, yoshlar markazi va boshqalar)","birgalikdagi tadbir bo'yicha xat yoki ma'lumotnoma beradi"]],
+ doc:["Tadbir e'loni, dasturi, fotolar","Hamkor tashkilot xati yoki ma'lumotnomasi","Ijtimoiy tarmoqdagi post havolalari va skrinshotlar"],
+ inside:["Tadbir nomi, sana, joy, sizning rolingiz (tashkilotchi yoki ishtirokchi)","Hamkor tashkilot nomi"],
+ know:["Ijtimoiy tarmoqlar uchun Metodikada alohida ball jadvali yo'q: ular «targ'ibot ishlari»ning bir qismi sifatida tyutor tomonidan inobatga olinadi. Qabul qilinishi tyutor xulosasiga bog'liq, shuning uchun oldindan kelishib oling","Qanday kontent mos (tavsiya): ta'lim va bilim berishga yo'naltirilgan qisqa videolar — darsdan olingan foydali bilim, o'qilgan kitob sharhi, til o'rganish maslahati, tarixiy shaxs yoki joy haqida ma'lumot, tadbirdan hisobot","Qayerda: YouTube (Shorts yoki uzun video), Instagram (Reels, post, karusel), Telegram kanal. Bitta platformaga muntazam joylash tarqoq postlardan yaxshiroq","Dalil sifatida: post havolalari, ko'rishlar soni skrinshoti va sana. Aniq shaxsiy ma'lumot, siyosiy yoki munozarali mavzular mos kelmaydi"],
+ tip:"Eng yuqori ball — tashabbus sizniki bo'lganda. Do'stlar bilan kichik kitob kechasi yoki xiyobonda she'riyat soati ham hisobga olinadi.",
+ todo:["Kamida bitta ma'naviy tadbir tashkil etishda qatnashdim","Ijtimoiy tarmoq faoliyatim tyutorga mos ekanini kelishib oldim","Fotolar va post havolalarini saqladim","Dalillarni tyutorga topshirdim"]}
 ];
 
-const PREP=['my.hemis.uz (yoki HEMIS ilovasi) login-parolim ishlaydi','«Ijtimoiy faollik» bo\'limida joriy yil uchun «+ Yaratish»ni bosdim (yiliga 1 marta)','Tyutorim kimligini va u bilan aloqa yo\'lini bilaman','Telefon/Drive\'da 11 ta papkali «IFI» papkasini ochdim','Kamera geolokatsiyasini yoqdim','Har oy oxiriga «IFI 10 daqiqa» eslatmasini qo\'ydim','OTM dresskod va Odob-axloq kodeksini o\'qidim'];
-const FINAL=['Barcha hujjatlar joriy o\'quv yiliga tegishli','Har bir PDF tiniq, F.I.Sh., sana, imzo/muhr ko\'rinadi','10-iyulgacha hamma bo\'limga yuklab «Saqlash»ni bosdim','Hammasi «Tasdiqlandi» (yashil) — rad etilganini tuzatib qayta yubordim','GPA 3,5 dan yuqori ekanini tekshirdim','Natija e\'lon qilingach, ballarimni tekshirdim (xato bo\'lsa — 48 soat ichida apellyatsiya)'];
+const PREP=["my.hemis.uz (yoki HEMIS ilovasi) login-parolim ishlaydi","«Ijtimoiy faollik» bo'limida joriy yil uchun «+ Yaratish»ni bosdim (yiliga 1 marta)","Tyutorim kimligini va u bilan aloqa yo'lini bilaman","Telefon yoki Drive'da 11 ta papkali «IFI» papkasini ochdim","Kamera geolokatsiyasini yoqdim","Har oy oxiriga «IFI 10 daqiqa» eslatmasini qo'ydim","OTM dresskod va Odob-axloq kodeksini o'qidim"];
+const FINAL=["Barcha hujjatlar joriy o'quv yiliga tegishli","Har bir PDF tiniq, F.I.Sh., sana, imzo yoki muhr ko'rinadi","10-iyulgacha hamma bo'limga yuklab «Saqlash»ni bosdim","Hammasi «Tasdiqlandi» (yashil) — rad etilganini tuzatib qayta yubordim","GPA 3,5 dan yuqori ekanini tekshirdim","Natija e'lon qilingach, ballarimni tekshirdim (xato bo'lsa — 48 soat ichida apellyatsiya)"];
 
 const MIST=[
-['O\'tgan o\'quv yilidagi diplom','Faqat joriy o\'quv yilida berilgan hujjat'],
-['Xira, qiyshiq, cheti kesilgan rasm','Tiniq skaner qilingan PDF'],
-['Imzo-muhrsiz Wordda yozilgan matn','Mas\'ul imzosi, muhri yoki QR-kodi bor hujjat'],
-['«Ishtirok etdi» sertifikati','1, 2 yoki 3-o\'rin aniq yozilgan diplom'],
-['Viloyat diplomini «respublika» deb tanlash','Diplomdagi darajaga aynan mos mezon'],
-['Ro\'yxatda yo\'q tanlov diplomi','Platformadagi tasdiqlangan tanlovlar ro\'yxatidan'],
-['Fotoda sen yo\'qsan yoki joy tanilmaydi','O\'zing ko\'ringan, geolokatsiyali foto'],
-['Hammasi iyulda shoshib yig\'ilgan','Har tadbirdan keyin darhol saqlangan dalil']
+["O'tgan o'quv yilidagi diplom","Faqat joriy o'quv yilida berilgan hujjat"],
+["Xira, qiyshiq, cheti kesilgan rasm","Tiniq skaner qilingan PDF"],
+["Imzo-muhrsiz Wordda yozilgan matn","Mas'ul imzosi, muhri yoki QR-kodi bor hujjat"],
+["«Ishtirok etdi» sertifikati","1, 2 yoki 3-o'rin aniq yozilgan diplom"],
+["Viloyat diplomini «respublika» deb tanlash","Diplomdagi darajaga aynan mos mezon"],
+["Ro'yxatda yo'q tanlov diplomi","Platformadagi tasdiqlangan tanlovlar ro'yxatidan"],
+["Fotoda siz yo'q yoki joy tanilmaydi","O'zingiz ko'ringan, geolokatsiyali foto"],
+["Hammasi iyulda shoshib yig'ilgan","Har tadbirdan keyin darhol saqlangan dalil"]
 ];
 
 const FAQ=[
-['Bir yilda nechta ariza ochiladi?','Bitta. «+ Yaratish» yiliga bir marta bosiladi, keyin hamma hujjat shu arizaning ichiga qo\'shiladi.'],
-['IFI 100 ball bo\'lsa — grant kafolatmi?','Yo\'q. IFI grant reytingiga ko\'pi bilan 20 ball beradi, qolgan 80 ball GPAdan (GPA × 16). Reyting yo\'nalishdagi boshqa talabalar bilan solishtiriladi va GPA 3,5 dan past bo\'lsa qatnasha olmaysan.'],
-['Kimlar grant qayta taqsimotida qatnashadi?','Grant ajratilgan bakalavriat yo\'nalishining 2-kursidan boshlab o\'qiyotgan, joriy yilda GPA 3,5 va undan yuqori bo\'lgan talabalar (Nizom, 2, 13-bandlar). 1-kurs qatnashmaydi.'],
-['Tyutor mezonlariga ham hujjat yuklaymanmi?','Odob-axloq, Ma\'rifat darsi, volontyorlik va boshqa ma\'naviy faollikka tyutor yoki mas\'ul o\'zi baho qo\'yadi. Lekin dalillarni (foto, xat, sertifikat) unga sen berasan — bermasang, u bilmaydi.'],
-['3 ta to\'garakka qatnashsam 30 ball bo\'ladimi?','Yo\'q, mezon bo\'yicha maksimum 20. Ikkita to\'garak yetarli.'],
-['Hujjatim rad etildi, endi nima?','Tyutor yozgan izohni o\'qi, kamchilikni tuzat va qayta yubor — 15-iyulgacha ulgurishga harakat qil.'],
-['4-kursdaman, tyutorim yo\'q — kim baholaydi?','4-kurs va undan yuqori talabalar uchun tyutor o\'rniga fakultet dekan o\'rinbosari xulosa beradi.'],
-['Natijaga rozi bo\'lmasam?','Reyting natijasi e\'lon qilingach 48 soat ichida OTM sayti orqali apellyatsiya ber. IFI hisobi bo\'yicha esa 10 ish kuni ichida OTMga yozma/elektron shikoyat qilish mumkin.']
+["Bir yilda nechta ariza ochiladi?","Bitta. «+ Yaratish» yiliga bir marta bosiladi, keyin hamma hujjat shu arizaning ichiga qo'shiladi."],
+["IFI 100 ball bo'lsa — grant kafolatmi?","Yo'q. IFI grant reytingiga ko'pi bilan 20 ball beradi, qolgan 80 ball GPAdan (GPA × 16). Reyting yo'nalishdagi boshqa talabalar bilan solishtiriladi va GPA 3,5 dan past bo'lsa qatnasha olmaysiz."],
+["Kimlar grant qayta taqsimotida qatnashadi?","Grant ajratilgan bakalavriat yo'nalishining 2-kursidan boshlab o'qiyotgan, joriy yilda GPA 3,5 va undan yuqori bo'lgan talabalar (Nizom, 2 va 13-bandlar). 1-kurs qatnashmaydi."],
+["Tyutor mezonlariga ham hujjat yuklaymanmi?","Odob-axloq, Ma'rifat darsi va sog'lom turmush tarziga tyutor yoki mas'ul o'zi baho qo'yadi. Volontyorlik, tashriflar va boshqa ma'naviy faollik uchun esa dalillarni (foto, xat, sertifikat) tyutorga siz berasiz — bermasangiz, u bilmaydi."],
+["Tyutor har semestrda 5 ballgacha beradimi?","Aniq shunday emas. Volontyorlik bahosi o'quv yili yakunida (jami 5 ballgacha) qo'yiladi. Boshqa ma'naviy-ma'rifiy faollik mezoni har semestr yakunida baholanadi, lekin mezon bo'yicha umumiy maksimum 5 ball. Sog'lom turmush tarzini tyutor har semestr oxirida baholaydi."],
+["Ijtimoiy tarmoqdagi postlar hisobga olinadimi?","Metodikada alohida ball jadvali yo'q, ular «targ'ibot ishlari» sifatida tyutor tomonidan inobatga olinadi. Ta'lim va bilim beradigan kontent eng mosi; hisobga olinishini tyutor bilan oldindan kelishib oling."],
+["3 ta to'garakka qatnashsam 30 ball bo'ladimi?","Yo'q, mezon bo'yicha maksimum 20. Ikkita to'garak yetarli."],
+["Hujjatim rad etildi, endi nima?","Tyutor yozgan izohni o'qing, kamchilikni tuzating va qayta yuboring — 15-iyulgacha ulgurishga harakat qiling."],
+["4-kursdaman, tyutorim yo'q — kim baholaydi?","4-kurs va undan yuqori talabalar uchun tyutor o'rniga fakultet dekan o'rinbosari xulosa beradi."],
+["Natijaga rozi bo'lmasam?","Reyting natijasi e'lon qilingach 48 soat ichida OTM sayti orqali apellyatsiya bering. IFI hisobi bo'yicha esa 10 ish kuni ichida OTMga yozma yoki elektron shikoyat qilishingiz mumkin."]
 ];
 
 /* storage */
@@ -515,6 +573,14 @@ document.getElementById('bars').innerHTML=C.map(c=>`<div class="brow"><span>${c.
 /* criteria */
 document.getElementById('prep').innerHTML=PREP.map((t,i)=>box('p'+i,t)).join('');
 document.getElementById('final').innerHTML=FINAL.map((t,i)=>box('f'+i,t)).join('');
+const li=x=>`<li>${esc(x)}</li>`;
+const gpaBox=`<div class="box full gpab"><h4>GPA kalkulyatori (qo'lda hisoblash)</h4>
+<p class="note" style="margin:0 0 10px">Har bir fan uchun kreditni va bahoni kiriting. Kredit — HEMISdagi fanlar ro'yxatida ko'rsatilgan son (1 kredit o'rtacha 25–30 soat).</p>
+<div class="grow gh"><span>Fan (ixtiyoriy)</span><span>Kredit</span><span>Baho</span><span></span></div>
+<div id="gRows"></div>
+<div class="grow-btns"><button class="ghost" type="button" id="gAdd">+ Fan qo'shish</button><button class="ghost" type="button" id="gClr">Tozalash</button></div>
+<div class="gres"><span>GPA <b id="gVal">–</b></span><span>Shu mezonda <b id="gIfi">–</b> / 10 ball</span><span>GPA × 16 = <b id="g16">–</b></span></div>
+<div class="grow-btns"><button class="ghost" type="button" id="gTo">Grant kalkulyatoriga o'tkazish</button></div></div>`;
 document.getElementById('crits').innerHTML=C.map(c=>`
 <details class="crit" id="m${c.n}">
  <summary>
@@ -524,8 +590,13 @@ document.getElementById('crits').innerHTML=C.map(c=>`
  </summary>
  <div class="cb">
   <div class="box full"><h4>Ball qanday beriladi</h4><div class="pts">${c.pts.map(p=>`<span>${esc(p[0])}${p[1]!==undefined?` · <b>${esc(p[1])}</b>`:''}</span>`).join('')}</div><p style="margin:10px 0 0;font-size:15px">${esc(c.how)}</p></div>
-  <div class="box"><h4>Qanday hujjat kerak</h4><ul class="dots">${c.doc.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>${c.tpl?`<div class="tplin">${c.tpl.map(dl).join('')}</div>`:''}</div>
-  <div class="box"><h4>Hujjat ichida nima bo'lishi kerak</h4><ul class="dots">${c.inside.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div>
+  ${c.flow?`<div class="box full"><h4>Qadamma-qadam tartib</h4><div class="flow">${c.flow.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`:''}
+  ${c.meet?`<div class="box full"><h4>Kimlar bilan uchrashasiz</h4><ul class="dots">${c.meet.map(m=>`<li><b>${esc(m[0])}</b> — ${esc(m[1])}</li>`).join('')}</ul></div>`:''}
+  <div class="box"><h4>Qanday hujjat kerak</h4><ul class="dots">${c.doc.map(li).join('')}</ul>${c.tpl?`<div class="tplin">${c.tpl.map(dl).join('')}</div>`:''}</div>
+  <div class="box"><h4>Hujjat ichida nima bo'lishi kerak</h4><ul class="dots">${c.inside.map(li).join('')}</ul></div>
+  ${c.know?`<div class="box full"><h4>Avvaldan bilib qo'ying</h4><ul class="dots">${c.know.map(li).join('')}</ul></div>`:''}
+  ${c.places?`<div class="box full"><h4>Qayerga borish mumkin (Andijon va Vodiy misolida)</h4>${c.places.map(g=>`<p class="plh">${esc(g[0])}</p><div class="pl">${g[1].map(x=>`<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join('')}</div>`).join('')}</div>`:''}
+  ${c.extra==='gpa'?gpaBox:''}
   <div class="tip full"><b>Fishka:</b> ${esc(c.tip)}</div>
   <div class="full">${c.todo.map((t,i)=>box('c'+c.n+'_'+i,t)).join('')}</div>
  </div>
@@ -562,11 +633,32 @@ const calc=()=>{
   document.getElementById('ps').textContent=s.toFixed(1);
   document.getElementById('total').textContent=(a+s).toFixed(1);
   const m=document.getElementById('calcMsg');
-  m.innerHTML=G<3.5?'<span style="color:var(--warn)">GPA 3,5 dan past — grant qayta taqsimotida qatnasha olmaysan. Avval GPAni ko\'tar.</span>':'<span class="mut">Har +10 IFI bali reytingga +2 ball, har +0,1 GPA esa +1,6 ball (va IFIda ham ball) qo\'shadi.</span>';
+  m.innerHTML=G<3.5?'<span style="color:var(--warn)">GPA 3,5 dan past — grant qayta taqsimotida qatnasha olmaysiz. Avval GPAni ko\'taring.</span>':'<span class="mut">Har +10 IFI bali reytingga +2 ball, har +0,1 GPA esa +1,6 ball (va IFIda ham ball) qo\'shadi.</span>';
   st.gpa=G;st.ifi=I;save();
 };
 const pair=(n,r)=>{n.addEventListener('input',()=>{r.value=n.value;calc()});r.addEventListener('input',()=>{n.value=r.value;calc()})};
 pair(g,gr);pair(f,fr);calc();
+/* GPA kalkulyatori */
+{
+const rows=document.getElementById('gRows');
+let gr0=Array.isArray(st.gr)&&st.gr.length?st.gr:[{k:'',b:5},{k:'',b:5},{k:'',b:5},{k:'',b:5},{k:'',b:5}];
+const ifiBall=G=>G<3.5?0:Math.min(10,Math.round((5+(G-3.5)*10/3)*10)/10);
+const fmt=n=>String(n).replace('.',',');
+const gdraw=()=>{rows.innerHTML=gr0.map((r,i)=>`<div class="grow"><input type="text" placeholder="Fan ${i+1}" value="${esc(r.n||'')}" data-i="${i}" data-f="n" aria-label="Fan nomi"><input type="number" min="0" max="30" step="0.5" inputmode="decimal" value="${r.k}" data-i="${i}" data-f="k" aria-label="Kredit"><select data-i="${i}" data-f="b" aria-label="Baho">${[5,4,3,2].map(v=>`<option${v==r.b?' selected':''}>${v}</option>`).join('')}</select><button class="ghost" type="button" data-del="${i}" aria-label="Qatorni o'chirish">×</button></div>`).join('')};
+const gcalc=()=>{let sk=0,sb=0;gr0.forEach(r=>{const k=parseFloat(r.k);if(k>0){sk+=k;sb+=k*r.b}});
+ const G=sk?sb/sk:0;document.getElementById('gVal').textContent=sk?fmt(G.toFixed(2)):'–';
+ document.getElementById('gIfi').textContent=sk?fmt(ifiBall(G)):'–';
+ document.getElementById('g16').textContent=sk?fmt((G*16).toFixed(1)):'–';
+ st.gr=gr0;save();return sk?G:0};
+gdraw();gcalc();
+rows.addEventListener('input',e=>{const t=e.target,i=t.dataset.i;if(i===undefined)return;const f=t.dataset.f;gr0[i][f]=f==='b'?+t.value:t.value;gcalc()});
+rows.addEventListener('change',e=>{const t=e.target,i=t.dataset.i;if(i===undefined)return;if(t.dataset.f==='b'){gr0[i].b=+t.value;gcalc()}});
+rows.addEventListener('click',e=>{const d=e.target.dataset.del;if(d===undefined)return;gr0.splice(+d,1);if(!gr0.length)gr0.push({k:'',b:5});gdraw();gcalc()});
+document.getElementById('gAdd').onclick=()=>{gr0.push({k:'',b:5});gdraw()};
+document.getElementById('gClr').onclick=()=>{gr0=[{k:'',b:5},{k:'',b:5},{k:'',b:5},{k:'',b:5},{k:'',b:5}];gdraw();gcalc()};
+document.getElementById('gTo').onclick=()=>{const G=gcalc();if(!G)return;const v=Math.min(5,Math.max(2,Math.round(G*100)/100));const gi=document.getElementById('gpa'),gR=document.getElementById('gpaR');gi.value=gR.value=v;gi.dispatchEvent(new Event('input'));document.getElementById('kalk').scrollIntoView()};
+}
+
 }
 </script>
 <script src="../i18n.js"></script>
