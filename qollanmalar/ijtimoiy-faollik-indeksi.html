@@ -7,6 +7,7 @@
 <meta name="description" content="Talabalar uchun ijtimoiy faollik indeksi: grant uchun 20 ball, 11 mezon, kerakli hujjatlar, muddatlar, galochkali ro'yxat va reyting kalkulyatori.">
 <meta name="claude:search" content="Talabalar uchun ijtimoiy faollik indeksi (IFI) bo'yicha sodda qo'llanma va galochka qo'yiladigan to-do ro'yxat. 11 ta mezon, har biri uchun qanday hujjat kerakligi, hujjat ichida nima bo'lishi, muddatlar va grant reytingi kalkulyatori. Qorong'i, gradientli, telefonga moslashgan sahifa.">
 <link rel="canonical" href="https://eduhakimov.github.io/qollanmalar/ijtimoiy-faollik-indeksi.html">
+<script src="../eh-erta.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
@@ -195,6 +196,11 @@ footer li{margin-bottom:4px}
   .eq i{display:none}
   .prog{top:52px}
 }
+.nlogo{display:inline-flex;align-items:center;gap:9px;color:var(--ink)!important;font-weight:800!important;margin-right:6px}
+.nlogo i{flex:none;width:28px;height:28px;border-radius:9px;background:var(--grad);display:grid;place-items:center;font:700 11px Unbounded,sans-serif;font-style:normal;color:#04101a}
+.nsw{flex:none;margin-left:auto;display:flex;align-items:center}
+.nsw .i18n-sw{position:static;margin:0}
+@media(max-width:640px){.nlogo span{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{nav,.prog,.ghost{display:none}body{background:#fff;color:#000}}
 </style>
@@ -202,6 +208,7 @@ footer li{margin-bottom:4px}
 <body>
 
 <nav aria-label="Bo'limlar"><div class="wrap">
+  <a class="nlogo" href="../" aria-label="Bosh sahifa: Bahtiyorjon Hakimov"><i>BH</i><span>Bahtiyorjon Hakimov</span></a>
   <a href="./">← Qo'llanmalar</a>
   <a href="#formula">Formula</a>
   <a href="#mezonlar">11 mezon</a>
@@ -212,6 +219,7 @@ footer li{margin-bottom:4px}
   <a href="#kalk">Kalkulyator</a>
   <a href="#savol">Savollar</a>
   <a class="pill" href="#todo">Boshlash</a>
+  <div class="nsw" data-i18n-sw></div>
 </div></nav>
 
 <header class="hero"><div class="wrap hgrid">
@@ -351,7 +359,7 @@ footer li{margin-bottom:4px}
 <footer><div class="wrap">
   <p><b style="color:var(--ink)">Manbalar</b> — barcha ball va muddatlar shu hujjatlardan olingan:</p>
   <ul>
-    <li>Oliy ta'lim, fan va innovatsiyalar vazirining 2025-yil 16-maydagi 186-son buyrug'i va unga ilova «Ijtimoiy faollik indeksi»ni baholash Metodikasi</li>
+    <li>Oliy ta'lim, fan va innovatsiyalar vazirining 2025-yil 16-maydagi 186-son buyrug'i va unga ilova «Ijtimoiy faollik indeksi»ni baholash Metodikasi. Vazirlik 2026-yil oktabrdan Ta'lim va ilm-fan vazirligi tarkibiga qo'shilgan; buyruq o'z kuchida.</li>
     <li>Vazirlar Mahkamasining 2025-yil 10-martdagi 149-son qarori bilan tasdiqlangan grantlarni taqdim etish va qayta taqsimlash Nizomi, 2-ilova — <a href="https://lex.uz/docs/-7429154">lex.uz/docs/-7429154</a></li>
     <li>HEMIS «Ijtimoiy faollik indeksi» yo'riqnomasi (my.hemis.uz / tyutor.hemis.uz)</li>
   </ul>
@@ -540,5 +548,7 @@ const pair=(n,r)=>{n.addEventListener('input',()=>{r.value=n.value;calc()});r.ad
 pair(g,gr);pair(f,fr);calc();
 }
 </script>
+<script src="../i18n.js"></script>
+<script src="../mavzu.js"></script>
 </body>
 </html>

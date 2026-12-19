@@ -30,3 +30,12 @@ Hamma narsa shu papkada saqlansa, GitHub zahira bo'lib xizmat qiladi:
 - Yangi skript qo'shilganda shu faylga bir qator yozib qo'ying.
 
 Eslatma: Discord havolalari `data/oyinlar.json` da; parol va tokenlarni hech qachon repoga yozmang.
+
+## 4. Sayt qobig'i (har sahifada bo'lishi shart)
+
+Har bir sahifa `mavzu.js` ni ulaydi (u `eh-uy.js` ni yuklaydi): chap-pastdagi tugmalar, fasl foni, bosh sahifaga o'tish, ko'rinish sozlamalari, qidiruv, til tanlash. Yangi sahifa yaratgandan keyin:
+
+    python scripts/qobiq-tekshir.py          # hisobot
+    python scripts/qobiq-tekshir.py --tuzat  # yo'q sahifalarga o'zi qo'shadi
+
+Istisno: `word/panel/` (Word ichidagi yon panel).
