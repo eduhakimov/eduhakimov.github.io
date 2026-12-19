@@ -14,6 +14,7 @@
   function hurl(g){if(!g.id)return '';var p=HD[g.id]||g.id;return SB+p+(/\.jpg$/.test(p)?'':'/header.jpg')}
   function img(g,cls){return g.id?'<img class="'+cls+'" loading="lazy" decoding="async" alt="" src="'+hurl(g)+'">':''}
   var STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.7 5.7 6.2.8-4.6 4.3 1.2 6.2L12 16.7 6.5 19.8l1.2-6.2L3.1 9.3l6.2-.8z"/></svg>';
+  var PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3l7 7-2 1-3.5 3.5.5 4.5-1.5 1.5-4-4-5 5-1-1 5-5-4-4L8 10.5 12 11l1-4z"/></svg>';
   /* rasm yuklanmasa: rangli harf belgisi qoladi */
   document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&/og-img/.test(t.className))t.remove()},true);
 
@@ -44,12 +45,15 @@
     if(by==='name')return a.sort(function(x,y){return x.name.localeCompare(y.name)});
     if(by==='last')return a.sort(function(x,y){return (y.last||'').localeCompare(x.last||'')||y.min-x.min});
     return a.sort(function(x,y){return y.min-x.min||x.name.localeCompare(y.name)})}
+  /* Tartib: 100+ soat o'ynalgan sevimlilar pin bo'lib birinchi; qolganlari oxirgi o'ynalgan bo'yicha */
+  function pinFirst(D){var pin=D.games.filter(function(g){return g.fav&&g.min>=6000}).sort(function(a,b){return b.min-a.min});pin.forEach(function(g){g.pin=true});
+    var rest=D.games.filter(function(g){return !g.pin&&g.last}).sort(function(a,b){return b.last.localeCompare(a.last)||b.min-a.min});return pin.concat(rest)}
   function cname(c){return c.name==='Favorites'?'Sevimlilar':c.name}
 
   /* Kartochka: Steam rasmi + pastida nom va soat */
   function card(g,base,cls){
     return '<a class="og-p'+(cls?' '+cls:'')+'" href="'+base+'?o='+g.slug+'" style="--h:'+hue(g.name)+'"><i class="og-i">'+esc(glyph(g.name))+'</i>'+img(g,'og-img')+
-      '<span class="og-cap"><b>'+esc(g.name)+(g.fav?'<em class="og-f" title="Sevimli">'+STAR+'</em>':'')+'</b><small>'+esc(hrs(g.min))+(g.last?' · '+esc(when(g.last)):'')+'</small></span></a>';
+      '<span class="og-cap"><b>'+esc(g.name)+(g.pin?'<em class="og-pin" title="Eng ko\'p o\'ynalgan">'+PIN+'</em>':'')+(g.fav?'<em class="og-f" title="Sevimli">'+STAR+'</em>':'')+'</b><small>'+esc(hrs(g.min))+(g.last?' · '+esc(when(g.last)):'')+'</small></span></a>';
   }
 
   /* Bosh sahifa: ixcham bitta qator */
@@ -57,7 +61,7 @@
     var box=document.getElementById('oyinlar');if(!box)return;
     var fav=D.cols.filter(function(c){return c.name==='Favorites'})[0];
     box.querySelector('.og-st').innerHTML='<span><b>'+D.total+'</b> o\'yin</span><span><b>'+Math.round(D.minutes/60)+'</b> soat</span><span><b>'+(fav?fav.games.length:0)+'</b> sevimli</span>';
-    var L=sortG(fav?fav.games:D.games,'min').slice(0,12);
+    var L=pinFirst(D).slice(0,14);
     var rail=box.querySelector('.og-rail');
     rail.innerHTML=L.map(function(g){return card(g,'/oyinlar/','rail')}).join('');
     box.querySelector('.og-prev').onclick=function(){rail.scrollBy({left:-rail.clientWidth*.8,behavior:'smooth'})};
@@ -109,10 +113,12 @@
       g.shots.map(function(p){return '<a href="'+SB+esc(p)+'.1920x1080.jpg" target="_blank" rel="noopener"><img loading="lazy" src="'+SB+esc(p)+'.600x338.jpg" alt="'+esc(g.name)+' rasmi"></a>'}).join('');
     var yt=med.youtube?'<div class="og-vid"><iframe src="https://www.youtube-nocookie.com/embed/'+esc(med.youtube)+'" title="'+esc(g.name)+' video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>':'';
     var dis=dl?'<a class="og-dc" href="'+esc(dl)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.2.5a18 18 0 0 1 4.4 1.4 15.7 15.7 0 0 0-15.2 0A18 18 0 0 1 8.8 3.5L8.6 3a19.8 19.8 0 0 0-4.9 1.4C.6 9 0 13.5.3 18a19.9 19.9 0 0 0 6 3l1.3-2.1a13 13 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4a13 13 0 0 1-2 1L18 21a19.9 19.9 0 0 0 6-3c.4-5.2-.6-9.6-3.7-13.6zM8.5 15.3c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4z"/></svg><b>Discord</b><span>serverimizga qo\'shilish</span></a>':'';
+    var pl=cfg.players||{},wl=[cfg.me].concat((cfg.with||{})[g.slug]||[]).filter(function(k,i,a){return pl[k]&&a.indexOf(k)===i});
+    var crew=wl.length?'<section class="og-blk"><h2>Kim bilan o\'ynalgan</h2><div class="og-crew">'+wl.map(function(k,i){var p=pl[k],id=esc(p.id64);return '<div class="og-pl"><a class="og-pn" href="https://steamcommunity.com/profiles/'+id+'" target="_blank" rel="noopener">'+esc(p.nick)+(i?'':'<small>muallif</small>')+'</a><a class="og-fr" href="steam://friends/add/'+id+'" title="Steam ilovasida do\'stlikka taklif qiladi">Do\'st qo\'shish</a></div>'}).join('')+'</div></section>':'';
     root.innerHTML='<nav class="bk"><a href="./">← Barcha o\'yinlar</a></nav>'+
       '<div class="og-hero" style="--h:'+h+'">'+(g.id?'<img class="og-bg og-img" alt="" src="'+hurl(g)+'">':'')+'<div class="og-hin"><i class="og-i big">'+esc(glyph(g.name))+'</i><div><h1>'+esc(g.name)+(g.fav?' <em class="og-f big" title="Sevimli">'+STAR+'</em>':'')+'</h1>'+
       '<div class="og-meta"><span><b>'+esc(hrs(g.min))+'</b> o\'ynalgan</span>'+(g.last?'<span>oxirgi marta: <b>'+esc(when(g.last))+'</b></span>':'')+ach+'</div><div class="og-chips">'+cs+'</div></div></div></div>'+
-      '<section class="og-blk"><h2>Discord guruhi</h2>'+dis+'</section>'+
+      crew+'<section class="og-blk"><h2>Discord guruhi</h2>'+dis+'</section>'+
       '<section class="og-blk"><h2>Skrinshot va videolar</h2>'+(yt||shots||mine?yt+(mine?'<h3 class="og-h3">Mening skrinshotlarim <small>'+g.mine.length+'</small></h3><div class="og-shots">'+mine+'</div>':'')+(shots?'<h3 class="og-h3">Do\'kon rasmlari</h3><div class="og-shots">'+shots+'</div>':'')+(g.shots.length?'<p class="og-nt">Rasmlar Steam do\'koni sahifasidan.</p>':''):'<p class="og-nt">Bu o\'yin uchun rasm va video hali qo\'shilmagan.</p>')+'</section>'+
       '<p class="og-nt">Statistika Steam profilidan olingan ('+esc(D.date)+').</p>';
   }
