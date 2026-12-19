@@ -37,9 +37,17 @@ section{padding:56px 0;border-top:1px solid var(--line)}
 /* nav */
 nav{position:sticky;top:0;z-index:20;background:rgba(7,9,15,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;gap:8px;align-items:center;padding-block:10px}
-.nlinks{display:none;position:absolute;left:0;right:0;top:100%;flex-wrap:wrap;gap:8px;padding:14px max(20px,calc((100vw - 1180px)/2 + 20px)) 18px;background:rgba(7,9,15,.98);border-bottom:1px solid var(--line);box-shadow:0 28px 40px -24px #000;max-height:calc(100svh - 64px);overflow:auto}
-nav.open .nlinks{display:flex}
-.nlinks a{background:var(--card);border:1px solid var(--line);min-height:44px;display:inline-flex;align-items:center;padding:8px 16px}
+/* yon panel (chapdan ochiladi); nav'dan tashqarida, chunki backdrop-filter fixed'ni buzadi */
+.nlinks{position:fixed;z-index:40;top:0;bottom:0;left:0;width:min(320px,86vw);display:flex;flex-direction:column;gap:6px;padding:20px 16px 28px;background:#0a0e17;border-right:1px solid var(--line);box-shadow:30px 0 60px -20px #000;overflow:auto;transform:translateX(-102%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
+body.navopen .nlinks{transform:none;visibility:visible;transition:transform .25s ease}
+.nlt{font:700 13px Manrope,sans-serif;color:var(--mut);padding:0 12px 8px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.nlinks a{color:var(--mut);text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center;padding:8px 14px;border-radius:12px;border:1px solid transparent}
+.nlinks a:hover,.nlinks a:focus-visible{color:var(--ink);background:var(--card);border-color:var(--line)}
+.nbd{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s}
+body.navopen .nbd{opacity:1;pointer-events:auto}
+@media print{.nlinks,.nbd{display:none}}
+/* hero, bo'lim va footer zoom ostida: kenglikni nav bilan tenglash */
+header.hero .wrap,section .wrap,footer .wrap{max-width:calc(1180px / var(--zs,1));padding-left:calc(20px / var(--zs,1));padding-right:calc(20px / var(--zs,1))}
 .nmenu{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:8px;font:700 14px Manrope,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer}
 .nmenu svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
 .nmenu:hover,.nmenu[aria-expanded=true]{border-color:var(--a)}
@@ -372,43 +380,45 @@ header.hero,section,footer{zoom:var(--zs,1)}
 
 <nav aria-label="Bo'limlar"><div class="wrap">
   <a class="nlogo" href="../" aria-label="Bosh sahifa: Bahtiyorjon Hakimov"><i>BH</i><span>Bahtiyorjon Hakimov</span></a>
-  <a class="nback" href="./">← Qo'llanmalar</a>
-  <button type="button" class="nmenu" id="nmenu" aria-expanded="false" aria-controls="nlinks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Bo'limlar</button>
-  <div class="nlinks" id="nlinks">
-    <a href="./">← Qo'llanmalar</a>
-    <a href="#formula">Formula</a>
-    <a href="#mezonlar">11 mezon</a>
-    <a href="#muddat">Muddatlar</a>
-    <a href="#eslatma">Eslatmalar</a>
-    <a href="#todo">To-do</a>
-    <a href="#hujjat">Hujjatlar</a>
-    <a href="#pdf">PDF yordamchi</a>
-    <a href="#hemis">HEMIS</a>
-    <a href="#xato">Xatolar</a>
-    <a href="#kalk">Kalkulyator</a>
-    <a href="#savol">Savollar</a>
-    <a href="#manba">Manbalar</a>
-  </div>
-  <a class="pill" href="#todo">Boshlash</a>
+  <a class="nback" href="./" data-i18n="n.back">← Qo'llanmalar</a>
+  <button type="button" class="nmenu" id="nmenu" aria-expanded="false" aria-controls="nlinks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span data-i18n="n.menu">Bo'limlar</span></button>
+  <a class="pill" href="#todo" data-i18n="n.start">Boshlash</a>
   <div class="nsw" data-i18n-sw></div>
   <div class="fz" role="group" aria-label="Matn o'lchami"><button type="button" id="fzm" aria-label="Matnni kichraytirish" title="Matnni kichraytirish">A−</button><button type="button" id="fzp" aria-label="Matnni kattalashtirish" title="Matnni kattalashtirish">A+</button></div>
 </div></nav>
+<div class="nbd" id="nbd" aria-hidden="true"></div>
+<aside class="nlinks" id="nlinks" aria-label="Bo'limlar">
+  <div class="nlt" data-i18n="n.menu">Bo'limlar</div>
+  <a href="./" data-i18n="n.back">← Qo'llanmalar</a>
+  <a href="#formula" data-i18n="n.formula">Formula</a>
+  <a href="#mezonlar" data-i18n="n.mezon">11 mezon</a>
+  <a href="#muddat" data-i18n="n.muddat">Muddatlar</a>
+  <a href="#eslatma" data-i18n="n.eslatma">Eslatmalar</a>
+  <a href="#todo" data-i18n="n.todo">To-do</a>
+  <a href="#hujjat" data-i18n="n.hujjat">Hujjatlar</a>
+  <a href="#pdf" data-i18n="n.pdf">PDF yordamchi</a>
+  <a href="#hemis">HEMIS</a>
+  <a href="#xato" data-i18n="n.xato">Xatolar</a>
+  <a href="#kalk" data-i18n="n.kalk">Kalkulyator</a>
+  <a href="#savol" data-i18n="n.savol">Savollar</a>
+  <a href="#manba" data-i18n="n.manba">Manbalar</a>
+</aside>
 
 <header class="hero"><div class="h20" aria-hidden="true">20</div><div class="wrap hgrid">
   <div>
-    <span class="tag">IFI to-do · Ijtimoiy faollik indeksi</span>
-    <h1>Grant uchun <span class="grad">20 ball</span> — o'quv yili davomida yig'iladi</h1>
-    <p class="lead">IFI to-do — ijtimoiy faollik indeksi bo'yicha sizning shaxsiy ro'yxatingiz. Har bir mezon bo'yicha nima qilish, qaysi hujjatni olish va uning ichida nima yozilishi kerakligi shu yerda. Bajarganingizga galochka qo'ying — belgilar telefoningizda saqlanib qoladi.</p>
+    <span class="tag" data-i18n="h.tag">IFI to-do · Ijtimoiy faollik indeksi</span>
+    <h1 data-i18n="h.h1">Grant uchun <span class="grad">20 ball</span> — o'quv yili davomida yig'iladi</h1>
+    <p class="lead" data-i18n="h.lead">IFI to-do — ijtimoiy faollik indeksi bo'yicha sizning shaxsiy ro'yxatingiz. Har bir mezon bo'yicha nima qilish, qaysi hujjatni olish va uning ichida nima yozilishi kerakligi shu yerda. Bajarganingizga galochka qo'ying — belgilar telefoningizda saqlanib qoladi.</p>
     <div class="facts">
-      <div class="fact"><b>11</b><span>mezon</span></div>
-      <div class="fact"><b>100</b><span>ballik indeks</span></div>
-      <div class="fact"><b>÷5</b><span>= grant reytingiga 20 ball</span></div>
-      <div class="fact"><b>3,5</b><span>minimal GPA</span></div>
+      <div class="fact"><b>11</b><span data-i18n="h.f1">mezon</span></div>
+      <div class="fact"><b>100</b><span data-i18n="h.f2">ballik indeks</span></div>
+      <div class="fact"><b>÷5</b><span data-i18n="h.f3">= grant reytingiga 20 ball</span></div>
+      <div class="fact"><b>3,5</b><span data-i18n="h.f4">minimal GPA</span></div>
     </div>
   </div>
   <div class="formula" id="formula">
-    <h3>Grant reytingi qanday hisoblanadi</h3>
-    <p class="mut" style="font-size:14px;margin:0">VMQ 149-son qarori bilan tasdiqlangan Nizom, 14–15-bandlar</p>
+    <h3 data-i18n="f.h3">Grant reytingi qanday hisoblanadi</h3>
+    <p class="mut" style="font-size:14px;margin:0" data-i18n="f.src">VMQ 149-son qarori bilan tasdiqlangan Nizom, 14–15-bandlar</p>
     <div class="fbar" role="img" aria-label="100 ballik reyting: 80 ball GPA, 20 ball ijtimoiy faollik">
       <div class="g">80 ball<small>Akademik: GPA × 16</small></div>
       <div class="s">20<small>IFI ÷ 5</small></div>
@@ -418,13 +428,13 @@ header.hero,section,footer{zoom:var(--zs,1)}
       <div><b>IFI ÷ 5</b><span>maks. 20</span></div><i>=</i>
       <div><b>100</b><span>reyting bali</span></div>
     </div>
-    <p class="note">Misol: GPA 4,5 → 72 ball. IFI 85 → 17 ball. Jami <b style="color:var(--ink)">89</b>. Ball teng bo'lsa, GPA yuqorisi ustun turadi.</p>
+    <p class="note" data-i18n="f.note">Misol: GPA 4,5 → 72 ball. IFI 85 → 17 ball. Jami <b style="color:var(--ink)">89</b>. Ball teng bo'lsa, GPA yuqorisi ustun turadi.</p>
   </div>
 </div></header>
 
 <section id="mezonlar"><div class="wrap">
-  <h2>100 ball kimning qo'lida</h2>
-  <p class="lead">11 ta mezonning 60 balini o'zingiz hujjat bilan isbotlaysiz, 25 balini tyutor (4-kursdan boshlab dekan o'rinbosari) qo'yadi, 15 balini HEMIS o'zi hisoblaydi. Lekin tyutor ham dalilga qarab baho qo'yadi — demak, hammasini siz yig'asiz.</p>
+  <h2 data-i18n="m.h2">100 ball kimning qo'lida</h2>
+  <p class="lead" data-i18n="m.lead">11 ta mezonning 60 balini o'zingiz hujjat bilan isbotlaysiz, 25 balini tyutor (4-kursdan boshlab dekan o'rinbosari) qo'yadi, 15 balini HEMIS o'zi hisoblaydi. Lekin tyutor ham dalilga qarab baho qo'yadi — demak, hammasini siz yig'asiz.</p>
   <div class="split" role="img" aria-label="Talaba 60, tyutor 25, tizim 15">
     <div style="flex:60;background:var(--me)">Siz · 60</div>
     <div style="flex:25;background:var(--ty)">Tyutor · 25</div>
@@ -439,36 +449,36 @@ header.hero,section,footer{zoom:var(--zs,1)}
 </div></section>
 
 <section id="muddat"><div class="wrap">
-  <h2>Yil davomida yig'ing, iyulda topshiring</h2>
-  <p class="lead">Muddatlar 186-son buyruq bilan tasdiqlangan Metodikaning 5–7-bandlarida. Aniq sanani OTMing va HEMIS e'lonlaridan kuzatib boring.</p>
+  <h2 data-i18n="t.h2">Yil davomida yig'ing, iyulda topshiring</h2>
+  <p class="lead" data-i18n="t.lead">Muddatlar 186-son buyruq bilan tasdiqlangan Metodikaning 5–7-bandlarida. Aniq sanani OTMing va HEMIS e'lonlaridan kuzatib boring.</p>
   <div class="tl">
-    <div><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><b>Sentabr – iyun</b><p>Tadbir, to'garak, tanlov, tashrif — har biridan keyin darhol dalilni saqlang. Kitoblarni o'qib boring.</p></div>
-    <div class="hot"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 20h16"/></svg><b>10-iyulgacha</b><p>Barcha hujjatlarni HEMIS «Ijtimoiy faollik» bo'limiga yuklab bo'ling.</p></div>
-    <div><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><b>15-iyulgacha</b><p>Tyutor va mas'ullar hujjatlarni tasdiqlaydi yoki izoh bilan rad etadi.</p></div>
-    <div><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.7 2.4 3 5.2"/></svg><b>25-iyulgacha</b><p>Ijtimoiy faollik komissiyasi (kamida 9 kishi) baholaydi.</p></div>
-    <div><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M12 13v4M8 20h8"/></svg><b>Avgust</b><p>1-avgust — natijalar Maxsus komissiyaga, 25-avgustgacha grant ro'yxati OTM saytida.</p></div>
+    <div><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><b data-i18n="t.1b">Sentabr – iyun</b><p data-i18n="t.1p">Tadbir, to'garak, tanlov, tashrif — har biridan keyin darhol dalilni saqlang. Kitoblarni o'qib boring.</p></div>
+    <div class="hot"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 20h16"/></svg><b data-i18n="t.2b">10-iyulgacha</b><p data-i18n="t.2p">Barcha hujjatlarni HEMIS «Ijtimoiy faollik» bo'limiga yuklab bo'ling.</p></div>
+    <div><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><b data-i18n="t.3b">15-iyulgacha</b><p data-i18n="t.3p">Tyutor va mas'ullar hujjatlarni tasdiqlaydi yoki izoh bilan rad etadi.</p></div>
+    <div><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.7 2.4 3 5.2"/></svg><b data-i18n="t.4b">25-iyulgacha</b><p data-i18n="t.4p">Ijtimoiy faollik komissiyasi (kamida 9 kishi) baholaydi.</p></div>
+    <div><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M12 13v4M8 20h8"/></svg><b data-i18n="t.5b">Avgust</b><p data-i18n="t.5p">1-avgust — natijalar Maxsus komissiyaga, 25-avgustgacha grant ro'yxati OTM saytida.</p></div>
   </div>
-  <div class="warn" style="margin-top:16px"><b>Norozi bo'lsangiz:</b> grant reytingi natijasi e'lon qilingach — 48 soat ichida OTM sayti orqali apellyatsiya (Nizom, 20-band, 3 kunda ko'riladi). IFI hisobidan norozi bo'lsangiz — 10 ish kuni ichida OTMga yozma yoki elektron shikoyat (Metodika, 8–9-band). Shikoyat ko'rilayotganda qatnashish huquqingiz bor.</div>
+  <div class="warn" style="margin-top:16px" data-i18n="t.warn"><b>Norozi bo'lsangiz:</b> grant reytingi natijasi e'lon qilingach — 48 soat ichida OTM sayti orqali apellyatsiya (Nizom, 20-band, 3 kunda ko'riladi). IFI hisobidan norozi bo'lsangiz — 10 ish kuni ichida OTMga yozma yoki elektron shikoyat (Metodika, 8–9-band). Shikoyat ko'rilayotganda qatnashish huquqingiz bor.</div>
 </div></section>
 
 <section id="eslatma"><div class="wrap">
-  <h2>Oylik eslatmalar — kalendaringizga bir tugmada</h2>
-  <p class="lead">Har oy boshida «bu oy nima qilish kerak», oy oxirida «hujjat va hisobotni yig'ish vaqti» deb eslatib turadi. Iyulda 10-iyulgacha yuklash va grantga ariza haqida ogohlantiradi.</p>
+  <h2 data-i18n="e.h2">Oylik eslatmalar — kalendaringizga bir tugmada</h2>
+  <p class="lead" data-i18n="e.lead">Har oy boshida «bu oy nima qilish kerak», oy oxirida «hujjat va hisobotni yig'ish vaqti» deb eslatib turadi. Iyulda 10-iyulgacha yuklash va grantga ariza haqida ogohlantiradi.</p>
   <div class="box" style="margin-top:18px;padding:18px">
     <button type="button" class="calcta" id="icsgo">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M12 13v5M9.5 15.5h5"/></svg>
-      <span><b>Kalendarga qo'shish</b><small>Bir bosishda barcha oylik eslatmalar · Google, Apple, Outlook</small></span>
+      <span data-i18n="e.cta"><b>Kalendarga qo'shish</b><small>Bir bosishda barcha oylik eslatmalar · Google, Apple, Outlook</small></span>
     </button>
     <div class="pmsg" id="calmsg" role="status" aria-live="polite"></div>
     <p class="calalt">Faqat Google Kalendar'ga: <a id="gcs" target="_blank" rel="noopener">har oy boshi</a> · <a id="gce" target="_blank" rel="noopener">har oy oxiri</a></p>
-    <p class="note">Tugma .ics fayl beradi: telefonda ochganingizda Kalendar ilovasi «Qo'shish»ni so'raydi. Google havolalari hisobingizga kirishni so'raydi va eslatmani saqlashni o'zingiz tasdiqlaysiz. Hech qanday ma'lumot bizga yuborilmaydi.</p>
+    <p class="note" data-i18n="e.note">Tugma .ics fayl beradi: telefonda ochganingizda Kalendar ilovasi «Qo'shish»ni so'raydi. Google havolalari hisobingizga kirishni so'raydi va eslatmani saqlashni o'zingiz tasdiqlaysiz. Hech qanday ma'lumot bizga yuborilmaydi.</p>
     <div class="mlist" id="mlist"></div>
   </div>
 </div></section>
 
 <section id="todo"><div class="wrap">
-  <h2>To-do ro'yxat</h2>
-  <p class="lead">Avval tayyorgarlik, keyin 11 mezon. Kartani bosib oching — ichida ball, kerakli hujjat va galochkalar.</p>
+  <h2 data-i18n="d.h2">To-do ro'yxat</h2>
+  <p class="lead" data-i18n="d.lead">Avval tayyorgarlik, keyin 11 mezon. Kartani bosib oching — ichida ball, kerakli hujjat va galochkalar.</p>
   <div class="prog"><div class="pt"><i id="pbar"></i></div><b id="ptxt">0 / 0</b><button class="ghost" id="reset" type="button">Tozalash</button></div>
   <div id="confirm" class="warn" hidden style="margin:-6px 0 16px">Hamma galochkalar o'chiriladi. <button class="ghost" id="yes" type="button">Ha, tozalash</button> <button class="ghost" id="no" type="button">Bekor</button></div>
 
@@ -484,15 +494,15 @@ header.hero,section,footer{zoom:var(--zs,1)}
 </div></section>
 
 <section id="hujjat"><div class="wrap">
-  <h2>Hujjatlashtirish tartibi</h2>
-  <p class="lead">Asosiy qoida: dalil tadbir kuni yig'iladi, iyulda emas. Iyulda hech kim sizga o'tgan yilgi tadbir uchun ma'lumotnoma yozib bermaydi.</p>
+  <h2 data-i18n="j.h2">Hujjatlashtirish tartibi</h2>
+  <p class="lead" data-i18n="j.lead">Asosiy qoida: dalil tadbir kuni yig'iladi, iyulda emas. Iyulda hech kim sizga o'tgan yilgi tadbir uchun ma'lumotnoma yozib bermaydi.</p>
   <div class="steps">
-    <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10H3z"/></svg></div><b>1. Papka oching</b><p>Telefon yoki Google Drive'da «IFI-oquv-yili» papkasi, ichida 11 ta papka — har mezonga bittadan. Telegram «Saved Messages»ni ham shu maqsadda ishlatsa bo'ladi.</p></div>
-    <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="4"/><path d="M4 7h4l2-3h4l2 3h4v13H4z"/></svg></div><b>2. Tadbir kuni — 3 ta dalil</b><p>O'zingiz ko'ringan foto (joy nomi yoki geolokatsiya bilan), sana, tashkilotchi kimligi. Chipta, ro'yxat, post havolasi bo'lsa — qo'shib qo'ying.</p></div>
-    <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 13h7M9 17h5"/></svg></div><b>3. Ma'lumotnomani o'z vaqtida ol</b><p>To'garak rahbari, murabbiy, kutubxona — semestr oxirida imzo, muhr va sana bilan ma'lumotnoma so'rang.</p></div>
-    <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 12l3 3 5-6"/></svg></div><b>4. PDF qiling</b><p>Bir mezon — bitta tiniq PDF. Telefonda: Google Drive → «Skanerlash» yoki iPhone «Notes» → «Hujjatni skanerlash». Bir nechta rasm bo'lsa — Wordga ketma-ket qo'yib, ostiga sanasini yozib, PDF qilib saqlang.</p></div>
-    <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 20h16"/></svg></div><b>5. HEMISga yuklang</b><p>my.hemis.uz yoki HEMIS ilovasi → «Ijtimoiy faollik» → «+ Yaratish» (yiliga bir marta) → mezonda «+ Ma'lumot qo'shish» → mezonni tanlang → PDF → «Saqlash».</p></div>
-    <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/></svg></div><b>6. Holatni kuzat</b><p>Sariq «Kutilmoqda» — tyutor ko'rmoqda. Yashil «Tasdiqlandi» — ball qo'shildi. Qizil «Rad etildi» — izohni o'qing, tuzating, qayta yuboring.</p></div>
+    <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10H3z"/></svg></div><b data-i18n="j.1b">1. Papka oching</b><p data-i18n="j.1p">Telefon yoki Google Drive'da «IFI-oquv-yili» papkasi, ichida 11 ta papka — har mezonga bittadan. Telegram «Saved Messages»ni ham shu maqsadda ishlatsa bo'ladi.</p></div>
+    <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="4"/><path d="M4 7h4l2-3h4l2 3h4v13H4z"/></svg></div><b data-i18n="j.2b">2. Tadbir kuni — 3 ta dalil</b><p data-i18n="j.2p">O'zingiz ko'ringan foto (joy nomi yoki geolokatsiya bilan), sana, tashkilotchi kimligi. Chipta, ro'yxat, post havolasi bo'lsa — qo'shib qo'ying.</p></div>
+    <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 13h7M9 17h5"/></svg></div><b data-i18n="j.3b">3. Ma'lumotnomani o'z vaqtida ol</b><p data-i18n="j.3p">To'garak rahbari, murabbiy, kutubxona — semestr oxirida imzo, muhr va sana bilan ma'lumotnoma so'rang.</p></div>
+    <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 12l3 3 5-6"/></svg></div><b data-i18n="j.4b">4. PDF qiling</b><p data-i18n="j.4p">Bir mezon — bitta tiniq PDF. Telefonda: Google Drive → «Skanerlash» yoki iPhone «Notes» → «Hujjatni skanerlash». Bir nechta rasm bo'lsa — Wordga ketma-ket qo'yib, ostiga sanasini yozib, PDF qilib saqlang.</p></div>
+    <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 20h16"/></svg></div><b data-i18n="j.5b">5. HEMISga yuklang</b><p data-i18n="j.5p">my.hemis.uz yoki HEMIS ilovasi → «Ijtimoiy faollik» → «+ Yaratish» (yiliga bir marta) → mezonda «+ Ma'lumot qo'shish» → mezonni tanlang → PDF → «Saqlash».</p></div>
+    <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/></svg></div><b data-i18n="j.6b">6. Holatni kuzat</b><p data-i18n="j.6p">Sariq «Kutilmoqda» — tyutor ko'rmoqda. Yashil «Tasdiqlandi» — ball qo'shildi. Qizil «Rad etildi» — izohni o'qing, tuzating, qayta yuboring.</p></div>
   </div>
   <div class="cb" style="padding:0;margin-top:16px">
     <div class="box"><h4>Fayl nomlash (lotin harfida)</h4>
@@ -534,12 +544,12 @@ header.hero,section,footer{zoom:var(--zs,1)}
     <p class="note">Har bir namunaning fotolavha sahifasida rasm katagi va ostida shunday izoh namunasi berilgan: namunani o'z ma'lumotingiz bilan almashtiring.</p>
   </div>
   <div class="box" id="namunalar" style="margin-top:16px;padding:18px">
-    <h3>Tayyor namunalar (Word va PDF)</h3>
-    <p style="margin:8px 0 0;font-size:15px">Yuklab oling, bo'sh joylarni o'zingiz to'ldiring, chop eting va mas'ullarga imzolating. Namunalar Andijon davlat universiteti shakli bo'yicha tayyorlangan.</p>
+    <h3 data-i18n="n2.h3">Tayyor namunalar (Word va PDF)</h3>
+    <p style="margin:8px 0 0;font-size:15px" data-i18n="n2.p">Yuklab oling, bo'sh joylarni o'zingiz to'ldiring, chop eting va mas'ullarga imzolating. Namunalar Andijon davlat universiteti shakli bo'yicha tayyorlangan.</p>
     <div class="bulk">
-      <a class="bk main" href="ijtimoiy-faollik/IFI-namunalar-Word.zip" download>Hammasi · Word (ZIP)<small>9 ta hujjat, 198 KB</small></a>
-      <a class="bk" href="ijtimoiy-faollik/IFI-namunalar-PDF.zip" download>Hammasi · PDF (ZIP)<small>9 ta hujjat, 2,8 MB</small></a>
-      <a class="bk" href="https://drive.google.com/drive/folders/1iHlquwmTmQuKK5thar1puPJC-84psxgf" target="_blank" rel="noopener">Hammasi · Docs<small>Google Drive papkasi</small></a>
+      <a class="bk main" href="ijtimoiy-faollik/IFI-namunalar-Word.zip" download data-i18n="n2.b1">Hammasi · Word (ZIP)<small>9 ta hujjat, 198 KB</small></a>
+      <a class="bk" href="ijtimoiy-faollik/IFI-namunalar-PDF.zip" download data-i18n="n2.b2">Hammasi · PDF (ZIP)<small>9 ta hujjat, 2,8 MB</small></a>
+      <a class="bk" href="https://drive.google.com/drive/folders/1iHlquwmTmQuKK5thar1puPJC-84psxgf" target="_blank" rel="noopener" data-i18n="n2.b3">Hammasi · Docs<small>Google Drive papkasi</small></a>
     </div>
     <div class="dls" id="dls"></div>
     <p class="note" style="margin-top:12px"><b style="color:var(--ink)">Eslatma:</b> bular — namuna, rasmiy blanka emas. Hujjatlar rasmiy yozishmalar qoidasiga muvofiq formatlangan: Times New Roman 14, satr oralig'i 1,5 (imzo bitta sahifaga sig'ishi uchun ba'zi namunalarda zichroq), abzas 1,25 sm, sarlavha markazda qalin, izohlar kursiv. F.I.Sh. o'rni aniq ko'rsatilgan, imzodan oldin ikki bo'sh qator qoldirilgan, imzolar jadvalda, fotolavha alohida sahifada (rasm katagi markazda, ostida izoh namunasi) — Wordda erkin tahrirlash mumkin. «Google Docsda nusxa olish» tugmasi sizning Google Diskingizga shaxsiy nusxa yaratadi: uni telefonda ham tahrirlaysiz, boshqa talabalar sizning nusxangizni ko'rmaydi. OTMingizda o'z shakli bo'lsa, o'shanisidan foydalaning. 1-mezon (oflayn test) va 3-mezon (transkript) uchun alohida shakl yo'q; 5-mezonda diplomni tanlov tashkilotchisi beradi.</p>
@@ -548,13 +558,13 @@ header.hero,section,footer{zoom:var(--zs,1)}
 </div></section>
 
 <section id="pdf"><div class="wrap">
-  <h2>Nega aynan PDF?</h2>
-  <p class="lead">Word — tayyorlash uchun, PDF — topshirish uchun. Platformaga imzolangan, skanerlangan hujjat PDF holida yuklanadi.</p>
+  <h2 data-i18n="p.h2">Nega aynan PDF?</h2>
+  <p class="lead" data-i18n="p.lead">Word — tayyorlash uchun, PDF — topshirish uchun. Platformaga imzolangan, skanerlangan hujjat PDF holida yuklanadi.</p>
   <div class="pdfwhy">
     <div class="pbadge"><b>PDF</b><span>topshiriladigan format</span></div>
     <div class="flow"><span>Wordda hujjatni to'ldirasiz</span><span>Chop etib, mas'ullarga imzolatasiz</span><span>Imzolangan nusxani telefonda skanerlaysiz</span><span>Skaner hujjatga aylanadi: bu PDF</span><span>PDFni HEMISga yuklaysiz</span></div>
   </div>
-  <h3 style="margin-top:28px">PDF yordamchi</h3>
+  <h3 style="margin-top:28px" data-i18n="n.pdf">PDF yordamchi</h3>
   <p class="lead" style="margin-top:8px">Telefonda ham ishlaydi. Fayllaringiz hech qayerga yuborilmaydi: hammasi brauzerning o'zida bajariladi. Kutubxona faqat tugmani bosganingizda yuklanadi, shuning uchun sahifa tez ochiladi.</p>
   <div class="ptools">
     <div class="box">
@@ -590,11 +600,11 @@ header.hero,section,footer{zoom:var(--zs,1)}
 </div></section>
 
 <section id="hemis"><div class="wrap">
-  <h2>HEMISda IKKI ALOHIDA amal</h2>
-  <p class="lead">Hujjat yuklash va grantga ariza yuborish — HEMISda ikki xil joyda bajariladi. Ikkalasini ham bajarish shart.</p>
+  <h2 data-i18n="x1.h2">HEMISda IKKI ALOHIDA amal</h2>
+  <p class="lead" data-i18n="x1.lead">Hujjat yuklash va grantga ariza yuborish — HEMISda ikki xil joyda bajariladi. Ikkalasini ham bajarish shart.</p>
   <div class="danger" role="alert">
     <div class="dico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20z"/><path d="M12 10v5M12 18v.4"/></svg></div>
-    <div class="dtx"><b>DIQQAT: IKKI ALOHIDA AMAL!</b><span>Hujjatlarni to'liq yuklab bo'ldingizmi? Bu hali ishning yarmi. <u>Grantga arizani ham yuboring</u>: yubormasangiz, ijtimoiy faollik tanlovida ishtirok eta olmaysiz.</span></div>
+    <div class="dtx" data-i18n="x1.d"><b>DIQQAT: IKKI ALOHIDA AMAL!</b><span>Hujjatlarni to'liq yuklab bo'ldingizmi? Bu hali ishning yarmi. <u>Grantga arizani ham yuboring</u>: yubormasangiz, ijtimoiy faollik tanlovida ishtirok eta olmaysiz.</span></div>
   </div>
   <p class="hxlab" style="color:var(--c)">TO'G'RI: ikkalasi bajarilgan</p>
   <div class="hxrow">
@@ -621,30 +631,30 @@ header.hero,section,footer{zoom:var(--zs,1)}
 </div></section>
 
 <section id="xato"><div class="wrap">
-  <h2>Qizil chiziqlar</h2>
-  <p class="lead">Bular bir zumda butun yillik mehnatni yo'qqa chiqarishi mumkin.</p>
+  <h2 data-i18n="x2.h2">Qizil chiziqlar</h2>
+  <p class="lead" data-i18n="x2.lead">Bular bir zumda butun yillik mehnatni yo'qqa chiqarishi mumkin.</p>
   <div class="g3">
-    <div class="red"><b>GPA 3,5 dan past</b><p>Joriy o'quv yilida GPA 3,5 dan past bo'lsa, grant qayta taqsimotida umuman qatnasha olmaysiz (Nizom, 13-band). IFI qancha baland bo'lmasin.</p></div>
-    <div class="red"><b>Intizomiy jazo</b><p>Ichki tartib yoki Odob-axloq kodeksini buzib jazo olsangiz, IFIdan 15 ballgacha olib tashlanishi mumkin (Metodika ilovasi, izoh).</p></div>
-    <div class="red"><b>Dresskod va odob</b><p>Metodikada: bu talablar buzilgan taqdirda talabaning hujjatlari tanlov uchun qabul qilinmaydi (4-mezon).</p></div>
+    <div class="red"><b data-i18n="x2.1b">GPA 3,5 dan past</b><p data-i18n="x2.1p">Joriy o'quv yilida GPA 3,5 dan past bo'lsa, grant qayta taqsimotida umuman qatnasha olmaysiz (Nizom, 13-band). IFI qancha baland bo'lmasin.</p></div>
+    <div class="red"><b data-i18n="x2.2b">Intizomiy jazo</b><p data-i18n="x2.2p">Ichki tartib yoki Odob-axloq kodeksini buzib jazo olsangiz, IFIdan 15 ballgacha olib tashlanishi mumkin (Metodika ilovasi, izoh).</p></div>
+    <div class="red"><b data-i18n="x2.3b">Dresskod va odob</b><p data-i18n="x2.3p">Metodikada: bu talablar buzilgan taqdirda talabaning hujjatlari tanlov uchun qabul qilinmaydi (4-mezon).</p></div>
   </div>
-  <h2 style="margin-top:40px">Nega hujjat rad etiladi</h2>
+  <h2 style="margin-top:40px" data-i18n="x2.h2b">Nega hujjat rad etiladi</h2>
   <div class="mist" id="mist"></div>
 </div></section>
 
 <section id="kalk"><div class="wrap">
-  <h2>Reytingingni hisoblab ko'r</h2>
-  <p class="lead">Taxminiy hisob. Haqiqiy natija komissiya tasdiqlagan ballar bo'yicha chiqadi.</p>
+  <h2 data-i18n="k.h2">Reytingingni hisoblab ko'r</h2>
+  <p class="lead" data-i18n="k.lead">Taxminiy hisob. Haqiqiy natija komissiya tasdiqlagan ballar bo'yicha chiqadi.</p>
   <div class="calc">
     <div class="cpanel">
-      <label class="f" for="gpa">GPA (joriy o'quv yili)</label>
+      <label class="f" for="gpa" data-i18n="k.gpa">GPA (joriy o'quv yili)</label>
       <div class="row"><input type="range" id="gpaR" min="2" max="5" step="0.01" value="4.2" aria-label="GPA"><input type="number" id="gpa" min="2" max="5" step="0.01" value="4.2"></div>
-      <label class="f" for="ifi" style="margin-top:14px">IFI bali (100 dan)</label>
+      <label class="f" for="ifi" style="margin-top:14px" data-i18n="k.ifi">IFI bali (100 dan)</label>
       <div class="row"><input type="range" id="ifiR" min="0" max="100" step="1" value="70" aria-label="IFI"><input type="number" id="ifi" min="0" max="100" step="1" value="70"></div>
       <p class="note">Esda tuting: IFI ichidagi «akademik o'zlashtirish» mezoni ham GPAdan olinadi (maks. 10 ball). Ya'ni yaxshi o'qish ikki joyda ball beradi.</p>
     </div>
     <div class="cpanel res">
-      <span class="mut">Grant reyting bali</span>
+      <span class="mut" data-i18n="k.res">Grant reyting bali</span>
       <div class="big grad" id="total">0</div>
       <div class="rparts"><span>GPA × 16 = <b id="pa">0</b></span><span>IFI ÷ 5 = <b id="ps">0</b></span></div>
       <div id="calcMsg"></div>
@@ -653,20 +663,20 @@ header.hero,section,footer{zoom:var(--zs,1)}
 </div></section>
 
 <section id="savol"><div class="wrap">
-  <h2>Tez-tez so'raladigan savollar</h2>
+  <h2 data-i18n="q.h2">Tez-tez so'raladigan savollar</h2>
   <div id="faq"></div>
 </div></section>
 
 <footer id="manba"><div class="wrap">
-  <h2 style="font-size:24px">Manbalar</h2>
-  <p>Ball, muddat va qoidalar quyidagi rasmiy hujjatlardan olingan. Hujjatlar vaqti-vaqti bilan yangilanadi — muhim qaror qabul qilishdan oldin asl matnni ham ko'rib chiqing.</p>
+  <h2 style="font-size:24px" data-i18n="n.manba">Manbalar</h2>
+  <p data-i18n="s.p1">Ball, muddat va qoidalar quyidagi rasmiy hujjatlardan olingan. Hujjatlar vaqti-vaqti bilan yangilanadi — muhim qaror qabul qilishdan oldin asl matnni ham ko'rib chiqing.</p>
   <div class="srcs">
     <div class="src"><b>Ijtimoiy faollik indeksini baholash Metodikasi</b><p>Oliy ta'lim, fan va innovatsiyalar vazirining 2025-yil 16-maydagi 186-son buyrug'iga ilova. Vazirlik 2026-yil oktabrdan Ta'lim va ilm-fan vazirligi tarkibiga qo'shilgan; buyruq o'z kuchida. 11 mezon, ballar va muddatlar shu hujjatdan.</p></div>
     <div class="src"><b>Grantlarni taqdim etish va qayta taqsimlash Nizomi</b><p>Vazirlar Mahkamasining 2025-yil 10-martdagi 149-son qarori (kuchga kirgan sana: 14.03.2025). Lex.uz bo'yicha so'nggi tahrir: 2026-yil 29-yanvardagi 35-son qaror bilan 9-band tahriri (02.02.2026). Reyting formulasi (GPA × 16 + IFI ÷ 5) — 14–15-bandlar, ijtimoiy faollik mezonlari — 2-ilova.</p><a class="btn" href="https://lex.uz/docs/-7429154" target="_blank" rel="noopener">Lex.uz da ochish</a></div>
     <div class="src"><b>Kredit-modul tizimi to'g'risidagi Nizom</b><p>Vazirlar Mahkamasining 2020-yil 31-dekabrdagi 824-son qaroriga 1-ilova. Davomat (25% qoidasi, 41-band), akademik qarzdorlik va kursdan kursga o'tish (42-band), kredit va GPA formulasi shu hujjatdan. Oxirgi tahrir: 2025-yil 29-sentabr.</p><a class="btn" href="https://lex.uz/docs/-5193564" target="_blank" rel="noopener">Lex.uz da ochish</a></div>
     <div class="src"><b>HEMIS «Ijtimoiy faollik» yo'riqnomasi</b><p>my.hemis.uz va tyutor.hemis.uz da hujjat yuklash tartibi. Davomat jadvalidagi ball oraliqlari shu yo'riqnomadan.</p></div>
   </div>
-  <p>OTMning o'z ichki tartibida qo'shimcha talab bo'lishi mumkin — tyutoringizdan so'rab turing. Galochkalar faqat shu qurilmada saqlanadi.</p>
+  <p data-i18n="s.p2">OTMning o'z ichki tartibida qo'shimcha talab bo'lishi mumkin — tyutoringizdan so'rab turing. Galochkalar faqat shu qurilmada saqlanadi.</p>
 </div></footer>
 
 <div id="pvm" role="dialog" aria-modal="true" aria-label="Namunani oldindan ko'rish">
@@ -981,14 +991,15 @@ document.getElementById('gTo').onclick=()=>{const G=gcalc();if(!G)return;const v
 
 }
 </script>
+<script>(window.I18N_D=window.I18N_D||[]).push({"en": {"n.menu": "Sections", "n.back": "← Guides", "n.formula": "Formula", "n.mezon": "11 criteria", "n.muddat": "Deadlines", "n.eslatma": "Reminders", "n.todo": "To-do", "n.hujjat": "Documents", "n.pdf": "PDF helper", "n.xato": "Mistakes", "n.kalk": "Calculator", "n.savol": "FAQ", "n.manba": "Sources", "n.start": "Start", "h.tag": "IFI to-do · Social Activity Index", "h.h1": "<span class=\"grad\">20 points</span> toward your grant — earned across the academic year", "h.lead": "IFI to-do is your personal checklist for the Social Activity Index. For every criterion you will find what to do, which document to get and what it must say. Tick what you have done: your ticks stay saved on your phone.", "h.f1": "criteria", "h.f2": "point index", "h.f3": "= 20 points to the grant rating", "h.f4": "minimum GPA", "f.h3": "How the grant rating is calculated", "f.src": "Regulation approved by Cabinet Resolution No. 149, clauses 14–15", "f.note": "Example: GPA 4.5 → 72 points. IFI 85 → 17 points. Total <b style=\"color:var(--ink)\">89</b>. On a tie, the higher GPA wins.", "m.h2": "Who holds the 100 points", "m.lead": "Of the 11 criteria, you prove 60 points with documents, the tutor awards 25 (from year 4 the deputy dean), and HEMIS calculates 15 by itself. The tutor also scores by evidence, so you are the one who collects everything.", "t.h2": "Collect through the year, submit in July", "t.lead": "Deadlines are in clauses 5–7 of the Methodology approved by Order No. 186. Follow your university's and HEMIS announcements for exact dates.", "t.1b": "September – June", "t.1p": "Events, clubs, contests, visits: save the proof right after each one. Keep reading your books.", "t.2b": "By 10 July", "t.2p": "Upload all documents to the “Social activity” section of HEMIS.", "t.3b": "By 15 July", "t.3p": "Tutors and responsible staff approve the documents or reject them with a comment.", "t.4b": "By 25 July", "t.4p": "The Social Activity Commission (at least 9 members) scores them.", "t.5b": "August", "t.5p": "On 1 August the results go to the Special Commission; the grant list appears on the university site by 25 August.", "t.warn": "<b>If you disagree:</b> after the grant rating result is announced, appeal through the university website within 48 hours (Regulation, clause 20, reviewed within 3 days). If you disagree with your IFI score, file a written or electronic complaint with the university within 10 working days (Methodology, clauses 8–9). You have the right to take part while the complaint is reviewed.", "e.h2": "Monthly reminders in one tap", "e.lead": "At the start of each month it tells you what to do this month; at the end, that it is time to gather documents and the report. In July it warns you about the 10 July upload deadline and the grant application.", "e.cta": "<b>Add to calendar</b><small>All monthly reminders in one tap · Google, Apple, Outlook</small>", "e.note": "The button gives you an .ics file: when you open it on your phone, the Calendar app asks you to add it. Google links ask you to sign in and you confirm saving the reminder yourself. No data is sent to us.", "d.h2": "To-do list", "d.lead": "Preparation first, then the 11 criteria. Tap a card to open it: points, required document and checkboxes are inside.", "j.h2": "How to document everything", "j.lead": "The main rule: collect proof on the day of the event, not in July. In July nobody will write you a certificate for an event from last year.", "j.1b": "1. Create a folder", "j.1p": "On your phone or Google Drive make a folder “IFI-oquv-yili” with 11 subfolders, one per criterion. Telegram “Saved Messages” works for this too.", "j.2b": "2. On the day: 3 proofs", "j.2p": "A photo with you in it (with the place name or geolocation), the date and who organised it. Add a ticket, a list or a post link if you have one.", "j.3b": "3. Get the certificate on time", "j.3p": "Club leader, coach, library: at the end of the semester ask for a certificate with signature, stamp and date.", "j.4b": "4. Make a PDF", "j.4p": "One criterion, one clear PDF. On a phone: Google Drive → “Scan”, or iPhone Notes → “Scan Documents”. With several photos, put them in Word one after another, write the date under each and save as PDF.", "j.5b": "5. Upload to HEMIS", "j.5p": "my.hemis.uz or the HEMIS app → “Social activity” → “+ Create” (once a year) → “+ Add data” on the criterion → choose the criterion → PDF → “Save”.", "j.6b": "6. Watch the status", "j.6p": "Yellow “Pending”: the tutor is reviewing. Green “Approved”: points added. Red “Rejected”: read the comment, fix it and send again.", "n2.h3": "Ready-made samples (Word and PDF)", "n2.p": "Download, fill in the blanks yourself, print and have the responsible people sign. The samples follow the Andijan State University format.", "n2.b1": "All · Word (ZIP)<small>9 documents, 198 KB</small>", "n2.b2": "All · PDF (ZIP)<small>9 documents, 2.8 MB</small>", "n2.b3": "All · Docs<small>Google Drive folder</small>", "p.h2": "Why PDF?", "p.lead": "Word is for preparing, PDF is for submitting. A signed, scanned document is uploaded to the platform as a PDF.", "x1.h2": "TWO SEPARATE steps in HEMIS", "x1.lead": "Uploading documents and sending the grant application are done in two different places in HEMIS. You must do both.", "x1.d": "<b>ATTENTION: TWO SEPARATE STEPS!</b><span>Finished uploading all documents? That is only half the job. <u>Send the grant application too</u>: without it you cannot take part in the social activity selection.</span>", "x2.h2": "Red lines", "x2.lead": "These can wipe out a whole year of work in an instant.", "x2.1b": "GPA below 3.5", "x2.1p": "If your GPA this academic year is below 3.5, you cannot take part in grant redistribution at all (Regulation, clause 13), however high your IFI is.", "x2.2b": "Disciplinary penalty", "x2.2p": "If you are penalised for breaking the internal rules or the Code of Conduct, up to 15 points can be deducted from IFI (Methodology annex, note).", "x2.3b": "Dress code and conduct", "x2.3p": "Per the Methodology: if these requirements are broken, the student's documents are not accepted for the selection (criterion 4).", "x2.h2b": "Why documents get rejected", "k.h2": "Calculate your rating", "k.lead": "An estimate. The real result comes from the points the commission confirms.", "k.gpa": "GPA (current academic year)", "k.ifi": "IFI score (out of 100)", "k.res": "Grant rating score", "q.h2": "Frequently asked questions", "s.h2": "Sources", "s.p1": "Points, deadlines and rules come from the official documents below. They are updated from time to time, so check the original text before making an important decision.", "s.p2": "Your university's own rules may add requirements, so keep asking your tutor. Your ticks are saved only on this device."}, "ru": {"n.menu": "Разделы", "n.back": "← Руководства", "n.formula": "Формула", "n.mezon": "11 критериев", "n.muddat": "Сроки", "n.eslatma": "Напоминания", "n.todo": "To-do", "n.hujjat": "Документы", "n.pdf": "PDF-помощник", "n.xato": "Ошибки", "n.kalk": "Калькулятор", "n.savol": "Вопросы", "n.manba": "Источники", "n.start": "Начать", "h.tag": "IFI to-do · Индекс социальной активности", "h.h1": "<span class=\"grad\">20 баллов</span> для гранта — набираются в течение учебного года", "h.lead": "IFI to-do — ваш личный список по индексу социальной активности. По каждому критерию здесь указано, что сделать, какой документ получить и что в нём должно быть написано. Отмечайте выполненное галочкой — отметки сохраняются на вашем телефоне.", "h.f1": "критериев", "h.f2": "балльный индекс", "h.f3": "= 20 баллов в грантовый рейтинг", "h.f4": "минимальный GPA", "f.h3": "Как считается грантовый рейтинг", "f.src": "Положение, утверждённое постановлением КМ № 149, пункты 14–15", "f.note": "Пример: GPA 4,5 → 72 балла. IFI 85 → 17 баллов. Итого <b style=\"color:var(--ink)\">89</b>. При равенстве баллов выше тот, у кого GPA больше.", "m.h2": "У кого в руках 100 баллов", "m.lead": "Из 11 критериев 60 баллов вы подтверждаете документами, 25 баллов ставит тьютор (с 4 курса — заместитель декана), 15 баллов HEMIS считает сам. Но и тьютор оценивает по доказательствам, так что собираете всё вы.", "t.h2": "Собирайте в течение года, сдавайте в июле", "t.lead": "Сроки указаны в пунктах 5–7 Методики, утверждённой приказом № 186. Точные даты смотрите в объявлениях вашего вуза и HEMIS.", "t.1b": "Сентябрь – июнь", "t.1p": "Мероприятия, кружки, конкурсы, посещения — после каждого сразу сохраняйте подтверждение. Читайте книги по ходу года.", "t.2b": "До 10 июля", "t.2p": "Загрузите все документы в раздел HEMIS «Социальная активность».", "t.3b": "До 15 июля", "t.3p": "Тьютор и ответственные подтверждают документы или отклоняют их с комментарием.", "t.4b": "До 25 июля", "t.4p": "Комиссия по социальной активности (не менее 9 человек) выставляет оценки.", "t.5b": "Август", "t.5p": "1 августа результаты передаются в Специальную комиссию, к 25 августа список грантов публикуется на сайте вуза.", "t.warn": "<b>Если вы не согласны:</b> после объявления результата грантового рейтинга подайте апелляцию через сайт вуза в течение 48 часов (Положение, п. 20, рассматривается в течение 3 дней). Если не согласны с подсчётом IFI — в течение 10 рабочих дней подайте письменную или электронную жалобу в вуз (Методика, пп. 8–9). Во время рассмотрения жалобы вы вправе участвовать.", "e.h2": "Ежемесячные напоминания одним нажатием", "e.lead": "В начале месяца напоминает, что нужно сделать, а в конце — что пора собирать документы и отчёт. В июле предупреждает о загрузке до 10 июля и о заявке на грант.", "e.cta": "<b>Добавить в календарь</b><small>Все ежемесячные напоминания одним нажатием · Google, Apple, Outlook</small>", "e.note": "Кнопка выдаёт файл .ics: при открытии на телефоне приложение «Календарь» предложит добавить события. Ссылки Google попросят войти в аккаунт, а сохранение напоминания вы подтверждаете сами. Никакие данные нам не отправляются.", "d.h2": "Список дел", "d.lead": "Сначала подготовка, затем 11 критериев. Нажмите на карточку — внутри баллы, нужный документ и галочки.", "j.h2": "Порядок оформления документов", "j.lead": "Главное правило: подтверждения собирают в день мероприятия, а не в июле. В июле никто не выдаст вам справку за прошлогоднее мероприятие.", "j.1b": "1. Создайте папку", "j.1p": "На телефоне или в Google Drive создайте папку «IFI-oquv-yili», а в ней 11 папок — по одной на каждый критерий. Подойдёт и «Избранное» в Telegram.", "j.2b": "2. В день мероприятия — 3 подтверждения", "j.2p": "Фото с вами (с названием места или геолокацией), дата и кто организатор. Если есть билет, список или ссылка на пост — добавьте.", "j.3b": "3. Берите справку вовремя", "j.3p": "Руководитель кружка, тренер, библиотека — в конце семестра попросите справку с подписью, печатью и датой.", "j.4b": "4. Сделайте PDF", "j.4p": "Один критерий — один чёткий PDF. На телефоне: Google Drive → «Сканировать» или iPhone «Заметки» → «Сканировать документы». Если фото несколько — вставьте их в Word подряд, подпишите даты и сохраните как PDF.", "j.5b": "5. Загрузите в HEMIS", "j.5p": "my.hemis.uz или приложение HEMIS → «Социальная активность» → «+ Создать» (раз в год) → в критерии «+ Добавить данные» → выберите критерий → PDF → «Сохранить».", "j.6b": "6. Следите за статусом", "j.6p": "Жёлтый «Ожидает» — тьютор проверяет. Зелёный «Подтверждено» — баллы начислены. Красный «Отклонено» — прочитайте комментарий, исправьте и отправьте снова.", "n2.h3": "Готовые образцы (Word и PDF)", "n2.p": "Скачайте, заполните пропуски, распечатайте и подпишите у ответственных. Образцы подготовлены по форме Андижанского государственного университета.", "n2.b1": "Все · Word (ZIP)<small>9 документов, 198 КБ</small>", "n2.b2": "Все · PDF (ZIP)<small>9 документов, 2,8 МБ</small>", "n2.b3": "Все · Docs<small>Папка Google Drive</small>", "p.h2": "Почему именно PDF?", "p.lead": "Word — для подготовки, PDF — для подачи. Подписанный отсканированный документ загружается на платформу в формате PDF.", "x1.h2": "В HEMIS ДВА ОТДЕЛЬНЫХ действия", "x1.lead": "Загрузка документов и подача заявки на грант выполняются в HEMIS в разных местах. Нужно сделать оба действия.", "x1.d": "<b>ВНИМАНИЕ: ДВА ОТДЕЛЬНЫХ ДЕЙСТВИЯ!</b><span>Загрузили все документы? Это только полдела. <u>Подайте ещё и заявку на грант</u>: без неё вы не сможете участвовать в отборе по социальной активности.</span>", "x2.h2": "Красные линии", "x2.lead": "Из-за них годовой труд может пропасть в одно мгновение.", "x2.1b": "GPA ниже 3,5", "x2.1p": "Если GPA в текущем учебном году ниже 3,5, вы вообще не участвуете в перераспределении грантов (Положение, п. 13), каким бы высоким ни был IFI.", "x2.2b": "Дисциплинарное взыскание", "x2.2p": "Если вы получили взыскание за нарушение внутреннего распорядка или Кодекса этики, из IFI могут вычесть до 15 баллов (приложение к Методике, примечание).", "x2.3b": "Дресс-код и этика", "x2.3p": "По Методике: при нарушении этих требований документы студента не принимаются к отбору (критерий 4).", "x2.h2b": "Почему документы отклоняют", "k.h2": "Посчитайте свой рейтинг", "k.lead": "Приблизительный расчёт. Реальный результат определяется баллами, подтверждёнными комиссией.", "k.gpa": "GPA (текущий учебный год)", "k.ifi": "Балл IFI (из 100)", "k.res": "Балл грантового рейтинга", "q.h2": "Часто задаваемые вопросы", "s.h2": "Источники", "s.p1": "Баллы, сроки и правила взяты из приведённых ниже официальных документов. Они периодически обновляются — перед важным решением сверьтесь с оригиналом.", "s.p2": "Во внутренних правилах вашего вуза могут быть дополнительные требования — уточняйте у тьютора. Галочки сохраняются только на этом устройстве."}, "zh": {"n.menu": "栏目", "n.back": "← 指南", "n.formula": "公式", "n.mezon": "11项标准", "n.muddat": "截止日期", "n.eslatma": "提醒", "n.todo": "待办", "n.hujjat": "文件", "n.pdf": "PDF助手", "n.xato": "常见错误", "n.kalk": "计算器", "n.savol": "常见问题", "n.manba": "来源", "n.start": "开始", "h.tag": "IFI待办 · 社会活动指数", "h.h1": "助学金的<span class=\"grad\">20分</span>——在整个学年中逐步积累", "h.lead": "IFI待办是你的社会活动指数个人清单。每项标准要做什么、要拿哪份文件、文件里要写什么，这里都有。完成后打勾，记录会保存在你的手机上。", "h.f1": "项标准", "h.f2": "分制指数", "h.f3": "= 计入助学金排名20分", "h.f4": "最低GPA", "f.h3": "助学金排名如何计算", "f.src": "内阁第149号决议批准的条例，第14–15条", "f.note": "例：GPA 4.5 → 72分；IFI 85 → 17分；合计<b style=\"color:var(--ink)\">89</b>分。总分相同时，GPA高者优先。", "m.h2": "100分掌握在谁手中", "m.lead": "11项标准中，60分由你用文件证明，25分由导师（四年级起为副院长）打分，15分由HEMIS自动计算。但导师也依据证据打分，所以一切都要靠你来收集。", "t.h2": "全年积累，七月提交", "t.lead": "截止日期见第186号命令批准的《方法》第5–7条。具体日期请关注你所在高校和HEMIS的通知。", "t.1b": "9月–6月", "t.1p": "活动、社团、比赛、参观：每次结束后立刻保存证明材料，并持续读书。", "t.2b": "7月10日前", "t.2p": "把所有文件上传到HEMIS的“社会活动”栏目。", "t.3b": "7月15日前", "t.3p": "导师和负责人确认文件，或附意见退回。", "t.4b": "7月25日前", "t.4p": "社会活动委员会（至少9人）进行评分。", "t.5b": "8月", "t.5p": "8月1日结果提交特别委员会，8月25日前助学金名单公布在高校网站。", "t.warn": "<b>如有异议：</b>助学金排名结果公布后，须在48小时内通过高校网站申诉（条例第20条，3天内审理）。对IFI得分有异议的，须在10个工作日内向高校提交书面或电子投诉（《方法》第8–9条）。投诉审理期间你有权参与。", "e.h2": "月度提醒，一键加入日历", "e.lead": "每月初提醒你本月要做什么，月底提醒你整理文件和报告。七月会提醒你7月10日前上传以及提交助学金申请。", "e.cta": "<b>添加到日历</b><small>一键添加全部月度提醒 · Google、Apple、Outlook</small>", "e.note": "按钮会提供.ics文件：在手机上打开时，日历应用会询问是否添加。Google链接需要登录账号，保存提醒由你自己确认。不会向我们发送任何数据。", "d.h2": "待办清单", "d.lead": "先做准备，再做11项标准。点开卡片即可看到分值、所需文件和勾选项。", "j.h2": "文件整理流程", "j.lead": "基本原则：证明材料在活动当天收集，而不是等到七月。七月没人会为你补开去年活动的证明。", "j.1b": "1. 新建文件夹", "j.1p": "在手机或Google云端硬盘新建“IFI-oquv-yili”文件夹，里面放11个子文件夹，每项标准一个。Telegram的“已保存消息”也可以用。", "j.2b": "2. 活动当天：3项证据", "j.2p": "一张有你本人的照片（带地点名称或定位）、日期和组织者信息。如有门票、名单或帖子链接，也一并保存。", "j.3b": "3. 及时开具证明", "j.3p": "社团负责人、教练、图书馆：学期末请他们开具带签名、公章和日期的证明。", "j.4b": "4. 转成PDF", "j.4p": "每项标准一个清晰的PDF。手机上：Google云端硬盘→“扫描”，或iPhone“备忘录”→“扫描文稿”。有多张照片时，按顺序放进Word，下方写上日期，再保存为PDF。", "j.5b": "5. 上传到HEMIS", "j.5p": "my.hemis.uz或HEMIS应用→“社会活动”→“+ 创建”（每年一次）→在该标准下点“+ 添加数据”→选择标准→PDF→“保存”。", "j.6b": "6. 关注状态", "j.6p": "黄色“待处理”：导师正在查看。绿色“已通过”：已加分。红色“已退回”：阅读意见，修改后重新提交。", "n2.h3": "现成样本（Word和PDF）", "n2.p": "下载后自行填写空白处，打印并请负责人签字。样本按安集延国立大学的格式制作。", "n2.b1": "全部 · Word（ZIP）<small>9份文件，198 KB</small>", "n2.b2": "全部 · PDF（ZIP）<small>9份文件，2.8 MB</small>", "n2.b3": "全部 · Docs<small>Google云端硬盘文件夹</small>", "p.h2": "为什么是PDF？", "p.lead": "Word用于制作，PDF用于提交。签字并扫描后的文件以PDF格式上传到平台。", "x1.h2": "在HEMIS中有两个独立步骤", "x1.lead": "上传文件和提交助学金申请在HEMIS的两个不同位置完成，两者都必须做。", "x1.d": "<b>注意：两个独立步骤！</b><span>文件都上传完了吗？这只完成了一半。<u>还要提交助学金申请</u>：不提交就无法参加社会活动评选。</span>", "x2.h2": "红线", "x2.lead": "这些问题可能让你一整年的努力瞬间白费。", "x2.1b": "GPA低于3.5", "x2.1p": "本学年GPA低于3.5，则完全不能参加助学金重新分配（条例第13条），无论IFI多高。", "x2.2b": "纪律处分", "x2.2p": "因违反内部纪律或行为准则受处分的，IFI最多可扣15分（《方法》附件，注释）。", "x2.3b": "着装与礼仪", "x2.3p": "按《方法》规定：违反这些要求的，学生的文件不予受理参加评选（第4项标准）。", "x2.h2b": "文件为何被退回", "k.h2": "算算你的排名", "k.lead": "仅为估算。实际结果以委员会确认的分数为准。", "k.gpa": "GPA（本学年）", "k.ifi": "IFI得分（满分100）", "k.res": "助学金排名得分", "q.h2": "常见问题", "s.h2": "来源", "s.p1": "分数、期限和规则均来自下列官方文件。文件会不定期更新，做重要决定前请核对原文。", "s.p2": "你所在高校的内部规定可能有额外要求，请随时向导师咨询。勾选记录仅保存在本设备上。"}});</script>
 <script src="../i18n.js"></script>
 <script src="../mavzu.js"></script>
 <script>
-(function(){var n=document.querySelector("nav"),b=document.getElementById("nmenu");if(!n||!b)return;
-function set(o){n.classList.toggle("open",o);b.setAttribute("aria-expanded",o?"true":"false")}
-b.addEventListener("click",function(e){e.stopPropagation();set(!n.classList.contains("open"))});
-document.getElementById("nlinks").addEventListener("click",function(e){if(e.target.closest("a"))set(false)});
-document.addEventListener("click",function(e){if(!n.contains(e.target))set(false)});
+(function(){var n=document.body,b=document.getElementById("nmenu"),d=document.getElementById("nlinks");if(!b||!d)return;
+function set(o){n.classList.toggle("navopen",o);b.setAttribute("aria-expanded",o?"true":"false")}
+b.addEventListener("click",function(e){e.stopPropagation();set(!n.classList.contains("navopen"))});
+d.addEventListener("click",function(e){if(e.target.closest("a"))set(false)});
+document.getElementById("nbd").addEventListener("click",function(){set(false)});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false)});
 })();
 </script>
