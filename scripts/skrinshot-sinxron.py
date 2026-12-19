@@ -30,6 +30,17 @@ def save(p, d):
     open(p, 'w', encoding='utf-8', newline='\n').write(json.dumps(d, ensure_ascii=False, indent=1))
 
 
+def write_mine(mp):
+    # Tartib: fayl nomidagi vaqt bo'yicha (eng eskisi birinchi, eng yangisi oxirida)
+    mine, times = {}, {}
+    for a, m in mp.items():
+        items = sorted((n, i) for n, i in m.items() if i > 0)
+        mine[a] = [i for n, i in items]
+        times[a] = {str(i): n[:14] for n, i in items}
+    json.dump(mine, open(MINE, 'w', encoding='utf-8', newline='\n'), separators=(',', ':'))
+    json.dump(times, open(MINE.replace('mine.json', 'mine_t.json'), 'w', encoding='utf-8', newline='\n'), separators=(',', ':'))
+
+
 def main():
     push = '--no-push' not in sys.argv
     if not STEAM:
@@ -65,8 +76,7 @@ def main():
         print('Yangi skrinshot yo\'q.')
         return
     save(MAP, mp)
-    mine = {a: sorted(v for v in m.values() if v > 0) for a, m in mp.items()}
-    json.dump(mine, open(MINE, 'w', encoding='utf-8', newline='\n'), separators=(',', ':'))
+    write_mine(mp)
     if push:
         g = ['git', '-C', ROOT, '-c', f'safe.directory={ROOT}', '-c', 'user.email=eduhakimov@gmail.com']
         subprocess.run(g + ['add', 'oyinlar/img', 'data/steam'], check=True)

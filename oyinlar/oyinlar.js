@@ -9,11 +9,13 @@
   function hrs(m){if(!m)return "o'ynalmagan";if(m<60)return m+' daqiqa';var h=m/60;return (h<100?h.toFixed(1).replace('.',','):Math.round(h))+' soat'}
   function when(d){if(!d)return '';var t=new Date(d+'T00:00:00'),n=new Date(),k=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-t)/864e5);
     if(k<=0)return 'bugun';if(k===1)return 'kecha';if(k<31)return k+' kun oldin';return t.getDate()+' '+MON[t.getMonth()]+' '+t.getFullYear()}
+  function stamp(s){if(!s||s.length<12)return '';return +s.slice(6,8)+' '+MON[+s.slice(4,6)-1]+' '+s.slice(0,4)+', '+s.slice(8,10)+':'+s.slice(10,12)}
   function glyph(n){var m=n.match(/[A-Za-z0-9]/);return (m?m[0]:'?').toUpperCase()}
   var SB='https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/',HD={};
   function hurl(g){if(!g.id)return '';var p=HD[g.id]||g.id;return SB+p+(/\.jpg$/.test(p)?'':'/header.jpg')}
   function img(g,cls){return g.id?'<img class="'+cls+'" loading="lazy" decoding="async" alt="" src="'+hurl(g)+'">':''}
   var STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.7 5.7 6.2.8-4.6 4.3 1.2 6.2L12 16.7 6.5 19.8l1.2-6.2L3.1 9.3l6.2-.8z"/></svg>';
+  var STEAMI='<svg viewBox=""0 0 24 24"" aria-hidden=""true""><path d=""M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z""/></svg>';
   var PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3l7 7-2 1-3.5 3.5.5 4.5-1.5 1.5-4-4-5 5-1-1 5-5-4-4L8 10.5 12 11l1-4z"/></svg>';
   /* rasm yuklanmasa: rangli harf belgisi qoladi */
   document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&/og-img/.test(t.className))t.remove()},true);
@@ -24,11 +26,12 @@
       fetch('/data/oyinlar.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}),
       fetch('/data/steam/screens.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}),
       fetch('/data/steam/headers.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}),
-      fetch('/data/steam/mine.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return {}})
-    ]).then(function(a){HD=a[3]||{};var mine=a[4]||{};
+      fetch('/data/steam/mine.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}),
+      fetch('/data/steam/mine_t.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return {}})
+    ]).then(function(a){HD=a[3]||{};var mine=a[4]||{},mt=a[5]||{};
       var d=a[0],cfg=a[1]||{},scr=a[2]||{},used={},games=d.games.map(function(r){
         var s=slug(r[0]);while(used[s])s+='-2';used[s]=1;
-        return {name:r[0],min:r[1],last:r[2],ach:r[3],id:r[4],slug:s,cols:[],fav:false,shots:scr[r[4]]||[],mine:mine[r[4]]||[]};
+        return {name:r[0],min:r[1],last:r[2],ach:r[3],id:r[4],slug:s,cols:[],fav:false,shots:scr[r[4]]||[],mine:mine[r[4]]||[],mt:mt[r[4]]||{}};
       });
       var by={};games.forEach(function(g){by[g.name]=g});
       var cols=[];
@@ -108,18 +111,18 @@
     med={screens:(med.screens||[]).map(ok).filter(Boolean),youtube:[].concat(med.youtube||[]).filter(function(v){return /^[\w-]{11}$/.test(v)})};
     var ach='';if(g.ach){var p=g.ach.split('/');ach='<span><b>'+esc(g.ach)+'</b> yutuq ('+Math.round(100*p[0]/p[1])+'%)</span>'}
     var cs=g.cols.map(function(c){return '<a class="og-chip" href="./?k='+c.slug+'">'+esc(cname(c))+'</a>'}).join('');
-    var mine=g.mine.map(function(i){return '<a href="/oyinlar/img/'+g.id+'/'+i+'.jpg"><img loading="lazy" src="/oyinlar/img/'+g.id+'/t'+i+'.jpg" alt="'+esc(g.name)+' skrinshoti"></a>'}).join('');
+    var mine=g.mine.map(function(i,n){var w=stamp(g.mt[i]);return '<figure class="og-tl"><a href="/oyinlar/img/'+g.id+'/'+i+'.jpg"><img loading="lazy" src="/oyinlar/img/'+g.id+'/'+i+'.jpg" alt="'+esc(g.name)+' skrinshoti, '+(n+1)+'-kadr"></a><figcaption><b>'+(n+1)+'</b> / '+g.mine.length+(w?'<span>'+esc(w)+'</span>':'')+'</figcaption></figure>'}).join('');
     var shots=med.screens.map(function(u){return '<a href="'+esc(u)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+esc(u)+'" alt="'+esc(g.name)+' skrinshoti"></a>'}).join('')+
       g.shots.map(function(p){return '<a href="'+SB+esc(p)+'.1920x1080.jpg" target="_blank" rel="noopener"><img loading="lazy" src="'+SB+esc(p)+'.600x338.jpg" alt="'+esc(g.name)+' rasmi"></a>'}).join('');
     var yt=med.youtube.map(function(v,i){return '<div class="og-vid"><iframe src="https://www.youtube-nocookie.com/embed/'+esc(v)+'" title="'+esc(g.name)+' video'+(med.youtube.length>1?' '+(i+1)+'-qism':'')+'" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'}).join('');
     var dis=dl?'<a class="og-dc" href="'+esc(dl)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.2.5a18 18 0 0 1 4.4 1.4 15.7 15.7 0 0 0-15.2 0A18 18 0 0 1 8.8 3.5L8.6 3a19.8 19.8 0 0 0-4.9 1.4C.6 9 0 13.5.3 18a19.9 19.9 0 0 0 6 3l1.3-2.1a13 13 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4a13 13 0 0 1-2 1L18 21a19.9 19.9 0 0 0 6-3c.4-5.2-.6-9.6-3.7-13.6zM8.5 15.3c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4z"/></svg><b>Discord</b><span>serverimizga qo\'shilish</span></a>':'';
     var pl=cfg.players||{},wl=[cfg.me].concat((cfg.with||{})[g.slug]||[]).filter(function(k,i,a){return pl[k]&&a.indexOf(k)===i});
-    var crew=wl.length?'<section class="og-blk"><h2>Kim bilan o\'ynalgan</h2><div class="og-crew">'+wl.map(function(k,i){var p=pl[k],id=esc(p.id64);return '<div class="og-pl"><a class="og-pn" href="https://steamcommunity.com/profiles/'+id+'" target="_blank" rel="noopener">'+esc(p.nick)+(i?'':'<small>muallif</small>')+'</a><a class="og-fr" href="steam://friends/add/'+id+'" title="Steam ilovasida do\'stlikka taklif qiladi">Do\'st qo\'shish</a></div>'}).join('')+'</div></section>':'';
+    var crew=wl.length?'<section class="og-blk"><h2>Kim bilan o\'ynalgan</h2><div class="og-crew">'+wl.map(function(k,i){var p=pl[k],id=esc(p.id64);return '<div class="og-pl"><a class="og-pn" href="https://steamcommunity.com/profiles/'+id+'" target="_blank" rel="noopener">'+esc(p.nick)+(i?'':'<small>muallif</small>')+'</a><a class="og-fr" href="steam://friends/add/'+id+'" title="Steam ilovasida do\'stlikka taklif qiladi">'+STEAMI+'Do\'st qo\'shish</a></div>'}).join('')+'</div></section>':'';
     root.innerHTML='<nav class="bk"><a href="./">← Barcha o\'yinlar</a></nav>'+
       '<div class="og-hero" style="--h:'+h+'">'+(g.id?'<img class="og-bg og-img" alt="" src="'+hurl(g)+'">':'')+'<div class="og-hin"><i class="og-i big">'+esc(glyph(g.name))+'</i><div><h1>'+esc(g.name)+(g.fav?' <em class="og-f big" title="Sevimli">'+STAR+'</em>':'')+'</h1>'+
       '<div class="og-meta"><span><b>'+esc(hrs(g.min))+'</b> o\'ynalgan</span>'+(g.last?'<span>oxirgi marta: <b>'+esc(when(g.last))+'</b></span>':'')+ach+'</div><div class="og-chips">'+cs+'</div></div></div></div>'+
       crew+'<section class="og-blk"><h2>Discord guruhi</h2>'+dis+'</section>'+
-      '<section class="og-blk"><h2>Skrinshot va videolar</h2>'+(yt||shots||mine?yt+(mine?'<h3 class="og-h3">Mening skrinshotlarim <small>'+g.mine.length+'</small></h3><div class="og-shots">'+mine+'</div>':'')+(shots?'<h3 class="og-h3">Do\'kon rasmlari</h3><div class="og-shots">'+shots+'</div>':'')+(g.shots.length?'<p class="og-nt">Rasmlar Steam do\'koni sahifasidan.</p>':''):'<p class="og-nt">Bu o\'yin uchun rasm va video hali qo\'shilmagan.</p>')+'</section>'+
+      '<section class="og-blk"><h2>Skrinshot va videolar</h2>'+(yt||shots||mine?yt+(mine?'<h3 class="og-h3">Mening skrinshotlarim <small>'+g.mine.length+'</small></h3><div class="og-shots og-tls">'+mine+'</div>':'')+(shots?'<h3 class="og-h3">Do\'kon rasmlari</h3><div class="og-shots">'+shots+'</div>':'')+(g.shots.length?'<p class="og-nt">Rasmlar Steam do\'koni sahifasidan.</p>':''):'<p class="og-nt">Bu o\'yin uchun rasm va video hali qo\'shilmagan.</p>')+'</section>'+
       '<p class="og-nt">Statistika Steam profilidan olingan ('+esc(D.date)+').</p>';
   }
 
