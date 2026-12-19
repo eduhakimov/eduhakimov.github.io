@@ -263,6 +263,24 @@ header.hero,section,footer{zoom:var(--zs,1)}
 .chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
 .chain span{background:#0b0f19;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px;display:flex;align-items:center;gap:6px}
 .chain i{font-style:normal;color:var(--a)}
+.dl{display:block;min-height:0;padding:12px}
+.dl .dt{display:flex;align-items:center;gap:10px}
+.dl .da{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ab{display:inline-flex;align-items:center;justify-content:center;font:700 13px Manrope,sans-serif;color:var(--ink);background:#0b0f19;border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:38px;text-decoration:none;cursor:pointer}
+.ab:hover{border-color:var(--a)}
+.ab.pv{background:var(--grad);color:#05070c;border:0}
+.ab.gd{border-color:#a3e63566;color:var(--c)}
+.mini{background:none;font-family:inherit;cursor:pointer}
+[hidden]{display:none!important}
+#pvm{position:fixed;inset:0;z-index:1000;background:#05070cee;display:none;flex-direction:column;align-items:center;padding:12px;gap:10px}
+#pvm.on{display:flex}
+#pvm .pb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;width:100%}
+#pvm .pt{font-weight:800;font-size:15px}
+#pvm .st{flex:1;min-height:0;display:flex;align-items:center;gap:10px;width:100%;justify-content:center}
+#pvm img{max-height:100%;max-width:100%;width:auto;border-radius:6px;background:#fff;box-shadow:0 10px 40px #000a;object-fit:contain}
+#pvm .nv{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#0b0f19;color:var(--ink);font-size:20px;cursor:pointer}
+#pvm .nv:disabled{opacity:.3;cursor:default}
+@media(max-width:640px){#pvm .nv{width:38px;height:38px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{nav,.prog,.ghost{display:none}body{background:#fff;color:#000}}
 </style>
@@ -398,7 +416,7 @@ header.hero,section,footer{zoom:var(--zs,1)}
     <h3>Tayyor namunalar (Word)</h3>
     <p style="margin:8px 0 0;font-size:15px">Yuklab oling, bo'sh joylarni o'zingiz to'ldiring, chop eting va mas'ullarga imzolating. Namunalar Andijon davlat universiteti shakli bo'yicha tayyorlangan.</p>
     <div class="dls" id="dls"></div>
-    <p class="note" style="margin-top:12px"><b style="color:var(--ink)">Eslatma:</b> bular — namuna, rasmiy blanka emas. Hujjatlar rasmiy yozishmalar qoidasiga muvofiq formatlangan: Times New Roman 14, satr oralig'i 1,5, abzas 1,25 sm, sarlavha markazda qalin, izohlar kursiv. F.I.Sh. o'rni aniq ko'rsatilgan, imzodan oldin ikki bo'sh qator qoldirilgan, imzolar jadvalda, fotolavha alohida sahifada (rasm katagi markazda, ostida izoh namunasi) — Wordda erkin tahrirlash mumkin. OTMingizda o'z shakli bo'lsa, o'shanisidan foydalaning. 1-mezon (oflayn test) va 3-mezon (transkript) uchun alohida shakl yo'q; 5-mezonda diplomni tanlov tashkilotchisi beradi.</p>
+    <p class="note" style="margin-top:12px"><b style="color:var(--ink)">Eslatma:</b> bular — namuna, rasmiy blanka emas. Hujjatlar rasmiy yozishmalar qoidasiga muvofiq formatlangan: Times New Roman 14, satr oralig'i 1,5, abzas 1,25 sm, sarlavha markazda qalin, izohlar kursiv. F.I.Sh. o'rni aniq ko'rsatilgan, imzodan oldin ikki bo'sh qator qoldirilgan, imzolar jadvalda, fotolavha alohida sahifada (rasm katagi markazda, ostida izoh namunasi) — Wordda erkin tahrirlash mumkin. «Google Docsda nusxa olish» tugmasi sizning Google Diskingizga shaxsiy nusxa yaratadi: uni telefonda ham tahrirlaysiz, boshqa talabalar sizning nusxangizni ko'rmaydi. OTMingizda o'z shakli bo'lsa, o'shanisidan foydalaning. 1-mezon (oflayn test) va 3-mezon (transkript) uchun alohida shakl yo'q; 5-mezonda diplomni tanlov tashkilotchisi beradi.</p>
   </div>
   <div class="tip" style="margin-top:16px"><b>Oyiga 10 daqiqa:</b> har oyning oxirgi kuni telefon eslatmasi qo'ying — shu oydagi foto va hujjatlarni papkalarga ajrating, kerakli ma'lumotnomani so'rab qo'ying. Iyulda bosh og'riq bo'lmaydi.</div>
 </div></section>
@@ -463,6 +481,10 @@ header.hero,section,footer{zoom:var(--zs,1)}
   <p>OTMning o'z ichki tartibida qo'shimcha talab bo'lishi mumkin — tyutoringizdan so'rab turing. Galochkalar faqat shu qurilmada saqlanadi.</p>
 </div></footer>
 
+<div id="pvm" role="dialog" aria-modal="true" aria-label="Namunani oldindan ko'rish">
+  <div class="pb"><span class="pt" id="pvt"></span><span id="pvc" class="mut"></span><a class="ab" id="pvw" download>Word</a><a class="ab" id="pvp" download>PDF</a><a class="ab gd" id="pvg" target="_blank" rel="noopener" hidden>Google Docsda nusxa</a><button type="button" class="ab" id="pvx">Yopish</button></div>
+  <div class="st"><button type="button" class="nv" id="pvl" aria-label="Oldingi sahifa">&#8249;</button><img id="pvi" alt=""><button type="button" class="nv" id="pvr" aria-label="Keyingi sahifa">&#8250;</button></div>
+</div>
 <script>
 {
 const W={me:"var(--me)",ty:"var(--ty)",sys:"var(--sys)"};
@@ -616,7 +638,10 @@ const box=(id,txt)=>`<label class="chk"><input type="checkbox" data-k="${id}" ${
 /* namunalar */
 const TDIR='ijtimoiy-faollik/';
 const DLI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
-const dl=x=>`<a class="dl" href="${TDIR}${x[0]}" download>${DLI}<span>${esc(x[1])}<small>Namunani yuklab olish · Word</small></span></a>`;
+const PG={2:2,4:3,5:2,6:2,7:2,8:2,9:3,10:3,11:2};
+const GD={2:'1EFQaptomBFcnw636JuMwtt7fiyAuCkZhobhB9lom1IA',4:'10OqutX4ls_qhH2eVPZ48E3HZpvUj6Eq-WgpEnuHn59A',5:'190H0qa4dncJmidQ6enJ_I9wIBLG4KwfZfMoP_Y6uAP8',6:'1otG-L5t3V8TgROYiiU1XWGvagmKbt4QfuthfAVkSiX0',7:'1Ga_C7cJpymwP4C35tMQ3lh55Qizuu304CSaub-JYomo',8:'1FvCh-pfnFEsbAqVXc22PrXL8Ukp7hawPWmtb57rjUM8',9:'1_xhNBC9OXZUTKGx3EXgaQOvALftzDwcVi_G5EzP-CWI',10:'1IItl-EcrHsKJiNE822LuD4PHiQhaovzov21thaZixXY',11:'15vvM1NA7elch0pRiCvd-9rEyCSsz8AM1vMGHwqbCOCc'};
+const num=f=>parseInt(f,10);
+const dl=x=>{const n=num(x[0]),b=x[0].replace('.docx','');return `<div class="dl"><div class="dt">${DLI}<span>${esc(x[1])}<small>Word · PDF · ${PG[n]} sahifa</small></span></div><div class="da"><button type="button" class="ab pv" data-pv="${n}" data-t="${esc(x[1])}">Ko'rish</button><a class="ab" href="${TDIR}${b}.docx" download>Word</a><a class="ab" href="${TDIR}${b}.pdf" download>PDF</a>${GD[n]?`<a class="ab gd" href="https://docs.google.com/document/d/${GD[n]}/copy" target="_blank" rel="noopener">Google Docsda nusxa olish</a>`:''}</div></div>`};
 {const seen={},list=[];C.forEach(c=>(c.tpl||[]).forEach(x=>{if(!seen[x[0]]){seen[x[0]]=1;list.push(x)}}));
 document.getElementById('dls').innerHTML=list.map(dl).join('');}
 
@@ -673,13 +698,28 @@ document.getElementById('crits').innerHTML=C.map(c=>`
   ${c.places?`<div class="box full"><h4>${svg("pin")}Qayerga borish mumkin (Andijon va Vodiy misolida)</h4>${c.places.map(g=>`<p class="plh">${esc(g[0])}</p><div class="pl">${g[1].map(x=>`<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join('')}</div>`).join('')}</div>`:''}
   ${c.extra==='gpa'?gpaBox:''}
   <div class="tip full">${svg("bulb")}<b>Maslahat:</b> ${esc(c.tip)}</div>
-  <div class="full"><h4 class="th">${svg("ok")}Bajarilgan ishlar ro'yxati</h4>${(()=>{let j=c.todo.findIndex(t=>/ma'lumotnoma|hisobot|ariza/i.test(t));if(j<0)j=0;return c.todo.map((t,i)=>`<div class="chkrow">${box('c'+c.n+'_'+i,t)}${c.tpl&&i===j?c.tpl.map(x=>`<a class="mini" href="${TDIR}${x[0]}" download>${DLI} Namuna</a>`).join(''):''}</div>`).join('')})()}</div>
+  <div class="full"><h4 class="th">${svg("ok")}Bajarilgan ishlar ro'yxati</h4>${(()=>{let j=c.todo.findIndex(t=>/ma'lumotnoma|hisobot|ariza/i.test(t));if(j<0)j=0;return c.todo.map((t,i)=>`<div class="chkrow">${box('c'+c.n+'_'+i,t)}${c.tpl&&i===j?c.tpl.map(x=>`<button type="button" class="mini pv" data-pv="${num(x[0])}" data-t="${esc(x[1])}">${DLI} Namuna</button>`).join(''):''}</div>`).join('')})()}</div>
  </div>
 </details>`).join('');
 
 document.getElementById('mist').innerHTML=MIST.map(m=>`<div><span class="no">✕ ${esc(m[0])}</span><span class="ok">✓ ${esc(m[1])}</span></div>`).join('');
 document.getElementById('faq').innerHTML=FAQ.map(q=>`<details class="q"><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('');
 
+
+
+/* oldindan ko'rish */
+{const m=document.getElementById('pvm'),img=document.getElementById('pvi');let cur=0,pg=1,ttl='';
+const names={2:'2-togarak-malumotnoma',4:'4-odob-axloq-malumotnoma',5:'5-tanlov-ariza',6:'6-davomat-malumotnoma',7:'7-marifat-malumotnoma',8:'8-volontyorlik-hisobot',9:'9-tashriflar-malumotnoma',10:'10-sport-malumotnoma',11:'11-tadbir-hisobot'};
+const show=()=>{img.src=TDIR+'oldindan/'+cur+'-'+pg+'.jpg';img.alt=ttl+', '+pg+'-sahifa';document.getElementById('pvc').textContent=pg+' / '+PG[cur];document.getElementById('pvl').disabled=pg<=1;document.getElementById('pvr').disabled=pg>=PG[cur]};
+const open=(n,t)=>{cur=n;pg=1;ttl=t;document.getElementById('pvt').textContent=t;document.getElementById('pvw').href=TDIR+names[n]+'.docx';document.getElementById('pvp').href=TDIR+names[n]+'.pdf';const g=document.getElementById('pvg');if(GD[n]){g.href='https://docs.google.com/document/d/'+GD[n]+'/copy';g.hidden=false}else g.hidden=true;m.classList.add('on');document.body.style.overflow='hidden';show();document.getElementById('pvx').focus()};
+const close=()=>{m.classList.remove('on');document.body.style.overflow=''};
+const go=d=>{const q=pg+d;if(q>=1&&q<=PG[cur]){pg=q;show()}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pv]');if(b){open(+b.dataset.pv,b.dataset.t)}});
+document.getElementById('pvx').onclick=close;document.getElementById('pvl').onclick=()=>go(-1);document.getElementById('pvr').onclick=()=>go(1);
+m.addEventListener('click',e=>{if(e.target===m)close()});
+document.addEventListener('keydown',e=>{if(!m.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
+let x0=null;m.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});m.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)go(dx<0?1:-1);x0=null});
+}
 
 /* matn o'lchami */
 {const Z=[0.9,1,1.12,1.25,1.4];let zi=1;try{const v=+localStorage.getItem('ifi-zi');if(v>=0&&v<Z.length)zi=v}catch(e){}
