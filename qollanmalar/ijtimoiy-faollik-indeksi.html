@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ijtimoiy faollik indeksi — talaba to-do</title>
+<meta name="claude:search" content="Talabalar uchun ijtimoiy faollik indeksi (IFI) bo'yicha sodda qo'llanma va galochka qo'yiladigan to-do ro'yxat. 11 ta mezon, har biri uchun qanday hujjat kerakligi, hujjat ichida nima bo'lishi, muddatlar va grant reytingi kalkulyatori. Qorong'i, gradientli, telefonga moslashgan sahifa.">
+<link rel="canonical" href="https://eduhakimov.github.io/qollanmalar/ijtimoiy-faollik-indeksi.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#07090f;--bg2:#0d111b;--card:#111725;--line:#1f2838;--ink:#eef2fa;--mut:#93a0b8;
+  --a:#22d3ee;--b:#6366f1;--c:#a3e635;--warn:#fb7185;--gold:#fbbf24;
+  --grad:linear-gradient(120deg,#22d3ee 0%,#3b82f6 50%,#6366f1 100%);
+  --me:#22d3ee;--ty:#818cf8;--sys:#a3e635;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,6vw,52px)}
+h2{font-size:clamp(22px,3.6vw,32px);margin-bottom:8px}
+h3{font-size:17px}
+p{margin:0 0 10px}
+a{color:var(--a)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mut{color:var(--mut)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.lead{font-size:17px;color:var(--mut);max-width:680px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(7,9,15,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+nav a{flex:none;color:var(--mut);text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:999px}
+nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--card)}
+nav .pill{margin-left:auto;background:var(--grad);color:#05070c;font-weight:800}
+
+/* hero */
+.hero{position:relative;padding:56px 0 48px;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-40% -10% auto auto;width:620px;height:620px;background:radial-gradient(circle,#3b82f655,transparent 60%);pointer-events:none}
+.hero:after{content:"";position:absolute;left:-200px;bottom:-260px;width:520px;height:520px;background:radial-gradient(circle,#22d3ee33,transparent 60%);pointer-events:none}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px;align-items:center}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--a);border:1px solid #22d3ee55;border-radius:999px;padding:5px 12px;margin-bottom:18px}
+.hero p.lead{margin-top:16px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.fact b{display:block;font-family:Unbounded;font-size:22px}
+.fact span{font-size:13px;color:var(--mut)}
+
+/* formula card */
+.formula{background:linear-gradient(160deg,#111a2e,#0b0f19);border:1px solid #2a3654;border-radius:22px;padding:22px;box-shadow:0 30px 80px -30px #3b82f680}
+.formula h3{margin-bottom:4px}
+.fbar{display:flex;height:64px;border-radius:14px;overflow:hidden;margin:18px 0 10px;font-weight:800}
+.fbar div{display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1.1;text-align:center;font-size:14px}
+.fbar .g{flex:80;background:linear-gradient(90deg,#1e293b,#334155);color:#cbd5e1}
+.fbar .s{flex:20;background:var(--grad);color:#05070c}
+.fbar small{font-weight:600;font-size:11px;opacity:.85}
+.eq{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center;text-align:center;margin-top:14px}
+.eq div{background:#0a0e17;border:1px solid var(--line);border-radius:12px;padding:10px 6px}
+.eq b{display:block;font-family:Unbounded;font-size:18px}
+.eq span{font-size:12px;color:var(--mut)}
+.eq i{font-style:normal;font-family:Unbounded;color:var(--mut)}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+
+/* split bar */
+.split{display:flex;height:46px;border-radius:12px;overflow:hidden;margin:22px 0 12px}
+.split div{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#05070c}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px}
+.legend span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px;background:var(--c0)}
+.bars{display:grid;gap:8px;margin-top:22px}
+.brow{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) 44px;gap:12px;align-items:center;font-size:14px}
+.btrack{height:14px;background:#0a0e17;border-radius:99px;overflow:hidden}
+.btrack i{display:block;height:100%;border-radius:99px}
+.brow b{text-align:right;font-family:Unbounded;font-size:14px}
+
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:24px;counter-reset:t}
+.tl div{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;padding-top:44px}
+.tl div:before{counter-increment:t;content:counter(t);position:absolute;top:12px;left:16px;width:24px;height:24px;border-radius:50%;background:var(--grad);color:#05070c;font-weight:800;font-size:13px;display:grid;place-items:center}
+.tl b{display:block;font-family:Unbounded;font-size:16px;margin-bottom:4px}
+.tl .hot{border-color:#22d3ee88;background:linear-gradient(160deg,#0f2230,#111725)}
+.tl p{font-size:14px;color:var(--mut);margin:0}
+
+/* progress */
+.prog{position:sticky;top:56px;z-index:10;background:rgba(13,17,27,.92);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;padding:12px 16px;display:flex;gap:14px;align-items:center;margin:20px 0}
+.prog .pt{flex:1;height:10px;background:#0a0e17;border-radius:99px;overflow:hidden}
+.prog .pt i{display:block;height:100%;width:0;background:var(--grad);transition:width .3s}
+.prog b{font-family:Unbounded;font-size:15px;white-space:nowrap}
+button{font:inherit;cursor:pointer}
+.ghost{background:none;border:1px solid var(--line);color:var(--mut);border-radius:10px;padding:8px 12px;min-height:40px}
+.ghost:hover{color:var(--ink);border-color:#3b4a66}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+
+/* phase checklist */
+.phase{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+.phase h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:8px}
+.phase h3 small{font-family:Manrope;color:var(--mut);font-weight:600;font-size:13px}
+
+/* criteria cards */
+.crit{background:var(--card);border:1px solid var(--line);border-radius:20px;margin-bottom:16px;overflow:hidden}
+.crit>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 18px}
+.crit>summary::-webkit-details-marker{display:none}
+.num{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-family:Unbounded;font-weight:700;color:#05070c}
+.crit .t{font-weight:800;font-size:17px;line-height:1.25}
+.crit .who{font-size:13px;color:var(--mut);margin-top:3px}
+.mx{text-align:right;font-family:Unbounded;font-size:20px}
+.mx small{display:block;font-family:Manrope;font-size:12px;color:var(--mut);font-weight:600}
+.mx .cnt{font-size:12px;color:var(--a);font-family:Manrope;font-weight:700}
+.cb{padding:0 18px 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.box{background:#0b0f19;border:1px solid var(--line);border-radius:14px;padding:14px}
+.box h4{margin:0 0 8px;font-size:13px;color:var(--mut);font-weight:700}
+.full{grid-column:1/-1}
+.pts{display:flex;flex-wrap:wrap;gap:8px}
+.pts span{background:#0b0f19;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:14px}
+.pts b{color:var(--a)}
+ul.dots{margin:0;padding-left:18px}
+ul.dots li{margin-bottom:5px}
+.tip{background:linear-gradient(120deg,#22d3ee14,#6366f114);border:1px solid #3b82f655;border-radius:14px;padding:12px 14px;font-size:15px}
+.tip b{color:var(--a)}
+.warn{background:#fb718512;border:1px solid #fb718555;border-radius:14px;padding:12px 14px;font-size:15px}
+.warn b{color:var(--warn)}
+
+/* checkbox */
+.chk{display:flex;gap:12px;align-items:flex-start;padding:10px 6px;border-radius:12px;cursor:pointer;min-height:44px}
+.chk:hover{background:#ffffff08}
+.chk input{appearance:none;flex:none;width:24px;height:24px;border:2px solid #3b4a66;border-radius:8px;margin:1px 0 0;display:grid;place-items:center;cursor:pointer;transition:.15s}
+.chk input:checked{background:var(--grad);border-color:transparent}
+.chk input:checked:after{content:"";width:6px;height:11px;border:solid #05070c;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.chk input:checked+span{color:var(--mut);text-decoration:line-through;text-decoration-color:#3b4a66}
+
+/* doc steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.step b{display:block;font-size:17px;margin:8px 0 6px}
+.step p{color:var(--mut);font-size:15px;margin:0}
+.ico{width:40px;height:40px;border-radius:12px;background:var(--grad);display:grid;place-items:center}
+.ico svg{width:22px;height:22px;stroke:#05070c;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.files{display:grid;gap:6px;margin-top:10px;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.files code{background:#0b0f19;border:1px solid var(--line);border-radius:8px;padding:6px 10px;overflow-wrap:anywhere}
+
+/* red lines + mistakes */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.red{background:linear-gradient(160deg,#2a1018,#111725);border:1px solid #fb718555;border-radius:18px;padding:18px}
+.red b{display:block;font-family:Unbounded;font-size:16px;margin-bottom:6px;color:#fecdd3}
+.red p{color:#cbd5e1;font-size:15px;margin:0}
+.mist{display:grid;gap:8px;margin-top:18px}
+.mist div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.mist span{border-radius:12px;padding:10px 12px;font-size:15px}
+.mist .no{background:#fb718512;border:1px solid #fb718540}
+.mist .ok{background:#a3e63512;border:1px solid #a3e63540}
+
+/* calc */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:20px}
+.cpanel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+label.f{display:block;font-weight:700;margin:6px 0 6px}
+input[type=range]{width:100%;accent-color:#3b82f6;height:30px}
+input[type=number]{width:110px;font:inherit;font-size:16px;background:#0b0f19;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px}
+.row{display:flex;gap:12px;align-items:center}
+.res{display:flex;flex-direction:column;justify-content:center;background:linear-gradient(160deg,#111a2e,#0b0f19);border:1px solid #2a3654}
+.big{font-family:Unbounded;font-size:clamp(44px,8vw,64px);line-height:1}
+.rparts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.rparts span{background:#0b0f19;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:14px}
+#calcMsg{margin-top:12px;font-size:15px}
+
+/* faq */
+details.q{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+details.q summary{cursor:pointer;padding:14px 16px;font-weight:700;list-style:none}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary:after{content:"+";float:right;color:var(--a);font-family:Unbounded}
+details.q[open] summary:after{content:"–"}
+details.q p{padding:0 16px 14px;margin:0;color:#cbd5e1}
+footer{padding:36px 0 60px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+footer li{margin-bottom:4px}
+
+@media(max-width:900px){
+  .hgrid,.calc{grid-template-columns:minmax(0,1fr)}
+  .tl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps,.g3{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:640px){
+  section{padding:42px 0}
+  .cb{grid-template-columns:minmax(0,1fr)}
+  .tl{grid-template-columns:minmax(0,1fr)}
+  .brow{grid-template-columns:minmax(0,1fr) 40px}
+  .brow .btrack{grid-column:1/-1;grid-row:2}
+  .mist div{grid-template-columns:minmax(0,1fr)}
+  .crit>summary{grid-template-columns:40px minmax(0,1fr) auto;gap:10px;padding:14px}
+  .num{width:40px;height:40px;border-radius:12px;font-size:14px}
+  .eq{grid-template-columns:1fr;gap:6px}
+  .eq i{display:none}
+  .prog{top:52px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{nav,.prog,.ghost{display:none}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Bo'limlar"><div class="wrap">
+  <a href="./">← Qo'llanmalar</a>
+  <a href="#formula">Formula</a>
+  <a href="#mezonlar">11 mezon</a>
+  <a href="#muddat">Muddatlar</a>
+  <a href="#todo">To-do</a>
+  <a href="#hujjat">Hujjatlashtirish</a>
+  <a href="#xato">Xatolar</a>
+  <a href="#kalk">Kalkulyator</a>
+  <a href="#savol">Savollar</a>
+  <a class="pill" href="#todo">Boshlash</a>
+</div></nav>
+
+<header class="hero"><div class="wrap hgrid">
+  <div>
+    <span class="tag">Ijtimoiy faollik indeksi · IFI</span>
+    <h1>Grant uchun <span class="grad">20 ball</span> — o'quv yili davomida yig'iladi</h1>
+    <p class="lead">Bu sahifa — sening shaxsiy to-do ro'yxating. Har bir mezon bo'yicha nima qilish, qaysi hujjatni olish va uning ichida nima yozilishi kerakligi shu yerda. Bajarganingga galochka qo'y — belgilar telefoningda saqlanib qoladi.</p>
+    <div class="facts">
+      <div class="fact"><b>11</b><span>mezon</span></div>
+      <div class="fact"><b>100</b><span>ballik indeks</span></div>
+      <div class="fact"><b>÷5</b><span>= grant reytingiga 20 ball</span></div>
+      <div class="fact"><b>3,5</b><span>minimal GPA</span></div>
+    </div>
+  </div>
+  <div class="formula" id="formula">
+    <h3>Grant reytingi qanday hisoblanadi</h3>
+    <p class="mut" style="font-size:14px;margin:0">VMQ 149-son qarori bilan tasdiqlangan Nizom, 14–15-bandlar</p>
+    <div class="fbar" role="img" aria-label="100 ballik reyting: 80 ball GPA, 20 ball ijtimoiy faollik">
+      <div class="g">80 ball<small>Akademik: GPA × 16</small></div>
+      <div class="s">20<small>IFI ÷ 5</small></div>
+    </div>
+    <div class="eq">
+      <div><b>GPA × 16</b><span>maks. 80</span></div><i>+</i>
+      <div><b>IFI ÷ 5</b><span>maks. 20</span></div><i>=</i>
+      <div><b>100</b><span>reyting bali</span></div>
+    </div>
+    <p class="note">Misol: GPA 4,5 → 72 ball. IFI 85 → 17 ball. Jami <b style="color:var(--ink)">89</b>. Ball teng bo'lsa, GPA yuqorisi ustun turadi.</p>
+  </div>
+</div></header>
+
+<section id="mezonlar"><div class="wrap">
+  <h2>100 ball kimning qo'lida</h2>
+  <p class="lead">11 ta mezonning 60 balini o'zing hujjat bilan isbotlaysan, 25 balini tyutor (4-kursdan boshlab dekan o'rinbosari) qo'yadi, 15 balini HEMIS o'zi hisoblaydi. Lekin tyutor ham dalilga qarab baho qo'yadi — demak, hammasini sen yig'asan.</p>
+  <div class="split" role="img" aria-label="Talaba 60, tyutor 25, tizim 15">
+    <div style="flex:60;background:var(--me)">Sen · 60</div>
+    <div style="flex:25;background:var(--ty)">Tyutor · 25</div>
+    <div style="flex:15;background:var(--sys)">HEMIS · 15</div>
+  </div>
+  <div class="legend">
+    <span style="--c0:var(--me)">Sen yuklaysan, tyutor tasdiqlaydi</span>
+    <span style="--c0:var(--ty)">Tyutor / mas'ul qo'yadi</span>
+    <span style="--c0:var(--sys)">HEMIS avtomatik</span>
+  </div>
+  <div class="bars" id="bars"></div>
+</div></section>
+
+<section id="muddat"><div class="wrap">
+  <h2>Yil davomida yig', iyulda topshir</h2>
+  <p class="lead">Muddatlar 186-son buyruq bilan tasdiqlangan Metodikaning 5–7-bandlarida. Aniq sanani OTMing va HEMIS e'lonlaridan kuzatib bor.</p>
+  <div class="tl">
+    <div><b>Sentabr – iyun</b><p>Tadbir, to'garak, tanlov, tashrif — har biridan keyin darhol dalilni saqla. Kitoblarni o'qib, test topshir.</p></div>
+    <div class="hot"><b>10-iyulgacha</b><p>Barcha hujjatlarni HEMIS «Ijtimoiy faollik» bo'limiga yuklab bo'l.</p></div>
+    <div><b>15-iyulgacha</b><p>Tyutor va mas'ullar hujjatlarni tasdiqlaydi yoki izoh bilan rad etadi.</p></div>
+    <div><b>25-iyulgacha</b><p>Ijtimoiy faollik komissiyasi (kamida 9 kishi) baholaydi.</p></div>
+    <div><b>Avgust</b><p>1-avgust — natijalar Maxsus komissiyaga, 25-avgustgacha grant ro'yxati OTM saytida.</p></div>
+  </div>
+  <div class="warn" style="margin-top:16px"><b>Norozi bo'lsang:</b> grant reytingi natijasi e'lon qilingach — 48 soat ichida OTM sayti orqali apellyatsiya (Nizom, 20-band, 3 kunda ko'riladi). IFI hisobidan norozi bo'lsang — 10 ish kuni ichida OTMga yozma yoki elektron shikoyat (Metodika, 8–9-band). Shikoyat ko'rilayotganda qatnashish huquqing bor.</div>
+</div></section>
+
+<section id="todo"><div class="wrap">
+  <h2>To-do ro'yxat</h2>
+  <p class="lead">Avval tayyorgarlik, keyin 11 mezon. Kartani bosib och — ichida ball, kerakli hujjat va galochkalar.</p>
+  <div class="prog"><div class="pt"><i id="pbar"></i></div><b id="ptxt">0 / 0</b><button class="ghost" id="reset" type="button">Tozalash</button></div>
+  <div id="confirm" class="warn" hidden style="margin:-6px 0 16px">Hamma galochkalar o'chiriladi. <button class="ghost" id="yes" type="button">Ha, tozalash</button> <button class="ghost" id="no" type="button">Bekor</button></div>
+
+  <div class="phase">
+    <h3>0. Boshlashdan oldin <small id="c-prep"></small></h3>
+    <div id="prep"></div>
+  </div>
+  <div id="crits"></div>
+  <div class="phase">
+    <h3>Yakuniy tekshiruv (iyul) <small id="c-final"></small></h3>
+    <div id="final"></div>
+  </div>
+</div></section>
+
+<section id="hujjat"><div class="wrap">
+  <h2>Hujjatlashtirish tartibi</h2>
+  <p class="lead">Asosiy qoida: dalil tadbir kuni yig'iladi, iyulda emas. Iyulda hech kim senga o'tgan yilgi tadbir uchun ma'lumotnoma yozib bermaydi.</p>
+  <div class="steps">
+    <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10H3z"/></svg></div><b>1. Papka och</b><p>Telefon yoki Google Drive'da «IFI_o'quv-yili» papkasi, ichida 11 ta papka — har mezonga bittadan. Telegram «Saved Messages»ni ham shu maqsadda ishlatsa bo'ladi.</p></div>
+    <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="4"/><path d="M4 7h4l2-3h4l2 3h4v13H4z"/></svg></div><b>2. Tadbir kuni — 3 ta dalil</b><p>O'zing ko'ringan foto (joy nomi yoki geolokatsiya bilan), sana, tashkilotchi kimligi. Chipta, ro'yxat, post havolasi bo'lsa — qo'sh.</p></div>
+    <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 13h7M9 17h5"/></svg></div><b>3. Ma'lumotnomani o'z vaqtida ol</b><p>To'garak rahbari, murabbiy, kutubxona — semestr oxirida imzo, muhr va sana bilan ma'lumotnoma so'ra.</p></div>
+    <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 12l3 3 5-6"/></svg></div><b>4. PDF qil</b><p>Bir mezon — bitta tiniq PDF. Telefonda: Google Drive → «Skanerlash» yoki iPhone «Notes» → «Hujjatni skanerlash». Bir nechta rasm bo'lsa — Wordga ketma-ket qo'yib, ostiga sanasini yozib, PDF qilib saqla.</p></div>
+    <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 20h16"/></svg></div><b>5. HEMISga yukla</b><p>my.hemis.uz yoki HEMIS ilovasi → «Ijtimoiy faollik» → «+ Yaratish» (yiliga bir marta) → mezonda «+ Ma'lumot qo'shish» → mezonni tanla → PDF → «Saqlash».</p></div>
+    <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/></svg></div><b>6. Holatni kuzat</b><p>Sariq «Kutilmoqda» — tyutor ko'rmoqda. Yashil «Tasdiqlandi» — ball qo'shildi. Qizil «Rad etildi» — izohni o'qi, tuzat, qayta yubor.</p></div>
+  </div>
+  <div class="cb" style="padding:0;margin-top:16px">
+    <div class="box"><h4>Fayl nomlash (lotin harfida)</h4>
+      <div class="files"><code>01_Kitobxonlik_Aliyev_Ali.pdf</code><code>02_Togarak_IT_Aliyev_Ali.pdf</code><code>05_Tanlov_Viloyat_2orin_Aliyev_Ali.pdf</code><code>09_Tashrif_Oktabr_Aliyev_Ali.pdf</code></div>
+    </div>
+    <div class="box"><h4>Har qanday hujjatda bo'lishi shart</h4>
+      <ul class="dots"><li>F.I.Sh. — pasportdagidek, xatosiz</li><li>Fakultet, kurs, guruh</li><li>Nima qilganing — aniq (qaysi to'garak, qaysi o'rin)</li><li>Sana — aynan joriy o'quv yili ichida</li><li>Mas'ul F.I.Sh., imzo, muhr yoki QR-kod</li><li>O'qiladigan sifat: qiyshiq, xira, kesilgan emas</li></ul>
+    </div>
+  </div>
+  <div class="tip" style="margin-top:16px"><b>Oyiga 10 daqiqa:</b> har oyning oxirgi kuni telefon eslatmasi qo'y — shu oydagi foto va hujjatlarni papkalarga ajrat, kerakli ma'lumotnomani so'rab qo'y. Iyulda bosh og'riq bo'lmaydi.</div>
+</div></section>
+
+<section id="xato"><div class="wrap">
+  <h2>Qizil chiziqlar</h2>
+  <p class="lead">Bular bir zumda butun yillik mehnatni yo'qqa chiqarishi mumkin.</p>
+  <div class="g3">
+    <div class="red"><b>GPA 3,5 dan past</b><p>Joriy o'quv yilida GPA 3,5 dan past bo'lsa, grant qayta taqsimotida umuman qatnasha olmaysan (Nizom, 13-band). IFI qancha baland bo'lmasin.</p></div>
+    <div class="red"><b>Intizomiy jazo</b><p>Ichki tartib yoki Odob-axloq kodeksini buzib jazo olsang, IFIdan 15 ballgacha olib tashlanishi mumkin (Metodika ilovasi, izoh).</p></div>
+    <div class="red"><b>Dresskod va odob</b><p>Metodikada: bu talablar buzilgan taqdirda talabaning hujjatlari tanlov uchun qabul qilinmaydi (4-mezon).</p></div>
+  </div>
+  <h2 style="margin-top:40px">Nega hujjat rad etiladi</h2>
+  <div class="mist" id="mist"></div>
+</div></section>
+
+<section id="kalk"><div class="wrap">
+  <h2>Reytingingni hisoblab ko'r</h2>
+  <p class="lead">Taxminiy hisob. Haqiqiy natija komissiya tasdiqlagan ballar bo'yicha chiqadi.</p>
+  <div class="calc">
+    <div class="cpanel">
+      <label class="f" for="gpa">GPA (joriy o'quv yili)</label>
+      <div class="row"><input type="range" id="gpaR" min="2" max="5" step="0.01" value="4.2" aria-label="GPA"><input type="number" id="gpa" min="2" max="5" step="0.01" value="4.2"></div>
+      <label class="f" for="ifi" style="margin-top:14px">IFI bali (100 dan)</label>
+      <div class="row"><input type="range" id="ifiR" min="0" max="100" step="1" value="70" aria-label="IFI"><input type="number" id="ifi" min="0" max="100" step="1" value="70"></div>
+      <p class="note">Esda tut: IFI ichidagi «akademik o'zlashtirish» mezoni ham GPAdan olinadi (maks. 10 ball). Ya'ni yaxshi o'qish ikki joyda ball beradi.</p>
+    </div>
+    <div class="cpanel res">
+      <span class="mut">Grant reyting bali</span>
+      <div class="big grad" id="total">0</div>
+      <div class="rparts"><span>GPA × 16 = <b id="pa">0</b></span><span>IFI ÷ 5 = <b id="ps">0</b></span></div>
+      <div id="calcMsg"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="savol"><div class="wrap">
+  <h2>Tez-tez so'raladigan savollar</h2>
+  <div id="faq"></div>
+</div></section>
+
+<footer><div class="wrap">
+  <p><b style="color:var(--ink)">Manbalar</b> — barcha ball va muddatlar shu hujjatlardan olingan:</p>
+  <ul>
+    <li>Oliy ta'lim, fan va innovatsiyalar vazirining 2025-yil 16-maydagi 186-son buyrug'i va unga ilova «Ijtimoiy faollik indeksi»ni baholash Metodikasi</li>
+    <li>Vazirlar Mahkamasining 2025-yil 10-martdagi 149-son qarori bilan tasdiqlangan grantlarni taqdim etish va qayta taqsimlash Nizomi, 2-ilova — <a href="https://lex.uz/docs/-7429154">lex.uz/docs/-7429154</a></li>
+    <li>HEMIS «Ijtimoiy faollik indeksi» yo'riqnomasi (my.hemis.uz / tyutor.hemis.uz)</li>
+  </ul>
+  <p>OTMing o'z ichki tartibida qo'shimcha talab qo'yishi mumkin — tyutoringdan so'rab tur. Galochkalar faqat shu qurilmada saqlanadi.</p>
+</div></footer>
+
+<script>
+{
+const W={me:'var(--me)',ty:'var(--ty)',sys:'var(--sys)'};
+const WHO={me:'Sen yuklaysan · tyutor tasdiqlaydi',ty:'Tyutor / mas\'ul baholaydi',sys:'HEMIS avtomatik'};
+
+const C=[
+{n:1,t:'Kitobxonlik madaniyati',max:20,w:'me',
+ pts:[['10–12 ta kitob',20],['7–9 ta',15],['4–6 ta',10],['0 ta',0]],
+ how:'Vazirlik tavsiya etgan 100 ta eng sara badiiy asar ro\'yxatidan o\'qiysan. Metodikaga ko\'ra, har bir o\'qilgan asar bo\'yicha OTMdagi ARMda (axborot-resurs markazi) HEMIS orqali o\'z login-paroling bilan kompyuterda test topshirasan — ijobiy natija avtomatik ball beradi.',
+ doc:['ARMdagi test natijalari (asosiy dalil)','OTMing hujjat yuklashni so\'rasa: kutubxona ma\'lumotnomasi yoki kitobxonlik daftari'],
+ inside:['F.I.Sh., guruh','O\'qilgan asarlar nomi va soni — faqat 100 talik ro\'yxatdan','Sana (joriy o\'quv yili), kutubxona mas\'ulining imzosi va muhri'],
+ tip:'Oyiga bitta kitob = yil oxirida 10 ta = 20 ball. Har kitobni tugatgan haftangda testini topshir — iyulga yig\'ib qo\'yma.',
+ todo:['100 talik ro\'yxatni topdim va o\'zimga 10–12 ta kitob tanladim','Kitob o\'qish rejasini tuzdim (oyiga 1 ta)','Har kitobdan keyin ARMda testini topshirib bordim','Kamida 10 ta kitob testidan o\'tdim']},
+{n:2,t:'«5 muhim tashabbus» to\'garaklari',max:20,w:'me',
+ pts:[['Har bir to\'garakda faol ishtirok',10],['Madaniyat va san\'at',10],['Sport seksiyasi',10],['Axborot texnologiyalari',10],['Kitobxonlik va adabiyot',10],['Bandlik',10],['To\'garakni o\'zing tashkil etsang',20]],
+ how:'Har bir to\'garak 10 ball, lekin mezon bo\'yicha jami 20 dan oshmaydi. Ya\'ni 2 ta to\'garak yoki o\'zing tashkil qilgan va samarali ishlayotgan 1 ta to\'garak = 20.',
+ doc:['To\'garak rahbarining ma\'lumotnomasi','Qatnashish jurnali/varaqasi yoki OTM buyrug\'i'],
+ inside:['F.I.Sh., guruh, to\'garak nomi va yo\'nalishi','Qatnashgan davr va «faol ishtirok etdi» degan baho','To\'garak rahbari F.I.Sh. va imzosi','Tasdiq: kafedra mudiri, Iqtidorli talabalar bo\'limi yoki Yoshlar bilan ishlash bo\'limi boshlig\'i (tegishliligiga qarab)','O\'zing tashkil qilgan bo\'lsang: OTM buyrug\'i, reja, a\'zolar ro\'yxati, mashg\'ulot fotolari'],
+ tip:'Sport seksiyasi shu yerda ham, 10-mezonda ham ish beradi — ikkalasi uchun alohida hujjat ol.',
+ todo:['Kamida 2 ta to\'garakka yozildim (yoki o\'zim to\'garak ochdim)','Mashg\'ulotlarga muntazam qatnashib, fotolarni saqladim','Semestr oxirida rahbardan imzoli ma\'lumotnoma oldim','Ma\'lumotnomani mas\'ul bo\'lim boshlig\'iga tasdiqlatdim']},
+{n:3,t:'Akademik o\'zlashtirish',max:10,w:'sys',
+ pts:[['GPA 5,0',10],['4,9',9.7],['4,8',9.3],['4,7',9],['4,6',8.7],['4,5',8.3],['4,4',8],['4,3',7.7],['4,2',7.3],['4,1',7],['4,0',6.7],['3,9',6.3],['3,8',6],['3,7',5.7],['3,6',5.3],['3,5',5]],
+ how:'HEMIS GPAni o\'zi oladi va har semestr yakunida ballni avtomatik qo\'yadi. Hujjat yuklanmaydi.',
+ doc:['Hech narsa — HEMIS avtomatik'],
+ inside:['HEMISdagi baholaring to\'g\'ri kiritilganini o\'zing tekshirib tur'],
+ tip:'GPA ikki marta ishlaydi: grant reytingining 80 balli + IFIning 10 balli. Eng katta ta\'sir shu yerda.',
+ todo:['HEMISda baholarim va GPA to\'g\'ri chiqayotganini tekshirdim','Xato bo\'lsa — dekanatga darhol murojaat qildim']},
+{n:4,t:'Ichki tartib va Odob-axloq kodeksi',max:5,w:'ty',
+ pts:[['Kiyinish madaniyati (dresskod)',2],['Odob-axloq kodeksiga rioya',3]],
+ how:'Tyutor (4-kursdan dekan o\'rinbosari) har hafta bir marta platformada baholaydi. Buzilish bo\'yicha farmoyish va buyruqlar ham platformaga yuklanadi.',
+ doc:['Talabadan hujjat talab qilinmaydi — kundalik xulq-atvoring dalil'],
+ inside:['OTMing dresskod talablarini o\'qib chiq va ularga amal qil'],
+ tip:'Bu eng oson 5 ball — va eng xavflisi ham: buzilsa hujjatlaring qabul qilinmasligi, intizomiy jazoda esa 15 ballgacha ayrilish mumkin.',
+ todo:['OTM ichki tartib qoidalari va Odob-axloq kodeksini o\'qib chiqdim','Har kuni dresskodga amal qilaman','Bu yil intizomiy jazo olmadim']},
+{n:5,t:'Tanlov, olimpiada, sport musobaqalari',max:10,w:'me',
+ pts:[['Xalqaro 1–3-o\'rin',10],['Respublika 1/2/3',9+'/'+8+'/'+7],['Viloyat 1/2/3','6/5/4'],['OTM 1/2/3','3/2/1']],
+ how:'Faqat vazirlik va OTMlar tasdiqlagan ro\'yxatdagi tanlovlar hisoblanadi — ro\'yxat platformaga joylanadi. Eng yuqori natijang hisobga olinadi (maks. 10). Har semestr yakunida tyutor hujjatlarni ko\'rib, ball qo\'yadi.',
+ doc:['Diplom yoki sertifikat (o\'rin ko\'rsatilgan)'],
+ inside:['F.I.Sh. xatosiz','Tanlov nomi va bosqichi (OTM / viloyat / respublika / xalqaro)','Egallangan o\'rin — 1, 2 yoki 3','Sana (joriy o\'quv yili), tashkilotchi imzosi, muhri yoki QR-kod'],
+ tip:'Qatnashmoqchi bo\'lgan tanlov ro\'yxatda bormi — oldin tekshir. «Ishtirokchi» sertifikati ball bermaydi.',
+ todo:['Platformadagi tanlovlar ro\'yxatini ko\'rdim va o\'zimga mosini tanladim','Kamida bitta tanlov/olimpiadada qatnashdim','O\'rin olgan diplomimni skanerlab PDF qildim','HEMISda aynan diplomdagi darajani tanlab yukladim']},
+{n:6,t:'Darslarga to\'liq va o\'z vaqtida kelish',max:5,w:'sys',
+ pts:[['Semestrda 0–10 soat qoldirish',5],['10–20 soat','3–4'],['20–30 soat','2–3'],['30 soatdan ko\'p',0]],
+ how:'Davomat HEMISdan kunlik tahlil qilinadi, tyutor tasdiqlaydi. HEMIS yo\'riqnomasidagi jadval: 11–15 soat — 4, 16–25 — 3, 26–30 — 2.',
+ doc:['Sababli qoldirsang: ma\'lumotnoma (kasallik — tibbiy ma\'lumotnoma), ariza va boshqa tasdiqlovchi hujjat'],
+ inside:['Sana va qoldirilgan kunlar','Sabab va uni bergan tashkilot muhri'],
+ tip:'Sababli dars faqat hujjat bilan tasdiqlansa tizimda o\'zgaradi — hujjatni o\'sha haftaning o\'zida dekanatga topshir.',
+ todo:['HEMISda NB soatlarimni har oy tekshiraman','Sababli qoldirgan darslarim hujjatini o\'z vaqtida topshirdim']},
+{n:7,t:'«Ma\'rifat darslari»da faol ishtirok',max:10,w:'ty',
+ pts:[['Davomat 90–100%',6],['70–80%',4],['60–70%',2],['Faollik',4]],
+ how:'Davomat va faollikni mas\'ul professor-o\'qituvchi platformaga kiritadi.',
+ doc:['Talabadan hujjat talab qilinmaydi — darsga kelish va faollik dalil'],
+ inside:['Chiqish, taqdimot, savol-javobda qatnashsang — mavzu va sanasini o\'zing ham yozib qo\'y'],
+ tip:'Faollik uchun 4 ball — jim o\'tirish emas: kamida bir marta chiqish qil yoki taqdimot tayyorla.',
+ todo:['Ma\'rifat darslarining 90% dan ko\'pida qatnashdim','Kamida 1 marta chiqish/taqdimot qildim']},
+{n:8,t:'Volontyorlik va jamoat ishlari',max:5,w:'ty',
+ pts:[['Ma\'naviy-ma\'rifiy tadbirlar'],['Umumxalq bayramlari'],['Umumxalq hasharlari'],['OTM jamoatchilik ishlari'],['Volontyorlik, tashkilotchilik']],
+ how:'O\'quv yili yakunida tyutor (4-kursdan dekan o\'rinbosari) jami 5 ballgacha baholaydi. Har bir ish tasdiqlovchi hujjat bilan.',
+ doc:['Tadbirdagi foto (o\'zing ko\'rinib)','Minnatdorchilik xati, sertifikat yoki ishtirokchilar ro\'yxati','Volontyorlik tashkilotining ma\'lumotnomasi'],
+ inside:['Tadbir nomi, sana, joy','Tashkilotchi va sening roling'],
+ tip:'Hashar, bayram, aksiya — har biridan keyin o\'sha kuni tyutorga 1–2 ta foto tashlab qo\'y. Yil oxirida u eslab qolmaydi.',
+ todo:['Kamida 3 ta jamoat tadbiri/hasharida qatnashdim','Har biridan foto va sana saqladim','Dalillarni tyutorga topshirdim']},
+{n:9,t:'Teatr, muzey, kino, tarixiy joylar',max:5,w:'me',
+ pts:[['Har oyda kamida 1 marta',5],['Har 2 oyda 1 marta',3],['Semestrda 1 marta',1]],
+ how:'Teatr, muzey, kinozal, xiyobon, Samarqand, Buxoro, Xiva, Qo\'qon, Shahrisabz kabi qadimiy shaharlar (OTMing joylashgan hududdan tashqaridagi), turizm va ekoturizm maskanlari hisoblanadi. Tyutor tasdiqlaydi.',
+ doc:['Joyda tushilgan foto — geolokatsiya bilan','Chipta (bo\'lsa)'],
+ inside:['Har bir tashrif: joy nomi + sana','Fotoda sen ko\'rinishing va joy tanilishi kerak','Bir nechta tashrif — bitta PDFda, sana tartibida'],
+ tip:'Kamera sozlamasida «Joylashuv» (geotag)ni yoq — har foto avtomatik joy va sana bilan saqlanadi. Oyiga bitta = 5 ball.',
+ todo:['Kamera geolokatsiyasini yoqdim','Har oy kamida bitta madaniy joyga bordim','Fotolarni oylar bo\'yicha papkada saqladim','Hammasini sana tartibida bitta PDF qilib yukladim']},
+{n:10,t:'Sport va sog\'lom turmush tarzi',max:5,w:'me',
+ pts:[['OTM terma jamoasi / sport klubi a\'zosi',5],['Muntazam sport (seksiya)',3],['OTM musobaqasida ishtirok',1],['Zararli odatlarsiz (ichish, chekish)','≤2'],['Ozodalik (TTJ/ijara tozaligi)','≤2']],
+ how:'A\'zolik hujjatini sen yuklaysan, tyutor va sport klubi tasdiqlaydi. Sog\'lom turmush tarzini esa har semestr tyutor (TTJda — tarbiyachi) baholaydi. Jami 5 dan oshmaydi.',
+ doc:['Sport klubi / terma jamoa a\'zolik hujjati yoki guvohnomasi','Murabbiy ma\'lumotnomasi'],
+ inside:['F.I.Sh., sport turi, klub yoki jamoa nomi','Mashg\'ulot davri','Murabbiy/klub imzosi va muhri, sana'],
+ tip:'Terma jamoa = darhol 5 ball. Bo\'lmasa: muntazam seksiya (3) + zararli odatlarsiz (2) ham 5 ga yetadi.',
+ todo:['Sport seksiyasi yoki klubiga yozildim','Murabbiydan a\'zolik ma\'lumotnomasini oldim','Yashash joyimni toza tutaman (TTJ/ijara tekshiruvi)']},
+{n:11,t:'Boshqa ma\'naviy-ma\'rifiy faollik',max:5,w:'ty',
+ pts:[['Hamkor tashkilot bilan o\'z tashabbusingda tadbir',3],['Adiblar va boshqa xiyobonlarda tadbir tashkil etish',2],['Tadbir tashkil etishda faol ishtirok',1]],
+ how:'Tengdoshlar orasida va ijtimoiy tarmoqlarda faollik, vatanparvarlik, ilm-ma\'rifat targ\'iboti hisobga olinadi. Har semestr tyutor 5 ballgacha baholaydi.',
+ doc:['Tadbir e\'loni, dasturi, fotolar','Hamkor tashkilot xati yoki ma\'lumotnomasi','Ijtimoiy tarmoqdagi post havolalari va skrinshotlar'],
+ inside:['Tadbir nomi, sana, joy, sening roling (tashkilotchi / ishtirokchi)','Hamkor tashkilot nomi'],
+ tip:'Eng yuqori ball — tashabbus seniki bo\'lganda. Do\'stlar bilan kichik kitob kechasi yoki xiyobonda she\'riyat soati ham hisob.',
+ todo:['Kamida bitta ma\'naviy tadbir tashkil etishda qatnashdim','Fotolar va post havolalarini saqladim','Dalillarni tyutorga topshirdim']}
+];
+
+const PREP=['my.hemis.uz (yoki HEMIS ilovasi) login-parolim ishlaydi','«Ijtimoiy faollik» bo\'limida joriy yil uchun «+ Yaratish»ni bosdim (yiliga 1 marta)','Tyutorim kimligini va u bilan aloqa yo\'lini bilaman','Telefon/Drive\'da 11 ta papkali «IFI» papkasini ochdim','Kamera geolokatsiyasini yoqdim','Har oy oxiriga «IFI 10 daqiqa» eslatmasini qo\'ydim','OTM dresskod va Odob-axloq kodeksini o\'qidim'];
+const FINAL=['Barcha hujjatlar joriy o\'quv yiliga tegishli','Har bir PDF tiniq, F.I.Sh., sana, imzo/muhr ko\'rinadi','10-iyulgacha hamma bo\'limga yuklab «Saqlash»ni bosdim','Hammasi «Tasdiqlandi» (yashil) — rad etilganini tuzatib qayta yubordim','GPA 3,5 dan yuqori ekanini tekshirdim','Natija e\'lon qilingach, ballarimni tekshirdim (xato bo\'lsa — 48 soat ichida apellyatsiya)'];
+
+const MIST=[
+['O\'tgan o\'quv yilidagi diplom','Faqat joriy o\'quv yilida berilgan hujjat'],
+['Xira, qiyshiq, cheti kesilgan rasm','Tiniq skaner qilingan PDF'],
+['Imzo-muhrsiz Wordda yozilgan matn','Mas\'ul imzosi, muhri yoki QR-kodi bor hujjat'],
+['«Ishtirok etdi» sertifikati','1, 2 yoki 3-o\'rin aniq yozilgan diplom'],
+['Viloyat diplomini «respublika» deb tanlash','Diplomdagi darajaga aynan mos mezon'],
+['Ro\'yxatda yo\'q tanlov diplomi','Platformadagi tasdiqlangan tanlovlar ro\'yxatidan'],
+['Fotoda sen yo\'qsan yoki joy tanilmaydi','O\'zing ko\'ringan, geolokatsiyali foto'],
+['Hammasi iyulda shoshib yig\'ilgan','Har tadbirdan keyin darhol saqlangan dalil']
+];
+
+const FAQ=[
+['Bir yilda nechta ariza ochiladi?','Bitta. «+ Yaratish» yiliga bir marta bosiladi, keyin hamma hujjat shu arizaning ichiga qo\'shiladi.'],
+['IFI 100 ball bo\'lsa — grant kafolatmi?','Yo\'q. IFI grant reytingiga ko\'pi bilan 20 ball beradi, qolgan 80 ball GPAdan (GPA × 16). Reyting yo\'nalishdagi boshqa talabalar bilan solishtiriladi va GPA 3,5 dan past bo\'lsa qatnasha olmaysan.'],
+['Kimlar grant qayta taqsimotida qatnashadi?','Grant ajratilgan bakalavriat yo\'nalishining 2-kursidan boshlab o\'qiyotgan, joriy yilda GPA 3,5 va undan yuqori bo\'lgan talabalar (Nizom, 2, 13-bandlar). 1-kurs qatnashmaydi.'],
+['Tyutor mezonlariga ham hujjat yuklaymanmi?','Odob-axloq, Ma\'rifat darsi, volontyorlik va boshqa ma\'naviy faollikka tyutor yoki mas\'ul o\'zi baho qo\'yadi. Lekin dalillarni (foto, xat, sertifikat) unga sen berasan — bermasang, u bilmaydi.'],
+['3 ta to\'garakka qatnashsam 30 ball bo\'ladimi?','Yo\'q, mezon bo\'yicha maksimum 20. Ikkita to\'garak yetarli.'],
+['Hujjatim rad etildi, endi nima?','Tyutor yozgan izohni o\'qi, kamchilikni tuzat va qayta yubor — 15-iyulgacha ulgurishga harakat qil.'],
+['4-kursdaman, tyutorim yo\'q — kim baholaydi?','4-kurs va undan yuqori talabalar uchun tyutor o\'rniga fakultet dekan o\'rinbosari xulosa beradi.'],
+['Natijaga rozi bo\'lmasam?','Reyting natijasi e\'lon qilingach 48 soat ichida OTM sayti orqali apellyatsiya ber. IFI hisobi bo\'yicha esa 10 ish kuni ichida OTMga yozma/elektron shikoyat qilish mumkin.']
+];
+
+/* storage */
+const KEY='ifi-todo-v1';
+let st={};
+try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){st={}}
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.data&&hot.data.st)st=Object.assign(st,hot.data.st);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){} };
+if(hot&&hot.snapshot)hot.snapshot(()=>({st}));
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const box=(id,txt)=>`<label class="chk"><input type="checkbox" data-k="${id}" ${st[id]?'checked':''}><span>${esc(txt)}</span></label>`;
+
+/* bars */
+document.getElementById('bars').innerHTML=C.map(c=>`<div class="brow"><span>${c.n}. ${esc(c.t)}</span><div class="btrack"><i style="width:${c.max*5}%;background:${W[c.w]}"></i></div><b>${c.max}</b></div>`).join('');
+
+/* criteria */
+document.getElementById('prep').innerHTML=PREP.map((t,i)=>box('p'+i,t)).join('');
+document.getElementById('final').innerHTML=FINAL.map((t,i)=>box('f'+i,t)).join('');
+document.getElementById('crits').innerHTML=C.map(c=>`
+<details class="crit" id="m${c.n}">
+ <summary>
+  <div class="num" style="background:${W[c.w]}">${c.n}</div>
+  <div><div class="t">${esc(c.t)}</div><div class="who">${WHO[c.w]}</div></div>
+  <div class="mx">${c.max}<small>ball</small><span class="cnt" data-c="${c.n}"></span></div>
+ </summary>
+ <div class="cb">
+  <div class="box full"><h4>Ball qanday beriladi</h4><div class="pts">${c.pts.map(p=>`<span>${esc(p[0])}${p[1]!==undefined?` · <b>${esc(p[1])}</b>`:''}</span>`).join('')}</div><p style="margin:10px 0 0;font-size:15px">${esc(c.how)}</p></div>
+  <div class="box"><h4>Qanday hujjat kerak</h4><ul class="dots">${c.doc.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div>
+  <div class="box"><h4>Hujjat ichida nima bo'lishi kerak</h4><ul class="dots">${c.inside.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div>
+  <div class="tip full"><b>Fishka:</b> ${esc(c.tip)}</div>
+  <div class="full">${c.todo.map((t,i)=>box('c'+c.n+'_'+i,t)).join('')}</div>
+ </div>
+</details>`).join('');
+
+document.getElementById('mist').innerHTML=MIST.map(m=>`<div><span class="no">✕ ${esc(m[0])}</span><span class="ok">✓ ${esc(m[1])}</span></div>`).join('');
+document.getElementById('faq').innerHTML=FAQ.map(q=>`<details class="q"><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('');
+
+/* progress */
+const all=()=>[...document.querySelectorAll('input[data-k]')];
+const upd=()=>{
+  const a=all(),d=a.filter(x=>x.checked).length;
+  document.getElementById('pbar').style.width=(a.length?d/a.length*100:0)+'%';
+  document.getElementById('ptxt').textContent=d+' / '+a.length;
+  const grp=(sel,el)=>{const x=[...document.querySelectorAll(sel)];el.textContent=x.filter(i=>i.checked).length+' / '+x.length};
+  grp('#prep input',document.getElementById('c-prep'));
+  grp('#final input',document.getElementById('c-final'));
+  document.querySelectorAll('.cnt').forEach(el=>{const x=[...document.querySelectorAll('#m'+el.dataset.c+' input')];const k=x.filter(i=>i.checked).length;el.textContent=k===x.length?'✓ tayyor':k+'/'+x.length});
+};
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){st[k]=e.target.checked;save();upd()}});
+const cf=document.getElementById('confirm');
+document.getElementById('reset').onclick=()=>{cf.hidden=false};
+document.getElementById('no').onclick=()=>{cf.hidden=true};
+document.getElementById('yes').onclick=()=>{st={};save();all().forEach(x=>x.checked=false);cf.hidden=true;upd()};
+upd();
+
+/* calculator */
+const g=document.getElementById('gpa'),gr=document.getElementById('gpaR'),f=document.getElementById('ifi'),fr=document.getElementById('ifiR');
+if(st.gpa)g.value=gr.value=st.gpa;if(st.ifi!==undefined)f.value=fr.value=st.ifi;
+const calc=()=>{
+  const G=Math.min(5,Math.max(0,parseFloat(g.value)||0)),I=Math.min(100,Math.max(0,parseFloat(f.value)||0));
+  const a=G*16,s=I/5;
+  document.getElementById('pa').textContent=a.toFixed(1);
+  document.getElementById('ps').textContent=s.toFixed(1);
+  document.getElementById('total').textContent=(a+s).toFixed(1);
+  const m=document.getElementById('calcMsg');
+  m.innerHTML=G<3.5?'<span style="color:var(--warn)">GPA 3,5 dan past — grant qayta taqsimotida qatnasha olmaysan. Avval GPAni ko\'tar.</span>':'<span class="mut">Har +10 IFI bali reytingga +2 ball, har +0,1 GPA esa +1,6 ball (va IFIda ham ball) qo\'shadi.</span>';
+  st.gpa=G;st.ifi=I;save();
+};
+const pair=(n,r)=>{n.addEventListener('input',()=>{r.value=n.value;calc()});r.addEventListener('input',()=>{n.value=r.value;calc()})};
+pair(g,gr);pair(f,fr);calc();
+}
+</script>
+</body>
+</html>
