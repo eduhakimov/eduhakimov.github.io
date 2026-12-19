@@ -8,10 +8,9 @@
 <meta name="claude:search" content="IFI to-do: talabalar uchun ijtimoiy faollik indeksi (IFI) bo'yicha sodda qo'llanma va galochka qo'yiladigan to-do ro'yxat. 11 ta mezon, har biri uchun qanday hujjat kerakligi, hujjat ichida nima bo'lishi, muddatlar va grant reytingi kalkulyatori. Qorong'i, gradientli, telefonga moslashgan sahifa.">
 <link rel="canonical" href="https://eduhakimov.github.io/qollanmalar/ijtimoiy-faollik-indeksi.html">
 <script src="../eh-erta.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Unbounded:wght@700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Unbounded:wght@700&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" href="../fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../fonts/fonts.css">
 <style>
 :root{
   color-scheme:dark;
@@ -72,7 +71,7 @@ nav .pill{flex:none;margin-left:0;background:var(--grad);color:#05070c;font-weig
 @media(max-width:900px){.hero{min-height:0}.h20{right:-14%;top:22%;font-size:64vw}}
 .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
-.fact b{display:block;font-family:Unbounded;font-size:clamp(22px,2.4vw,30px)}
+.fact b{display:block;font-family:Unbounded,Manrope,system-ui,sans-serif;font-size:clamp(22px,2.4vw,30px)}
 .fact span{font-size:13px;color:var(--mut)}
 
 /* formula card */
@@ -85,9 +84,9 @@ nav .pill{flex:none;margin-left:0;background:var(--grad);color:#05070c;font-weig
 .fbar small{font-weight:600;font-size:11px;opacity:.85}
 .eq{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center;text-align:center;margin-top:14px}
 .eq div{background:#0a0e17;border:1px solid var(--line);border-radius:12px;padding:10px 6px}
-.eq b{display:block;font-family:Unbounded;font-size:18px}
+.eq b{display:block;font-family:Unbounded,Manrope,system-ui,sans-serif;font-size:18px}
 .eq span{font-size:12px;color:var(--mut)}
-.eq i{font-style:normal;font-family:Unbounded;color:var(--mut)}
+.eq i{font-style:normal;font-family:Unbounded,Manrope,system-ui,sans-serif;color:var(--mut)}
 .note{font-size:13px;color:var(--mut);margin-top:12px}
 
 /* split bar */
@@ -99,13 +98,13 @@ nav .pill{flex:none;margin-left:0;background:var(--grad);color:#05070c;font-weig
 .brow{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) 44px;gap:12px;align-items:center;font-size:14px}
 .btrack{height:14px;background:#0a0e17;border-radius:99px;overflow:hidden}
 .btrack i{display:block;height:100%;border-radius:99px}
-.brow b{text-align:right;font-family:Unbounded;font-size:14px}
+.brow b{text-align:right;font-family:Unbounded,Manrope,system-ui,sans-serif;font-size:14px}
 
 /* timeline */
 .tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:24px;counter-reset:t}
 .tl div{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;padding-top:44px}
 .tl div:before{counter-increment:t;content:counter(t);position:absolute;top:12px;left:16px;width:24px;height:24px;border-radius:50%;background:var(--grad);color:#05070c;font-weight:800;font-size:13px;display:grid;place-items:center}
-.tl b{display:block;font-family:Unbounded;font-size:16px;margin-bottom:4px}
+.tl b{display:block;font-family:Unbounded,Manrope,system-ui,sans-serif;font-size:16px;margin-bottom:4px}
 .tl .hot{border-color:#22d3ee88;background:linear-gradient(160deg,#0f2230,#111725)}
 .tl p{font-size:14px;color:var(--mut);margin:0}
 
@@ -113,7 +112,7 @@ nav .pill{flex:none;margin-left:0;background:var(--grad);color:#05070c;font-weig
 .prog{position:sticky;top:56px;z-index:10;background:rgba(13,17,27,.92);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;padding:12px 16px;display:flex;gap:14px;align-items:center;margin:20px 0}
 .prog .pt{flex:1;height:10px;background:#0a0e17;border-radius:99px;overflow:hidden}
 .prog .pt i{display:block;height:100%;width:0;background:var(--grad);transition:width .3s}
-.prog b{font-family:Unbounded;font-size:15px;white-space:nowrap}
+.prog b{font-family:Unbounded,Manrope,system-ui,sans-serif;font-size:15px;white-space:nowrap}
 button{font:inherit;cursor:pointer}
 .ghost{background:none;border:1px solid var(--line);color:var(--mut);border-radius:10px;padding:8px 12px;min-height:40px}
 .ghost:hover{color:var(--ink);border-color:#3b4a66}
@@ -128,10 +127,10 @@ button{font:inherit;cursor:pointer}
 .crit{background:var(--card);border:1px solid var(--line);border-radius:20px;margin-bottom:16px;overflow:hidden}
 .crit>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 18px}
 .crit>summary::-webkit-details-marker{display:none}
-.num{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-family:Unbounded;font-weight:700;color:#05070c}
+.num{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-family:Unbounded,Manrope,system-ui,sans-serif;font-weight:700;color:#05070c}
 .crit .t{font-weight:800;font-size:17px;line-height:1.25}
 .crit .who{font-size:13px;color:var(--mut);margin-top:3px}
-.mx{text-align:right;font-family:Unbounded;font-size:20px}
+.mx{text-align:right;font-family:Unbounded,Manrope,system-ui,sans-serif;font-size:20px}
 .mx small{display:block;font-family:Manrope;font-size:12px;color:var(--mut);font-weight:600}
 .mx .cnt{font-size:12px;color:var(--a);font-family:Manrope;font-weight:700}
 .cb{padding:0 18px 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
@@ -177,7 +176,7 @@ ul.dots li{margin-bottom:5px}
 /* red lines + mistakes */
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
 .red{background:linear-gradient(160deg,#2a1018,#111725);border:1px solid #fb718555;border-radius:18px;padding:18px}
-.red b{display:block;font-family:Unbounded;font-size:16px;margin-bottom:6px;color:#fecdd3}
+.red b{display:block;font-family:Unbounded,Manrope,system-ui,sans-serif;font-size:16px;margin-bottom:6px;color:#fecdd3}
 .red p{color:#cbd5e1;font-size:15px;margin:0}
 .mist{display:grid;gap:8px;margin-top:18px}
 .mist div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
@@ -193,7 +192,7 @@ input[type=range]{width:100%;accent-color:#3b82f6;height:30px}
 input[type=number]{width:110px;font:inherit;font-size:16px;background:#0b0f19;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px}
 .row{display:flex;gap:12px;align-items:center}
 .res{display:flex;flex-direction:column;justify-content:center;background:linear-gradient(160deg,#111a2e,#0b0f19);border:1px solid #2a3654}
-.big{font-family:Unbounded;font-size:clamp(44px,8vw,64px);line-height:1}
+.big{font-family:Unbounded,Manrope,system-ui,sans-serif;font-size:clamp(44px,8vw,64px);line-height:1}
 .rparts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .rparts span{background:#0b0f19;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:14px}
 #calcMsg{margin-top:12px;font-size:15px}
@@ -202,7 +201,7 @@ input[type=number]{width:110px;font:inherit;font-size:16px;background:#0b0f19;co
 details.q{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
 details.q summary{cursor:pointer;padding:14px 16px;font-weight:700;list-style:none}
 details.q summary::-webkit-details-marker{display:none}
-details.q summary:after{content:"+";float:right;color:var(--a);font-family:Unbounded}
+details.q summary:after{content:"+";float:right;color:var(--a);font-family:Unbounded,Manrope,system-ui,sans-serif}
 details.q[open] summary:after{content:"–"}
 details.q p{padding:0 16px 14px;margin:0;color:#cbd5e1}
 footer{padding:36px 0 60px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
@@ -229,7 +228,8 @@ footer li{margin-bottom:4px}
 .nlogo{display:inline-flex;align-items:center;gap:9px;color:var(--ink)!important;font-weight:800!important;margin-right:6px}
 .nlogo i{flex:none;width:28px;height:28px;border-radius:9px;background:var(--grad);display:grid;place-items:center;font:700 11px Unbounded,sans-serif;font-style:normal;color:#04101a}
 .nsw{flex:none;margin-left:0;display:flex;align-items:center}
-.nsw .i18n-sw{position:static;margin:0}
+.nsw .i18n-sw,.nsw.i18n-sw{position:static;margin:0;align-self:center}
+.nsw .i18n-g button{min-height:36px}
 .sq-bar{background:var(--bg)!important;border:1px solid #2a3654!important;color:var(--ink)!important;box-shadow:0 10px 30px rgba(0,0,0,.5)!important}
 .sq-bar span,.sq-bar kbd{color:var(--mut)!important}
 @media(max-width:560px){nav .wrap{flex-wrap:wrap;row-gap:6px}.nsw{order:5}.fz{order:6;margin-left:auto}}
@@ -247,10 +247,10 @@ footer li{margin-bottom:4px}
 .grow-btns{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
 .gres{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
 .gres span{background:#0b0f19;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px}
-.gres b{color:var(--a);font-family:Unbounded;font-size:15px}
+.gres b{color:var(--a);font-family:Unbounded,Manrope,system-ui,sans-serif;font-size:15px}
 .srcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
 .src{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px}
-.src b{font-family:Unbounded;font-size:16px;color:var(--ink);line-height:1.25}
+.src b{font-family:Unbounded,Manrope,system-ui,sans-serif;font-size:16px;color:var(--ink);line-height:1.25}
 .src p{margin:0;color:#cbd5e1;font-size:15px}
 .src a.btn{align-self:flex-start;margin-top:4px;background:var(--grad);color:#05070c;font-weight:800;text-decoration:none;border-radius:12px;padding:10px 16px;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:640px){.srcs{grid-template-columns:minmax(0,1fr)}.grow{grid-template-columns:minmax(0,1fr) 72px 66px 40px}}
