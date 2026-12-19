@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ijtimoiy faollik indeksi — talaba to-do</title>
-<meta name="description" content="Talabalar uchun ijtimoiy faollik indeksi: grant uchun 20 ball, 11 mezon, kerakli hujjatlar, muddatlar, galochkali ro'yxat va reyting kalkulyatori.">
-<meta name="claude:search" content="Talabalar uchun ijtimoiy faollik indeksi (IFI) bo'yicha sodda qo'llanma va galochka qo'yiladigan to-do ro'yxat. 11 ta mezon, har biri uchun qanday hujjat kerakligi, hujjat ichida nima bo'lishi, muddatlar va grant reytingi kalkulyatori. Qorong'i, gradientli, telefonga moslashgan sahifa.">
+<title>IFI to-do — ijtimoiy faollik indeksi bo'yicha talaba qo'llanmasi</title>
+<meta name="description" content="IFI to-do: talabalar uchun ijtimoiy faollik indeksi qo'llanmasi — grant uchun 20 ball, 11 mezon, kerakli hujjatlar, muddatlar, galochkali ro'yxat va reyting kalkulyatori.">
+<meta name="claude:search" content="IFI to-do: talabalar uchun ijtimoiy faollik indeksi (IFI) bo'yicha sodda qo'llanma va galochka qo'yiladigan to-do ro'yxat. 11 ta mezon, har biri uchun qanday hujjat kerakligi, hujjat ichida nima bo'lishi, muddatlar va grant reytingi kalkulyatori. Qorong'i, gradientli, telefonga moslashgan sahifa.">
 <link rel="canonical" href="https://eduhakimov.github.io/qollanmalar/ijtimoiy-faollik-indeksi.html">
 <script src="../eh-erta.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,7 +28,7 @@ h2{font-size:clamp(22px,3.6vw,32px);margin-bottom:8px}
 h3{font-size:17px}
 p{margin:0 0 10px}
 a{color:var(--a)}
-.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .mut{color:var(--mut)}
 section{padding:56px 0;border-top:1px solid var(--line)}
@@ -37,26 +37,37 @@ section{padding:56px 0;border-top:1px solid var(--line)}
 /* nav */
 nav{position:sticky;top:0;z-index:20;background:rgba(7,9,15,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;gap:8px;align-items:center;padding-block:10px}
-.nlinks{display:flex;gap:2px;align-items:center;overflow-x:auto;flex:1 1 0;min-width:0;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-right:20px}
-.nlinks::-webkit-scrollbar{display:none}
+.nlinks{display:none;position:absolute;left:0;right:0;top:100%;flex-wrap:wrap;gap:8px;padding:14px max(20px,calc((100vw - 1180px)/2 + 20px)) 18px;background:rgba(7,9,15,.98);border-bottom:1px solid var(--line);box-shadow:0 28px 40px -24px #000;max-height:calc(100svh - 64px);overflow:auto}
+nav.open .nlinks{display:flex}
+.nlinks a{background:var(--card);border:1px solid var(--line);min-height:44px;display:inline-flex;align-items:center;padding:8px 16px}
+.nmenu{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:8px;font:700 14px Manrope,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer}
+.nmenu svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.nmenu:hover,.nmenu[aria-expanded=true]{border-color:var(--a)}
+.nback{display:none}
+@media(min-width:900px){.nback{display:inline-flex}}
 nav a{flex:none;color:var(--mut);text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:999px}
 nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--card)}
-nav .pill{flex:none;margin-left:0;background:var(--grad);color:#05070c;font-weight:800}
+nav .pill{flex:none;margin-left:0;background:var(--grad);color:#05070c;font-weight:800;display:none}
+@media(min-width:900px){nav .pill{display:inline-block}}
 
 /* hero */
-.hero{position:relative;padding:56px 0 48px;overflow:hidden}
-.hero:before{content:"";position:absolute;inset:-40% -10% auto auto;width:620px;height:620px;background:radial-gradient(circle,#3b82f655,transparent 60%);pointer-events:none}
-.hero:after{content:"";position:absolute;left:-200px;bottom:-260px;width:520px;height:520px;background:radial-gradient(circle,#22d3ee33,transparent 60%);pointer-events:none}
-.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px;align-items:center}
+.hero{position:relative;padding:clamp(44px,9vh,110px) 0 clamp(40px,8vh,96px);min-height:min(860px,calc(100svh - 62px));display:flex;align-items:center;overflow:hidden}
+.hero>.wrap{width:100%;position:relative;z-index:1}
+.hero:before{content:"";position:absolute;inset:-30% -15% auto auto;width:900px;height:900px;background:radial-gradient(circle,#3b82f666,transparent 62%);pointer-events:none}
+.hero:after{content:"";position:absolute;left:-260px;bottom:-320px;width:780px;height:780px;background:radial-gradient(circle,#22d3ee40,transparent 62%);pointer-events:none;z-index:0}
+.h20{position:absolute;right:-2%;top:50%;transform:translateY(-50%);font:800 clamp(240px,34vw,520px)/.8 Unbounded,sans-serif;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.1;pointer-events:none;user-select:none;z-index:0}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center}
 .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--a);border:1px solid #22d3ee55;border-radius:999px;padding:5px 12px;margin-bottom:18px}
-.hero p.lead{margin-top:16px}
+.hero h1{font-size:clamp(34px,5.6vw,70px);letter-spacing:-.025em;line-height:1.04}
+.hero p.lead{margin-top:18px;font-size:clamp(16px,1.5vw,19px);max-width:620px}
+@media(max-width:900px){.hero{min-height:0}.h20{right:-14%;top:22%;font-size:64vw}}
 .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
-.fact b{display:block;font-family:Unbounded;font-size:22px}
+.fact b{display:block;font-family:Unbounded;font-size:clamp(22px,2.4vw,30px)}
 .fact span{font-size:13px;color:var(--mut)}
 
 /* formula card */
-.formula{background:linear-gradient(160deg,#111a2e,#0b0f19);border:1px solid #2a3654;border-radius:22px;padding:22px;box-shadow:0 30px 80px -30px #3b82f680}
+.formula{background:linear-gradient(160deg,#111a2e,#0b0f19);border:1px solid #2a3654;border-radius:22px;padding:clamp(20px,2.4vw,32px);box-shadow:0 30px 80px -30px #3b82f680}
 .formula h3{margin-bottom:4px}
 .fbar{display:flex;height:64px;border-radius:14px;overflow:hidden;margin:18px 0 10px;font-weight:800}
 .fbar div{display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1.1;text-align:center;font-size:14px}
@@ -210,10 +221,9 @@ footer li{margin-bottom:4px}
 .nlogo i{flex:none;width:28px;height:28px;border-radius:9px;background:var(--grad);display:grid;place-items:center;font:700 11px Unbounded,sans-serif;font-style:normal;color:#04101a}
 .nsw{flex:none;margin-left:0;display:flex;align-items:center}
 .nsw .i18n-sw{position:static;margin:0}
-@media(max-width:1060px){.nlogo span{display:none}}
 .sq-bar{background:var(--bg)!important;border:1px solid #2a3654!important;color:var(--ink)!important;box-shadow:0 10px 30px rgba(0,0,0,.5)!important}
 .sq-bar span,.sq-bar kbd{color:var(--mut)!important}
-@media(max-width:760px){nav .wrap{flex-wrap:wrap;row-gap:4px}.nlinks{order:3;flex:1 1 100%}nav .pill{display:none}.nsw{margin-left:auto}}
+@media(max-width:560px){nav .wrap{flex-wrap:wrap;row-gap:6px}.nsw{order:5}.fz{order:6;margin-left:auto}}
 .flow{display:flex;flex-wrap:wrap;gap:8px;counter-reset:f}
 .flow span{position:relative;flex:1 1 150px;background:#0b0f19;border:1px solid var(--line);border-radius:12px;padding:10px 12px 10px 42px;font-size:14px;min-height:46px;display:flex;align-items:center}
 .flow span:before{counter-increment:f;content:counter(f);position:absolute;left:11px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:var(--grad);color:#05070c;font-weight:800;font-size:12px;display:grid;place-items:center}
@@ -283,19 +293,83 @@ header.hero,section,footer{zoom:var(--zs,1)}
 @media(max-width:640px){#pvm .nv{width:38px;height:38px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{nav,.prog,.ghost{display:none}body{background:#fff;color:#000}}
+
+.legend{display:grid;gap:10px;margin-top:12px}
+.legend div{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.lg{flex:none;width:14px;height:14px;border-radius:4px;margin-top:6px}
+.lg.r{background:#ff3b3b}.lg.y{background:#fde047}.lg.g{background:#92d050}
+.pdfwhy{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:18px;align-items:stretch;margin-top:20px}
+.pbadge{border-radius:20px;background:var(--grad);color:#05101c;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center;min-height:160px}
+.pbadge b{font:800 clamp(44px,8vw,68px)/1 Unbounded,sans-serif}
+.pbadge span{font-weight:700;font-size:14px;margin-top:6px}
+.ptools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.ptools .box{padding:18px}
+.ptools h3{display:flex;align-items:center;gap:8px}
+.drop{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;min-height:56px;border:1.5px dashed #22d3ee77;border-radius:14px;background:#0a1220;color:var(--a);font-weight:800;cursor:pointer;text-align:center;padding:10px}
+.drop:hover,.drop:focus-within{background:#0e1b30}
+.plist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;counter-reset:pl}
+.plist li{display:flex;align-items:center;gap:6px;background:#0a0e17;border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 12px;counter-increment:pl}
+.plist li:before{content:counter(pl);flex:none;width:22px;height:22px;border-radius:50%;background:var(--grad);color:#05070c;font-weight:800;font-size:12px;display:grid;place-items:center}
+.plist .pn{flex:1;min-width:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plist button{flex:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#0b0f19;color:var(--ink);font-size:16px;cursor:pointer}
+.plist button:hover{border-color:var(--a)}
+.pf{display:grid;gap:6px;margin-top:12px;font-size:14px;color:var(--mut)}
+.pf input[type=text]{font:16px Manrope,sans-serif;color:var(--ink);background:#0a0e17;border:1px solid var(--line);border-radius:12px;padding:0 12px;min-height:46px;width:100%}
+.pf input[type=file]{font-size:14px;color:var(--ink);width:100%}
+.pgo{margin-top:12px;min-height:48px;width:100%;border:0;border-radius:14px;background:var(--grad);color:#05070c;font:800 16px Manrope,sans-serif;cursor:pointer}
+.pgo:disabled{opacity:.45;cursor:not-allowed}
+.pmsg{margin-top:10px;font-size:14px;color:var(--a);min-height:20px}
+.pmsg.bad{color:var(--warn)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:12px}
+.thumb{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);font-size:12px;text-align:center}
+.thumb img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:10px;background:#fff}
+@media(max-width:900px){.pdfwhy,.ptools{grid-template-columns:minmax(0,1fr)}.pbadge{min-height:120px}}
+
+.danger{display:flex;gap:16px;align-items:center;margin-top:18px;padding:18px 20px;border-radius:18px;background:linear-gradient(120deg,#7f1d1d,#be123c 60%,#e11d48);border:2px solid #fb7185;box-shadow:0 0 0 4px #fb718522,0 24px 60px -24px #e11d48aa}
+.dico{flex:none;width:58px;height:58px;border-radius:16px;background:#fff;color:#be123c;display:grid;place-items:center;animation:dpulse 2.4s ease-in-out infinite}
+.dico svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dtx b{display:block;font:800 clamp(18px,3vw,26px)/1.15 Unbounded,sans-serif;color:#fff}
+.dtx span{display:block;margin-top:6px;color:#ffe4e6;font-size:clamp(15px,1.8vw,18px)}
+.dtx u{text-decoration-thickness:3px;text-underline-offset:3px;font-weight:800;color:#fff}
+@keyframes dpulse{50%{transform:scale(1.08)}}
+.hxlab{margin:20px 0 0;font-weight:800;font-size:14px}
+.hxrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1.1fr);gap:10px;align-items:stretch;margin-top:8px}
+.hxs{padding:14px;border:1px solid var(--line);border-radius:16px;background:#0b0f19;display:flex;flex-direction:column;gap:4px}
+.hxs i{font:800 13px Unbounded,sans-serif;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:var(--grad);color:#05070c}
+.hxs b{font-size:16px}.hxs small{color:var(--mut);font-size:13px}
+.hxs em{font-style:normal;font-weight:800;font-size:14px;margin-top:4px}
+.hxs.yes{border-color:#a3e63588}.hxs.yes em{color:var(--c)}
+.hxs.no{border:2px dashed #fb7185;background:#2a0f17}.hxs.no em{color:#fda4af}.hxs.no i{background:#fb7185}
+.hxo{align-self:center;font:800 26px Unbounded,sans-serif;color:var(--mut)}
+.hxr{display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;font-weight:800;font-size:16px;border-radius:16px}
+.hxr.good{background:#1a2e12;border:2px solid #a3e635;color:#d9f99d}
+.hxr.bad{background:#7f1d1d;border:2px solid #fb7185;color:#fff}
+.calbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.calbtns .pgo,.calbtns .ab{margin:0;min-height:52px;text-align:center}
+.calbtns .ab{display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+.mlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.mlist>div{background:#0a0e17;border:1px solid var(--line);border-radius:14px;padding:14px;font-size:15px}
+.mlist b{display:block;margin-bottom:6px;color:var(--a)}
+@media(max-width:900px){.hxrow{grid-template-columns:minmax(0,1fr)}.hxo{justify-self:center}.calbtns,.mlist{grid-template-columns:minmax(0,1fr)}.danger{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.dico{animation:none}}
 </style>
 </head>
 <body>
 
 <nav aria-label="Bo'limlar"><div class="wrap">
   <a class="nlogo" href="../" aria-label="Bosh sahifa: Bahtiyorjon Hakimov"><i>BH</i><span>Bahtiyorjon Hakimov</span></a>
-  <div class="nlinks">
+  <a class="nback" href="./">← Qo'llanmalar</a>
+  <button type="button" class="nmenu" id="nmenu" aria-expanded="false" aria-controls="nlinks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Bo'limlar</button>
+  <div class="nlinks" id="nlinks">
     <a href="./">← Qo'llanmalar</a>
     <a href="#formula">Formula</a>
     <a href="#mezonlar">11 mezon</a>
     <a href="#muddat">Muddatlar</a>
+    <a href="#eslatma">Eslatmalar</a>
     <a href="#todo">To-do</a>
     <a href="#hujjat">Hujjatlar</a>
+    <a href="#pdf">PDF yordamchi</a>
+    <a href="#hemis">HEMIS</a>
     <a href="#xato">Xatolar</a>
     <a href="#kalk">Kalkulyator</a>
     <a href="#savol">Savollar</a>
@@ -306,11 +380,11 @@ header.hero,section,footer{zoom:var(--zs,1)}
   <div class="fz" role="group" aria-label="Matn o'lchami"><button type="button" id="fzm" aria-label="Matnni kichraytirish" title="Matnni kichraytirish">A−</button><button type="button" id="fzp" aria-label="Matnni kattalashtirish" title="Matnni kattalashtirish">A+</button></div>
 </div></nav>
 
-<header class="hero"><div class="wrap hgrid">
+<header class="hero"><div class="h20" aria-hidden="true">20</div><div class="wrap hgrid">
   <div>
-    <span class="tag">Ijtimoiy faollik indeksi · IFI</span>
+    <span class="tag">IFI to-do · Ijtimoiy faollik indeksi</span>
     <h1>Grant uchun <span class="grad">20 ball</span> — o'quv yili davomida yig'iladi</h1>
-    <p class="lead">Bu sahifa — sizning shaxsiy to-do ro'yxatingiz. Har bir mezon bo'yicha nima qilish, qaysi hujjatni olish va uning ichida nima yozilishi kerakligi shu yerda. Bajarganingizga galochka qo'ying — belgilar telefoningizda saqlanib qoladi.</p>
+    <p class="lead">IFI to-do — ijtimoiy faollik indeksi bo'yicha sizning shaxsiy ro'yxatingiz. Har bir mezon bo'yicha nima qilish, qaysi hujjatni olish va uning ichida nima yozilishi kerakligi shu yerda. Bajarganingizga galochka qo'ying — belgilar telefoningizda saqlanib qoladi.</p>
     <div class="facts">
       <div class="fact"><b>11</b><span>mezon</span></div>
       <div class="fact"><b>100</b><span>ballik indeks</span></div>
@@ -363,6 +437,21 @@ header.hero,section,footer{zoom:var(--zs,1)}
   <div class="warn" style="margin-top:16px"><b>Norozi bo'lsangiz:</b> grant reytingi natijasi e'lon qilingach — 48 soat ichida OTM sayti orqali apellyatsiya (Nizom, 20-band, 3 kunda ko'riladi). IFI hisobidan norozi bo'lsangiz — 10 ish kuni ichida OTMga yozma yoki elektron shikoyat (Metodika, 8–9-band). Shikoyat ko'rilayotganda qatnashish huquqingiz bor.</div>
 </div></section>
 
+<section id="eslatma"><div class="wrap">
+  <h2>Oylik eslatmalar — kalendaringizga bir tugmada</h2>
+  <p class="lead">Har oy boshida «bu oy nima qilish kerak», oy oxirida «hujjat va hisobotni yig'ish vaqti» deb eslatib turadi. Iyulda 10-iyulgacha yuklash va grantga ariza haqida ogohlantiradi.</p>
+  <div class="box" style="margin-top:18px;padding:18px">
+    <div class="calbtns">
+      <button type="button" class="pgo" id="icsgo">Kalendarga qo'shish (barcha eslatmalar)</button>
+      <a class="ab" id="gcs" target="_blank" rel="noopener">Google Kalendar: har oy boshi</a>
+      <a class="ab" id="gce" target="_blank" rel="noopener">Google Kalendar: har oy oxiri</a>
+    </div>
+    <div class="pmsg" id="calmsg" role="status" aria-live="polite"></div>
+    <p class="note">Birinchi tugma .ics fayl beradi: telefonda ochganingizda Kalendar ilovasi «Qo'shish»ni so'raydi (Google, Apple, Outlook'da ishlaydi). Google tugmalari Google hisobingizga kirishni so'raydi va eslatmani saqlashni o'zingiz tasdiqlaysiz. Hech qanday ma'lumot bizga yuborilmaydi.</p>
+    <div class="mlist" id="mlist"></div>
+  </div>
+</div></section>
+
 <section id="todo"><div class="wrap">
   <h2>To-do ro'yxat</h2>
   <p class="lead">Avval tayyorgarlik, keyin 11 mezon. Kartani bosib oching — ichida ball, kerakli hujjat va galochkalar.</p>
@@ -406,6 +495,24 @@ header.hero,section,footer{zoom:var(--zs,1)}
     <p class="note" style="margin-top:10px">To'garak, sport va boshqa mezonlarda bu zanjirga mas'ul shaxslar (rahbar, klub raisi o'rinbosari, TTJ tarbiyachisi) ham qo'shiladi. Namunadagi imzo jadvalida kim imzolashi aniq ko'rsatilgan.</p>
   </div>
   <div class="box" style="margin-top:16px;padding:18px">
+    <h3>Namuna hujjatdagi rang belgilari</h3>
+    <div class="legend">
+      <div><i class="lg r"></i><span><b>Qizil</b> — o'z ma'lumotingiz bilan almashtiriladi (NOMI, RAQAM, F.I.Sh.).</span></div>
+      <div><i class="lg y"></i><span><b>Sariq</b> — sana, son, tadbir nomi kabi joyga qarab o'zgaradigan qism: tekshirib to'g'rilang.</span></div>
+      <div><i class="lg g"></i><span><b>Yashil</b> — izoh. Hujjatni chop etishdan oldin yashil qismlarning hammasini to'liq o'chirib tashlang.</span></div>
+    </div>
+  </div>
+  <div class="box" style="margin-top:16px;padding:18px">
+    <h3>Hujjat tayyorlashning umumiy qoidalari</h3>
+    <ul class="dots" style="margin-top:10px">
+      <li><b>Hammasi bitta hujjatda.</b> Tadbir, hashar yoki tashrif kabi mezonlarda ishtirok soni qancha bo'lishidan qat'i nazar, hammasi bitta Word yoki PDF hujjatda jamlanadi va shu holatda tasdiqlanadi.</li>
+      <li><b>Imzo alohida sahifada bo'lmasin.</b> Imzolar jadvali matn bilan bir sahifaga sig'ishi kerak: sahifa chegarasidan keyingi bo'sh imzo varag'i rasmiy ko'rinmaydi.</li>
+      <li><b>Rasm izohi — rasmiy, akademik uslubda.</b> Sana, joy, rasmda nima bo'layotgani va kimlar ko'ringani yoziladi.</li>
+      <li><b>Bir turga tegishli hujjat nechta bo'lsa ham — bitta PDF.</b> Ularni birlashtirib, platformaga bitta fayl qilib yuklaysiz (pastdagi «PDF yordamchi»).</li>
+      <li><b>Skanerni tartibli oling.</b> Hujjat va rasmlar to'liq ko'rinsin, matn o'qilsin, sifat yaxshi bo'lsin.</li>
+    </ul>
+  </div>
+  <div class="box" style="margin-top:16px;padding:18px">
     <h3>Rasm ostiga izoh qanday yoziladi</h3>
     <p style="margin:8px 0 0;font-size:15px">Har bir rasm ostiga bir-ikki gap yoziladi. «Rasm izohlanadi» deb qoldirish kifoya qilmaydi — izohda uchta narsa bo'ladi:</p>
     <div class="flow" style="margin-top:10px"><span>Sana: kun, oy, yil</span><span>Joy: bino, xona yoki manzil</span><span>Rasmda nima bo'layotgani va kimlar ko'ringani</span></div>
@@ -416,14 +523,76 @@ header.hero,section,footer{zoom:var(--zs,1)}
     <h3>Tayyor namunalar (Word)</h3>
     <p style="margin:8px 0 0;font-size:15px">Yuklab oling, bo'sh joylarni o'zingiz to'ldiring, chop eting va mas'ullarga imzolating. Namunalar Andijon davlat universiteti shakli bo'yicha tayyorlangan.</p>
     <div class="dls" id="dls"></div>
-    <p class="note" style="margin-top:12px"><b style="color:var(--ink)">Eslatma:</b> bular — namuna, rasmiy blanka emas. Hujjatlar rasmiy yozishmalar qoidasiga muvofiq formatlangan: Times New Roman 14, satr oralig'i 1,5, abzas 1,25 sm, sarlavha markazda qalin, izohlar kursiv. F.I.Sh. o'rni aniq ko'rsatilgan, imzodan oldin ikki bo'sh qator qoldirilgan, imzolar jadvalda, fotolavha alohida sahifada (rasm katagi markazda, ostida izoh namunasi) — Wordda erkin tahrirlash mumkin. «Google Docsda nusxa olish» tugmasi sizning Google Diskingizga shaxsiy nusxa yaratadi: uni telefonda ham tahrirlaysiz, boshqa talabalar sizning nusxangizni ko'rmaydi. OTMingizda o'z shakli bo'lsa, o'shanisidan foydalaning. 1-mezon (oflayn test) va 3-mezon (transkript) uchun alohida shakl yo'q; 5-mezonda diplomni tanlov tashkilotchisi beradi.</p>
+    <p class="note" style="margin-top:12px"><b style="color:var(--ink)">Eslatma:</b> bular — namuna, rasmiy blanka emas. Hujjatlar rasmiy yozishmalar qoidasiga muvofiq formatlangan: Times New Roman 14, satr oralig'i 1,5 (imzo bitta sahifaga sig'ishi uchun ba'zi namunalarda zichroq), abzas 1,25 sm, sarlavha markazda qalin, izohlar kursiv. F.I.Sh. o'rni aniq ko'rsatilgan, imzodan oldin ikki bo'sh qator qoldirilgan, imzolar jadvalda, fotolavha alohida sahifada (rasm katagi markazda, ostida izoh namunasi) — Wordda erkin tahrirlash mumkin. «Google Docsda nusxa olish» tugmasi sizning Google Diskingizga shaxsiy nusxa yaratadi: uni telefonda ham tahrirlaysiz, boshqa talabalar sizning nusxangizni ko'rmaydi. OTMingizda o'z shakli bo'lsa, o'shanisidan foydalaning. 1-mezon (oflayn test) va 3-mezon (transkript) uchun alohida shakl yo'q; 5-mezonda diplomni tanlov tashkilotchisi beradi.</p>
   </div>
-  <div class="tip" style="margin-top:16px"><b>Oyiga 10 daqiqa:</b> har oyning oxirgi kuni telefon eslatmasi qo'ying — shu oydagi foto va hujjatlarni papkalarga ajrating, kerakli ma'lumotnomani so'rab qo'ying. Iyulda bosh og'riq bo'lmaydi.</div>
+  <div class="tip" style="margin-top:16px"><b>Oyiga 10 daqiqa:</b> har oyning oxirgi kuni telefon eslatmasi qo'ying (yoki <a href="#eslatma">kalendarga bir tugmada qo'shing</a>) — shu oydagi foto va hujjatlarni papkalarga ajrating, kerakli ma'lumotnomani so'rab qo'ying. Iyulda bosh og'riq bo'lmaydi.</div>
+</div></section>
+
+<section id="pdf"><div class="wrap">
+  <h2>Nega aynan PDF?</h2>
+  <p class="lead">Word — tayyorlash uchun, PDF — topshirish uchun. Platformaga imzolangan, skanerlangan hujjat PDF holida yuklanadi.</p>
+  <div class="pdfwhy">
+    <div class="pbadge"><b>PDF</b><span>topshiriladigan format</span></div>
+    <div class="flow"><span>Wordda hujjatni to'ldirasiz</span><span>Chop etib, mas'ullarga imzolatasiz</span><span>Imzolangan nusxani telefonda skanerlaysiz</span><span>Skaner hujjatga aylanadi: bu PDF</span><span>PDFni HEMISga yuklaysiz</span></div>
+  </div>
+  <h3 style="margin-top:28px">PDF yordamchi</h3>
+  <p class="lead" style="margin-top:8px">Telefonda ham ishlaydi. Fayllaringiz hech qayerga yuborilmaydi: hammasi brauzerning o'zida bajariladi. Kutubxona faqat tugmani bosganingizda yuklanadi, shuning uchun sahifa tez ochiladi.</p>
+  <div class="ptools">
+    <div class="box">
+      <h3>Rasm va PDFni bitta PDFga jamlash</h3>
+      <p class="note" style="margin-top:6px">Skaner rasmlari, fotolar va PDF fayllarni tanlang, tartibini o'zgartiring va bitta PDF oling. Rasmlar avtomatik kichraytiriladi: fayl yengil chiqadi.</p>
+      <label class="drop" for="pfiles">Fayllarni tanlang (PDF, JPG, PNG)</label>
+      <input id="pfiles" type="file" accept="application/pdf,image/*" multiple hidden>
+      <ol class="plist" id="plist"></ol>
+      <p class="note" id="pempty">Hali fayl tanlanmagan.</p>
+      <div class="pf"><label for="pord">Sahifalar tartibi (ixtiyoriy)</label><input id="pord" type="text" inputmode="text" autocomplete="off" placeholder="masalan: 1,3,2,5-7"><span>Bo'sh qoldirsangiz, hamma sahifa o'z tartibida qoladi. Yozilmagan raqamlar o'chiriladi.</span></div>
+      <button type="button" class="pgo" id="pgo" disabled>PDF yaratish</button>
+      <div class="pmsg" id="pmsg" role="status" aria-live="polite"></div>
+    </div>
+    <div class="box">
+      <h3>PDFni rasmga aylantirish</h3>
+      <p class="note" style="margin-top:6px">PDFning har bir sahifasi alohida JPG rasm bo'ladi (birinchi 40 ta sahifa).</p>
+      <div class="pf"><label for="pimg">PDF faylni tanlang</label><input id="pimg" type="file" accept="application/pdf"></div>
+      <button type="button" class="pgo" id="pimggo">Rasmga aylantirish</button>
+      <div class="pmsg" id="pmsg2" role="status" aria-live="polite"></div>
+      <div class="thumbs" id="pimgout"></div>
+    </div>
+  </div>
+  <div class="box" style="margin-top:14px;padding:18px">
+    <h3>Word va PDF o'rtasida o'tkazish</h3>
+    <p class="note" style="margin-top:6px">Bu amallarni brauzerda ishonchli bajarib bo'lmaydi, shuning uchun ilovalarning o'zidan foydalaning:</p>
+    <ul class="dots" style="margin-top:8px">
+      <li><b>Word → PDF:</b> Wordda Fayl → Eksport (yoki Saqlash) → PDF. Telefondagi Word ilovasida: Ulashish → PDF. Google Docsda: Fayl → Yuklab olish → PDF hujjat.</li>
+      <li><b>PDF → Word:</b> Wordda Fayl → Ochish orqali PDFni tanlang, Word uni tahrirlanadigan hujjatga aylantirib beradi. Yoki PDFni Google Drive'ga yuklab, «Google Docs bilan ochish»ni tanlang.</li>
+      <li><b>Qog'oz → PDF:</b> Google Drive ilovasi → «+» → Skanerlash. iPhone'da: Qaydlar → Hujjatni skanerlash.</li>
+    </ul>
+    <p class="note">Kompyuterda ko'proq imkon (siqish, raqamlash, shifrlash va boshqalar) kerak bo'lsa, <a href="../ishlar/d-pdf-asboblari.html">PDF asboblari dasturi</a> bilan tanishing.</p>
+  </div>
 </div></section>
 
 <section id="hemis"><div class="wrap">
-  <h2>HEMISda ikki alohida amal</h2>
-  <p class="lead">Ma'lumotnoma biriktirish va grantga ariza yuborish — HEMISda ikki xil joyda bajariladi. Faqat birini qilib qo'ysangiz, ish bitmaydi.</p>
+  <h2>HEMISda IKKI ALOHIDA amal</h2>
+  <p class="lead">Hujjat yuklash va grantga ariza yuborish — HEMISda ikki xil joyda bajariladi. Ikkalasini ham bajarish shart.</p>
+  <div class="danger" role="alert">
+    <div class="dico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20z"/><path d="M12 10v5M12 18v.4"/></svg></div>
+    <div class="dtx"><b>DIQQAT: IKKI ALOHIDA AMAL!</b><span>Hujjatlarni to'liq yuklab bo'ldingizmi? Bu hali ishning yarmi. <u>Grantga arizani ham yuboring</u>: yubormasangiz, ijtimoiy faollik tanlovida ishtirok eta olmaysiz.</span></div>
+  </div>
+  <p class="hxlab" style="color:var(--c)">TO'G'RI: ikkalasi bajarilgan</p>
+  <div class="hxrow">
+    <div class="hxs yes"><i>1</i><b>Hujjat yuklash</b><small>Talaba ma'lumoti → Ijtimoiy faollik</small><em>Bajarildi ✓</em></div>
+    <div class="hxo">+</div>
+    <div class="hxs yes"><i>2</i><b>Grantga ariza</b><small>Talaba ma'lumoti → Grant arizalar</small><em>Yuborildi ✓</em></div>
+    <div class="hxo">=</div>
+    <div class="hxr good">Tanlovda ishtirok etasiz</div>
+  </div>
+  <p class="hxlab" style="color:var(--warn)">XATO: faqat hujjat yuklangan</p>
+  <div class="hxrow">
+    <div class="hxs yes"><i>1</i><b>Hujjat yuklash</b><small>Talaba ma'lumoti → Ijtimoiy faollik</small><em>Bajarildi ✓</em></div>
+    <div class="hxo">+</div>
+    <div class="hxs no"><i>2</i><b>Grantga ariza</b><small>Talaba ma'lumoti → Grant arizalar</small><em>YUBORILMAGAN ✕</em></div>
+    <div class="hxo">=</div>
+    <div class="hxr bad">Tanlovda ishtirok eta olmaysiz ✕</div>
+  </div>
   <div class="g3">
     <div class="box"><h4>1. Hujjat biriktirish</h4><p style="margin:0;font-size:15px">Universitetingizning HEMIS talaba saytiga kiring: <b>Talaba ma'lumoti → Ijtimoiy faollik</b>. Barcha ma'lumotnoma va hisobotlar shu bo'limda shakllantiriladi va biriktiriladi.</p></div>
     <div class="box"><h4>2. Grantga ariza</h4><p style="margin:0;font-size:15px">Grantga ariza chap menyudagi <b>Talaba ma'lumoti → Grant arizalar</b> bo'limida alohida yuboriladi. Faqat ma'lumotnomalarni biriktirib qo'ysangiz, ariza yuborilmagan hisoblanadi va grant taqsimotida qatnasha olmay qolasiz.</p></div>
@@ -595,6 +764,15 @@ const C=[
  todo:["Kamida bitta ma'naviy tadbir tashkil etishda qatnashdim","Ijtimoiy tarmoq faoliyatim tyutorga mos ekanini kelishib oldim","Fotolar va post havolalarini saqladim","Dalillarni tyutorga topshirdim"]}
 ];
 
+const EXTRA={
+ 5:["Tanlovdan oldin dekan nomiga ariza yozib tasdiqlatib oling: u ishtirokingizni tasdiqlaydi va sizni darslardan sababli ozod qiladi. Natijadan keyin diplom va rasmlar IFIga topshiriladi","Ariza yozilmagan bo'lsa, dekanat tasdiqlab chiqargan buyruqni ilova qilsangiz ham bo'ladi. Hech qanday hujjat rasmiylashtirilmagan bo'lsa, ishtirok yoki g'oliblikni tasdiqlovchi rasmiy hujjat va rasmlar ilova qilinsa ham bo'ladi"],
+ 6:["Hujjat butun o'quv yili uchun, ikkala semestrni qamrab oladi. Semestrlarni adashtirmang: sentabrdan kuzgi, yanvardan qishki","Skrinshot ostiga qisqa statistik izoh yoziladi: qaysi fandan necha soat (necha foiz) qoldirilgani va shundan nechasi sababli ekani","Birorta fandan dars qoldirish 25 foizga yetgan bo'lsa, bu hujjat kerak emas: bunday talaba IFIda ishtirok etmaydi"],
+ 7:["Ma'lumotnomada ishtirok darajasidan mosini qoldiring: muntazam va faol / qisman / ishtirok etmagan"],
+ 9:["Ma'lumotnoma semestrlar bo'yicha yoziladi. Ro'yxatda yo'q joyga borgan bo'lsangiz — qo'shing, borilmagan joylarni o'chiring","Har bir tashrif uchun sanasi ko'rsatilgan 2 dona rasm kerak; ijtimoiy tarmoqda yoritilgan bo'lsa, havolani ham yozing"],
+ 10:["Ma'lumotnomada o'zingizga tegishli bandlarni qoldiring: terma jamoa, musobaqa, zararli odatlardan holi bo'lish, TTJ yoki ijara tozaligi. Qolganlarini o'chiring","Fotolavhalar: ma'lumotnomada ko'rsatilgan mas'ullar bilan 1 donadan rasm va xonadan namunaviy fotolar"],
+ 11:["Bunday tadbirlarda ishtirok soni qancha bo'lishidan qat'i nazar, hammasi bitta hujjatda jamlanadi va shu holatda tasdiqlanadi"]
+};
+C.forEach(c=>{if(EXTRA[c.n]){c.know=(c.know||[]).concat(EXTRA[c.n])}});
 const PREP=["my.hemis.uz (yoki HEMIS ilovasi) login-parolim ishlaydi","«Ijtimoiy faollik» bo'limida joriy yil uchun «+ Yaratish»ni bosdim (yiliga 1 marta)","Tyutorim kimligini va u bilan aloqa yo'lini bilaman","Telefon yoki Drive'da 11 ta papkali «IFI» papkasini ochdim","Kamera geolokatsiyasini yoqdim","Har oy oxiriga «IFI 10 daqiqa» eslatmasini qo'ydim","OTM dresskod va Odob-axloq kodeksini o'qidim"];
 const FINAL=["Barcha hujjatlar joriy o'quv yiliga tegishli","Har bir PDF tiniq, F.I.Sh., sana, imzo yoki muhr ko'rinadi","10-iyulgacha hamma bo'limga yuklab «Saqlash»ni bosdim","Hammasi «Tasdiqlandi» (yashil) — rad etilganini tuzatib qayta yubordim","GPA 3,5 dan yuqori ekanini tekshirdim","Grantga arizani alohida yubordim (imtiyozli belgim bo'lsa — yubormadim)","Grant reytingda o'z o'rnimni va guruhdagi ballarni ko'rdim","Natija e'lon qilingach, ballarimni tekshirdim (xato bo'lsa — 48 soat ichida apellyatsiya)"];
 
@@ -638,8 +816,8 @@ const box=(id,txt)=>`<label class="chk"><input type="checkbox" data-k="${id}" ${
 /* namunalar */
 const TDIR='ijtimoiy-faollik/';
 const DLI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
-const PG={2:2,4:3,5:2,6:2,7:2,8:2,9:3,10:3,11:2};
-const GD={2:'1EFQaptomBFcnw636JuMwtt7fiyAuCkZhobhB9lom1IA',4:'10OqutX4ls_qhH2eVPZ48E3HZpvUj6Eq-WgpEnuHn59A',5:'190H0qa4dncJmidQ6enJ_I9wIBLG4KwfZfMoP_Y6uAP8',6:'1otG-L5t3V8TgROYiiU1XWGvagmKbt4QfuthfAVkSiX0',7:'1Ga_C7cJpymwP4C35tMQ3lh55Qizuu304CSaub-JYomo',8:'1FvCh-pfnFEsbAqVXc22PrXL8Ukp7hawPWmtb57rjUM8',9:'1_xhNBC9OXZUTKGx3EXgaQOvALftzDwcVi_G5EzP-CWI',10:'1IItl-EcrHsKJiNE822LuD4PHiQhaovzov21thaZixXY',11:'15vvM1NA7elch0pRiCvd-9rEyCSsz8AM1vMGHwqbCOCc'};
+const PG={2:2,4:2,5:2,6:2,7:2,8:2,9:2,10:2,11:2};
+const GD={2:'1Ruj1MEST2DgD_Nsbz79PTPpBXEPFDDukqcvgu9Gu1J8',4:'1XkuqvJbtAwT5QVqKmLFPPdf1oevWXCqxmHDTN0wvpd8',5:'1hThRqf4qgL_XzEjjBn65wJaYsBvq2n4uaahSyZRYmD4',6:'1qLkwRiYk6ntuRgWWX2I3a4u85KevG3crxFNIqLpC64U',7:'1hxAYF9VCJvq6FyBmD78diQM6eAVJOXXjIhDhEPvv_e4',8:'1IBRJzd34v2TqI7bMZqEXR4ewLamzi1QNoUhBQqNsTEI',9:'1M-rtqBsVZVzghR4G_8lZ1F08Dj2AnsypKW3TSKPQ5qk',10:'1AZyANiU8wSdR2bWeN-67YljUcSP7KMZXRs8226UdBQo',11:'10GzIaB8wyOfDqDxnFnApkykNFl9YXE5x7ztVW0QKXBc'};
 const num=f=>parseInt(f,10);
 const dl=x=>{const n=num(x[0]),b=x[0].replace('.docx','');return `<div class="dl"><div class="dt">${DLI}<span>${esc(x[1])}<small>Word · PDF · ${PG[n]} sahifa</small></span></div><div class="da"><button type="button" class="ab pv" data-pv="${n}" data-t="${esc(x[1])}">Ko'rish</button><a class="ab" href="${TDIR}${b}.docx" download>Word</a><a class="ab" href="${TDIR}${b}.pdf" download>PDF</a>${GD[n]?`<a class="ab gd" href="https://docs.google.com/document/d/${GD[n]}/copy" target="_blank" rel="noopener">Google Docsda nusxa olish</a>`:''}</div></div>`};
 {const seen={},list=[];C.forEach(c=>(c.tpl||[]).forEach(x=>{if(!seen[x[0]]){seen[x[0]]=1;list.push(x)}}));
@@ -786,5 +964,110 @@ document.getElementById('gTo').onclick=()=>{const G=gcalc();if(!G)return;const v
 </script>
 <script src="../i18n.js"></script>
 <script src="../mavzu.js"></script>
+<script>
+(function(){var n=document.querySelector("nav"),b=document.getElementById("nmenu");if(!n||!b)return;
+function set(o){n.classList.toggle("open",o);b.setAttribute("aria-expanded",o?"true":"false")}
+b.addEventListener("click",function(e){e.stopPropagation();set(!n.classList.contains("open"))});
+document.getElementById("nlinks").addEventListener("click",function(e){if(e.target.closest("a"))set(false)});
+document.addEventListener("click",function(e){if(!n.contains(e.target))set(false)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false)});
+})();
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var LIB={PL:"https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js",PJ:"https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js",PW:"https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js"};
+var loaded={};
+function need(src){if(!loaded[src])loaded[src]=new Promise(function(ok,no){var s=document.createElement("script");s.src=src;s.async=true;s.onload=ok;s.onerror=function(){delete loaded[src];no(new Error("Kutubxona yuklanmadi. Internetni tekshirib, qayta urinib ko'ring."))};document.head.appendChild(s)});return loaded[src]}
+function mb(n){return (n/1048576).toFixed(n<10485760?1:0).replace(".",",")+" MB"}
+function say(el,t,bad){el.textContent=t;el.className="pmsg"+(bad?" bad":"")}
+var items=[],list=$("plist"),msg=$("pmsg");
+function draw(){list.innerHTML="";items.forEach(function(it,i){var li=document.createElement("li"),n=document.createElement("span");n.className="pn";n.textContent=it.f.name+" · "+mb(it.f.size);li.appendChild(n);
+[["↑","Yuqoriga",-1],["↓","Pastga",1],["✕","Olib tashlash",0]].forEach(function(a){var b=document.createElement("button");b.type="button";b.textContent=a[0];b.setAttribute("aria-label",a[1]+": "+it.f.name);b.onclick=function(){if(a[2]===0){items.splice(i,1)}else{var j=i+a[2];if(j<0||j>=items.length)return;var t=items[i];items[i]=items[j];items[j]=t}draw()};li.appendChild(b)});list.appendChild(li)});
+$("pgo").disabled=!items.length;$("pempty").hidden=!!items.length}
+$("pfiles").onchange=function(e){Array.prototype.forEach.call(e.target.files,function(f){items.push({f:f})});e.target.value="";say(msg,"");draw()};
+function isPdf(f){return f.type==="application/pdf"||/\.pdf$/i.test(f.name)}
+function toJpeg(f){
+ var p=window.createImageBitmap?createImageBitmap(f,{imageOrientation:"from-image"}).catch(function(){return null}):Promise.resolve(null);
+ return p.then(function(bm){if(bm)return bm;return new Promise(function(ok,no){var u=URL.createObjectURL(f),im=new Image();im.onload=function(){URL.revokeObjectURL(u);ok(im)};im.onerror=function(){URL.revokeObjectURL(u);no(new Error("Rasm ochilmadi: "+f.name))};im.src=u})}).then(function(img){
+  var w=img.width,h=img.height,k=Math.min(1,1800/Math.max(w,h)),c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);
+  var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+  return new Promise(function(ok,no){c.toBlob(function(b){if(!b){no(new Error("Rasm o'zgartirilmadi: "+f.name));return}b.arrayBuffer().then(function(a){ok({buf:a,w:c.width,h:c.height})})},"image/jpeg",.82)})})}
+function parseOrder(s,total){var out=[];s.split(/[,;\s]+/).filter(Boolean).forEach(function(t){var m=t.match(/^(\d+)(?:-(\d+))?$/);if(!m)throw new Error("Tartibda xato: \u00ab"+t+"\u00bb. Misol: 1,3,2,5-7");var a=+m[1],b=m[2]?+m[2]:a;if(a<1||b<1||a>total||b>total)throw new Error("Sahifa raqami 1 dan "+total+" gacha bo'lishi kerak: \u00ab"+t+"\u00bb");if(a<=b){for(var i=a;i<=b;i++)out.push(i-1)}else{for(var j=a;j>=b;j--)out.push(j-1)}});if(!out.length)throw new Error("Tartib bo'sh");return out}
+function save(bytes,name){var b=new Blob([bytes],{type:"application/pdf"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000);return b.size}
+$("pgo").onclick=function(){
+ var btn=$("pgo");btn.disabled=true;say(msg,"Kutubxona yuklanmoqda (taxminan 0,5 MB, bir marta)\u2026");
+ need(LIB.PL).then(function(){
+  var PD=window.PDFLib.PDFDocument;say(msg,"PDF tayyorlanmoqda\u2026");
+  return PD.create().then(function(out){
+   var chain=Promise.resolve();
+   items.forEach(function(it){chain=chain.then(function(){
+    if(isPdf(it.f)){return it.f.arrayBuffer().then(function(ab){return PD.load(ab,{ignoreEncryption:true})}).then(function(src){return out.copyPages(src,src.getPageIndices())}).then(function(pgs){pgs.forEach(function(p){out.addPage(p)})})}
+    return toJpeg(it.f).then(function(j){return out.embedJpg(j.buf).then(function(im){var W=595.28,H=841.89,M=20,s=Math.min((W-2*M)/j.w,(H-2*M)/j.h),w=j.w*s,h=j.h*s,pg=out.addPage([W,H]);pg.drawImage(im,{x:(W-w)/2,y:(H-h)/2,width:w,height:h})})});
+   })});
+   return chain.then(function(){
+    var o=$("pord").value.trim();if(!o)return out;
+    var idx=parseOrder(o,out.getPageCount());
+    return PD.create().then(function(fin){return fin.copyPages(out,idx).then(function(ps){ps.forEach(function(p){fin.addPage(p)});return fin})});
+   });
+  });
+ }).then(function(doc){return doc.save()}).then(function(bytes){var n=save(bytes,"IFI-hujjat.pdf");say(msg,"Tayyor: IFI-hujjat.pdf \u00b7 "+mb(n)+". Yuklab olingan fayllar papkasini tekshiring.")}).catch(function(e){say(msg,e.message||String(e),true)}).then(function(){btn.disabled=!items.length});
+};
+var pin=$("pimg"),pout=$("pimgout"),pm2=$("pmsg2"),urls=[];
+$("pimggo").onclick=function(){
+ var f=pin.files[0];if(!f){say(pm2,"Avval PDF faylni tanlang.",true);return}
+ var btn=$("pimggo");btn.disabled=true;pout.innerHTML="";urls.forEach(function(u){URL.revokeObjectURL(u)});urls=[];say(pm2,"Kutubxona yuklanmoqda (taxminan 1 MB, bir marta)\u2026");
+ need(LIB.PJ).then(function(){window.pdfjsLib.GlobalWorkerOptions.workerSrc=LIB.PW;return f.arrayBuffer()}).then(function(ab){return window.pdfjsLib.getDocument({data:ab}).promise}).then(function(doc){
+  var n=Math.min(doc.numPages,40),chain=Promise.resolve();
+  for(var i=1;i<=n;i++){(function(i){chain=chain.then(function(){say(pm2,"Sahifa "+i+" / "+n+"\u2026");return doc.getPage(i).then(function(p){
+   var v0=p.getViewport({scale:1}),v=p.getViewport({scale:Math.min(2,1500/v0.width)}),c=document.createElement("canvas");c.width=Math.round(v.width);c.height=Math.round(v.height);
+   return p.render({canvasContext:c.getContext("2d"),viewport:v}).promise.then(function(){return new Promise(function(ok){c.toBlob(ok,"image/jpeg",.88)})}).then(function(b){
+    var u=URL.createObjectURL(b);urls.push(u);var a=document.createElement("a");a.href=u;a.download="IFI-sahifa-"+i+".jpg";a.className="thumb";
+    var im=new Image();im.src=u;im.alt=i+"-sahifa";a.appendChild(im);var s=document.createElement("span");s.textContent=i+"-sahifa \u00b7 yuklab olish";a.appendChild(s);pout.appendChild(a)})})})})(i)}
+  return chain.then(function(){say(pm2,n+" ta sahifa tayyor. Rasmni bosing: yuklab olinadi."+(doc.numPages>n?" (Birinchi 40 ta sahifa olindi.)":""))});
+ }).catch(function(e){say(pm2,e.message||String(e),true)}).then(function(){btn.disabled=false});
+};
+draw();
+})();
+</script>
+<script>
+(function(){
+var MN=["Yanvar","Fevral","Mart","Aprel","May","Iyun","Iyul","Avgust","Sentabr","Oktabr","Noyabr","Dekabr"];
+var G1="Shu oydagi foto va hujjatlarni mezon papkalariga ajrating; tadbir va hashar hisobotini tyutorga tasdiqlatib oling; HEMISda NB soatlarni tekshiring.";
+var G0="Bu oy kamida 1 ta madaniy joyga (teatr, muzey) borishni rejalang; tanlov va olimpiada e'lonlarini ko'ring (qatnashsangiz, avval dekan nomiga ariza yozing); Ma'rifat darslariga qatnashing.";
+var M={
+9:["Yangi o'quv yili: HEMISda «Ijtimoiy faollik» bo'limida joriy yil uchun «+ Yaratish»ni bosing (yiliga 1 marta); tyutoringizni aniqlang; to'garak va sport seksiyasini tanlang; Yoshlar ittifoqi yetakchisiga murojaat qilib volontyorlar guruhiga qo'shiling; telefonda «IFI» papkasini oching.","A'zolik hujjatlarini (to'garak, sport, volontyor guvohnomasi) olganingizni tekshiring. "+G1],
+10:[G0,G1],11:[G0,G1],
+12:["1-semestr yakuniga tayyorgarlik: davomatni tekshiring (birorta fandan 25 foizga yetmasin); to'garak, tashriflar va davomat ma'lumotnomalarini so'rab qo'ying.","1-semestr yakuni: HEMIS davomat skrinshotlari, semestr bo'yicha tashriflar soni va to'garak ma'lumotnomasini imzo bilan yig'ing."],
+1:["Yangi semestr: to'garak va sport mashg'ulotlarini davom ettiring; har oyga 1 ta tashrifni rejalang.","Kitob o'qish rejasini tekshiring (kamida 10 ta kitob). "+G1],
+2:[G0,G1],3:[G0,G1],4:[G0,G1],5:[G0,G1],
+6:["Yil yakuniga 1 oy qoldi: 11 mezon bo'yicha qaysi hujjat yetishmayotganini to-do ro'yxatdan tekshiring; kerakli ma'lumotnomalarni hoziroq so'rang.","Barcha ma'lumotnomalar imzolangan va muhrlanganini tekshiring; har mezon bo'yicha hujjatlarni bitta PDFga jamlang."],
+7:["MUHIM: 10-iyulgacha hujjatlarni HEMIS «Ijtimoiy faollik» bo'limiga yuklang. Grantga ARIZANI ALOHIDA yuboring («Grant arizalar»), imtiyozli bo'lmasangiz. Yubormasangiz, tanlovda ishtirok eta olmaysiz.","Tyutor hujjatlarni tasdiqlaganini tekshiring; rad etilgan bo'lsa izohni o'qib, tuzatib qayta yuboring. Grantga ariza yuborilganini yana bir bor tekshiring."],
+8:["Natijalar: 1-avgustda ro'yxat Maxsus komissiyaga yuboriladi; 25-avgustgacha grant ro'yxati OTM saytida e'lon qilinadi. Norozi bo'lsangiz, 48 soat ichida apellyatsiya bering.","Grant ro'yxatini tekshiring; yangi o'quv yili uchun «IFI» papkasini yangilang."]
+};
+var LINK="https://eduhakimov.github.io/qollanmalar/ijtimoiy-faollik-indeksi.html";
+function p2(n){return(n<10?"0":"")+n}
+function ds(y,m,d,h,mi){return y+p2(m)+p2(d)+"T"+p2(h)+p2(mi)+"00"}
+function build(){var now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),ev=[];
+ for(var i=0;i<12;i++){var d0=new Date(now.getFullYear(),now.getMonth()+i,1),y=d0.getFullYear(),m=d0.getMonth()+1,last=new Date(y,m,0).getDate();
+  if(new Date(y,m-1,1)>=t0)ev.push({k:"s",y:y,m:m,d:1,h:9,t:"IFI to-do: "+MN[m-1]+" boshi — bu oy nima qilish kerak",x:M[m][0]});
+  if(new Date(y,m-1,last)>=t0)ev.push({k:"e",y:y,m:m,d:last,h:18,t:"IFI to-do: "+MN[m-1]+" oxiri — hisobotni yig'ish vaqti",x:M[m][1]})}
+ return ev}
+function esc(t){return t.replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\r?\n/g,"\\n")}
+function fold(l){var o=[];while(l.length>60){o.push(l.slice(0,60));l=" "+l.slice(60)}o.push(l);return o.join("\r\n")}
+function ics(ev){var st=new Date(),z=st.getUTCFullYear()+p2(st.getUTCMonth()+1)+p2(st.getUTCDate())+"T"+p2(st.getUTCHours())+p2(st.getUTCMinutes())+p2(st.getUTCSeconds())+"Z";
+ var L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//eduhakimov.github.io//IFI to-do//UZ","CALSCALE:GREGORIAN","METHOD:PUBLISH","X-WR-CALNAME:IFI to-do eslatmalari"];
+ ev.forEach(function(e){L.push("BEGIN:VEVENT","UID:ifi-"+e.y+p2(e.m)+"-"+e.k+"@eduhakimov.github.io","DTSTAMP:"+z,"DTSTART:"+ds(e.y,e.m,e.d,e.h,0),"DTEND:"+ds(e.y,e.m,e.d,e.h,30),"SUMMARY:"+esc(e.t),"DESCRIPTION:"+esc(e.x+"\n\nTo'liq qo'llanma: "+LINK),"URL:"+LINK,"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+esc(e.t),"TRIGGER:PT0M","END:VALARM","END:VEVENT")});
+ L.push("END:VCALENDAR");return L.map(fold).join("\r\n")+"\r\n"}
+function gcal(k){var now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),y=now.getFullYear(),m=now.getMonth(),d,h,rule,txt,body;
+ if(k==="s"){var f=new Date(y,m,1);if(f<t0)f=new Date(y,m+1,1);y=f.getFullYear();m=f.getMonth();d=1;h=9;rule="RRULE:FREQ=MONTHLY;COUNT=12";txt="IFI to-do: oy boshi — bu oy nima qilish kerak";body="Oy boshi: to-do ro'yxatni ochib, bu oy uchun 1–2 ta ishni rejalang (tashrif, tadbir, tanlov, ma'lumotnoma so'rash). "}
+ else{var l=new Date(y,m+1,0);if(l<t0)l=new Date(y,m+2,0);y=l.getFullYear();m=l.getMonth();d=l.getDate();h=18;rule="RRULE:FREQ=MONTHLY;BYMONTHDAY=-1;COUNT=12";txt="IFI to-do: oy oxiri — hisobotni yig'ish vaqti";body="Oy oxiri: shu oydagi foto va hujjatlarni mezon papkalariga ajrating, kerakli ma'lumotnomani so'rang, hisobotni yozib qo'ying. "}
+ return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(txt)+"&details="+encodeURIComponent(body+"Qo'llanma: "+LINK)+"&dates="+ds(y,m+1,d,h,0)+"/"+ds(y,m+1,d,h,30)+"&recur="+encodeURIComponent(rule)}
+document.getElementById("gcs").href=gcal("s");document.getElementById("gce").href=gcal("e");
+document.getElementById("icsgo").onclick=function(){var ev=build(),b=new Blob([ics(ev)],{type:"text/calendar;charset=utf-8"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="IFI-eslatmalar.ics";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000);var m=document.getElementById("calmsg");m.textContent=ev.length+" ta eslatma fayli tayyor. Faylni oching va Kalendar ilovasida «Qo'shish»ni tasdiqlang.";m.className="pmsg"};
+var cm=new Date().getMonth()+1,box=document.getElementById("mlist");
+[["Shu oy boshida ("+MN[cm-1]+")",M[cm][0]],["Shu oy oxirida ("+MN[cm-1]+")",M[cm][1]]].forEach(function(r){var d=document.createElement("div"),b=document.createElement("b"),p=document.createElement("span");b.textContent=r[0];p.textContent=r[1];d.appendChild(b);d.appendChild(p);box.appendChild(d)});
+})();
+</script>
 </body>
 </html>
