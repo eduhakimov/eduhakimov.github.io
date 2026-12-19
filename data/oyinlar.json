@@ -10,6 +10,8 @@
   "bahtiyor": {"nick": "TN | BAHTIYOR", "id64": "76561199881196968"},
   "komilov": {"nick": "TN | KOMILOV", "id64": "76561199787493431"}
  },
+ "solo": ["93-kuindzhi"],
+ "home_hide": ["Pony Island"],
  "with": {
   "scrapscrap": ["komilov"]
  }
