@@ -142,6 +142,14 @@ ul.dots li{margin-bottom:5px}
 .ico{width:40px;height:40px;border-radius:12px;background:var(--grad);display:grid;place-items:center}
 .ico svg{width:22px;height:22px;stroke:#05070c;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .files{display:grid;gap:6px;margin-top:10px;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.dl{display:flex;align-items:center;gap:10px;background:#0b0f19;border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.35;min-height:44px;transition:border-color .2s}
+.dl:hover{border-color:var(--a)}
+.dl:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.dl svg{flex:none;width:18px;height:18px;stroke:var(--a);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dl small{display:block;color:var(--mut);font-size:12px}
+.dls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.tplin{display:grid;gap:8px;margin-top:10px}
+@media(max-width:640px){.dls{grid-template-columns:minmax(0,1fr)}}
 .files code{background:#0b0f19;border:1px solid var(--line);border-radius:8px;padding:6px 10px;overflow-wrap:anywhere}
 
 /* red lines + mistakes */
@@ -316,6 +324,12 @@ footer li{margin-bottom:4px}
       <ul class="dots"><li>F.I.Sh. — pasportdagidek, xatosiz</li><li>Fakultet, kurs, guruh</li><li>Nima qilganing — aniq (qaysi to'garak, qaysi o'rin)</li><li>Sana — aynan joriy o'quv yili ichida</li><li>Mas'ul F.I.Sh., imzo, muhr yoki QR-kod</li><li>O'qiladigan sifat: qiyshiq, xira, kesilgan emas</li></ul>
     </div>
   </div>
+  <div class="box" id="namunalar" style="margin-top:16px;padding:18px">
+    <h3>Tayyor namunalar (Word)</h3>
+    <p style="margin:8px 0 0;font-size:15px">Yuklab ol, bo'sh joylarni o'zing to'ldir, chop et va mas'ullarga imzolat. Har birida imzo va F.I.Sh. o'rinlari tayyor.</p>
+    <div class="dls" id="dls"></div>
+    <p class="note" style="margin-top:12px"><b style="color:var(--ink)">Eslatma:</b> bular — namuna, rasmiy blanka emas. Hujjatni talabaning o'zi tayyorlaydi va to'ldiradi; bu murakkab emas, bittasi 5–10 daqiqa oladi. OTMingda o'z shakli bo'lsa, o'shanisidan foydalan. 3, 4 va 7-mezonlarga hujjat kerak emas, 5-mezon diplomini tanlov tashkilotchisi beradi.</p>
+  </div>
   <div class="tip" style="margin-top:16px"><b>Oyiga 10 daqiqa:</b> har oyning oxirgi kuni telefon eslatmasi qo'y — shu oydagi foto va hujjatlarni papkalarga ajrat, kerakli ma'lumotnomani so'rab qo'y. Iyulda bosh og'riq bo'lmaydi.</div>
 </div></section>
 
@@ -372,14 +386,14 @@ const W={me:'var(--me)',ty:'var(--ty)',sys:'var(--sys)'};
 const WHO={me:'Sen yuklaysan · tyutor tasdiqlaydi',ty:'Tyutor / mas\'ul baholaydi',sys:'HEMIS avtomatik'};
 
 const C=[
-{n:1,t:'Kitobxonlik madaniyati',max:20,w:'me',
+{n:1,tpl:[['1-kitobxonlik-malumotnoma.docx','Kitobxonlik ma\'lumotnomasi']],t:'Kitobxonlik madaniyati',max:20,w:'me',
  pts:[['10–12 ta kitob',20],['7–9 ta',15],['4–6 ta',10],['0 ta',0]],
  how:'Vazirlik tavsiya etgan 100 ta eng sara badiiy asar ro\'yxatidan o\'qiysan. Metodikaga ko\'ra, har bir o\'qilgan asar bo\'yicha OTMdagi ARMda (axborot-resurs markazi) HEMIS orqali o\'z login-paroling bilan kompyuterda test topshirasan — ijobiy natija avtomatik ball beradi.',
  doc:['ARMdagi test natijalari (asosiy dalil)','OTMing hujjat yuklashni so\'rasa: kutubxona ma\'lumotnomasi yoki kitobxonlik daftari'],
  inside:['F.I.Sh., guruh','O\'qilgan asarlar nomi va soni — faqat 100 talik ro\'yxatdan','Sana (joriy o\'quv yili), kutubxona mas\'ulining imzosi va muhri'],
  tip:'Oyiga bitta kitob = yil oxirida 10 ta = 20 ball. Har kitobni tugatgan haftangda testini topshir — iyulga yig\'ib qo\'yma.',
  todo:['100 talik ro\'yxatni topdim va o\'zimga 10–12 ta kitob tanladim','Kitob o\'qish rejasini tuzdim (oyiga 1 ta)','Har kitobdan keyin ARMda testini topshirib bordim','Kamida 10 ta kitob testidan o\'tdim']},
-{n:2,t:'«5 muhim tashabbus» to\'garaklari',max:20,w:'me',
+{n:2,tpl:[['2-togarak-malumotnoma.docx','To\'garak ma\'lumotnomasi']],t:'«5 muhim tashabbus» to\'garaklari',max:20,w:'me',
  pts:[['Har bir to\'garakda faol ishtirok',10],['Madaniyat va san\'at',10],['Sport seksiyasi',10],['Axborot texnologiyalari',10],['Kitobxonlik va adabiyot',10],['Bandlik',10],['To\'garakni o\'zing tashkil etsang',20]],
  how:'Har bir to\'garak 10 ball, lekin mezon bo\'yicha jami 20 dan oshmaydi. Ya\'ni 2 ta to\'garak yoki o\'zing tashkil qilgan va samarali ishlayotgan 1 ta to\'garak = 20.',
  doc:['To\'garak rahbarining ma\'lumotnomasi','Qatnashish jurnali/varaqasi yoki OTM buyrug\'i'],
@@ -407,7 +421,7 @@ const C=[
  inside:['F.I.Sh. xatosiz','Tanlov nomi va bosqichi (OTM / viloyat / respublika / xalqaro)','Egallangan o\'rin — 1, 2 yoki 3','Sana (joriy o\'quv yili), tashkilotchi imzosi, muhri yoki QR-kod'],
  tip:'Qatnashmoqchi bo\'lgan tanlov ro\'yxatda bormi — oldin tekshir. «Ishtirokchi» sertifikati ball bermaydi.',
  todo:['Platformadagi tanlovlar ro\'yxatini ko\'rdim va o\'zimga mosini tanladim','Kamida bitta tanlov/olimpiadada qatnashdim','O\'rin olgan diplomimni skanerlab PDF qildim','HEMISda aynan diplomdagi darajani tanlab yukladim']},
-{n:6,t:'Darslarga to\'liq va o\'z vaqtida kelish',max:5,w:'sys',
+{n:6,tpl:[['6-sababli-dars-ariza.docx','Sababli dars uchun ariza']],t:'Darslarga to\'liq va o\'z vaqtida kelish',max:5,w:'sys',
  pts:[['Semestrda 0–10 soat qoldirish',5],['10–20 soat','3–4'],['20–30 soat','2–3'],['30 soatdan ko\'p',0]],
  how:'Davomat HEMISdan kunlik tahlil qilinadi, tyutor tasdiqlaydi. HEMIS yo\'riqnomasidagi jadval: 11–15 soat — 4, 16–25 — 3, 26–30 — 2.',
  doc:['Sababli qoldirsang: ma\'lumotnoma (kasallik — tibbiy ma\'lumotnoma), ariza va boshqa tasdiqlovchi hujjat'],
@@ -421,28 +435,28 @@ const C=[
  inside:['Chiqish, taqdimot, savol-javobda qatnashsang — mavzu va sanasini o\'zing ham yozib qo\'y'],
  tip:'Faollik uchun 4 ball — jim o\'tirish emas: kamida bir marta chiqish qil yoki taqdimot tayyorla.',
  todo:['Ma\'rifat darslarining 90% dan ko\'pida qatnashdim','Kamida 1 marta chiqish/taqdimot qildim']},
-{n:8,t:'Volontyorlik va jamoat ishlari',max:5,w:'ty',
+{n:8,tpl:[['8-volontyorlik-malumotnoma.docx','Volontyorlik ma\'lumotnomasi'],['yillik-hisobot-shablon.docx','Yillik hisobot (fotolar bilan)']],t:'Volontyorlik va jamoat ishlari',max:5,w:'ty',
  pts:[['Ma\'naviy-ma\'rifiy tadbirlar'],['Umumxalq bayramlari'],['Umumxalq hasharlari'],['OTM jamoatchilik ishlari'],['Volontyorlik, tashkilotchilik']],
  how:'O\'quv yili yakunida tyutor (4-kursdan dekan o\'rinbosari) jami 5 ballgacha baholaydi. Har bir ish tasdiqlovchi hujjat bilan.',
  doc:['Tadbirdagi foto (o\'zing ko\'rinib)','Minnatdorchilik xati, sertifikat yoki ishtirokchilar ro\'yxati','Volontyorlik tashkilotining ma\'lumotnomasi'],
  inside:['Tadbir nomi, sana, joy','Tashkilotchi va sening roling'],
  tip:'Hashar, bayram, aksiya — har biridan keyin o\'sha kuni tyutorga 1–2 ta foto tashlab qo\'y. Yil oxirida u eslab qolmaydi.',
  todo:['Kamida 3 ta jamoat tadbiri/hasharida qatnashdim','Har biridan foto va sana saqladim','Dalillarni tyutorga topshirdim']},
-{n:9,t:'Teatr, muzey, kino, tarixiy joylar',max:5,w:'me',
+{n:9,tpl:[['9-tashriflar-hisoboti.docx','Tashriflar hisoboti (fotolar bilan)']],t:'Teatr, muzey, kino, tarixiy joylar',max:5,w:'me',
  pts:[['Har oyda kamida 1 marta',5],['Har 2 oyda 1 marta',3],['Semestrda 1 marta',1]],
  how:'Teatr, muzey, kinozal, xiyobon, Samarqand, Buxoro, Xiva, Qo\'qon, Shahrisabz kabi qadimiy shaharlar (OTMing joylashgan hududdan tashqaridagi), turizm va ekoturizm maskanlari hisoblanadi. Tyutor tasdiqlaydi.',
  doc:['Joyda tushilgan foto — geolokatsiya bilan','Chipta (bo\'lsa)'],
  inside:['Har bir tashrif: joy nomi + sana','Fotoda sen ko\'rinishing va joy tanilishi kerak','Bir nechta tashrif — bitta PDFda, sana tartibida'],
  tip:'Kamera sozlamasida «Joylashuv» (geotag)ni yoq — har foto avtomatik joy va sana bilan saqlanadi. Oyiga bitta = 5 ball.',
  todo:['Kamera geolokatsiyasini yoqdim','Har oy kamida bitta madaniy joyga bordim','Fotolarni oylar bo\'yicha papkada saqladim','Hammasini sana tartibida bitta PDF qilib yukladim']},
-{n:10,t:'Sport va sog\'lom turmush tarzi',max:5,w:'me',
+{n:10,tpl:[['10-sport-malumotnoma.docx','Sport ma\'lumotnomasi']],t:'Sport va sog\'lom turmush tarzi',max:5,w:'me',
  pts:[['OTM terma jamoasi / sport klubi a\'zosi',5],['Muntazam sport (seksiya)',3],['OTM musobaqasida ishtirok',1],['Zararli odatlarsiz (ichish, chekish)','≤2'],['Ozodalik (TTJ/ijara tozaligi)','≤2']],
  how:'A\'zolik hujjatini sen yuklaysan, tyutor va sport klubi tasdiqlaydi. Sog\'lom turmush tarzini esa har semestr tyutor (TTJda — tarbiyachi) baholaydi. Jami 5 dan oshmaydi.',
  doc:['Sport klubi / terma jamoa a\'zolik hujjati yoki guvohnomasi','Murabbiy ma\'lumotnomasi'],
  inside:['F.I.Sh., sport turi, klub yoki jamoa nomi','Mashg\'ulot davri','Murabbiy/klub imzosi va muhri, sana'],
  tip:'Terma jamoa = darhol 5 ball. Bo\'lmasa: muntazam seksiya (3) + zararli odatlarsiz (2) ham 5 ga yetadi.',
  todo:['Sport seksiyasi yoki klubiga yozildim','Murabbiydan a\'zolik ma\'lumotnomasini oldim','Yashash joyimni toza tutaman (TTJ/ijara tekshiruvi)']},
-{n:11,t:'Boshqa ma\'naviy-ma\'rifiy faollik',max:5,w:'ty',
+{n:11,tpl:[['11-tadbir-malumotnoma.docx','Tadbir tashkil etish ma\'lumotnomasi'],['yillik-hisobot-shablon.docx','Yillik hisobot (fotolar bilan)']],t:'Boshqa ma\'naviy-ma\'rifiy faollik',max:5,w:'ty',
  pts:[['Hamkor tashkilot bilan o\'z tashabbusingda tadbir',3],['Adiblar va boshqa xiyobonlarda tadbir tashkil etish',2],['Tadbir tashkil etishda faol ishtirok',1]],
  how:'Tengdoshlar orasida va ijtimoiy tarmoqlarda faollik, vatanparvarlik, ilm-ma\'rifat targ\'iboti hisobga olinadi. Har semestr tyutor 5 ballgacha baholaydi.',
  doc:['Tadbir e\'loni, dasturi, fotolar','Hamkor tashkilot xati yoki ma\'lumotnomasi','Ijtimoiy tarmoqdagi post havolalari va skrinshotlar'],
@@ -488,6 +502,13 @@ if(hot&&hot.snapshot)hot.snapshot(()=>({st}));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const box=(id,txt)=>`<label class="chk"><input type="checkbox" data-k="${id}" ${st[id]?'checked':''}><span>${esc(txt)}</span></label>`;
 
+/* namunalar */
+const TDIR='ijtimoiy-faollik/';
+const DLI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
+const dl=x=>`<a class="dl" href="${TDIR}${x[0]}" download>${DLI}<span>${esc(x[1])}<small>Namunani yuklab olish · Word</small></span></a>`;
+{const seen={},list=[];C.forEach(c=>(c.tpl||[]).forEach(x=>{if(!seen[x[0]]){seen[x[0]]=1;list.push(x)}}));
+document.getElementById('dls').innerHTML=list.map(dl).join('');}
+
 /* bars */
 document.getElementById('bars').innerHTML=C.map(c=>`<div class="brow"><span>${c.n}. ${esc(c.t)}</span><div class="btrack"><i style="width:${c.max*5}%;background:${W[c.w]}"></i></div><b>${c.max}</b></div>`).join('');
 
@@ -503,7 +524,7 @@ document.getElementById('crits').innerHTML=C.map(c=>`
  </summary>
  <div class="cb">
   <div class="box full"><h4>Ball qanday beriladi</h4><div class="pts">${c.pts.map(p=>`<span>${esc(p[0])}${p[1]!==undefined?` · <b>${esc(p[1])}</b>`:''}</span>`).join('')}</div><p style="margin:10px 0 0;font-size:15px">${esc(c.how)}</p></div>
-  <div class="box"><h4>Qanday hujjat kerak</h4><ul class="dots">${c.doc.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div>
+  <div class="box"><h4>Qanday hujjat kerak</h4><ul class="dots">${c.doc.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>${c.tpl?`<div class="tplin">${c.tpl.map(dl).join('')}</div>`:''}</div>
   <div class="box"><h4>Hujjat ichida nima bo'lishi kerak</h4><ul class="dots">${c.inside.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div>
   <div class="tip full"><b>Fishka:</b> ${esc(c.tip)}</div>
   <div class="full">${c.todo.map((t,i)=>box('c'+c.n+'_'+i,t)).join('')}</div>
