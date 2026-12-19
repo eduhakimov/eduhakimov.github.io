@@ -1,5 +1,5 @@
 {
- "date": "2026-12-18",
+ "date": "2026-12-20",
  "source": "Steam Community profile (steamid 76561199881196968), 'All Games' tab, read from the signed-in profile view",
  "profile": {
   "name": "TN | BAHTIYOR",
@@ -27,8 +27,8 @@
  "games": [
   [
    "Counter-Strike 2",
-   12276,
-   "2026-12-17",
+   12708,
+   "2026-12-19",
    "1/1",
    730
   ],
@@ -62,15 +62,15 @@
   ],
   [
    "SCRAPSCRAP",
-   0,
-   null,
-   null,
+   294,
+   "2026-12-20",
+   "9/14",
    5279840
   ],
   [
    "Pony Island",
-   11316,
-   "2026-12-18",
+   13476,
+   "2026-12-20",
    null,
    405640
   ],
@@ -112,7 +112,7 @@
   [
    "OBS Studio",
    642,
-   "2026-12-18",
+   "2026-12-19",
    null,
    1905180
   ],
