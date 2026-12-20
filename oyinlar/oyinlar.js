@@ -109,13 +109,17 @@
     document.title=g.name+" – O'yinlar – Hakimov B.M.";
     function ok(u){return /^https:\/\//.test(u||'')?u:''}
     var h=hue(g.name),cfg=D.cfg||{},ds=cfg.discord||{},med=(cfg.media||{})[g.slug]||{},dl=ok((ds.games||{})[g.slug]||ds.invite);
-    med={screens:(med.screens||[]).map(ok).filter(Boolean),youtube:[].concat(med.youtube||[]).filter(function(v){return /^[\w-]{11}$/.test(v)})};
+    med={screens:(med.screens||[]).map(ok).filter(Boolean),youtube:[].concat(med.youtube||[]).map(function(v){return typeof v==='string'?{id:v}:v||{}}).filter(function(v){return /^[\w-]{11}$/.test(v.id)})};
     var ach='';if(g.ach){var p=g.ach.split('/');ach='<span><b>'+esc(g.ach)+'</b> yutuq ('+Math.round(100*p[0]/p[1])+'%)</span>'}
     var cs=g.cols.map(function(c){return '<a class="og-chip" href="./?k='+c.slug+'">'+esc(cname(c))+'</a>'}).join('');
     var mine=g.mine.map(function(i,n){var w=stamp(g.mt[i]);return '<figure class="og-tl"><a href="/oyinlar/img/'+g.id+'/'+i+'.jpg"><img loading="lazy" src="/oyinlar/img/'+g.id+'/'+i+'.jpg" alt="'+esc(g.name)+' skrinshoti, '+(n+1)+'-kadr"></a><figcaption><b>'+(n+1)+'</b> / '+g.mine.length+(w?'<span>'+esc(w)+'</span>':'')+'</figcaption></figure>'}).join('');
     var shots=med.screens.map(function(u){return '<a href="'+esc(u)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+esc(u)+'" alt="'+esc(g.name)+' skrinshoti"></a>'}).join('')+
       g.shots.map(function(p){return '<a href="'+SB+esc(p)+'.1920x1080.jpg" target="_blank" rel="noopener"><img loading="lazy" src="'+SB+esc(p)+'.600x338.jpg" alt="'+esc(g.name)+' rasmi"></a>'}).join('');
-    var yt=med.youtube.map(function(v,i){return '<div class="og-vid"><iframe src="https://www.youtube-nocookie.com/embed/'+esc(v)+'" title="'+esc(g.name)+' video'+(med.youtube.length>1?' '+(i+1)+'-qism':'')+'" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'}).join('');
+    var MO=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentyabr','oktyabr','noyabr','dekabr'];
+    var yt=med.youtube.map(function(o,i){var v=o.id,at=o.at?Date.parse(o.at):0;
+      if(at&&Date.now()<at){var T=new Date(at+5*36e5),pd=function(n){return n<10?'0'+n:n};/* Toshkent vaqti UTC+5 */
+        return '<div class="og-vid og-soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><b>'+(med.youtube.length>1?(i+1)+'-qism ':'Video ')+'tez orada chiqadi</b><span>'+T.getUTCDate()+'-'+MO[T.getUTCMonth()]+', soat '+pd(T.getUTCHours())+':'+pd(T.getUTCMinutes())+' (Toshkent vaqti)</span></div>'}
+      return '<div class="og-vid"><iframe src="https://www.youtube-nocookie.com/embed/'+esc(v)+'" title="'+esc(g.name)+' video'+(med.youtube.length>1?' '+(i+1)+'-qism':'')+'" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'}).join('');
     var dis=dl?'<a class="og-dc" href="'+esc(dl)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.2.5a18 18 0 0 1 4.4 1.4 15.7 15.7 0 0 0-15.2 0A18 18 0 0 1 8.8 3.5L8.6 3a19.8 19.8 0 0 0-4.9 1.4C.6 9 0 13.5.3 18a19.9 19.9 0 0 0 6 3l1.3-2.1a13 13 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4a13 13 0 0 1-2 1L18 21a19.9 19.9 0 0 0 6-3c.4-5.2-.6-9.6-3.7-13.6zM8.5 15.3c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4z"/></svg><b>Discord</b><span>serverimizga qo\'shilish</span></a>':'';
     var pl=cfg.players||{},wl=[cfg.me].concat((cfg.with||{})[g.slug]||[]).filter(function(k,i,a){return pl[k]&&a.indexOf(k)===i});
     var solo=(cfg.solo||[]).indexOf(g.slug)>-1;

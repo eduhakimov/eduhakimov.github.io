@@ -1,5 +1,5 @@
 {
-  "_izoh": "Discord: 'invite' = doimiy umumiy taklif havolasi, 'games' = o'yin slug -> alohida havola. media: o'yin slug -> {screens:[https rasm havolalari], youtube:'11 belgili video ID'}. players: odam kaliti -> {nick, id64 (Steam 64-bit ID)}. with: o'yin slug -> sherik kalitlari (o'zim doim birinchi bo'lib chiqadi). id64 = 76561197960265728 + hisob raqami.",
+  "_izoh": "Discord: 'invite' = doimiy umumiy taklif havolasi, 'games' = o'yin slug -> alohida havola. media: o'yin slug -> {screens:[https rasm havolalari], youtube:'11 belgili video ID'}. players: odam kaliti -> {nick, id64 (Steam 64-bit ID)}. with: o'yin slug -> sherik kalitlari (o'zim doim birinchi bo'lib chiqadi). id64 = 76561197960265728 + hisob raqami. youtube: yoki 11 belgili ID, yoki {id, at} (at = ommaviy bo'lish vaqti, ISO; shu vaqtgacha pleyer o'rniga 'chiqadi' kartasi ko'rsatiladi).",
   "discord": {
     "invite": "https://discord.gg/vdVWnAvY7k",
     "games": {}
@@ -12,14 +12,26 @@
     },
     "scrapscrap": {
       "youtube": [
-        "yxiLMaBdERI",
-        "uDdWJJPYtXE"
+        {
+          "id": "yxiLMaBdERI",
+          "at": "2026-12-21T05:00:00+05:00"
+        },
+        {
+          "id": "uDdWJJPYtXE",
+          "at": "2026-12-21T17:00:00+05:00"
+        }
       ]
     },
     "shred-a-billion": {
       "youtube": [
-        "ZjX476fMKkk",
-        "dCKLUHgCruY"
+        {
+          "id": "ZjX476fMKkk",
+          "at": "2026-12-21T21:00:00+05:00"
+        },
+        {
+          "id": "dCKLUHgCruY",
+          "at": "2026-12-22T09:00:00+05:00"
+        }
       ]
     }
   },
