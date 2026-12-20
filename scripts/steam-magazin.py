@@ -40,5 +40,16 @@ for n, a in enumerate(ids, 1):
         print(n, a, 'xato', str(e)[:60])
     if n % 10 == 0: json.dump(data, open(OUT, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, separators=(',', ':'))
     time.sleep(1.3)
+# o'yin ikonkasi (Steam hamjamiyat sahifasidan): faqat hash saqlanadi
+for n, a in enumerate(ids, 1):
+    if a not in data or data[a].get('ic') is not None: continue
+    try:
+        pg = urllib.request.urlopen(urllib.request.Request('https://steamcommunity.com/app/' + a, headers={'User-Agent': 'Mozilla/5.0', 'Cookie': 'birthtime=0;wants_mature_content=1'}), timeout=30).read().decode('utf8', 'ignore')
+        m = re.search(r'community_assets/images/apps/' + a + r'/([0-9a-f]{40})\.jpg', pg)
+        data[a]['ic'] = m.group(1) if m else ''
+        print('ikonka', n, a, bool(m))
+    except Exception as e:
+        print('ikonka xato', a, str(e)[:50])
+    time.sleep(1.0)
 json.dump(data, open(OUT, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, separators=(',', ':'))
 print('tayyor:', len(data))
