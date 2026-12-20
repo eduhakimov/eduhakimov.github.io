@@ -1,9 +1,9 @@
 <!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HEMIS'ga kirishda «Tizim xatosi» chiqsa – sabab va yechim | Hakimov B.M.</title>
-<meta name="description" content="HEMIS'ga login qilganda «Tizim xatosi» (SQLSTATE[22001], varchar(64)) chiqsa: sababi uy internetidagi IPv6. Windows'da 4 qadamda tuzatish, telefon va router uchun maslahatlar, administratorlar uchun SQL.">
+<title data-i18n="hx.title">HEMIS'ga kirishda «Tizim xatosi» chiqsa – sabab va yechim | Hakimov B.M.</title>
+<meta data-i18n-attr="content:hx.desc" name="description" content="HEMIS'ga login qilganda «Tizim xatosi» (SQLSTATE[22001], varchar(64)) chiqsa: sababi uy internetidagi IPv6. Windows'da 4 qadamda tuzatish, telefon va router uchun maslahatlar, administratorlar uchun SQL.">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o'g'li">
 <link rel="canonical" href="https://eduhakimov.github.io/qollanmalar/hemis-tizim-xatosi.html">
-<meta property="og:title" content="HEMIS'ga kirishda «Tizim xatosi» chiqsa – sabab va yechim"><meta property="og:description" content="Uy Wi‑Fi'sida HEMIS'ga kirib bo'lmayapti, mobil internetda esa ishlaydi? Sababi IPv6. Windows'da 4 qadamda tuzatish."><meta property="og:url" content="https://eduhakimov.github.io/qollanmalar/hemis-tizim-xatosi.html"><meta property="og:image" content="https://eduhakimov.github.io/qollanmalar/hemis-ipv6/muqova.webp"><meta property="og:type" content="article">
+<meta data-i18n-attr="content:hx.ogt" property="og:title" content="HEMIS'ga kirishda «Tizim xatosi» chiqsa – sabab va yechim"><meta data-i18n-attr="content:hx.ogd" property="og:description" content="Uy Wi‑Fi'sida HEMIS'ga kirib bo'lmayapti, mobil internetda esa ishlaydi? Sababi IPv6. Windows'da 4 qadamda tuzatish."><meta property="og:url" content="https://eduhakimov.github.io/qollanmalar/hemis-tizim-xatosi.html"><meta property="og:image" content="https://eduhakimov.github.io/qollanmalar/hemis-ipv6/muqova.webp"><meta property="og:type" content="article">
 <script>try{var t=localStorage.getItem('eduhakimov.theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);var r=localStorage.getItem('eduhakimov.rang');if(r)document.documentElement.setAttribute('data-rang',r)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap"><link rel="stylesheet" href="../dizayn.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"HEMIS'ga kirishda «Tizim xatosi» chiqsa – IPv6 ni o'chirish","description":"Uy internetidagi IPv6 tufayli HEMIS login vaqtida chiqadigan SQLSTATE[22001] xatosini Windows'da tuzatish.","inLanguage":"uz","author":{"@type":"Person","name":"Bahtiyorjon Hakimov","url":"https://eduhakimov.github.io/"},"step":[{"@type":"HowToStep","name":"Tarmoq ulanishlari oynasini oching","text":"Win + R tugmalarini bosing, ncpa.cpl deb yozing va OK ni bosing.","url":"https://eduhakimov.github.io/qollanmalar/hemis-tizim-xatosi.html#qadam-01"},{"@type":"HowToStep","name":"Adapter xususiyatlarini oching","text":"Internetga ulangan adapter (Ethernet yoki Wi-Fi) ustiga o'ng tugma bilan bosib, Properties ni tanlang.","url":"https://eduhakimov.github.io/qollanmalar/hemis-tizim-xatosi.html#qadam-02"},{"@type":"HowToStep","name":"IPv6 belgisini olib tashlang","text":"Internet Protocol Version 6 (TCP/IPv6) oldidagi belgini olib tashlang va OK ni bosing. IPv4 yoqilgan qolsin.","url":"https://eduhakimov.github.io/qollanmalar/hemis-tizim-xatosi.html#qadam-03"},{"@type":"HowToStep","name":"Brauzerni qayta oching","text":"Brauzerni to'liq yopib, qayta oching va HEMIS'ga kiring.","url":"https://eduhakimov.github.io/qollanmalar/hemis-tizim-xatosi.html#qadam-04"}]}</script>
@@ -44,69 +44,303 @@ footer.pg{max-width:1040px;margin:0 auto;padding:0 20px 40px;color:var(--mut);fo
 </style></head><body>
 <header class="top"><div class="wrap"><a class="logo" href="../"><i>BH</i><span>Bahtiyorjon Hakimov</span></a><div class="tr"><div data-i18n-sw></div><button class="tema" type="button" data-tema aria-label="Qorong'i rejim"><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></div></header>
 <main class="w">
-<nav class="bk"><a href="./">← Qo'llanmalarga qaytish</a></nav>
-<span class="tag">HEMIS · Tarmoq</span>
-<h1>HEMIS'ga kirishda <em>«Tizim xatosi»</em> chiqsa</h1>
-<p class="lead">Login va parol to'g'ri, lekin kirgach «Tizim xatosi» chiqadi. Uydagi Wi‑Fi orqali kirib bo'lmaydi, mobil internetda esa hammasi ishlaydi. Sabab kompyuteringizda ham, routeringizda ham emas: HEMIS dasturi IPv6 manzilni sig'dira olmaydi. Uni 2 daqiqada aylanib o'tish mumkin.</p>
-<div class="meta"><span><b>Tizim:</b> Windows 10 / 11</span><span><b>Qadamlar:</b> 4</span><span><b>Vaqt:</b> ~2 daqiqa</span></div>
-<p><a class="dl" href="hemis-ipv6/HEMIS_Tizim_xatosi_qollanma.docx" download>⬇ Word ko'rinishida yuklab olish (.docx)</a></p>
-<nav class="bk ch"><a href="#belgi">Belgisi</a><a href="#sabab">Sabab</a><a href="#qadamlar">Yechim</a><a href="#boshqa">Telefon va router</a><a href="#qaytarish">Qayta yoqish</a><a href="#admin">Administratorlar uchun</a></nav>
+<nav class="bk"><a data-i18n="hx.back" href="./">← Qo'llanmalarga qaytish</a></nav>
+<span data-i18n="hx.tag" class="tag">HEMIS · Tarmoq</span>
+<h1 data-i18n="hx.h1">HEMIS'ga kirishda <em>«Tizim xatosi»</em> chiqsa</h1>
+<p data-i18n="hx.lead" class="lead">Login va parol to'g'ri, lekin kirgach «Tizim xatosi» chiqadi. Uydagi Wi‑Fi orqali kirib bo'lmaydi, mobil internetda esa hammasi ishlaydi. Sabab kompyuteringizda ham, routeringizda ham emas: HEMIS dasturi IPv6 manzilni sig'dira olmaydi. Uni 2 daqiqada aylanib o'tish mumkin.</p>
+<div class="meta"><span data-i18n="hx.m1"><b>Tizim:</b> Windows 10 / 11</span><span data-i18n="hx.m2"><b>Qadamlar:</b> 4</span><span data-i18n="hx.m3"><b>Vaqt:</b> ~2 daqiqa</span></div>
+<p><a data-i18n="hx.dl" class="dl" href="hemis-ipv6/HEMIS_Tizim_xatosi_qollanma.docx" download>⬇ Word ko'rinishida yuklab olish (.docx)</a></p>
+<nav class="bk ch"><a data-i18n="hx.n1" href="#belgi">Belgisi</a><a data-i18n="hx.n2" href="#sabab">Sabab</a><a data-i18n="hx.n3" href="#qadamlar">Yechim</a><a data-i18n="hx.n4" href="#boshqa">Telefon va router</a><a data-i18n="hx.n5" href="#qaytarish">Qayta yoqish</a><a data-i18n="hx.n6" href="#admin">Administratorlar uchun</a></nav>
 
 <section>
-<h2 id="belgi">Muammo qanday ko'rinadi</h2>
-<p>Login qilgandan keyin ekranda quyidagiga o'xshash xato chiqadi (rasmdagi shaxsiy ma'lumotlar yashirilgan):</p>
-<figure class="hero"><img src="hemis-ipv6/xato.webp" alt="HEMIS «Tizim xatosi»: SQLSTATE[22001] value too long for type character varying(64)" width="1600" height="853" loading="lazy"></figure>
-<p>Asosiy qism: <code>value too long for type character varying(64)</code> va <code>INSERT INTO "e_system_log"</code>. Ya'ni tizimga muvaffaqiyatli kirgansiz, lekin HEMIS kirishingizni jurnalga yoza olmay to'xtab qolgan.</p>
+<h2 data-i18n="hx.h_belgi" id="belgi">Muammo qanday ko'rinadi</h2>
+<p data-i18n="hx.p_belgi">Login qilgandan keyin ekranda quyidagiga o'xshash xato chiqadi (rasmdagi shaxsiy ma'lumotlar yashirilgan):</p>
+<figure class="hero"><img data-i18n-attr="alt:hx.img1" src="hemis-ipv6/xato.webp" alt="HEMIS «Tizim xatosi»: SQLSTATE[22001] value too long for type character varying(64)" width="1600" height="853" loading="lazy"></figure>
+<p data-i18n="hx.p_belgi2">Asosiy qism: <code>value too long for type character varying(64)</code> va <code>INSERT INTO "e_system_log"</code>. Ya'ni tizimga muvaffaqiyatli kirgansiz, lekin HEMIS kirishingizni jurnalga yoza olmay to'xtab qolgan.</p>
 </section>
 
 <section>
-<h2 id="sabab">Sabab</h2>
-<p>HEMIS har safar tizimga kirganingizda IP manzilingizni jurnalga yozadi. Bazada buning uchun atigi <b>64 belgi</b> joy ajratilgan.</p>
-<figure class="hero"><img src="hemis-ipv6/sabab.webp" alt="IPv6 bilan qator 71 belgi – 64 dan oshadi; IPv4 bilan 47 belgi – sig'adi" width="1600" height="800" loading="lazy"></figure>
+<h2 data-i18n="hx.h_sabab" id="sabab">Sabab</h2>
+<p data-i18n="hx.p_sabab">HEMIS har safar tizimga kirganingizda IP manzilingizni jurnalga yozadi. Bazada buning uchun atigi <b>64 belgi</b> joy ajratilgan.</p>
+<figure class="hero"><img data-i18n-attr="alt:hx.img2" src="hemis-ipv6/sabab.webp" alt="IPv6 bilan qator 71 belgi – 64 dan oshadi; IPv4 bilan 47 belgi – sig'adi" width="1600" height="800" loading="lazy"></figure>
 <div class="cmp">
-<div class="no"><b>Uy interneti · IPv6 ✕</b>Uzbektelekom kabi provayderlar ko'pincha IPv6 beradi. Manzil uzun, qator 70 belgidan oshadi va sig'maydi.</div>
-<div class="ok"><b>Mobil internet · IPv4 ✓</b>Qator qisqa (taxminan 47 belgi), sig'adi, shuning uchun hammasi ishlaydi.</div>
+<div data-i18n="hx.c_no" class="no"><b>Uy interneti · IPv6 ✕</b>Uzbektelekom kabi provayderlar ko'pincha IPv6 beradi. Manzil uzun, qator 70 belgidan oshadi va sig'maydi.</div>
+<div data-i18n="hx.c_ok" class="ok"><b>Mobil internet · IPv4 ✓</b>Qator qisqa (taxminan 47 belgi), sig'adi, shuning uchun hammasi ishlaydi.</div>
 </div>
-<p>Yechim: kompyuterni HEMIS'ga <b>IPv4 orqali</b> ulanishga majbur qilish, ya'ni <b>IPv6 ni o'chirish</b>.</p>
+<p data-i18n="hx.p_sabab2">Yechim: kompyuterni HEMIS'ga <b>IPv4 orqali</b> ulanishga majbur qilish, ya'ni <b>IPv6 ni o'chirish</b>.</p>
 </section>
 
 <section>
-<h2 id="qadamlar">Yechim: Windows kompyuterda</h2>
-<p>4 qadamni ketma-ket bajaring. Administrator ruxsati so'ralsa, «Ha / Yes» ni bosing.</p>
+<h2 data-i18n="hx.h_qad" id="qadamlar">Yechim: Windows kompyuterda</h2>
+<p data-i18n="hx.p_qad">4 qadamni ketma-ket bajaring. Administrator ruxsati so'ralsa, «Ha / Yes» ni bosing.</p>
 <ol class="st">
-<li id="qadam-01"><h3>«Tarmoq ulanishlari» oynasini oching</h3><p>Klaviaturada <kbd>Win</kbd> + <kbd>R</kbd> ni bosing, <code>ncpa.cpl</code> deb yozing va <b>OK</b> ni bosing.</p><figure><img src="hemis-ipv6/qadam-01.webp" alt="1-qadam: Run oynasiga ncpa.cpl yozish" width="1600" height="693" loading="lazy"></figure></li>
-<li id="qadam-02"><h3>Adapter xususiyatlarini oching</h3><p>Internetga ulangan adapterni toping: kabel bo'lsa <b>Ethernet</b>, simsiz bo'lsa <b>Wi‑Fi</b>. Ustiga <b>o'ng tugma</b> bilan bosib, <b>Properties</b> (Свойства / Xususiyatlar) ni tanlang.</p><figure><img src="hemis-ipv6/qadam-02.webp" alt="2-qadam: adapter ustida o'ng tugma – Properties" width="1600" height="747" loading="lazy"></figure></li>
-<li id="qadam-03"><h3>IPv6 belgisini olib tashlang</h3><p>Ro'yxatdan <b>Internet Protocol Version 6 (TCP/IPv6)</b> qatorini toping, uning oldidagi belgini <b>olib tashlang</b> va <b>OK</b> ni bosing.</p><figure><img src="hemis-ipv6/qadam-03.webp" alt="3-qadam: TCP/IPv6 belgisini olib tashlash" width="1600" height="880" loading="lazy"></figure><div class="ogoh"><b>Diqqat:</b> faqat IPv6 belgisini olib tashlang. <b>IPv4</b> belgilangan holda qolishi shart, aks holda internet umuman ishlamay qoladi.</div></li>
-<li id="qadam-04"><h3>Brauzerni qayta oching</h3><p>Chrome yoki Edge oynalarining hammasini yoping, brauzerni qayta oching va HEMIS'ga kiring. Xato yo'qoladi.</p><figure><img src="hemis-ipv6/qadam-04.webp" alt="4-qadam: brauzerni yopib, qayta ochish va kirish" width="1600" height="627" loading="lazy"></figure></li>
+<li id="qadam-01"><h3 data-i18n="hx.s1h">«Tarmoq ulanishlari» oynasini oching</h3><p data-i18n="hx.s1p">Klaviaturada <kbd>Win</kbd> + <kbd>R</kbd> ni bosing, <code>ncpa.cpl</code> deb yozing va <b>OK</b> ni bosing.</p><figure><img data-i18n-attr="alt:hx.img3" src="hemis-ipv6/qadam-01.webp" alt="1-qadam: Run oynasiga ncpa.cpl yozish" width="1600" height="693" loading="lazy"></figure></li>
+<li id="qadam-02"><h3 data-i18n="hx.s2h">Adapter xususiyatlarini oching</h3><p data-i18n="hx.s2p">Internetga ulangan adapterni toping: kabel bo'lsa <b>Ethernet</b>, simsiz bo'lsa <b>Wi‑Fi</b>. Ustiga <b>o'ng tugma</b> bilan bosib, <b>Properties</b> (Свойства / Xususiyatlar) ni tanlang.</p><figure><img data-i18n-attr="alt:hx.img4" src="hemis-ipv6/qadam-02.webp" alt="2-qadam: adapter ustida o'ng tugma – Properties" width="1600" height="747" loading="lazy"></figure></li>
+<li id="qadam-03"><h3 data-i18n="hx.s3h">IPv6 belgisini olib tashlang</h3><p data-i18n="hx.s3p">Ro'yxatdan <b>Internet Protocol Version 6 (TCP/IPv6)</b> qatorini toping, uning oldidagi belgini <b>olib tashlang</b> va <b>OK</b> ni bosing.</p><figure><img data-i18n-attr="alt:hx.img5" src="hemis-ipv6/qadam-03.webp" alt="3-qadam: TCP/IPv6 belgisini olib tashlash" width="1600" height="880" loading="lazy"></figure><div data-i18n="hx.warn" class="ogoh"><b>Diqqat:</b> faqat IPv6 belgisini olib tashlang. <b>IPv4</b> belgilangan holda qolishi shart, aks holda internet umuman ishlamay qoladi.</div></li>
+<li id="qadam-04"><h3 data-i18n="hx.s4h">Brauzerni qayta oching</h3><p data-i18n="hx.s4p">Chrome yoki Edge oynalarining hammasini yoping, brauzerni qayta oching va HEMIS'ga kiring. Xato yo'qoladi.</p><figure><img data-i18n-attr="alt:hx.img6" src="hemis-ipv6/qadam-04.webp" alt="4-qadam: brauzerni yopib, qayta ochish va kirish" width="1600" height="627" loading="lazy"></figure></li>
 </ol>
-<h3>Muqobil usul: bitta buyruq bilan</h3>
-<p><b>Start</b> menyusida «PowerShell» ni qidiring, ustiga o'ng tugma bilan bosib <b>Run as administrator</b> ni tanlang va quyidagi buyruqni kiriting. U barcha adapterlarda IPv6 ni o'chiradi:</p>
-<pre><button type="button" data-copy>Nusxa olish</button>Disable-NetAdapterBinding -Name "*" -ComponentID ms_tcpip6</pre>
+<h3 data-i18n="hx.h3alt">Muqobil usul: bitta buyruq bilan</h3>
+<p data-i18n="hx.p_alt"><b>Start</b> menyusida «PowerShell» ni qidiring, ustiga o'ng tugma bilan bosib <b>Run as administrator</b> ni tanlang va quyidagi buyruqni kiriting. U barcha adapterlarda IPv6 ni o'chiradi:</p>
+<pre><button data-i18n="hx.copy" type="button" data-copy>Nusxa olish</button>Disable-NetAdapterBinding -Name "*" -ComponentID ms_tcpip6</pre>
 </section>
 
 <section>
-<h2 id="boshqa">Telefon va boshqa qurilmalar</h2>
+<h2 data-i18n="hx.h_boshqa" id="boshqa">Telefon va boshqa qurilmalar</h2>
 <ul>
-<li><b>Telefonda</b> Wi‑Fi uchun IPv6 ni o'chirib bo'lmaydi. Eng oson yo'li: HEMIS'ga <b>mobil internet</b> orqali kiring (Wi‑Fi ni vaqtincha o'chiring).</li>
-<li><b>Uydagi barcha qurilmalar uchun</b> router sozlamalarida IPv6 ni o'chirish mumkin. Brauzerda <code>192.168.1.1</code> (yoki <code>192.168.0.1</code>) ni oching, router orqasidagi login va parol bilan kiring, so'ng <b>WAN</b> yoki <b>IPv6</b> bo'limida IPv6 ni <b>Disable</b> qiling. Menyular router modeliga qarab farq qiladi.</li>
+<li data-i18n="hx.li1"><b>Telefonda</b> Wi‑Fi uchun IPv6 ni o'chirib bo'lmaydi. Eng oson yo'li: HEMIS'ga <b>mobil internet</b> orqali kiring (Wi‑Fi ni vaqtincha o'chiring).</li>
+<li data-i18n="hx.li2"><b>Uydagi barcha qurilmalar uchun</b> router sozlamalarida IPv6 ni o'chirish mumkin. Brauzerda <code>192.168.1.1</code> (yoki <code>192.168.0.1</code>) ni oching, router orqasidagi login va parol bilan kiring, so'ng <b>WAN</b> yoki <b>IPv6</b> bo'limida IPv6 ni <b>Disable</b> qiling. Menyular router modeliga qarab farq qiladi.</li>
 </ul>
 </section>
 
 <section>
-<h2 id="qaytarish">IPv6 ni qayta yoqish</h2>
-<p>Universitet xatoni tuzatgach, IPv6 ni qayta yoqib qo'yish mumkin. Buning uchun 3-qadamdagi oynada <b>TCP/IPv6</b> belgisini qaytaring yoki administrator PowerShell'da quyidagi buyruqni bering:</p>
-<pre><button type="button" data-copy>Nusxa olish</button>Enable-NetAdapterBinding -Name "*" -ComponentID ms_tcpip6</pre>
+<h2 data-i18n="hx.h_qayt" id="qaytarish">IPv6 ni qayta yoqish</h2>
+<p data-i18n="hx.p_qayt">Universitet xatoni tuzatgach, IPv6 ni qayta yoqib qo'yish mumkin. Buning uchun 3-qadamdagi oynada <b>TCP/IPv6</b> belgisini qaytaring yoki administrator PowerShell'da quyidagi buyruqni bering:</p>
+<pre><button data-i18n="hx.copy" type="button" data-copy>Nusxa olish</button>Enable-NetAdapterBinding -Name "*" -ComponentID ms_tcpip6</pre>
 </section>
 
 <section>
-<h2 id="admin">HEMIS administratorlari uchun</h2>
-<p>Xato manbai: <code>e_system_log.x_ip</code> ustuni <code>varchar(64)</code>. Proxy (Cloudflare) orqali kelgan IPv6 mijozlarda <code>X-Forwarded-For</code> qiymati 64 belgidan oshadi va login vaqtida <code>SQLSTATE[22001]</code> xatosi chiqadi. Tuzatish (PostgreSQL):</p>
-<pre><button type="button" data-copy>Nusxa olish</button>ALTER TABLE e_system_log ALTER COLUMN x_ip TYPE varchar(255);</pre>
-<p><code>ip</code> ustunini va boshqa jurnal jadvallaridagi IP maydonlarini ham tekshirish tavsiya etiladi. Shundan keyin foydalanuvchilar IPv6 ni o'chirishi shart bo'lmaydi.</p>
+<h2 data-i18n="hx.h_admin" id="admin">HEMIS administratorlari uchun</h2>
+<p data-i18n="hx.p_admin">Xato manbai: <code>e_system_log.x_ip</code> ustuni <code>varchar(64)</code>. Proxy (Cloudflare) orqali kelgan IPv6 mijozlarda <code>X-Forwarded-For</code> qiymati 64 belgidan oshadi va login vaqtida <code>SQLSTATE[22001]</code> xatosi chiqadi. Tuzatish (PostgreSQL):</p>
+<pre><button data-i18n="hx.copy" type="button" data-copy>Nusxa olish</button>ALTER TABLE e_system_log ALTER COLUMN x_ip TYPE varchar(255);</pre>
+<p data-i18n="hx.p_admin2"><code>ip</code> ustunini va boshqa jurnal jadvallaridagi IP maydonlarini ham tekshirish tavsiya etiladi. Shundan keyin foydalanuvchilar IPv6 ni o'chirishi shart bo'lmaydi.</p>
 </section>
 </main>
-<footer class="pg">Muallif: Bahtiyorjon Hakimov. Qo'llanma Andijon davlat universiteti HEMIS tizimidagi haqiqiy holat asosida tayyorlangan. Boshqa OTMlarning HEMIS tizimlarida ham xuddi shu xato uchrashi mumkin.</footer>
-<script>document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.textContent.replace(b.textContent,'').trim();navigator.clipboard.writeText(t).then(function(){b.textContent='Nusxalandi ✓';setTimeout(function(){b.textContent='Nusxa olish'},1500)})})});</script>
+<footer data-i18n="hx.foot" class="pg">Muallif: Bahtiyorjon Hakimov. Qo'llanma Andijon davlat universiteti HEMIS tizimidagi haqiqiy holat asosida tayyorlangan. Boshqa OTMlarning HEMIS tizimlarida ham xuddi shu xato uchrashi mumkin.</footer>
+<script>document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.textContent.replace(b.textContent,'').trim();navigator.clipboard.writeText(t).then(function(){var T=function(k,d){return window.I18N?I18N.t(k,null,d):d};b.textContent=T('hx.copied','Nusxalandi ✓');setTimeout(function(){b.innerHTML=T('hx.copy','Nusxa olish')},1500)})})});</script>
+<script>(window.I18N_D=window.I18N_D||[]).push({
+"uz": {
+"hx.title": "HEMIS'ga kirishda «Tizim xatosi» chiqsa – sabab va yechim | Hakimov B.M.",
+"hx.back": "← Qo'llanmalarga qaytish",
+"hx.tag": "HEMIS · Tarmoq",
+"hx.h1": "HEMIS'ga kirishda <em>«Tizim xatosi»<\/em> chiqsa",
+"hx.lead": "Login va parol to'g'ri, lekin kirgach «Tizim xatosi» chiqadi. Uydagi Wi‑Fi orqali kirib bo'lmaydi, mobil internetda esa hammasi ishlaydi. Sabab kompyuteringizda ham, routeringizda ham emas: HEMIS dasturi IPv6 manzilni sig'dira olmaydi. Uni 2 daqiqada aylanib o'tish mumkin.",
+"hx.m1": "<b>Tizim:<\/b> Windows 10 / 11",
+"hx.m2": "<b>Qadamlar:<\/b> 4",
+"hx.m3": "<b>Vaqt:<\/b> ~2 daqiqa",
+"hx.dl": "⬇ Word ko'rinishida yuklab olish (.docx)",
+"hx.n1": "Belgisi",
+"hx.n2": "Sabab",
+"hx.n3": "Yechim",
+"hx.n4": "Telefon va router",
+"hx.n5": "Qayta yoqish",
+"hx.n6": "Administratorlar uchun",
+"hx.h_belgi": "Muammo qanday ko'rinadi",
+"hx.p_belgi": "Login qilgandan keyin ekranda quyidagiga o'xshash xato chiqadi (rasmdagi shaxsiy ma'lumotlar yashirilgan):",
+"hx.p_belgi2": "Asosiy qism: <code>value too long for type character varying(64)<\/code> va <code>INSERT INTO \"e_system_log\"<\/code>. Ya'ni tizimga muvaffaqiyatli kirgansiz, lekin HEMIS kirishingizni jurnalga yoza olmay to'xtab qolgan.",
+"hx.h_sabab": "Sabab",
+"hx.p_sabab": "HEMIS har safar tizimga kirganingizda IP manzilingizni jurnalga yozadi. Bazada buning uchun atigi <b>64 belgi<\/b> joy ajratilgan.",
+"hx.c_no": "<b>Uy interneti · IPv6 ✕<\/b>Uzbektelekom kabi provayderlar ko'pincha IPv6 beradi. Manzil uzun, qator 70 belgidan oshadi va sig'maydi.",
+"hx.c_ok": "<b>Mobil internet · IPv4 ✓<\/b>Qator qisqa (taxminan 47 belgi), sig'adi, shuning uchun hammasi ishlaydi.",
+"hx.p_sabab2": "Yechim: kompyuterni HEMIS'ga <b>IPv4 orqali<\/b> ulanishga majbur qilish, ya'ni <b>IPv6 ni o'chirish<\/b>.",
+"hx.h_qad": "Yechim: Windows kompyuterda",
+"hx.p_qad": "4 qadamni ketma-ket bajaring. Administrator ruxsati so'ralsa, «Ha / Yes» ni bosing.",
+"hx.s1h": "«Tarmoq ulanishlari» oynasini oching",
+"hx.s1p": "Klaviaturada <kbd>Win<\/kbd> + <kbd>R<\/kbd> ni bosing, <code>ncpa.cpl<\/code> deb yozing va <b>OK<\/b> ni bosing.",
+"hx.s2h": "Adapter xususiyatlarini oching",
+"hx.s2p": "Internetga ulangan adapterni toping: kabel bo'lsa <b>Ethernet<\/b>, simsiz bo'lsa <b>Wi‑Fi<\/b>. Ustiga <b>o'ng tugma<\/b> bilan bosib, <b>Properties<\/b> (Свойства / Xususiyatlar) ni tanlang.",
+"hx.s3h": "IPv6 belgisini olib tashlang",
+"hx.s3p": "Ro'yxatdan <b>Internet Protocol Version 6 (TCP/IPv6)<\/b> qatorini toping, uning oldidagi belgini <b>olib tashlang<\/b> va <b>OK<\/b> ni bosing.",
+"hx.warn": "<b>Diqqat:<\/b> faqat IPv6 belgisini olib tashlang. <b>IPv4<\/b> belgilangan holda qolishi shart, aks holda internet umuman ishlamay qoladi.",
+"hx.s4h": "Brauzerni qayta oching",
+"hx.s4p": "Chrome yoki Edge oynalarining hammasini yoping, brauzerni qayta oching va HEMIS'ga kiring. Xato yo'qoladi.",
+"hx.h3alt": "Muqobil usul: bitta buyruq bilan",
+"hx.p_alt": "<b>Start<\/b> menyusida «PowerShell» ni qidiring, ustiga o'ng tugma bilan bosib <b>Run as administrator<\/b> ni tanlang va quyidagi buyruqni kiriting. U barcha adapterlarda IPv6 ni o'chiradi:",
+"hx.copy": "Nusxa olish",
+"hx.h_boshqa": "Telefon va boshqa qurilmalar",
+"hx.li1": "<b>Telefonda<\/b> Wi‑Fi uchun IPv6 ni o'chirib bo'lmaydi. Eng oson yo'li: HEMIS'ga <b>mobil internet<\/b> orqali kiring (Wi‑Fi ni vaqtincha o'chiring).",
+"hx.li2": "<b>Uydagi barcha qurilmalar uchun<\/b> router sozlamalarida IPv6 ni o'chirish mumkin. Brauzerda <code>192.168.1.1<\/code> (yoki <code>192.168.0.1<\/code>) ni oching, router orqasidagi login va parol bilan kiring, so'ng <b>WAN<\/b> yoki <b>IPv6<\/b> bo'limida IPv6 ni <b>Disable<\/b> qiling. Menyular router modeliga qarab farq qiladi.",
+"hx.h_qayt": "IPv6 ni qayta yoqish",
+"hx.p_qayt": "Universitet xatoni tuzatgach, IPv6 ni qayta yoqib qo'yish mumkin. Buning uchun 3-qadamdagi oynada <b>TCP/IPv6<\/b> belgisini qaytaring yoki administrator PowerShell'da quyidagi buyruqni bering:",
+"hx.h_admin": "HEMIS administratorlari uchun",
+"hx.p_admin": "Xato manbai: <code>e_system_log.x_ip<\/code> ustuni <code>varchar(64)<\/code>. Proxy (Cloudflare) orqali kelgan IPv6 mijozlarda <code>X-Forwarded-For<\/code> qiymati 64 belgidan oshadi va login vaqtida <code>SQLSTATE[22001]<\/code> xatosi chiqadi. Tuzatish (PostgreSQL):",
+"hx.p_admin2": "<code>ip<\/code> ustunini va boshqa jurnal jadvallaridagi IP maydonlarini ham tekshirish tavsiya etiladi. Shundan keyin foydalanuvchilar IPv6 ni o'chirishi shart bo'lmaydi.",
+"hx.foot": "Muallif: Bahtiyorjon Hakimov. Qo'llanma Andijon davlat universiteti HEMIS tizimidagi haqiqiy holat asosida tayyorlangan. Boshqa OTMlarning HEMIS tizimlarida ham xuddi shu xato uchrashi mumkin.",
+"hx.desc": "HEMIS'ga login qilganda «Tizim xatosi» (SQLSTATE[22001], varchar(64)) chiqsa: sababi uy internetidagi IPv6. Windows'da 4 qadamda tuzatish, telefon va router uchun maslahatlar, administratorlar uchun SQL.",
+"hx.ogt": "HEMIS'ga kirishda «Tizim xatosi» chiqsa – sabab va yechim",
+"hx.ogd": "Uy Wi‑Fi'sida HEMIS'ga kirib bo'lmayapti, mobil internetda esa ishlaydi? Sababi IPv6. Windows'da 4 qadamda tuzatish.",
+"hx.img1": "HEMIS «Tizim xatosi»: SQLSTATE[22001] value too long for type character varying(64)",
+"hx.img2": "IPv6 bilan qator 71 belgi – 64 dan oshadi; IPv4 bilan 47 belgi – sig'adi",
+"hx.img3": "1-qadam: Run oynasiga ncpa.cpl yozish",
+"hx.img4": "2-qadam: adapter ustida o'ng tugma – Properties",
+"hx.img5": "3-qadam: TCP/IPv6 belgisini olib tashlash",
+"hx.img6": "4-qadam: brauzerni yopib, qayta ochish va kirish",
+"hx.copied": "Nusxalandi ✓"
+},
+"en": {
+"hx.title": "If HEMIS shows a “System error” at login: cause and fix | Hakimov B.M.",
+"hx.back": "← Back to guides",
+"hx.tag": "HEMIS · Network",
+"hx.h1": "If HEMIS shows a <em>“System error”<\/em> at login",
+"hx.lead": "Your login and password are correct, but after signing in you get a “System error” («Tizim xatosi»). You cannot get in over your home Wi‑Fi, yet everything works on mobile data. The cause is neither your computer nor your router: HEMIS cannot store an IPv6 address. You can work around it in 2 minutes.",
+"hx.m1": "<b>System:<\/b> Windows 10 / 11",
+"hx.m2": "<b>Steps:<\/b> 4",
+"hx.m3": "<b>Time:<\/b> ~2 minutes",
+"hx.dl": "⬇ Download as a Word file (.docx)",
+"hx.n1": "Symptom",
+"hx.n2": "Cause",
+"hx.n3": "Fix",
+"hx.n4": "Phone and router",
+"hx.n5": "Turn it back on",
+"hx.n6": "For administrators",
+"hx.h_belgi": "What the problem looks like",
+"hx.p_belgi": "After you log in, an error like the one below appears (personal details in the screenshot are hidden):",
+"hx.p_belgi2": "The key parts are <code>value too long for type character varying(64)<\/code> and <code>INSERT INTO \"e_system_log\"<\/code>. In other words, you did sign in successfully, but HEMIS could not write your login to its log and stopped.",
+"hx.h_sabab": "Cause",
+"hx.p_sabab": "Every time you sign in, HEMIS writes your IP address to a log. The database has set aside only <b>64 characters<\/b> for it.",
+"hx.c_no": "<b>Home internet · IPv6 ✕<\/b>Providers such as Uzbektelekom often assign IPv6. The address is long, the string goes past 70 characters and does not fit.",
+"hx.c_ok": "<b>Mobile data · IPv4 ✓<\/b>The string is short (about 47 characters) and fits, so everything works.",
+"hx.p_sabab2": "The fix: make your computer connect to HEMIS <b>over IPv4<\/b>, that is, <b>turn IPv6 off<\/b>.",
+"hx.h_qad": "The fix: on a Windows computer",
+"hx.p_qad": "Follow the 4 steps in order. If Windows asks for administrator permission, click “Yes”.",
+"hx.s1h": "Open the “Network Connections” window",
+"hx.s1p": "On the keyboard press <kbd>Win<\/kbd> + <kbd>R<\/kbd>, type <code>ncpa.cpl<\/code> and click <b>OK<\/b>.",
+"hx.s2h": "Open the adapter properties",
+"hx.s2p": "Find the adapter that is connected to the internet: <b>Ethernet<\/b> for a cable, <b>Wi‑Fi<\/b> for wireless. <b>Right-click<\/b> it and choose <b>Properties<\/b> (Свойства / Xususiyatlar).",
+"hx.s3h": "Untick IPv6",
+"hx.s3p": "In the list find <b>Internet Protocol Version 6 (TCP/IPv6)<\/b>, <b>untick<\/b> the box next to it and click <b>OK<\/b>.",
+"hx.warn": "<b>Warning:<\/b> untick only IPv6. <b>IPv4<\/b> must stay ticked, otherwise the internet will stop working altogether.",
+"hx.s4h": "Reopen the browser",
+"hx.s4p": "Close all Chrome or Edge windows, open the browser again and sign in to HEMIS. The error is gone.",
+"hx.h3alt": "Alternative: with a single command",
+"hx.p_alt": "In the <b>Start<\/b> menu search for “PowerShell”, right-click it, choose <b>Run as administrator<\/b> and enter the command below. It turns IPv6 off on all adapters:",
+"hx.copy": "Copy",
+"hx.h_boshqa": "Phones and other devices",
+"hx.li1": "<b>On a phone<\/b> you cannot turn IPv6 off for Wi‑Fi. The easiest way: sign in to HEMIS over <b>mobile data<\/b> (switch Wi‑Fi off for a while).",
+"hx.li2": "<b>For every device at home<\/b> you can turn IPv6 off in the router settings. Open <code>192.168.1.1<\/code> (or <code>192.168.0.1<\/code>) in a browser, sign in with the login and password printed on the back of the router, then set IPv6 to <b>Disable<\/b> in the <b>WAN<\/b> or <b>IPv6<\/b> section. Menus differ from one router model to another.",
+"hx.h_qayt": "Turning IPv6 back on",
+"hx.p_qayt": "Once the university fixes the error you can turn IPv6 back on. To do so, tick <b>TCP/IPv6<\/b> again in the window from step 3, or run the command below in an administrator PowerShell:",
+"hx.h_admin": "For HEMIS administrators",
+"hx.p_admin": "Source of the error: the <code>e_system_log.x_ip<\/code> column is <code>varchar(64)<\/code>. For IPv6 clients arriving through a proxy (Cloudflare) the <code>X-Forwarded-For<\/code> value exceeds 64 characters and the <code>SQLSTATE[22001]<\/code> error appears at login. The fix (PostgreSQL):",
+"hx.p_admin2": "It is also worth checking the <code>ip<\/code> column and the IP fields in other log tables. After that, users will no longer need to turn IPv6 off.",
+"hx.foot": "Author: Bahtiyorjon Hakimov. This guide is based on a real case in the HEMIS system of Andijan State University. The same error may also occur in the HEMIS systems of other universities.",
+"hx.desc": "If HEMIS shows a “System error” (SQLSTATE[22001], varchar(64)) when you log in, the cause is IPv6 on your home internet. A 4-step fix on Windows, tips for phones and routers, and SQL for administrators.",
+"hx.ogt": "If HEMIS shows a “System error” at login: cause and fix",
+"hx.ogd": "Cannot get into HEMIS over home Wi‑Fi, but it works on mobile data? The cause is IPv6. A 4-step fix on Windows.",
+"hx.img1": "HEMIS “System error”: SQLSTATE[22001] value too long for type character varying(64)",
+"hx.img2": "With IPv6 the string is 71 characters, over the limit of 64; with IPv4 it is 47 characters and fits",
+"hx.img3": "Step 1: typing ncpa.cpl in the Run window",
+"hx.img4": "Step 2: right-click the adapter, then Properties",
+"hx.img5": "Step 3: unticking TCP/IPv6",
+"hx.img6": "Step 4: closing the browser, reopening it and signing in",
+"hx.copied": "Copied ✓"
+},
+"ru": {
+"hx.title": "Если при входе в HEMIS появляется «Системная ошибка»: причина и решение | Hakimov B.M.",
+"hx.back": "← Назад к руководствам",
+"hx.tag": "HEMIS · Сеть",
+"hx.h1": "Если при входе в HEMIS появляется <em>«Системная ошибка»<\/em>",
+"hx.lead": "Логин и пароль верны, но после входа появляется «Системная ошибка» («Tizim xatosi»). Через домашний Wi‑Fi войти не удаётся, а через мобильный интернет всё работает. Причина не в вашем компьютере и не в роутере: HEMIS не может сохранить адрес IPv6. Обойти это можно за 2 минуты.",
+"hx.m1": "<b>Система:<\/b> Windows 10 / 11",
+"hx.m2": "<b>Шагов:<\/b> 4",
+"hx.m3": "<b>Время:<\/b> ~2 минуты",
+"hx.dl": "⬇ Скачать в формате Word (.docx)",
+"hx.n1": "Признак",
+"hx.n2": "Причина",
+"hx.n3": "Решение",
+"hx.n4": "Телефон и роутер",
+"hx.n5": "Включить обратно",
+"hx.n6": "Для администраторов",
+"hx.h_belgi": "Как выглядит проблема",
+"hx.p_belgi": "После входа на экране появляется примерно такая ошибка (личные данные на изображении скрыты):",
+"hx.p_belgi2": "Главное здесь: <code>value too long for type character varying(64)<\/code> и <code>INSERT INTO \"e_system_log\"<\/code>. То есть вход в систему выполнен успешно, но HEMIS не смог записать его в журнал и остановился.",
+"hx.h_sabab": "Причина",
+"hx.p_sabab": "При каждом входе HEMIS записывает ваш IP-адрес в журнал. В базе данных на это отведено всего <b>64 символа<\/b>.",
+"hx.c_no": "<b>Домашний интернет · IPv6 ✕<\/b>Провайдеры вроде Uzbektelekom часто выдают IPv6. Адрес длинный, строка превышает 70 символов и не помещается.",
+"hx.c_ok": "<b>Мобильный интернет · IPv4 ✓<\/b>Строка короткая (около 47 символов), она помещается, поэтому всё работает.",
+"hx.p_sabab2": "Решение: заставить компьютер подключаться к HEMIS <b>по IPv4<\/b>, то есть <b>отключить IPv6<\/b>.",
+"hx.h_qad": "Решение: на компьютере с Windows",
+"hx.p_qad": "Выполните 4 шага по порядку. Если Windows запросит разрешение администратора, нажмите «Да / Yes».",
+"hx.s1h": "Откройте окно «Сетевые подключения»",
+"hx.s1p": "Нажмите на клавиатуре <kbd>Win<\/kbd> + <kbd>R<\/kbd>, введите <code>ncpa.cpl<\/code> и нажмите <b>OK<\/b>.",
+"hx.s2h": "Откройте свойства адаптера",
+"hx.s2p": "Найдите адаптер, подключённый к интернету: <b>Ethernet<\/b> для кабеля, <b>Wi‑Fi<\/b> для беспроводной сети. Щёлкните по нему <b>правой кнопкой<\/b> и выберите <b>Properties<\/b> («Свойства»).",
+"hx.s3h": "Снимите флажок IPv6",
+"hx.s3p": "В списке найдите строку <b>Internet Protocol Version 6 (TCP/IPv6)<\/b>, <b>снимите<\/b> флажок рядом с ней и нажмите <b>OK<\/b>.",
+"hx.warn": "<b>Внимание:<\/b> снимайте флажок только с IPv6. У <b>IPv4<\/b> флажок должен остаться, иначе интернет перестанет работать совсем.",
+"hx.s4h": "Откройте браузер заново",
+"hx.s4p": "Закройте все окна Chrome или Edge, откройте браузер заново и войдите в HEMIS. Ошибка исчезнет.",
+"hx.h3alt": "Альтернативный способ: одной командой",
+"hx.p_alt": "В меню <b>Пуск<\/b> найдите «PowerShell», щёлкните по нему правой кнопкой, выберите <b>Run as administrator<\/b> («Запуск от имени администратора») и введите команду ниже. Она отключает IPv6 на всех адаптерах:",
+"hx.copy": "Копировать",
+"hx.h_boshqa": "Телефон и другие устройства",
+"hx.li1": "<b>На телефоне<\/b> отключить IPv6 для Wi‑Fi нельзя. Проще всего войти в HEMIS через <b>мобильный интернет<\/b> (временно выключите Wi‑Fi).",
+"hx.li2": "<b>Для всех домашних устройств<\/b> IPv6 можно отключить в настройках роутера. Откройте в браузере <code>192.168.1.1<\/code> (или <code>192.168.0.1<\/code>), войдите с логином и паролем, указанными на задней панели роутера, затем в разделе <b>WAN<\/b> или <b>IPv6<\/b> выберите для IPv6 значение <b>Disable<\/b>. Меню зависят от модели роутера.",
+"hx.h_qayt": "Как снова включить IPv6",
+"hx.p_qayt": "Когда университет исправит ошибку, IPv6 можно будет включить обратно. Для этого верните флажок <b>TCP/IPv6<\/b> в окне из шага 3 или выполните команду ниже в PowerShell от имени администратора:",
+"hx.h_admin": "Для администраторов HEMIS",
+"hx.p_admin": "Источник ошибки: столбец <code>e_system_log.x_ip<\/code> имеет тип <code>varchar(64)<\/code>. У IPv6-клиентов, приходящих через прокси (Cloudflare), значение <code>X-Forwarded-For<\/code> превышает 64 символа, и при входе возникает ошибка <code>SQLSTATE[22001]<\/code>. Исправление (PostgreSQL):",
+"hx.p_admin2": "Рекомендуется также проверить столбец <code>ip<\/code> и поля IP в других таблицах журналов. После этого пользователям не придётся отключать IPv6.",
+"hx.foot": "Автор: Bahtiyorjon Hakimov. Руководство подготовлено на основе реального случая в системе HEMIS Андижанского государственного университета. Та же ошибка может встречаться и в системах HEMIS других вузов.",
+"hx.desc": "Если при входе в HEMIS появляется «Системная ошибка» (SQLSTATE[22001], varchar(64)), причина в IPv6 домашнего интернета. Исправление в Windows за 4 шага, советы для телефона и роутера, SQL для администраторов.",
+"hx.ogt": "Если при входе в HEMIS появляется «Системная ошибка»: причина и решение",
+"hx.ogd": "Не удаётся войти в HEMIS через домашний Wi‑Fi, а через мобильный интернет всё работает? Причина в IPv6. Исправление в Windows за 4 шага.",
+"hx.img1": "HEMIS, «Системная ошибка»: SQLSTATE[22001] value too long for type character varying(64)",
+"hx.img2": "С IPv6 строка занимает 71 символ, что больше 64; с IPv4 — 47 символов, и она помещается",
+"hx.img3": "Шаг 1: ввод ncpa.cpl в окне «Выполнить»",
+"hx.img4": "Шаг 2: щёлкните адаптер правой кнопкой и выберите Properties",
+"hx.img5": "Шаг 3: снимаем флажок TCP/IPv6",
+"hx.img6": "Шаг 4: закрываем браузер, открываем заново и входим",
+"hx.copied": "Скопировано ✓"
+},
+"zh": {
+"hx.title": "登录 HEMIS 时出现“系统错误”：原因与解决办法 | Hakimov B.M.",
+"hx.back": "← 返回指南列表",
+"hx.tag": "HEMIS · 网络",
+"hx.h1": "登录 HEMIS 时出现<em>“系统错误”<\/em>",
+"hx.lead": "账号和密码都正确，但登录后会出现“系统错误”（«Tizim xatosi»）。用家里的 Wi‑Fi 进不去，换成手机流量却一切正常。原因既不在你的电脑，也不在路由器：HEMIS 存不下 IPv6 地址。只需 2 分钟就能绕开这个问题。",
+"hx.m1": "<b>系统：<\/b>Windows 10 / 11",
+"hx.m2": "<b>步骤：<\/b>4 步",
+"hx.m3": "<b>用时：<\/b>约 2 分钟",
+"hx.dl": "⬇ 下载 Word 版（.docx）",
+"hx.n1": "症状",
+"hx.n2": "原因",
+"hx.n3": "解决办法",
+"hx.n4": "手机与路由器",
+"hx.n5": "重新开启",
+"hx.n6": "管理员须知",
+"hx.h_belgi": "问题的表现",
+"hx.p_belgi": "登录之后，屏幕上会出现类似下图的错误（图中的个人信息已隐藏）：",
+"hx.p_belgi2": "关键部分是 <code>value too long for type character varying(64)<\/code> 和 <code>INSERT INTO \"e_system_log\"<\/code>。也就是说，你其实已经成功登录，只是 HEMIS 无法把这次登录写入日志，于是就中断了。",
+"hx.h_sabab": "原因",
+"hx.p_sabab": "每次你登录时，HEMIS 都会把你的 IP 地址写入日志，而数据库为此只预留了 <b>64 个字符<\/b>的空间。",
+"hx.c_no": "<b>家庭宽带 · IPv6 ✕<\/b>Uzbektelekom 等运营商通常分配 IPv6。地址很长，整串超过 70 个字符，存不下。",
+"hx.c_ok": "<b>手机流量 · IPv4 ✓<\/b>字符串很短（约 47 个字符），存得下，所以一切正常。",
+"hx.p_sabab2": "解决办法：让电脑<b>通过 IPv4<\/b> 连接 HEMIS，也就是<b>关闭 IPv6<\/b>。",
+"hx.h_qad": "解决办法：在 Windows 电脑上",
+"hx.p_qad": "请按顺序完成 4 个步骤。如果系统请求管理员权限，请点击“是 / Yes”。",
+"hx.s1h": "打开“网络连接”窗口",
+"hx.s1p": "在键盘上按下 <kbd>Win<\/kbd> + <kbd>R<\/kbd>，输入 <code>ncpa.cpl<\/code>，然后点击<b>确定（OK）<\/b>。",
+"hx.s2h": "打开适配器属性",
+"hx.s2p": "找到连接互联网的适配器：有线是 <b>Ethernet<\/b>，无线是 <b>Wi‑Fi<\/b>。在它上面<b>点击右键<\/b>，选择<b>属性（Properties）<\/b>。",
+"hx.s3h": "取消勾选 IPv6",
+"hx.s3p": "在列表中找到 <b>Internet Protocol Version 6 (TCP/IPv6)<\/b> 一项，<b>取消<\/b>它前面的勾选，然后点击<b>确定（OK）<\/b>。",
+"hx.warn": "<b>注意：<\/b>只取消 IPv6 的勾选。<b>IPv4<\/b> 必须保持勾选，否则将完全无法上网。",
+"hx.s4h": "重新打开浏览器",
+"hx.s4p": "关闭所有 Chrome 或 Edge 窗口，重新打开浏览器并登录 HEMIS，错误就消失了。",
+"hx.h3alt": "替代方法：只用一条命令",
+"hx.p_alt": "在<b>开始<\/b>菜单中搜索“PowerShell”，右键点击它，选择<b>以管理员身份运行（Run as administrator）<\/b>，然后输入下面的命令。它会在所有适配器上关闭 IPv6：",
+"hx.copy": "复制",
+"hx.h_boshqa": "手机和其他设备",
+"hx.li1": "<b>在手机上<\/b>无法关闭 Wi‑Fi 的 IPv6。最简单的办法：通过<b>手机流量<\/b>登录 HEMIS（暂时关掉 Wi‑Fi）。",
+"hx.li2": "<b>想让家里所有设备都生效<\/b>，可以在路由器设置中关闭 IPv6。在浏览器中打开 <code>192.168.1.1<\/code>（或 <code>192.168.0.1<\/code>），用路由器背面标注的账号和密码登录，然后在 <b>WAN<\/b> 或 <b>IPv6<\/b> 栏目中把 IPv6 设为 <b>Disable<\/b>。不同型号路由器的菜单有所不同。",
+"hx.h_qayt": "重新开启 IPv6",
+"hx.p_qayt": "等学校修复这个错误后，可以再把 IPv6 打开。方法是在第 3 步的窗口中重新勾选 <b>TCP/IPv6<\/b>，或者在管理员 PowerShell 中运行下面的命令：",
+"hx.h_admin": "给 HEMIS 管理员",
+"hx.p_admin": "错误根源：<code>e_system_log.x_ip<\/code> 列的类型是 <code>varchar(64)<\/code>。通过代理（Cloudflare）访问的 IPv6 客户端，其 <code>X-Forwarded-For<\/code> 值超过 64 个字符，登录时就会出现 <code>SQLSTATE[22001]<\/code> 错误。修复方法（PostgreSQL）：",
+"hx.p_admin2": "建议同时检查 <code>ip<\/code> 列以及其他日志表中的 IP 字段。这样之后，用户就不必再关闭 IPv6 了。",
+"hx.foot": "作者：Bahtiyorjon Hakimov。本指南依据安集延国立大学 HEMIS 系统中的真实情况编写。其他高校的 HEMIS 系统中也可能出现同样的错误。",
+"hx.desc": "登录 HEMIS 时如果出现“系统错误”（SQLSTATE[22001]，varchar(64)），原因是家庭宽带使用了 IPv6。Windows 下 4 步即可解决，另附手机与路由器的建议，以及给管理员的 SQL。",
+"hx.ogt": "登录 HEMIS 时出现“系统错误”：原因与解决办法",
+"hx.ogd": "用家里的 Wi‑Fi 进不了 HEMIS，换成手机流量却正常？原因是 IPv6。Windows 下 4 步即可解决。",
+"hx.img1": "HEMIS“系统错误”：SQLSTATE[22001] value too long for type character varying(64)",
+"hx.img2": "使用 IPv6 时字符串为 71 个字符，超过 64 的上限；使用 IPv4 时为 47 个字符，可以存下",
+"hx.img3": "第 1 步：在“运行”窗口中输入 ncpa.cpl",
+"hx.img4": "第 2 步：在适配器上右键，选择属性（Properties）",
+"hx.img5": "第 3 步：取消勾选 TCP/IPv6",
+"hx.img6": "第 4 步：关闭浏览器，重新打开并登录",
+"hx.copied": "已复制 ✓"
+}
+});</script>
 <script src="../i18n.js"></script>
 <script src="../mavzu.js"></script>
 </body></html>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aniq bilishingiz kerak bo'lgan 16 grammatika mavzusi</title>
-<meta name="description" content="16 ta grammatika mavzusi interaktiv: rangli formulalar, vaqt chizig'i, kartalar, takrorlash tizimi va mashqlar.">
+<title data-i18n="g.title">Aniq bilishingiz kerak bo'lgan 16 grammatika mavzusi</title>
+<meta data-i18n-attr="content:g.desc" name="description" content="16 ta grammatika mavzusi interaktiv: rangli formulalar, vaqt chizig'i, kartalar, takrorlash tizimi va mashqlar.">
 <link rel="canonical" href="https://eduhakimov.github.io/qollanmalar/grammatika-16-mavzu.html">
 <style>
 :root{color-scheme:dark;--bg:#0a0a0c;--bg-2:#111114;--text:#f3f1ed;--text-2:#c9c5bd;--muted:#9d998f;--surface:#141418;--surface-2:#18181d;--line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.14);--accent:#ff6a2b;--accent-2:#ff9a4d;--accent-rgb:255,106,43;--radius:20px;--radius-sm:14px;--f-body:Manrope,"Segoe UI",system-ui,sans-serif;--f-display:Unbounded,Manrope,"Segoe UI",system-ui,sans-serif;--ok:#5fd6a0;--bad:#ff7a90;--on:#140a05;--tl:74%;--tb:17%;--tb2:28%;--h:230}
@@ -132,22 +132,1058 @@ h4{margin:26px 0 10px;font-size:17px;color:hsl(var(--h) 85% var(--tl))}
 @media(max-width:1250px){body main{padding-left:64px}}
 @media(max-width:640px){body{font-size:17px}.tl{grid-template-columns:1fr}.tlt{grid-column:1}.axl{padding-left:0}.lv{display:none}.gr{grid-template-columns:1fr}.top{padding:10px 12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.top .i18n-sw{margin:0}
+.i18n-g{--acc:var(--accent);--mut:var(--muted);--card:var(--surface)}
+.i18n-g button{font-size:13px}
+@media(max-width:640px){.top{flex-wrap:wrap}}
 </style>
 </head>
 <body>
-<div class="top"><a class="logo" href="#home">Grammatika 16</a><span class="sp"></span><button class="chip eh-kt" type="button" style="cursor:pointer"></button><button class="chip" id="bst" title="Matn o'lchami va progress" aria-label="Matn o'lchami va progress" style="cursor:pointer"></button><button class="chip" id="hq" title="Yordam" aria-label="Yordam" style="cursor:pointer"></button><span class="chip" id="cs"></span><span class="chip" id="cx"></span><span class="lv" title="Daraja"><i id="lv"></i></span></div>
+<div class="top"><a data-i18n="g.logo" class="logo" href="#home">Grammatika 16</a><span class="sp"></span><div data-i18n-sw></div><button class="chip eh-kt" type="button" style="cursor:pointer"></button><button data-i18n-attr="title:g.bst;aria-label:g.bst" class="chip" id="bst" title="Matn o'lchami va progress" aria-label="Matn o'lchami va progress" style="cursor:pointer"></button><button data-i18n-attr="title:g.hq;aria-label:g.hq" class="chip" id="hq" title="Yordam" aria-label="Yordam" style="cursor:pointer"></button><span class="chip" id="cs"></span><span class="chip" id="cx"></span><span data-i18n-attr="title:g.lv" class="lv" title="Daraja"><i id="lv"></i></span></div>
 <main id="app"></main>
-<div class="modal" id="hm" hidden><div class="mp" role="dialog" aria-label="Yordam"><h3>Qisqa yordam</h3><dl>
-<dt data-i="book">Qoida</dt><dd>Formulalar rang bo'yicha bo'lingan: har rang gapning bir bo'lagi. Qizil kartalar odatiy xatolar.</dd>
-<dt data-i="sound">So'z va ovoz</dt><dd>Misoldagi ingliz so'zini bosing: tarjima, boshqa ma'nolari, sinonimlari va talaffuzi chiqadi. Dinamik tugma gapni o'qiydi, "Sekin" tugmasi so'zni sekin aytadi. Ma'lumotlar internetdan olinadi.</dd>
-<dt data-i="cards">Kartalar</dt><dd>Avval o'zingiz eslang, keyin javobni oching va "Bildim" yoki "Bilmadim" deng. Bilmaganlar tezroq qaytadi (1, 3, 7, 14 kundan keyin).</dd>
-<dt data-i="pencil">Mashq</dt><dd>Gapni to'ldirib yozing. Qiynalsangiz "Maslahat" tugmasi bor: birinchi bosishda eslatma, ikkinchisida javobning bosh harfi (XP kamroq beriladi).</dd>
-<dt data-i="refresh">Bugungi takrorlash</dt><dd>Qaytarish vaqti kelgan kartalar shu yerda chiqadi.</dd>
-<dt data-i="bolt">Aralash blits va XP</dt><dd>16 mavzudan 10 ta tasodifiy savol. To'g'ri javob +10 XP, har kuni mashq qilsangiz seriya o'sadi.</dd>
-<dt data-i="sliders">Sozlamalar</dt><dd>Yuqoridagi tugma: matn o'lchami va progressni tozalash. Pastki chapdagi umumiy panel: asosiy saytga qaytish, fasl effekti (qor, gul barglari va boshqalar) va Ko'rinish (kun/tun, rang, orqa fon, burchaklar, shrift).</dd>
-<dt data-i="check">Klaviatura</dt><dd>Enter: tekshirish yoki keyingisi. 1: bilmadim, 2: bildim.</dd>
-</dl><button class="go sec" id="hc">Tushunarli</button></div></div>
-<div class="pop" id="pop" hidden><h5>Matn va progress</h5><label for="zr">Matn o'lchami</label><input type="range" id="zr" min="90" max="140" step="5"><button class="pb" id="rs">Progressni tozalash</button></div>
+<div class="modal" id="hm" hidden><div data-i18n-attr="aria-label:g.hq" class="mp" role="dialog" aria-label="Yordam"><h3 data-i18n="g.hh">Qisqa yordam</h3><dl>
+<dt data-i="book"><span data-i18n="g.dt0">Qoida</span></dt><dd data-i18n="g.dd0">Formulalar rang bo'yicha bo'lingan: har rang gapning bir bo'lagi. Qizil kartalar odatiy xatolar.</dd>
+<dt data-i="sound"><span data-i18n="g.dt1">So'z va ovoz</span></dt><dd data-i18n="g.dd1">Misoldagi ingliz so'zini bosing: tarjima, boshqa ma'nolari, sinonimlari va talaffuzi chiqadi. Dinamik tugma gapni o'qiydi, "Sekin" tugmasi so'zni sekin aytadi. Ma'lumotlar internetdan olinadi.</dd>
+<dt data-i="cards"><span data-i18n="g.dt2">Kartalar</span></dt><dd data-i18n="g.dd2">Avval o'zingiz eslang, keyin javobni oching va "Bildim" yoki "Bilmadim" deng. Bilmaganlar tezroq qaytadi (1, 3, 7, 14 kundan keyin).</dd>
+<dt data-i="pencil"><span data-i18n="g.dt3">Mashq</span></dt><dd data-i18n="g.dd3">Gapni to'ldirib yozing. Qiynalsangiz "Maslahat" tugmasi bor: birinchi bosishda eslatma, ikkinchisida javobning bosh harfi (XP kamroq beriladi).</dd>
+<dt data-i="refresh"><span data-i18n="g.dt4">Bugungi takrorlash</span></dt><dd data-i18n="g.dd4">Qaytarish vaqti kelgan kartalar shu yerda chiqadi.</dd>
+<dt data-i="bolt"><span data-i18n="g.dt5">Aralash blits va XP</span></dt><dd data-i18n="g.dd5">16 mavzudan 10 ta tasodifiy savol. To'g'ri javob +10 XP, har kuni mashq qilsangiz seriya o'sadi.</dd>
+<dt data-i="sliders"><span data-i18n="g.dt6">Sozlamalar</span></dt><dd data-i18n="g.dd6">Yuqoridagi tugma: matn o'lchami va progressni tozalash. Pastki chapdagi umumiy panel: asosiy saytga qaytish, fasl effekti (qor, gul barglari va boshqalar) va Ko'rinish (kun/tun, rang, orqa fon, burchaklar, shrift).</dd>
+<dt data-i="check"><span data-i18n="g.dt7">Klaviatura</span></dt><dd data-i18n="g.dd7">Enter: tekshirish yoki keyingisi. 1: bilmadim, 2: bildim.</dd>
+</dl><button data-i18n="g.hc" class="go sec" id="hc">Tushunarli</button></div></div>
+<div class="pop" id="pop" hidden><h5 data-i18n="g.ph">Matn va progress</h5><label data-i18n="g.pl" for="zr">Matn o'lchami</label><input type="range" id="zr" min="90" max="140" step="5"><button data-i18n="g.pr" class="pb" id="rs">Progressni tozalash</button></div>
+<script>(window.I18N_D=window.I18N_D||[]).push({
+"uz": {
+"g.title": "Aniq bilishingiz kerak bo'lgan 16 grammatika mavzusi",
+"g.logo": "Grammatika 16",
+"g.hh": "Qisqa yordam",
+"g.hc": "Tushunarli",
+"g.ph": "Matn va progress",
+"g.pl": "Matn o'lchami",
+"g.pr": "Progressni tozalash",
+"g.dt0": "Qoida",
+"g.dd0": "Formulalar rang bo'yicha bo'lingan: har rang gapning bir bo'lagi. Qizil kartalar odatiy xatolar.",
+"g.dt1": "So'z va ovoz",
+"g.dd1": "Misoldagi ingliz so'zini bosing: tarjima, boshqa ma'nolari, sinonimlari va talaffuzi chiqadi. Dinamik tugma gapni o'qiydi, \"Sekin\" tugmasi so'zni sekin aytadi. Ma'lumotlar internetdan olinadi.",
+"g.dt2": "Kartalar",
+"g.dd2": "Avval o'zingiz eslang, keyin javobni oching va \"Bildim\" yoki \"Bilmadim\" deng. Bilmaganlar tezroq qaytadi (1, 3, 7, 14 kundan keyin).",
+"g.dt3": "Mashq",
+"g.dd3": "Gapni to'ldirib yozing. Qiynalsangiz \"Maslahat\" tugmasi bor: birinchi bosishda eslatma, ikkinchisida javobning bosh harfi (XP kamroq beriladi).",
+"g.dt4": "Bugungi takrorlash",
+"g.dd4": "Qaytarish vaqti kelgan kartalar shu yerda chiqadi.",
+"g.dt5": "Aralash blits va XP",
+"g.dd5": "16 mavzudan 10 ta tasodifiy savol. To'g'ri javob +10 XP, har kuni mashq qilsangiz seriya o'sadi.",
+"g.dt6": "Sozlamalar",
+"g.dd6": "Yuqoridagi tugma: matn o'lchami va progressni tozalash. Pastki chapdagi umumiy panel: asosiy saytga qaytish, fasl effekti (qor, gul barglari va boshqalar) va Ko'rinish (kun/tun, rang, orqa fon, burchaklar, shrift).",
+"g.dt7": "Klaviatura",
+"g.dd7": "Enter: tekshirish yoki keyingisi. 1: bilmadim, 2: bildim.",
+"g.desc": "16 ta grammatika mavzusi interaktiv: rangli formulalar, vaqt chizig'i, kartalar, takrorlash tizimi va mashqlar.",
+"g.bst": "Matn o'lchami va progress",
+"g.hq": "Yordam",
+"g.lv": "Daraja",
+"g.ui.back": "Qo'llanmalarga qaytish",
+"g.ui.h1": "16 ta asosiy grammatika",
+"g.ui.lead": "Matn o'qib chiqish yetmaydi. Bu yerda ko'rasiz, o'zingiz eslaysiz va tizim xatolaringizni kerakli kunda qayta so'raydi.",
+"g.ui.rev": "Bugungi takrorlash",
+"g.ui.due": "{n} ta karta vaqti keldi",
+"g.ui.ok": "Hammasi joyida, yangi mavzu o'rganing",
+"g.ui.first": "Avval biror mavzuni mashq qiling",
+"g.ui.mix": "Aralash blits",
+"g.ui.mixd": "16 mavzudan 10 ta tasodifiy savol",
+"g.ui.mast": "{p}% o'zlashtirildi",
+"g.ui.past": "o'tgan",
+"g.ui.now": "hozir",
+"g.ui.next": "kelasi",
+"g.ui.all": "Barcha mavzular",
+"g.ui.rule": "Qoida",
+"g.ui.cards": "Kartalar",
+"g.ui.quiz": "Mashq",
+"g.ui.hrule": "Formulalarni rang bo'yicha eslab qoling. Ingliz so'zini bossangiz tarjimasi, sinonimlari va talaffuzi chiqadi, dinamik tugma gapni o'qib beradi.",
+"g.ui.hcards": "Avval o'zingiz eslang, keyin javobni oching va baholang.",
+"g.ui.hquiz": "Gapni to'ldiring. Qiynalsangiz Maslahat tugmasini bosing.",
+"g.ui.fm": "Formulalar (ranglar = gap bo'laklari)",
+"g.ui.tl": "Vaqt chizig'i",
+"g.ui.rules": "Qoidalar va misollar",
+"g.ui.mist": "Odatiy xatolar",
+"g.ui.test": "Endi o'zingizni sinang",
+"g.ui.qr": " — formula va qachon ishlatiladi?",
+"g.ui.qx": " — qanday to'g'rilanadi?",
+"g.ui.tfill": "To'ldiring",
+"g.ui.trule": "Qoida: eslang",
+"g.ui.tmist": "Odatiy xato: eslang",
+"g.ui.ph": "Javobingizni yozing...",
+"g.ui.hint": "Maslahat",
+"g.ui.check": "Tekshirish (Enter)",
+"g.ui.show": "Javobni ko'rish (Enter)",
+"g.ui.ansb": "Javob boshi:",
+"g.ui.note": "Eslatma:",
+"g.ui.right": "To'g'ri!",
+"g.ui.nextb": "Keyingisi",
+"g.ui.yours": "Sizning javobingiz:",
+"g.ui.dk": "Bilmadim (1)",
+"g.ui.kn": "Bildim (2)",
+"g.ui.combo": "{n} ta ketma-ket! +5 XP",
+"g.ui.s90": "Zo'r! Bu mavzuni deyarli o'zlashtirdingiz.",
+"g.ui.s60": "Yaxshi! Xatolaringizni yana bir bor ko'rib chiqing.",
+"g.ui.s0": "Hechqisi yo'q, takrorlash aynan shu uchun.",
+"g.ui.res": "{ok} / {total} to'g'ri ({p}%)",
+"g.ui.streak": "{s} kunlik seriya",
+"g.ui.again": "Xatolarni qayta ishlash ({n})",
+"g.ui.toRule": "Qoidaga qaytish",
+"g.ui.home": "Bosh sahifa",
+"g.ui.empty": "Hozircha takrorlaydigan karta yo'q.",
+"g.ui.startmix": "Aralash blitsni boshlash",
+"g.ui.trv": "Takrorlash",
+"g.ui.tbl": "Blits",
+"g.ui.reset": "Barcha progress (XP, seriya, kartalar) o'chiriladi. Davom etasizmi?"
+},
+"en": {
+"g.title": "16 grammar topics you need to know for sure",
+"g.logo": "Grammar 16",
+"g.hh": "Quick help",
+"g.hc": "Got it",
+"g.ph": "Text and progress",
+"g.pl": "Text size",
+"g.pr": "Reset progress",
+"g.dt0": "Rule",
+"g.dd0": "The formulas are colour-coded: each colour is one part of the sentence. Red cards are common mistakes.",
+"g.dt1": "Words and sound",
+"g.dd1": "Tap an English word in an example: its translation, other meanings, synonyms and pronunciation appear. The speaker button reads the sentence, the \"Slow\" button says the word slowly. The data comes from the internet.",
+"g.dt2": "Cards",
+"g.dd2": "First try to recall it yourself, then reveal the answer and choose \"Knew it\" or \"Didn't know\". The ones you missed come back sooner (after 1, 3, 7, 14 days).",
+"g.dt3": "Practice",
+"g.dd3": "Type the missing words into the sentence. If you struggle, there is a \"Hint\" button: the first press gives a reminder, the second the first letters of the answer (you earn less XP).",
+"g.dt4": "Today's review",
+"g.dd4": "Cards that are due for review appear here.",
+"g.dt5": "Mixed blitz and XP",
+"g.dd5": "10 random questions from the 16 topics. A correct answer gives +10 XP, and your streak grows if you practise every day.",
+"g.dt6": "Settings",
+"g.dd6": "The button at the top: text size and clearing progress. The general panel at the bottom left: back to the main site, the seasonal effect (snow, petals and others) and Appearance (day/night, colour, background, corners, font).",
+"g.dt7": "Keyboard",
+"g.dd7": "Enter: check or next. 1: didn't know, 2: knew it.",
+"g.desc": "16 grammar topics, interactive: colour-coded formulas, a timeline, cards, a spaced-review system and exercises.",
+"g.bst": "Text size and progress",
+"g.hq": "Help",
+"g.lv": "Level",
+"g.ui.back": "Back to guides",
+"g.ui.h1": "16 essential grammar topics",
+"g.ui.lead": "Reading a text is not enough. Here you see it, recall it yourself, and the system asks about your mistakes again on the right day.",
+"g.ui.rev": "Today's review",
+"g.ui.due": "{n} cards are due",
+"g.ui.ok": "All caught up, learn a new topic",
+"g.ui.first": "First practise a topic",
+"g.ui.mix": "Mixed blitz",
+"g.ui.mixd": "10 random questions from the 16 topics",
+"g.ui.mast": "{p}% mastered",
+"g.ui.past": "past",
+"g.ui.now": "now",
+"g.ui.next": "future",
+"g.ui.all": "All topics",
+"g.ui.rule": "Rule",
+"g.ui.cards": "Cards",
+"g.ui.quiz": "Practice",
+"g.ui.hrule": "Remember the formulas by colour. Tap an English word to see its translation, synonyms and pronunciation; the speaker button reads the sentence aloud.",
+"g.ui.hcards": "First try to recall it yourself, then reveal the answer and rate yourself.",
+"g.ui.hquiz": "Complete the sentence. If you get stuck, press the Hint button.",
+"g.ui.fm": "Formulas (colours = parts of the sentence)",
+"g.ui.tl": "Timeline",
+"g.ui.rules": "Rules and examples",
+"g.ui.mist": "Common mistakes",
+"g.ui.test": "Now test yourself",
+"g.ui.qr": " — what is the formula and when is it used?",
+"g.ui.qx": " — how is it corrected?",
+"g.ui.tfill": "Fill in the gap",
+"g.ui.trule": "Rule: recall it",
+"g.ui.tmist": "Common mistake: recall it",
+"g.ui.ph": "Type your answer...",
+"g.ui.hint": "Hint",
+"g.ui.check": "Check (Enter)",
+"g.ui.show": "Show answer (Enter)",
+"g.ui.ansb": "Start of the answer:",
+"g.ui.note": "Reminder:",
+"g.ui.right": "Correct!",
+"g.ui.nextb": "Next",
+"g.ui.yours": "Your answer:",
+"g.ui.dk": "Didn't know (1)",
+"g.ui.kn": "Knew it (2)",
+"g.ui.combo": "{n} in a row! +5 XP",
+"g.ui.s90": "Great! You have almost mastered this topic.",
+"g.ui.s60": "Good! Take another look at your mistakes.",
+"g.ui.s0": "No worries, that is exactly what review is for.",
+"g.ui.res": "{ok} / {total} correct ({p}%)",
+"g.ui.streak": "{s}-day streak",
+"g.ui.again": "Redo the mistakes ({n})",
+"g.ui.toRule": "Back to the rule",
+"g.ui.home": "Home page",
+"g.ui.empty": "There are no cards to review yet.",
+"g.ui.startmix": "Start the mixed blitz",
+"g.ui.trv": "Review",
+"g.ui.tbl": "Blitz",
+"g.ui.reset": "All progress (XP, streak, cards) will be erased. Continue?",
+"g.r.0.0": "Present Simple: habits, permanent facts, timetables. Form: V1 (V+s/es for he/she/it). Negatives and questions: do/does + V1. Signal words: always, usually, often, every day.",
+"g.r.0.1": "Present Continuous: an action happening now or a temporary one, or an arranged plan. Form: am/is/are + V-ing. Signal words: now, at the moment, these days.",
+"g.r.0.2": "Present Perfect: the link between a past action and the present (experience, result). Form: have/has + V3. Signal words: just, already, yet, ever, never, for, since.",
+"g.re.0.2": "I have lost my keys (so I don't have them now). She has lived here since 2019.",
+"g.r.0.3": "Present Perfect Continuous: an action that began earlier and continues up to now; duration, or the cause of a present result. Form: have/has been + V-ing.",
+"g.r.0.4": "State verbs (know, like, love, want, believe, understand, own) are not used in the Continuous form.",
+"g.re.0.4": "I know the answer. (not: I am knowing)",
+"g.x.0.0": "The difference between since and for: since + starting point, for + duration.",
+"g.x.0.1": "Present Perfect is not used with a definite past time (yesterday, ago, in 2010).",
+"g.r.1.0": "Past Simple: an action that finished in the past. Form: V2 (-ed or an irregular verb). Negatives and questions: did + V1. Signal words: yesterday, ago, last week, in 2015.",
+"g.r.1.1": "Past Continuous: an action in progress at a particular moment in the past. Form: was/were + V-ing.",
+"g.r.1.2": "Two actions together: the longer action in Past Continuous, the shorter one that interrupted it in Past Simple. Linkers: when, while.",
+"g.r.1.3": "Actions that happened one after another are expressed in Past Simple.",
+"g.x.1.0": "After did the verb stays in its base form (V1).",
+"g.x.1.1": "while + Continuous, when + Simple (usually).",
+"g.r.2.0": "used to + V1: a past habit or state that is no longer true. Negative: didn't use to. Question: Did you use to...?",
+"g.re.2.0": "I used to play chess every day. (I don't play any more.)",
+"g.r.2.1": "be used to + V-ing/noun: to be accustomed to something. get used to: to become accustomed.",
+"g.r.2.2": "be able to instead of can/could: it also works in other tenses (will be able to, has been able to).",
+"g.r.2.3": "could: general ability in the past. managed to: succeeded, with difficulty, in one specific past situation.",
+"g.r.2.4": "In negatives couldn't is used for both meanings.",
+"g.x.2.0": "used to + V1, but be/get used to + V-ing. Do not mix up these two expressions.",
+"g.x.2.1": "For something that happened once, use managed to / was able to, not could.",
+"g.t.3": "Passive voice",
+"g.r.3.0": "Form: be + V3. Used when the doer is unknown or unimportant, or when the result of the action matters.",
+"g.r.3.1": "Tenses: Present Simple am/is/are + V3; Past Simple was/were + V3; Present Perfect have/has been + V3; Future will be + V3; Continuous being: is being built, was being built.",
+"g.r.3.2": "If the doer is needed, it is added with by.",
+"g.r.3.3": "Modal + be + V3.",
+"g.r.3.4": "have/get something done: to have someone else do something for you.",
+"g.x.3.0": "Intransitive verbs have no passive: happen, arrive, die, sleep, go.",
+"g.x.3.1": "The third form (V3) must be correct in the passive.",
+"g.xe.3.1": "The door was opened by the wind. (was opened, not was open)",
+"g.q.3.4": "Change to the active voice: The cake was eaten by the children.",
+"g.t.4": "Future forms",
+"g.r.4.0": "will + V1: a decision made at the moment of speaking, a prediction, a promise, an offer.",
+"g.r.4.1": "be going to: a plan made in advance, or a prediction based on present evidence.",
+"g.r.4.2": "Present Continuous: a definite personal arrangement (with a time).",
+"g.r.4.3": "Present Simple: timetables and schedules (trains, lessons, films).",
+"g.r.4.4": "Future Continuous will be V-ing: an action in progress at a certain future moment. Future Perfect will have V3: an action that will be finished by a certain time (by + time).",
+"g.x.4.0": "will is not used after when, if, as soon as, before, after, until; Present Simple is used instead.",
+"g.t.5": "Conditionals: zero, first, second, third",
+"g.r.5.0": "Zero: if + Present, Present. A general fact, a scientific truth.",
+"g.r.5.1": "First: if + Present Simple, will + V1. A real, possible situation in the future.",
+"g.r.5.2": "Second: if + Past Simple, would + V1. An imaginary, unreal situation in the present or future. were is used with all persons.",
+"g.r.5.3": "Third: if + Past Perfect (had V3), would have + V3. Regret about something that did not happen in the past.",
+"g.r.5.4": "unless = if ... not. as long as, provided that: only on the condition that.",
+"g.x.5.0": "will and would are not used after if.",
+"g.x.5.1": "In the second conditional I/he/she also take were.",
+"g.xe.5.1": "If he were here... (If he was here is common in everyday speech, but use were in exams)",
+"g.t.6": "Relative clauses",
+"g.r.6.0": "who: for people; which: for things; that: for both (only in defining clauses); whose: possession; where: place; when: time; why: reason.",
+"g.r.6.1": "Defining: no commas, necessary for the meaning of the sentence, that can be used.",
+"g.r.6.2": "Non-defining (extra information): with commas, that is not used, the pronoun cannot be dropped.",
+"g.r.6.3": "The pronoun can be dropped in a defining clause when it is the object.",
+"g.r.6.4": "whose + noun: shows possession.",
+"g.x.6.0": "Do not mix up who and which: who for people, which for things.",
+"g.x.6.1": "that is not used in a non-defining clause.",
+"g.q.6.4": "The book ___ I bought was expensive. (can the pronoun be dropped?)",
+"g.qa.6.4": "Yes: The book I bought...",
+"g.t.7": "Word formation: adverb, noun, adjective",
+"g.r.7.0": "Noun suffixes: -tion, -sion, -ment, -ness, -ity, -ance/-ence, -er/-or, -ist, -ship, -hood.",
+"g.r.7.1": "Adjective suffixes: -ful, -less, -able/-ible, -ous, -ive, -al, -ic, -y, -ent/-ant, -ish.",
+"g.r.7.2": "Adverbs: adjective + -ly. Exceptions: good → well; fast, hard, late do not change; hardly = scarcely, lately = recently.",
+"g.r.7.3": "Verb suffixes and prefixes: -ize/-ise, -en, -ify, en-, re-.",
+"g.r.7.4": "Negative prefixes: un-, in-, im- (before p, b, m), il- (before l), ir- (before r), dis-, mis-, non-.",
+"g.r.7.5": "Method: look at the position of the gap in the sentence. A noun comes after an article or adjective; an adjective goes before a noun and after be; an adverb describes a verb.",
+"g.re.7.5": "She sings beautifully (describes the verb). Her singing is beautiful (after be).",
+"g.x.7.0": "Mixing up adverbs and adjectives.",
+"g.t.8": "Participles: -ed and -ing",
+"g.r.8.0": "Present Participle (V-ing): active, ongoing meaning.",
+"g.r.8.1": "Past Participle (V3): passive, completed meaning.",
+"g.r.8.2": "Feeling adjectives: -ed describes the person who feels, -ing describes the thing that causes the feeling.",
+"g.re.8.2": "I am bored (I feel bored). The film is boring (the film is dull).",
+"g.r.8.3": "Reduced clause: when two actions are done by the same person, start with V-ing.",
+"g.r.8.4": "Perfect participle: having + V3, when the second action is done after the first is finished.",
+"g.r.8.5": "Passive reduction: starts with V3.",
+"g.x.8.0": "Tell apart the pairs bored / boring, interested / interesting, tired / tiring, excited / exciting.",
+"g.r.9.0": "Verbs followed by the gerund (V-ing): enjoy, avoid, finish, mind, suggest, keep, consider, practise, admit, deny, can't help, give up, risk, imagine.",
+"g.r.9.1": "Verbs followed by the infinitive (to + V1): want, decide, hope, plan, promise, refuse, manage, afford, learn, agree, expect, would like, need, offer, fail.",
+"g.r.9.2": "Only the gerund follows a preposition. look forward to, be used to, interested in, good at, instead of, without.",
+"g.r.9.3": "Verbs that change meaning: stop doing (to stop an activity) / stop to do (to stop in order to do something); remember doing (to remember something you did) / remember to do (not to forget to do it); try doing (to experiment) / try to do (to attempt).",
+"g.r.9.4": "Verbs with no change of meaning: like, love, hate, start, begin, continue.",
+"g.r.9.5": "Bare infinitive (without to): after modal verbs, let, make, had better.",
+"g.r.9.6": "Purpose: to + V1 or in order to.",
+"g.x.9.1": "When to is a preposition (look forward to, be used to), V-ing follows.",
+"g.t.10": "Articles (a / an / the / no article)",
+"g.r.10.0": "a/an: first mention, a singular countable noun. Look at the sound it begins with, not the letter.",
+"g.r.10.1": "the: something both speakers know, already mentioned, or unique.",
+"g.r.10.2": "the is used with: ordinals and superlatives (the first, the best), rivers, seas, oceans, mountain ranges, plural country names, musical instruments.",
+"g.r.10.3": "No article: plural and uncountable nouns in a general sense, names of meals, languages, most country and city names, sports, by + transport.",
+"g.r.10.4": "Jobs and types: a/an.",
+"g.x.10.0": "the sun ✓, the moon ✓, but the Uzbekistan ✗ (Uzbekistan).",
+"g.q.10.3": "___ life is beautiful. (add an article if needed)",
+"g.qa.10.3": "— (no article)",
+"g.t.11": "Prepositions",
+"g.r.11.0": "Time: at + hour, night, weekends (at 5, at night); on + day and date (on Monday, on 5 May); in + month, year, season, part of the day (in May, in 2020, in summer, in the morning).",
+"g.r.11.1": "for + duration, since + starting point, during + within a period, by + no later than, until + up to that moment.",
+"g.r.11.2": "Place: at (a point), in (inside, an enclosed space), on (on a surface).",
+"g.r.11.3": "Movement: to, into, out of, through, across, along, towards.",
+"g.r.11.4": "Verb/adjective + preposition: interested in, good at, afraid of, depend on, listen to, wait for, look at, married to, different from, proud of.",
+"g.r.11.5": "Expressions: in time (early enough, with time to spare) / on time (exactly on schedule); at the end (at the very end) / in the end (finally).",
+"g.x.11.0": "listen to, wait for, look at: the preposition is not dropped.",
+"g.r.12.0": "can: ability, permission, possibility. could: past ability, a polite request.",
+"g.r.12.1": "may / might: possibility (may 50%, might 30%), formal permission.",
+"g.r.12.2": "must: strong obligation or a deduction. mustn't: prohibition. have to: external obligation. don't have to: not necessary.",
+"g.r.12.3": "should / ought to: advice. had better: strong advice.",
+"g.r.12.4": "need to: it is necessary; needn't: it is not necessary.",
+"g.r.12.5": "would: a polite request, a past habit, the second conditional.",
+"g.r.12.6": "Perfect modals: must have V3 (certain about the past), might have V3 (possibly), can't have V3 (impossible), should have V3 (it was the right thing to do, but we didn't).",
+"g.x.12.0": "V1 without to follows a modal, and a modal never takes s.",
+"g.q.12.0": "You ___ smoke here. (prohibition)",
+"g.q.12.2": "I ___ have called her. (regret)",
+"g.t.13": "Pronouns",
+"g.r.13.0": "Personal pronouns: I, you, he, she, it, we, they (subject) and me, you, him, her, it, us, them (object).",
+"g.r.13.1": "A possessive adjective (my, your, his, her, its, our, their) goes before a noun; a possessive pronoun (mine, yours, his, hers, ours, theirs) stands without a noun.",
+"g.r.13.2": "Reflexive: myself, yourself, himself, herself, itself, ourselves, themselves. Used when the subject and the object are the same person.",
+"g.r.13.3": "each other / one another: reciprocal.",
+"g.r.13.4": "some: in affirmative sentences; any: in questions and negatives (some in offers). Compounds: somebody, anything, nothing.",
+"g.r.13.5": "one / ones: to avoid repetition. another (one more), other (different), others (the rest), the other (the second of two).",
+"g.r.13.6": "both (the two), either (one of two), neither (none of two), all, every, each.",
+"g.x.13.0": "Do not mix up my book and mine, their and there, your and you're.",
+"g.r.14.0": "Simple sentence: one independent clause (subject + predicate).",
+"g.r.14.1": "Compound sentence (equal clauses): two independent clauses joined by a FANBOYS conjunction: for, and, nor, but, or, yet, so. A comma goes before the conjunction.",
+"g.r.14.2": "Complex sentence (with a subordinate clause): one independent clause and one subordinate clause (because, although, when, if, while, since, after, before, unless, who, which).",
+"g.r.14.3": "Compound-complex: at least two independent clauses and one subordinate clause.",
+"g.r.14.4": "A comma is used when the subordinate clause comes first; usually not when it comes after.",
+"g.x.14.0": "Comma splice: joining two independent clauses with only a comma is a mistake.",
+"g.x.14.1": "A subordinate clause cannot stand alone as a sentence (fragment).",
+"g.q.14.0": "I stayed home because it rained. Which type?",
+"g.q.14.1": "She studied hard, so she passed. Which type?",
+"g.q.14.2": "He plays football. Which type?",
+"g.q.14.3": "Combine (although): He was tired. He kept working.",
+"g.q.14.4": "Combine (and): She cooked. He cleaned.",
+"g.t.15": "Linkers",
+"g.r.15.0": "Adding: and, also, moreover, furthermore, in addition, besides.",
+"g.r.15.1": "Contrast: but, however, although/though/even though + clause; despite/in spite of + noun or V-ing; whereas/while (comparison); nevertheless, on the other hand.",
+"g.r.15.2": "Reason: because, since, as + clause; because of, due to, owing to + noun.",
+"g.r.15.3": "Result: so, therefore, as a result, consequently, thus.",
+"g.r.15.4": "Purpose: to, in order to, so that + clause.",
+"g.r.15.5": "Order: firstly, secondly, then, after that, finally.",
+"g.r.15.6": "Examples and conclusion: for example, for instance, such as; in conclusion, to sum up.",
+"g.x.15.0": "however, therefore and similar words come at the start of a clause and are set off with a comma; to join two clauses you need a full stop or a semicolon.",
+"g.x.15.1": "although + a full clause, despite + a noun (despite the fact that + clause).",
+"g.m.0": "<b>since<\/b> = a point, <b>for<\/b> = a line. Perfect: the action is in the past, but its <b>result is visible now<\/b>.",
+"g.tt.0.0": "habits and permanent facts: they repeat",
+"g.tt.0.1": "right now or temporary",
+"g.tt.0.2": "the action is over, the result is visible now",
+"g.tt.0.3": "started earlier and still continuing",
+"g.m.1": "When <b>did<\/b> appears, the verb goes back to <b>V1<\/b>: did not <b>go<\/b>. A long action = <b>was/were + V-ing<\/b>, the short action that interrupted it = <b>V2<\/b>.",
+"g.fl.1.1": "negative / question",
+"g.tt.1.0": "a finished action, a definite time (yesterday, ago)",
+"g.tt.1.1": "was in progress at that time",
+"g.tt.1.2": "a short action happened during a long one",
+"g.m.2": "<b>used to + V1<\/b> = would do (but no longer). <b>be used to + V-ing<\/b> = accustomed. Managing something once = <b>managed to<\/b>.",
+"g.fl.2.0": "past habit",
+"g.fl.2.1": "accustomed",
+"g.fl.2.2": "managed (once)",
+"g.fl.2.3": "future ability",
+"g.m.3": "Use it when the <b>result, not the doer,<\/b> matters. Formula: <b>be + V3<\/b>. 'be' shows the tense, V3 never changes.",
+"g.m.4": "<b>will<\/b> = a decision made right now. <b>going to<\/b> = a plan made in advance or a sign you can see. <b>Present Continuous<\/b> = an arranged meeting.",
+"g.fl.4.4": "timetable",
+"g.tt.4.0": "decision, prediction",
+"g.tt.4.1": "plan or sign: the action has already started",
+"g.tt.4.2": "in progress at a future moment",
+"g.tt.4.3": "will be finished by that time",
+"g.m.5": "<b>If + Present, will<\/b> (real). <b>If + Past, would<\/b> (imaginary). <b>If + Past Perfect, would have<\/b> (regret). Zero: fact.",
+"g.fl.5.0": "Zero (fact)",
+"g.fl.5.1": "1st (real)",
+"g.fl.5.2": "2nd (imaginary)",
+"g.fl.5.3": "3rd (regret)",
+"g.m.6": "People: <b>who<\/b>. Things: <b>which<\/b>. Possession: <b>whose<\/b>. Place: <b>where<\/b>. <b>that<\/b> works for both, but not between commas.",
+"g.fl.6.0": "people",
+"g.fl.6.1": "things",
+"g.fl.6.2": "possession",
+"g.ff.6.2": "whose + noun",
+"g.fl.6.3": "place",
+"g.fl.6.4": "with commas",
+"g.ff.6.4": "noun, who/which ...,",
+"g.m.7": "Look at the ending: <b>-ly<\/b> = adverb, <b>-tion/-ment/-ness<\/b> = noun, <b>-ful/-less/-ous<\/b> = adjective.",
+"g.fl.7.0": "adverb",
+"g.ff.7.0": "adjective + -ly",
+"g.fl.7.1": "noun",
+"g.ff.7.1": "verb + -tion / -ment / -ness",
+"g.fl.7.2": "adjective",
+"g.ff.7.2": "noun + -ful / -less / -ous / -able",
+"g.fl.7.3": "negative",
+"g.m.8": "<b>-ing<\/b> = affects (a boring film). <b>-ed<\/b> = feels (I am bored). A participle shortens a clause.",
+"g.ff.8.0": "affecting / at the same time",
+"g.ff.8.1": "feeling / affected",
+"g.ff.8.2": "V3 + noun",
+"g.m.9": "<b>enjoy, avoid, finish + V-ing<\/b>. <b>decide, want, hope + to V<\/b>. <b>After a preposition<\/b> always V-ing.",
+"g.fl.9.2": "preposition + V-ing",
+"g.fl.9.3": "after a modal",
+"g.ff.9.3": "can / must + V1 (no to)",
+"g.m.10": "<b>a/an<\/b> = first mention, <b>the<\/b> = we both know which one. The sound matters: <b>an<\/b> hour, <b>a<\/b> university.",
+"g.ff.10.0": "before a consonant sound",
+"g.ff.10.1": "before a vowel sound",
+"g.ff.10.2": "specific / unique / already mentioned",
+"g.ff.10.3": "general, plural, abstract",
+"g.m.11": "<b>IN<\/b> = inside (month, year). <b>ON<\/b> = surface (day, date). <b>AT<\/b> = point (time). Learn these three first.",
+"g.ff.11.0": "month, year, season, large place",
+"g.ff.11.1": "day, date, surface",
+"g.ff.11.2": "hour, point",
+"g.ff.11.3": "point / duration",
+"g.fl.11.4": "verb + preposition",
+"g.m.12": "<b>must<\/b> = obliged. <b>mustn't<\/b> = PROHIBITED. <b>don't have to<\/b> = not necessary. Don't mix up these three!",
+"g.fl.12.0": "obligation",
+"g.fl.12.1": "prohibition",
+"g.fl.12.2": "not necessary",
+"g.fl.12.3": "advice",
+"g.fl.12.4": "regret",
+"g.fl.12.5": "polite request",
+"g.m.13": "The chain: <b>I → me → my → mine → myself<\/b>. Each pronoun works in its own place.",
+"g.fl.13.0": "subject",
+"g.fl.13.1": "object",
+"g.fl.13.2": "possession",
+"g.fl.13.3": "reflexive",
+"g.ff.13.4": "affirmative / negative + question",
+"g.fl.13.5": "reciprocal",
+"g.m.14": "<b>Simple<\/b> = 1 clause. <b>Compound<\/b> = two equal clauses (and/but/so). <b>Complex<\/b> = main + subordinate clause (because/although).",
+"g.ff.14.1": "clause , and/but/so clause",
+"g.ff.14.2": "clause + because/although clause",
+"g.m.15": "<b>Although + CLAUSE<\/b>, <b>Despite + NOUN<\/b>. <b>Because + CLAUSE<\/b>, <b>because of + NOUN<\/b>. Check whether it is a clause or a noun.",
+"g.fl.15.0": "contrast (clause)",
+"g.fl.15.1": "contrast (noun)",
+"g.ff.15.1": "despite + noun / V-ing",
+"g.fl.15.2": "reason",
+"g.ff.15.2": "because + clause",
+"g.fl.15.3": "result",
+"g.fl.15.4": "but",
+"g.ff.15.4": "however (with a semicolon)"
+},
+"ru": {
+"g.title": "16 тем грамматики, которые нужно знать точно",
+"g.logo": "Грамматика 16",
+"g.hh": "Краткая справка",
+"g.hc": "Понятно",
+"g.ph": "Текст и прогресс",
+"g.pl": "Размер текста",
+"g.pr": "Сбросить прогресс",
+"g.dt0": "Правило",
+"g.dd0": "Формулы разделены по цветам: каждый цвет — часть предложения. Красные карточки — типичные ошибки.",
+"g.dt1": "Слова и звук",
+"g.dd1": "Нажмите на английское слово в примере: появятся перевод, другие значения, синонимы и произношение. Кнопка с динамиком читает предложение, кнопка «Медленно» произносит слово медленно. Данные берутся из интернета.",
+"g.dt2": "Карточки",
+"g.dd2": "Сначала вспомните сами, затем откройте ответ и выберите «Знал» или «Не знал». Те, которые вы не знали, возвращаются раньше (через 1, 3, 7, 14 дней).",
+"g.dt3": "Упражнения",
+"g.dd3": "Впишите пропущенное в предложение. Если трудно, есть кнопка «Подсказка»: первое нажатие даёт напоминание, второе — первые буквы ответа (XP начисляется меньше).",
+"g.dt4": "Повторение на сегодня",
+"g.dd4": "Здесь появляются карточки, которые пора повторить.",
+"g.dt5": "Смешанный блиц и XP",
+"g.dd5": "10 случайных вопросов из 16 тем. За верный ответ даётся +10 XP, а если заниматься каждый день, растёт серия.",
+"g.dt6": "Настройки",
+"g.dd6": "Кнопка вверху: размер текста и сброс прогресса. Общая панель слева внизу: возврат на главный сайт, сезонный эффект (снег, лепестки и другие) и «Вид» (день/ночь, цвет, фон, углы, шрифт).",
+"g.dt7": "Клавиатура",
+"g.dd7": "Enter: проверить или перейти дальше. 1: не знал, 2: знал.",
+"g.desc": "16 тем грамматики в интерактивном формате: цветные формулы, временная шкала, карточки, система повторения и упражнения.",
+"g.bst": "Размер текста и прогресс",
+"g.hq": "Справка",
+"g.lv": "Уровень",
+"g.ui.back": "Назад к руководствам",
+"g.ui.h1": "16 основных тем грамматики",
+"g.ui.lead": "Одного чтения текста недостаточно. Здесь вы смотрите, вспоминаете сами, а система повторно спрашивает ваши ошибки в нужный день.",
+"g.ui.rev": "Повторение на сегодня",
+"g.ui.due": "Пора повторить карточек: {n}",
+"g.ui.ok": "Всё в порядке, изучите новую тему",
+"g.ui.first": "Сначала потренируйте какую-нибудь тему",
+"g.ui.mix": "Смешанный блиц",
+"g.ui.mixd": "10 случайных вопросов из 16 тем",
+"g.ui.mast": "Освоено: {p}%",
+"g.ui.past": "прошлое",
+"g.ui.now": "сейчас",
+"g.ui.next": "будущее",
+"g.ui.all": "Все темы",
+"g.ui.rule": "Правило",
+"g.ui.cards": "Карточки",
+"g.ui.quiz": "Упражнения",
+"g.ui.hrule": "Запоминайте формулы по цветам. Нажмите на английское слово, и появятся перевод, синонимы и произношение; кнопка с динамиком прочитает предложение вслух.",
+"g.ui.hcards": "Сначала вспомните сами, затем откройте ответ и оцените себя.",
+"g.ui.hquiz": "Дополните предложение. Если трудно, нажмите кнопку «Подсказка».",
+"g.ui.fm": "Формулы (цвета = части предложения)",
+"g.ui.tl": "Временная шкала",
+"g.ui.rules": "Правила и примеры",
+"g.ui.mist": "Типичные ошибки",
+"g.ui.test": "Теперь проверьте себя",
+"g.ui.qr": " — какова формула и когда это употребляется?",
+"g.ui.qx": " — как это исправить?",
+"g.ui.tfill": "Заполните пропуск",
+"g.ui.trule": "Правило: вспомните",
+"g.ui.tmist": "Типичная ошибка: вспомните",
+"g.ui.ph": "Введите ваш ответ...",
+"g.ui.hint": "Подсказка",
+"g.ui.check": "Проверить (Enter)",
+"g.ui.show": "Показать ответ (Enter)",
+"g.ui.ansb": "Начало ответа:",
+"g.ui.note": "Напоминание:",
+"g.ui.right": "Верно!",
+"g.ui.nextb": "Дальше",
+"g.ui.yours": "Ваш ответ:",
+"g.ui.dk": "Не знал (1)",
+"g.ui.kn": "Знал (2)",
+"g.ui.combo": "Подряд: {n}! +5 XP",
+"g.ui.s90": "Отлично! Вы почти освоили эту тему.",
+"g.ui.s60": "Хорошо! Ещё раз просмотрите свои ошибки.",
+"g.ui.s0": "Ничего страшного, повторение нужно именно для этого.",
+"g.ui.res": "Верно: {ok} из {total} ({p}%)",
+"g.ui.streak": "серия: {s} дн.",
+"g.ui.again": "Проработать ошибки заново ({n})",
+"g.ui.toRule": "Вернуться к правилу",
+"g.ui.home": "Главная страница",
+"g.ui.empty": "Пока нет карточек для повторения.",
+"g.ui.startmix": "Начать смешанный блиц",
+"g.ui.trv": "Повторение",
+"g.ui.tbl": "Блиц",
+"g.ui.reset": "Весь прогресс (XP, серия, карточки) будет удалён. Продолжить?",
+"g.r.0.0": "Present Simple: привычки, постоянные факты, расписания. Форма: V1 (V+s/es для he/she/it). Отрицание и вопрос: do/does + V1. Слова-маркеры: always, usually, often, every day.",
+"g.r.0.1": "Present Continuous: действие, происходящее сейчас, временное действие или заранее согласованный план. Форма: am/is/are + V-ing. Слова-маркеры: now, at the moment, these days.",
+"g.r.0.2": "Present Perfect: связь прошедшего действия с настоящим (опыт, результат). Форма: have/has + V3. Слова-маркеры: just, already, yet, ever, never, for, since.",
+"g.re.0.2": "I have lost my keys (сейчас ключей нет). She has lived here since 2019.",
+"g.r.0.3": "Present Perfect Continuous: действие, которое началось раньше и продолжается до сих пор; длительность или причина нынешнего результата. Форма: have/has been + V-ing.",
+"g.r.0.4": "Глаголы состояния (know, like, love, want, believe, understand, own) в форме Continuous не употребляются.",
+"g.re.0.4": "I know the answer. (не I am knowing)",
+"g.x.0.0": "Разница между since и for: since + точка начала, for + срок.",
+"g.x.0.1": "С Present Perfect не употребляется точное прошедшее время (yesterday, ago, in 2010).",
+"g.r.1.0": "Past Simple: действие, завершившееся в прошлом. Форма: V2 (-ed или неправильный глагол). Отрицание и вопрос: did + V1. Слова-маркеры: yesterday, ago, last week, in 2015.",
+"g.r.1.1": "Past Continuous: действие, которое шло в определённый момент в прошлом. Форма: was/were + V-ing.",
+"g.r.1.2": "Два действия вместе: длительное действие в Past Continuous, короткое, прервавшее его, в Past Simple. Союзы: when, while.",
+"g.r.1.3": "Действия, происходившие одно за другим, выражаются в Past Simple.",
+"g.x.1.0": "После did глагол остаётся в начальной форме (V1).",
+"g.x.1.1": "while + Continuous, when + Simple (как правило).",
+"g.r.2.0": "used to + V1: прошлая привычка или состояние, которых больше нет. Отрицание: didn't use to. Вопрос: Did you use to...?",
+"g.re.2.0": "I used to play chess every day. (Теперь не играю.)",
+"g.r.2.1": "be used to + V-ing/существительное: привыкнуть, быть привычным к чему-то. get used to: привыкать.",
+"g.r.2.2": "be able to вместо can/could: употребляется и в других временах (will be able to, has been able to).",
+"g.r.2.3": "could: общая способность в прошлом. managed to: сумел, с трудом справился в одной конкретной ситуации в прошлом.",
+"g.r.2.4": "В отрицании couldn't употребляется в обоих значениях.",
+"g.x.2.0": "used to + V1, но be/get used to + V-ing. Не путайте эти два выражения.",
+"g.x.2.1": "Если действие произошло один раз, употребляйте managed to / was able to, а не could.",
+"g.t.3": "Passive voice (страдательный залог)",
+"g.r.3.0": "Форма: be + V3. Используется, когда исполнитель неизвестен или неважен, а также когда важен результат действия.",
+"g.r.3.1": "Времена: Present Simple am/is/are + V3; Past Simple was/were + V3; Present Perfect have/has been + V3; Future will be + V3; Continuous being: is being built, was being built.",
+"g.r.3.2": "Если исполнитель нужен, он указывается с by.",
+"g.r.3.3": "Modal + be + V3.",
+"g.r.3.4": "have/get something done: попросить кого-то сделать что-то для вас.",
+"g.x.3.0": "У непереходных глаголов страдательного залога нет: happen, arrive, die, sleep, go.",
+"g.x.3.1": "В страдательном залоге третья форма (V3) обязательна.",
+"g.xe.3.1": "The door was opened by the wind. (was opened, а не was open)",
+"g.q.3.4": "Преобразуйте в действительный залог: The cake was eaten by the children.",
+"g.t.4": "Future forms (формы будущего времени)",
+"g.r.4.0": "will + V1: решение, принятое в момент речи, предсказание, обещание, предложение.",
+"g.r.4.1": "be going to: заранее запланированное действие или прогноз, основанный на том, что видно сейчас.",
+"g.r.4.2": "Present Continuous: твёрдая личная договорённость (с указанием времени).",
+"g.r.4.3": "Present Simple: расписание и порядок (поезд, урок, кино).",
+"g.r.4.4": "Future Continuous will be V-ing: действие, которое будет идти в определённый момент будущего. Future Perfect will have V3: действие, которое будет завершено к определённому моменту (by + время).",
+"g.x.4.0": "После when, if, as soon as, before, after, until will не употребляется, используется Present Simple.",
+"g.t.5": "Conditionals (условные предложения): zero, first, second, third",
+"g.r.5.0": "Zero: if + Present, Present. Постоянный факт, научная истина.",
+"g.r.5.1": "First: if + Present Simple, will + V1. Реальная, возможная ситуация в будущем.",
+"g.r.5.2": "Second: if + Past Simple, would + V1. Воображаемая, нереальная ситуация в настоящем или будущем. Со всеми лицами используется were.",
+"g.r.5.3": "Third: if + Past Perfect (had V3), would have + V3. Сожаление о том, чего в прошлом не произошло.",
+"g.r.5.4": "unless = if ... not. as long as, provided that: только при условии, что.",
+"g.x.5.0": "После if не употребляются will и would.",
+"g.x.5.1": "Во втором типе I/he/she тоже употребляются с were.",
+"g.xe.5.1": "If he were here... (If he was here встречается в разговорной речи, но на экзамене пишите were)",
+"g.t.6": "Relative clauses (определительные придаточные)",
+"g.r.6.0": "who: для людей; which: для предметов; that: для обоих (только в defining-предложениях); whose: принадлежность; where: место; when: время; why: причина.",
+"g.r.6.1": "Defining (определительное): без запятых, необходимо для смысла предложения, можно использовать that.",
+"g.r.6.2": "Non-defining (дополнительная информация): с запятыми, that не употребляется, местоимение опускать нельзя.",
+"g.r.6.3": "Если местоимение является дополнением, в defining-предложении его можно опустить.",
+"g.r.6.4": "whose + существительное: выражает принадлежность.",
+"g.x.6.0": "Не путайте who и which: who для людей, which для предметов.",
+"g.x.6.1": "В non-defining-предложении that не употребляется.",
+"g.q.6.4": "The book ___ I bought was expensive. (можно ли опустить местоимение?)",
+"g.qa.6.4": "Да: The book I bought...",
+"g.t.7": "Word formation (словообразование): adverb, noun, adjective",
+"g.r.7.0": "Суффиксы существительных: -tion, -sion, -ment, -ness, -ity, -ance/-ence, -er/-or, -ist, -ship, -hood.",
+"g.r.7.1": "Суффиксы прилагательных: -ful, -less, -able/-ible, -ous, -ive, -al, -ic, -y, -ent/-ant, -ish.",
+"g.r.7.2": "Наречие: прилагательное + -ly. Исключения: good → well; fast, hard, late не меняются; hardly = едва, lately = недавно.",
+"g.r.7.3": "Суффиксы и приставки глаголов: -ize/-ise, -en, -ify, en-, re-.",
+"g.r.7.4": "Отрицательные приставки: un-, in-, im- (перед p, b, m), il- (перед l), ir- (перед r), dis-, mis-, non-.",
+"g.r.7.5": "Приём: посмотрите, какое место в предложении занимает пропуск. Существительное идёт после артикля или прилагательного; прилагательное стоит перед существительным и после be; наречие относится к глаголу.",
+"g.re.7.5": "She sings beautifully (относится к глаголу). Her singing is beautiful (после be).",
+"g.x.7.0": "Путаница между наречием и прилагательным.",
+"g.t.8": "Participles (причастия): -ed и -ing",
+"g.r.8.0": "Present Participle (V-ing): активное, длящееся значение.",
+"g.r.8.1": "Past Participle (V3): страдательное, завершённое значение.",
+"g.r.8.2": "Прилагательные чувств: -ed описывает того, кто испытывает чувство, -ing описывает то, что его вызывает.",
+"g.re.8.2": "I am bored (мне скучно). The film is boring (фильм скучный).",
+"g.r.8.3": "Сокращённое предложение: если два действия выполняет одно лицо, предложение начинается с V-ing.",
+"g.r.8.4": "Perfect participle: having + V3, когда второе действие выполняется после завершения первого.",
+"g.r.8.5": "Страдательное сокращение: начинается с V3.",
+"g.x.8.0": "Различайте пары bored / boring, interested / interesting, tired / tiring, excited / exciting.",
+"g.r.9.0": "После этих глаголов употребляется герундий (V-ing): enjoy, avoid, finish, mind, suggest, keep, consider, practise, admit, deny, can't help, give up, risk, imagine.",
+"g.r.9.1": "После этих глаголов употребляется инфинитив (to + V1): want, decide, hope, plan, promise, refuse, manage, afford, learn, agree, expect, would like, need, offer, fail.",
+"g.r.9.2": "После предлога употребляется только герундий. look forward to, be used to, interested in, good at, instead of, without.",
+"g.r.9.3": "Глаголы, меняющие значение: stop doing (прекратить делать) / stop to do (остановиться, чтобы сделать); remember doing (помнить, что сделал) / remember to do (не забыть сделать); try doing (попробовать) / try to do (постараться).",
+"g.r.9.4": "Глаголы, значение которых не меняется: like, love, hate, start, begin, continue.",
+"g.r.9.5": "Bare infinitive (без to): после модальных глаголов, let, make, had better.",
+"g.r.9.6": "Цель: to + V1 или in order to.",
+"g.x.9.1": "Если to является предлогом (look forward to, be used to), дальше идёт V-ing.",
+"g.t.10": "Articles (a / an / the / без артикля)",
+"g.r.10.0": "a/an: упоминается впервые, исчисляемое существительное в единственном числе. Ориентируйтесь на звук, с которого оно начинается, а не на букву.",
+"g.r.10.1": "the: то, что известно обоим собеседникам, уже упоминалось или единственное в своём роде.",
+"g.r.10.2": "the употребляется: с порядковыми числительными и превосходной степенью (the first, the best), с реками, морями, океанами, горными цепями, названиями стран во множественном числе, музыкальными инструментами.",
+"g.r.10.3": "Артикль не употребляется: с существительными во множественном числе и неисчисляемыми в общем значении, названиями приёмов пищи, языков, большинства стран и городов, видов спорта, by + транспорт.",
+"g.r.10.4": "Профессия и тип: a/an.",
+"g.x.10.0": "the sun ✓, the moon ✓, но the Uzbekistan ✗ (Uzbekistan).",
+"g.q.10.3": "___ life is beautiful. (артикль, если нужен)",
+"g.qa.10.3": "— (без артикля)",
+"g.t.11": "Prepositions (предлоги)",
+"g.r.11.0": "Время: at + час, ночь, выходные (at 5, at night); on + день и дата (on Monday, on 5 May); in + месяц, год, время года, часть суток (in May, in 2020, in summer, in the morning).",
+"g.r.11.1": "for + срок, since + точка начала, during + в течение периода, by + к сроку, until + до этого момента.",
+"g.r.11.2": "Место: at (точка), in (внутри, замкнутое пространство), on (на поверхности).",
+"g.r.11.3": "Движение: to, into, out of, through, across, along, towards.",
+"g.r.11.4": "Глагол/прилагательное + предлог: interested in, good at, afraid of, depend on, listen to, wait for, look at, married to, different from, proud of.",
+"g.r.11.5": "Выражения: in time (вовремя, успев) / on time (точно по расписанию); at the end (в конце) / in the end (в конечном счёте).",
+"g.x.11.0": "listen to, wait for, look at: предлог опускать нельзя.",
+"g.r.12.0": "can: способность, разрешение, возможность. could: способность в прошлом, вежливая просьба.",
+"g.r.12.1": "may / might: вероятность (may 50%, might 30%), официальное разрешение.",
+"g.r.12.2": "must: сильная обязанность или вывод. mustn't: запрет. have to: внешняя обязанность. don't have to: не обязательно.",
+"g.r.12.3": "should / ought to: совет. had better: настоятельный совет.",
+"g.r.12.4": "need to: нужно; needn't: не нужно.",
+"g.r.12.5": "would: вежливая просьба, прошлая привычка, второй тип условных предложений.",
+"g.r.12.6": "Perfect-модальные: must have V3 (точно было в прошлом), might have V3 (возможно), can't have V3 (не может быть), should have V3 (следовало сделать, но не сделали).",
+"g.x.12.0": "После модального глагола идёт V1 без to, и к модальному глаголу s не добавляется.",
+"g.q.12.0": "You ___ smoke here. (запрет)",
+"g.q.12.2": "I ___ have called her. (сожаление)",
+"g.t.13": "Pronouns (местоимения)",
+"g.r.13.0": "Личные местоимения: I, you, he, she, it, we, they (подлежащее) и me, you, him, her, it, us, them (дополнение).",
+"g.r.13.1": "Притяжательное прилагательное (my, your, his, her, its, our, their) стоит перед существительным; притяжательное местоимение (mine, yours, his, hers, ours, theirs) стоит без существительного.",
+"g.r.13.2": "Возвратные: myself, yourself, himself, herself, itself, ourselves, themselves. Употребляются, когда подлежащее и дополнение — одно и то же лицо.",
+"g.r.13.3": "each other / one another: взаимность.",
+"g.r.13.4": "some: в утвердительных предложениях; any: в вопросах и отрицаниях (в предложениях-просьбах some). Производные: somebody, anything, nothing.",
+"g.r.13.5": "one / ones: чтобы не повторять существительное. another (ещё один), other (другой), others (остальные), the other (второй из двух).",
+"g.r.13.6": "both (оба), either (любой из двух), neither (ни один из двух), all, every, each.",
+"g.x.13.0": "Не путайте my book и mine, their и there, your и you're.",
+"g.r.14.0": "Simple sentence (простое предложение): одна самостоятельная часть (подлежащее + сказуемое).",
+"g.r.14.1": "Compound sentence (сложносочинённое): две самостоятельные части, соединённые союзом из FANBOYS: for, and, nor, but, or, yet, so. Перед союзом ставится запятая.",
+"g.r.14.2": "Complex sentence (сложноподчинённое): одна главная и одна придаточная часть (because, although, when, if, while, since, after, before, unless, who, which).",
+"g.r.14.3": "Compound-complex: не менее двух самостоятельных и одной придаточной части.",
+"g.r.14.4": "Если придаточная часть стоит первой, ставится запятая; если после главной, обычно не ставится.",
+"g.x.14.0": "Comma splice: соединять две самостоятельные части одной лишь запятой — ошибка.",
+"g.x.14.1": "Придаточная часть не может быть отдельным предложением (fragment).",
+"g.q.14.0": "I stayed home because it rained. Какой это тип?",
+"g.q.14.1": "She studied hard, so she passed. Какой это тип?",
+"g.q.14.2": "He plays football. Какой это тип?",
+"g.q.14.3": "Объедините (although): He was tired. He kept working.",
+"g.q.14.4": "Объедините (and): She cooked. He cleaned.",
+"g.t.15": "Linkers (связующие слова)",
+"g.r.15.0": "Добавление: and, also, moreover, furthermore, in addition, besides.",
+"g.r.15.1": "Противопоставление: but, however, although/though/even though + предложение; despite/in spite of + существительное или V-ing; whereas/while (сопоставление); nevertheless, on the other hand.",
+"g.r.15.2": "Причина: because, since, as + предложение; because of, due to, owing to + существительное.",
+"g.r.15.3": "Следствие: so, therefore, as a result, consequently, thus.",
+"g.r.15.4": "Цель: to, in order to, so that + предложение.",
+"g.r.15.5": "Порядок: firstly, secondly, then, after that, finally.",
+"g.r.15.6": "Примеры и вывод: for example, for instance, such as; in conclusion, to sum up.",
+"g.x.15.0": "however, therefore и подобные слова стоят в начале предложения и отделяются запятой; чтобы соединить два предложения, нужны точка или точка с запятой.",
+"g.x.15.1": "although + полное предложение, despite + существительное (despite the fact that + предложение).",
+"g.m.0": "<b>since<\/b> = точка, <b>for<\/b> = отрезок. Perfect: действие в прошлом, но его <b>результат виден сейчас<\/b>.",
+"g.tt.0.0": "привычки и постоянные факты: повторяются",
+"g.tt.0.1": "именно сейчас или временно",
+"g.tt.0.2": "действие завершено, результат виден сейчас",
+"g.tt.0.3": "началось раньше и продолжается до сих пор",
+"g.m.1": "Если появляется <b>did<\/b>, глагол возвращается в <b>V1<\/b>: did not <b>go<\/b>. Длительное действие = <b>was/were + V-ing<\/b>, короткое, прервавшее его, = <b>V2<\/b>.",
+"g.fl.1.1": "отрицание / вопрос",
+"g.tt.1.0": "завершённое действие, точное время (yesterday, ago)",
+"g.tt.1.1": "шло в тот момент",
+"g.tt.1.2": "во время длительного действия произошло короткое",
+"g.m.2": "<b>used to + V1<\/b> = раньше делал (теперь нет). <b>be used to + V-ing<\/b> = привык. Справиться один раз = <b>managed to<\/b>.",
+"g.fl.2.0": "прошлая привычка",
+"g.fl.2.1": "привык",
+"g.fl.2.2": "сумел (один раз)",
+"g.fl.2.3": "способность в будущем",
+"g.m.3": "Используйте, когда важен <b>результат, а не исполнитель<\/b>. Формула: <b>be + V3<\/b>. 'be' показывает время, V3 всегда остаётся неизменным.",
+"g.m.4": "<b>will<\/b> = решение в этот момент. <b>going to<\/b> = заранее задуманный план или признак, который виден сейчас. <b>Present Continuous<\/b> = назначенная встреча.",
+"g.fl.4.4": "расписание",
+"g.tt.4.0": "решение, предсказание",
+"g.tt.4.1": "план или признак: действие уже началось",
+"g.tt.4.2": "идёт в определённый момент будущего",
+"g.tt.4.3": "к этому моменту уже завершится",
+"g.m.5": "<b>If + Present, will<\/b> (реальное). <b>If + Past, would<\/b> (воображаемое). <b>If + Past Perfect, would have<\/b> (сожаление). Zero: факт.",
+"g.fl.5.0": "Zero (факт)",
+"g.fl.5.1": "1-й (реальное)",
+"g.fl.5.2": "2-й (воображаемое)",
+"g.fl.5.3": "3-й (сожаление)",
+"g.m.6": "Человек: <b>who<\/b>. Предмет: <b>which<\/b>. Принадлежность: <b>whose<\/b>. Место: <b>where<\/b>. <b>that<\/b> подходит к обоим, но не между запятыми.",
+"g.fl.6.0": "человек",
+"g.fl.6.1": "предмет",
+"g.fl.6.2": "принадлежность",
+"g.ff.6.2": "whose + существительное",
+"g.fl.6.3": "место",
+"g.fl.6.4": "с запятыми",
+"g.ff.6.4": "существительное, who/which ...,",
+"g.m.7": "Смотрите на окончание: <b>-ly<\/b> = наречие, <b>-tion/-ment/-ness<\/b> = существительное, <b>-ful/-less/-ous<\/b> = прилагательное.",
+"g.fl.7.0": "наречие",
+"g.ff.7.0": "прилагательное + -ly",
+"g.fl.7.1": "существительное",
+"g.ff.7.1": "глагол + -tion / -ment / -ness",
+"g.fl.7.2": "прилагательное",
+"g.ff.7.2": "существительное + -ful / -less / -ous / -able",
+"g.fl.7.3": "отрицание",
+"g.m.8": "<b>-ing<\/b> = воздействует (скучный фильм). <b>-ed<\/b> = испытывает чувство (мне скучно). Причастие сокращает придаточное.",
+"g.ff.8.0": "воздействующий / одновременный",
+"g.ff.8.1": "испытавший чувство / на кого подействовало",
+"g.ff.8.2": "V3 + существительное",
+"g.m.9": "<b>enjoy, avoid, finish + V-ing<\/b>. <b>decide, want, hope + to V<\/b>. <b>После предлога<\/b> всегда V-ing.",
+"g.fl.9.2": "предлог + V-ing",
+"g.fl.9.3": "после модального глагола",
+"g.ff.9.3": "can / must + V1 (без to)",
+"g.m.10": "<b>a/an<\/b> = впервые, <b>the<\/b> = известное обоим. Важен звук: <b>an<\/b> hour, <b>a<\/b> university.",
+"g.ff.10.0": "перед согласным звуком",
+"g.ff.10.1": "перед гласным звуком",
+"g.ff.10.2": "конкретный / единственный / уже упомянутый",
+"g.ff.10.3": "общее, множественное, абстрактное",
+"g.m.11": "<b>IN<\/b> = внутри (месяц, год). <b>ON<\/b> = поверхность (день, дата). <b>AT<\/b> = точка (час). Сначала выучите эти три.",
+"g.ff.11.0": "месяц, год, время года, большое место",
+"g.ff.11.1": "день, дата, поверхность",
+"g.ff.11.2": "час, точка",
+"g.ff.11.3": "точка / срок",
+"g.fl.11.4": "глагол + предлог",
+"g.m.12": "<b>must<\/b> = обязан. <b>mustn't<\/b> = ЗАПРЕЩЕНО. <b>don't have to<\/b> = не обязательно. Не путайте эти три!",
+"g.fl.12.0": "обязанность",
+"g.fl.12.1": "запрет",
+"g.fl.12.2": "не обязательно",
+"g.fl.12.3": "совет",
+"g.fl.12.4": "сожаление",
+"g.fl.12.5": "вежливая просьба",
+"g.m.13": "Цепочка: <b>I → me → my → mine → myself<\/b>. Каждое местоимение работает на своём месте.",
+"g.fl.13.0": "подлежащее",
+"g.fl.13.1": "дополнение",
+"g.fl.13.2": "принадлежность",
+"g.fl.13.3": "возвратное",
+"g.ff.13.4": "утверждение / отрицание + вопрос",
+"g.fl.13.5": "взаимное",
+"g.m.14": "<b>Simple<\/b> = 1 предложение. <b>Compound<\/b> = два равноправных предложения (and/but/so). <b>Complex<\/b> = главное + придаточное (because/although).",
+"g.ff.14.1": "предложение , and/but/so предложение",
+"g.ff.14.2": "предложение + because/although предложение",
+"g.m.15": "<b>Although + ПРЕДЛОЖЕНИЕ<\/b>, <b>Despite + СУЩЕСТВИТЕЛЬНОЕ<\/b>. <b>Because + ПРЕДЛОЖЕНИЕ<\/b>, <b>because of + СУЩЕСТВИТЕЛЬНОЕ<\/b>. Проверьте, что стоит дальше: предложение или существительное.",
+"g.fl.15.0": "противопоставление (предложение)",
+"g.fl.15.1": "противопоставление (существительное)",
+"g.ff.15.1": "despite + существительное / V-ing",
+"g.fl.15.2": "причина",
+"g.ff.15.2": "because + предложение",
+"g.fl.15.3": "следствие",
+"g.fl.15.4": "но",
+"g.ff.15.4": "however (с точкой с запятой)"
+},
+"zh": {
+"g.title": "你必须掌握的 16 个语法主题",
+"g.logo": "语法 16",
+"g.hh": "使用说明",
+"g.hc": "明白了",
+"g.ph": "文字与进度",
+"g.pl": "文字大小",
+"g.pr": "清除进度",
+"g.dt0": "规则",
+"g.dd0": "公式按颜色区分：每种颜色代表句子的一个成分。红色卡片是常见错误。",
+"g.dt1": "单词与发音",
+"g.dd1": "点击例句中的英语单词，就会显示译文、其他含义、近义词和发音。喇叭按钮朗读整个句子，“慢速”按钮会把单词读得更慢。数据来自互联网。",
+"g.dt2": "卡片",
+"g.dd2": "先自己回忆，再翻开答案，选择“记住了”或“没记住”。没记住的会更快再次出现（1、3、7、14 天后）。",
+"g.dt3": "练习",
+"g.dd3": "把句子补充完整。如果觉得困难，可以点“提示”按钮：第一次显示提醒，第二次显示答案的首字母（获得的 XP 会减少）。",
+"g.dt4": "今日复习",
+"g.dd4": "到了复习时间的卡片会出现在这里。",
+"g.dt5": "综合快问快答与 XP",
+"g.dd5": "从 16 个主题中随机抽 10 道题。答对一题 +10 XP，每天练习连续天数就会增加。",
+"g.dt6": "设置",
+"g.dd6": "顶部的按钮：调整文字大小和清除进度。左下角的通用面板：返回主站、季节效果（雪花、花瓣等）以及外观（日间/夜间、颜色、背景、圆角、字体）。",
+"g.dt7": "键盘",
+"g.dd7": "Enter：检查答案或进入下一题。1：没记住，2：记住了。",
+"g.desc": "16 个语法主题，互动学习：彩色公式、时间轴、卡片、间隔复习系统和练习。",
+"g.bst": "文字大小与进度",
+"g.hq": "帮助",
+"g.lv": "等级",
+"g.ui.back": "返回指南列表",
+"g.ui.h1": "16 个核心语法主题",
+"g.ui.lead": "光是读一遍文字是不够的。在这里你先看，再自己回忆，系统会在合适的日子重新考你出错的地方。",
+"g.ui.rev": "今日复习",
+"g.ui.due": "有 {n} 张卡片该复习了",
+"g.ui.ok": "都复习完了，去学一个新主题吧",
+"g.ui.first": "请先练习一个主题",
+"g.ui.mix": "综合快问快答",
+"g.ui.mixd": "从 16 个主题中随机抽 10 道题",
+"g.ui.mast": "已掌握 {p}%",
+"g.ui.past": "过去",
+"g.ui.now": "现在",
+"g.ui.next": "将来",
+"g.ui.all": "全部主题",
+"g.ui.rule": "规则",
+"g.ui.cards": "卡片",
+"g.ui.quiz": "练习",
+"g.ui.hrule": "按颜色记住公式。点击英语单词可以看到译文、近义词和发音；喇叭按钮会朗读整个句子。",
+"g.ui.hcards": "先自己回忆，再翻开答案并给自己打分。",
+"g.ui.hquiz": "补全句子。如果觉得困难，可以点击“提示”按钮。",
+"g.ui.fm": "公式（颜色 = 句子的各个成分）",
+"g.ui.tl": "时间轴",
+"g.ui.rules": "规则与例句",
+"g.ui.mist": "常见错误",
+"g.ui.test": "现在来测试一下自己",
+"g.ui.qr": "——公式是什么，什么时候用？",
+"g.ui.qx": "——应该怎么改正？",
+"g.ui.tfill": "请填空",
+"g.ui.trule": "规则：请回忆",
+"g.ui.tmist": "常见错误：请回忆",
+"g.ui.ph": "请输入你的答案……",
+"g.ui.hint": "提示",
+"g.ui.check": "检查（Enter）",
+"g.ui.show": "查看答案（Enter）",
+"g.ui.ansb": "答案开头：",
+"g.ui.note": "提醒：",
+"g.ui.right": "正确！",
+"g.ui.nextb": "下一题",
+"g.ui.yours": "你的答案：",
+"g.ui.dk": "没记住（1）",
+"g.ui.kn": "记住了（2）",
+"g.ui.combo": "连对 {n} 题！+5 XP",
+"g.ui.s90": "太棒了！这个主题你几乎已经掌握了。",
+"g.ui.s60": "不错！请再看一遍自己的错误。",
+"g.ui.s0": "没关系，复习就是为了这个。",
+"g.ui.res": "答对 {ok} / {total}（{p}%）",
+"g.ui.streak": "连续 {s} 天",
+"g.ui.again": "重做错题（{n}）",
+"g.ui.toRule": "返回规则",
+"g.ui.home": "首页",
+"g.ui.empty": "目前还没有需要复习的卡片。",
+"g.ui.startmix": "开始综合快问快答",
+"g.ui.trv": "复习",
+"g.ui.tbl": "快问快答",
+"g.ui.reset": "所有进度（XP、连续天数、卡片）都将被清除。要继续吗？",
+"g.r.0.0": "Present Simple（一般现在时）：表示习惯、永久性事实、时刻表。结构：V1（he/she/it 用 V+s/es）。否定和疑问：do/does + V1。标志词：always, usually, often, every day。",
+"g.r.0.1": "Present Continuous（现在进行时）：表示此刻正在进行的动作、暂时的情况，或事先安排好的计划。结构：am/is/are + V-ing。标志词：now, at the moment, these days。",
+"g.r.0.2": "Present Perfect（现在完成时）：表示过去的动作与现在的联系（经历、结果）。结构：have/has + V3。标志词：just, already, yet, ever, never, for, since。",
+"g.re.0.2": "I have lost my keys (现在钥匙不在手上). She has lived here since 2019.",
+"g.r.0.3": "Present Perfect Continuous（现在完成进行时）：表示从过去开始、持续到现在的动作，强调持续时间，或说明现在结果的原因。结构：have/has been + V-ing。",
+"g.r.0.4": "表示状态的动词（know, like, love, want, believe, understand, own）不用进行时。",
+"g.re.0.4": "I know the answer. (不能说 I am knowing)",
+"g.x.0.0": "since 和 for 的区别：since + 起点，for + 一段时间。",
+"g.x.0.1": "Present Perfect 不与明确的过去时间连用（yesterday, ago, in 2010）。",
+"g.r.1.0": "Past Simple（一般过去时）：表示过去已经结束的动作。结构：V2（-ed 或不规则动词）。否定和疑问：did + V1。标志词：yesterday, ago, last week, in 2015。",
+"g.r.1.1": "Past Continuous（过去进行时）：表示过去某一特定时刻正在进行的动作。结构：was/were + V-ing。",
+"g.r.1.2": "两个动作同时出现：时间较长的动作用 Past Continuous，打断它的较短动作用 Past Simple。连接词：when, while。",
+"g.r.1.3": "一个接一个发生的动作用 Past Simple 表达。",
+"g.x.1.0": "did 之后动词用原形（V1）。",
+"g.x.1.1": "while + 进行时，when + 一般时（通常如此）。",
+"g.r.2.0": "used to + V1：表示过去的习惯或状态，现在已不是这样。否定：didn't use to。疑问：Did you use to...?",
+"g.re.2.0": "I used to play chess every day. (现在不下了。)",
+"g.r.2.1": "be used to + V-ing/名词：习惯于某事。get used to：逐渐习惯。",
+"g.r.2.2": "be able to 可以代替 can/could：能用于其他时态（will be able to, has been able to）。",
+"g.r.2.3": "could：过去的一般能力。managed to：在过去某一次具体情况下费了力气才做成。",
+"g.r.2.4": "否定句中 couldn't 两种意思都可以用。",
+"g.x.2.0": "used to + V1，而 be/get used to + V-ing。不要混淆这两个表达。",
+"g.x.2.1": "只发生一次的事要用 managed to / was able to，不用 could。",
+"g.t.3": "Passive voice（被动语态）",
+"g.r.3.0": "结构：be + V3。当动作的执行者不明或不重要，或者强调动作的结果时使用。",
+"g.r.3.1": "各时态：一般现在时 am/is/are + V3；一般过去时 was/were + V3；现在完成时 have/has been + V3；将来时 will be + V3；进行时 being：is being built, was being built。",
+"g.r.3.2": "如果需要说明执行者，用 by 引出。",
+"g.r.3.3": "情态动词 + be + V3。",
+"g.r.3.4": "have/get something done：让别人替你做某事。",
+"g.x.3.0": "不及物动词没有被动语态：happen, arrive, die, sleep, go。",
+"g.x.3.1": "被动语态中必须使用第三种形式（V3）。",
+"g.xe.3.1": "The door was opened by the wind. (是 was opened，不是 was open)",
+"g.q.3.4": "请改成主动语态：The cake was eaten by the children.",
+"g.t.4": "Future forms（将来时的各种形式）",
+"g.r.4.0": "will + V1：说话时临时做出的决定、预测、承诺、提议。",
+"g.r.4.1": "be going to：事先计划好的事，或根据眼前迹象作出的预测。",
+"g.r.4.2": "Present Continuous：已确定的个人安排（带时间）。",
+"g.r.4.3": "Present Simple：时刻表和固定安排（火车、课程、电影）。",
+"g.r.4.4": "Future Continuous will be V-ing：将来某一时刻正在进行的动作。Future Perfect will have V3：到将来某一时间之前已经完成的动作（by + 时间）。",
+"g.x.4.0": "when, if, as soon as, before, after, until 之后不用 will，而用一般现在时。",
+"g.t.5": "Conditionals（条件句）：zero, first, second, third",
+"g.r.5.0": "Zero：if + 一般现在时，一般现在时。表示恒定的事实、科学真理。",
+"g.r.5.1": "First：if + Present Simple，will + V1。表示将来真实的、有可能发生的情况。",
+"g.r.5.2": "Second：if + Past Simple，would + V1。表示现在或将来假设的、不真实的情况。所有人称都用 were。",
+"g.r.5.3": "Third：if + Past Perfect（had V3），would have + V3。表示对过去没有发生的事感到遗憾。",
+"g.r.5.4": "unless = if ... not。as long as, provided that：仅在……条件下。",
+"g.x.5.0": "if 之后不用 will 和 would。",
+"g.x.5.1": "第二类条件句中，I/he/she 也用 were。",
+"g.xe.5.1": "If he were here... (If he was here 在日常口语中常见，但考试中要用 were)",
+"g.t.6": "Relative clauses（定语从句）",
+"g.r.6.0": "who：指人；which：指物；that：两者都可以（仅用于限制性从句）；whose：表示所属；where：地点；when：时间；why：原因。",
+"g.r.6.1": "Defining（限制性）：不加逗号，是句子意思所必需的，可以用 that。",
+"g.r.6.2": "Non-defining（非限制性，补充信息）：用逗号隔开，不能用 that，关系代词不能省略。",
+"g.r.6.3": "在限制性从句中，如果关系代词作宾语，可以省略。",
+"g.r.6.4": "whose + 名词：表示所属关系。",
+"g.x.6.0": "不要混用 who 和 which：指人用 who，指物用 which。",
+"g.x.6.1": "非限制性从句中不能用 that。",
+"g.q.6.4": "The book ___ I bought was expensive. (关系代词可以省略吗？)",
+"g.qa.6.4": "可以：The book I bought...",
+"g.t.7": "Word formation（构词法）：adverb, noun, adjective",
+"g.r.7.0": "名词后缀：-tion, -sion, -ment, -ness, -ity, -ance/-ence, -er/-or, -ist, -ship, -hood。",
+"g.r.7.1": "形容词后缀：-ful, -less, -able/-ible, -ous, -ive, -al, -ic, -y, -ent/-ant, -ish。",
+"g.r.7.2": "副词：形容词 + -ly。例外：good → well；fast, hard, late 形式不变；hardly = 几乎不，lately = 最近。",
+"g.r.7.3": "动词的后缀和前缀：-ize/-ise, -en, -ify, en-, re-。",
+"g.r.7.4": "否定前缀：un-, in-, im-（用于 p, b, m 之前）, il-（用于 l 之前）, ir-（用于 r 之前）, dis-, mis-, non-。",
+"g.r.7.5": "方法：看空格在句中的位置。冠词或形容词之后是名词；形容词放在名词之前、be 之后；修饰动词的用副词。",
+"g.re.7.5": "She sings beautifully (修饰动词). Her singing is beautiful (在 be 之后).",
+"g.x.7.0": "混淆副词和形容词。",
+"g.t.8": "Participles（分词）：-ed 和 -ing",
+"g.r.8.0": "现在分词（V-ing）：主动、正在进行的含义。",
+"g.r.8.1": "过去分词（V3）：被动、已经完成的含义。",
+"g.r.8.2": "表示感受的形容词：-ed 描述感受到情绪的人，-ing 描述引起这种情绪的事物。",
+"g.re.8.2": "I am bored (我觉得无聊). The film is boring (这部电影很无聊).",
+"g.r.8.3": "缩略从句：两个动作由同一个人完成时，用 V-ing 开头。",
+"g.r.8.4": "完成分词：having + V3，用于第一个动作结束之后才做第二个动作。",
+"g.r.8.5": "被动形式的缩略：用 V3 开头。",
+"g.x.8.0": "要分清 bored / boring, interested / interesting, tired / tiring, excited / exciting 这几组词。",
+"g.r.9.0": "后面接动名词（V-ing）的动词：enjoy, avoid, finish, mind, suggest, keep, consider, practise, admit, deny, can't help, give up, risk, imagine。",
+"g.r.9.1": "后面接不定式（to + V1）的动词：want, decide, hope, plan, promise, refuse, manage, afford, learn, agree, expect, would like, need, offer, fail。",
+"g.r.9.2": "介词后面只能接动名词。look forward to, be used to, interested in, good at, instead of, without。",
+"g.r.9.3": "意思会改变的动词：stop doing（停止做某事）/ stop to do（停下来去做某事）；remember doing（记得做过某事）/ remember to do（别忘了去做某事）；try doing（试着做）/ try to do（努力去做）。",
+"g.r.9.4": "意思不变的动词：like, love, hate, start, begin, continue。",
+"g.r.9.5": "不带 to 的不定式（bare infinitive）：用于情态动词、let、make、had better 之后。",
+"g.r.9.6": "表示目的：to + V1 或 in order to。",
+"g.x.9.1": "当 to 是介词时（look forward to, be used to），后面接 V-ing。",
+"g.t.10": "Articles（冠词）：a / an / the / 零冠词",
+"g.r.10.0": "a/an：第一次提到的单数可数名词。看它开头的发音，而不是字母。",
+"g.r.10.1": "the：谈话双方都知道的、已经提到过的或独一无二的事物。",
+"g.r.10.2": "使用 the 的情况：序数词和最高级（the first, the best）、河流、海洋、山脉、复数形式的国名、乐器。",
+"g.r.10.3": "不用冠词的情况：泛指的复数名词和不可数名词、三餐名称、语言、大多数国家和城市名、体育运动、by + 交通工具。",
+"g.r.10.4": "职业和类别：a/an。",
+"g.x.10.0": "the sun ✓，the moon ✓，但不能说 the Uzbekistan ✗（Uzbekistan）。",
+"g.q.10.3": "___ life is beautiful. (需要的话填冠词)",
+"g.qa.10.3": "— (不用冠词)",
+"g.t.11": "Prepositions（介词）",
+"g.r.11.0": "时间：at + 钟点、夜晚、周末（at 5, at night）；on + 具体某天和日期（on Monday, on 5 May）；in + 月份、年份、季节、一天中的某段时间（in May, in 2020, in summer, in the morning）。",
+"g.r.11.1": "for + 一段时间，since + 起点，during + 在某一时期内，by + 不迟于，until + 直到那一刻。",
+"g.r.11.2": "地点：at（点）、in（在内部、封闭空间）、on（在表面上）。",
+"g.r.11.3": "运动：to, into, out of, through, across, along, towards。",
+"g.r.11.4": "动词/形容词 + 介词：interested in, good at, afraid of, depend on, listen to, wait for, look at, married to, different from, proud of。",
+"g.r.11.5": "固定表达：in time（及时，赶得上）/ on time（准时，按时刻表）；at the end（在末尾）/ in the end（最终）。",
+"g.x.11.0": "listen to, wait for, look at：介词不能省略。",
+"g.r.12.0": "can：能力、许可、可能性。could：过去的能力、客气的请求。",
+"g.r.12.1": "may / might：可能性（may 约 50%，might 约 30%），正式的许可。",
+"g.r.12.2": "must：强烈的义务或推断。mustn't：禁止。have to：外部强加的义务。don't have to：不必。",
+"g.r.12.3": "should / ought to：建议。had better：强烈的建议。",
+"g.r.12.4": "need to：需要；needn't：不需要。",
+"g.r.12.5": "would：客气的请求、过去的习惯、第二类条件句。",
+"g.r.12.6": "完成式情态动词：must have V3（对过去的肯定推断）、might have V3（也许）、can't have V3（不可能）、should have V3（本该做却没做）。",
+"g.x.12.0": "情态动词后面接不带 to 的 V1，情态动词本身不加 s。",
+"g.q.12.0": "You ___ smoke here. (禁止)",
+"g.q.12.2": "I ___ have called her. (后悔)",
+"g.t.13": "Pronouns（代词）",
+"g.r.13.0": "人称代词：I, you, he, she, it, we, they（主格）和 me, you, him, her, it, us, them（宾格）。",
+"g.r.13.1": "形容词性物主代词（my, your, his, her, its, our, their）放在名词前；名词性物主代词（mine, yours, his, hers, ours, theirs）单独使用，后面不跟名词。",
+"g.r.13.2": "反身代词：myself, yourself, himself, herself, itself, ourselves, themselves。当主语和宾语是同一个人时使用。",
+"g.r.13.3": "each other / one another：表示相互。",
+"g.r.13.4": "some：用于肯定句；any：用于疑问句和否定句（提议时用 some）。派生词：somebody, anything, nothing。",
+"g.r.13.5": "one / ones：避免重复。another（再一个）、other（其他的）、others（其余的）、the other（两者中的另一个）。",
+"g.r.13.6": "both（两者都）、either（两者之一）、neither（两者都不）、all, every, each。",
+"g.x.13.0": "不要混淆 my book 和 mine、their 和 there、your 和 you're。",
+"g.r.14.0": "Simple sentence（简单句）：只有一个独立分句（主语 + 谓语）。",
+"g.r.14.1": "Compound sentence（并列句）：由 FANBOYS 连词连接的两个独立分句：for, and, nor, but, or, yet, so。连词前加逗号。",
+"g.r.14.2": "Complex sentence（复合句）：一个主句加一个从句（because, although, when, if, while, since, after, before, unless, who, which）。",
+"g.r.14.3": "Compound-complex（并列复合句）：至少两个独立分句和一个从句。",
+"g.r.14.4": "从句在前时加逗号；从句在后时通常不加。",
+"g.x.14.0": "Comma splice：只用逗号连接两个独立分句是错误的。",
+"g.x.14.1": "从句不能单独成句（fragment）。",
+"g.q.14.0": "I stayed home because it rained. 这是哪种句型？",
+"g.q.14.1": "She studied hard, so she passed. 这是哪种句型？",
+"g.q.14.2": "He plays football. 这是哪种句型？",
+"g.q.14.3": "请合并（although）：He was tired. He kept working.",
+"g.q.14.4": "请合并（and）：She cooked. He cleaned.",
+"g.t.15": "Linkers（连接词）",
+"g.r.15.0": "递进：and, also, moreover, furthermore, in addition, besides。",
+"g.r.15.1": "转折：but, however, although/though/even though + 句子；despite/in spite of + 名词或 V-ing；whereas/while（对比）；nevertheless, on the other hand。",
+"g.r.15.2": "原因：because, since, as + 句子；because of, due to, owing to + 名词。",
+"g.r.15.3": "结果：so, therefore, as a result, consequently, thus。",
+"g.r.15.4": "目的：to, in order to, so that + 句子。",
+"g.r.15.5": "顺序：firstly, secondly, then, after that, finally。",
+"g.r.15.6": "举例和总结：for example, for instance, such as；in conclusion, to sum up。",
+"g.x.15.0": "however, therefore 等词位于句首，并用逗号隔开；要连接两个句子，需要用句号或分号。",
+"g.x.15.1": "although + 完整句子，despite + 名词（despite the fact that + 句子）。",
+"g.m.0": "<b>since<\/b> = 一个点，<b>for<\/b> = 一条线。完成时：动作发生在过去，但<b>结果现在仍能看到<\/b>。",
+"g.tt.0.0": "习惯和永久性事实：会反复发生",
+"g.tt.0.1": "正在此刻或只是暂时",
+"g.tt.0.2": "动作已结束，结果现在可见",
+"g.tt.0.3": "早已开始，一直持续到现在",
+"g.m.1": "出现 <b>did<\/b> 时，动词要回到 <b>V1<\/b>：did not <b>go<\/b>。较长的动作 = <b>was/were + V-ing<\/b>，打断它的较短动作 = <b>V2<\/b>。",
+"g.fl.1.1": "否定 / 疑问",
+"g.tt.1.0": "已结束的动作，时间明确（yesterday, ago）",
+"g.tt.1.1": "当时正在进行",
+"g.tt.1.2": "在长动作进行期间发生了一个短动作",
+"g.m.2": "<b>used to + V1<\/b> = 过去常常（现在不了）。<b>be used to + V-ing<\/b> = 习惯于。某一次成功做成 = <b>managed to<\/b>。",
+"g.fl.2.0": "过去的习惯",
+"g.fl.2.1": "习惯于",
+"g.fl.2.2": "成功做成（一次）",
+"g.fl.2.3": "将来的能力",
+"g.m.3": "当重点是<b>结果而不是执行者<\/b>时使用。公式：<b>be + V3<\/b>。'be' 表示时态，V3 始终不变。",
+"g.m.4": "<b>will<\/b> = 当场做出的决定。<b>going to<\/b> = 事先的计划，或眼前的迹象。<b>Present Continuous<\/b> = 已约好的会面。",
+"g.fl.4.4": "时刻表",
+"g.tt.4.0": "决定、预测",
+"g.tt.4.1": "计划或迹象：动作已经开始",
+"g.tt.4.2": "在将来某一时刻进行中",
+"g.tt.4.3": "到那时已经完成",
+"g.m.5": "<b>If + Present, will<\/b>（真实）。<b>If + Past, would<\/b>（假设）。<b>If + Past Perfect, would have<\/b>（遗憾）。Zero：事实。",
+"g.fl.5.0": "Zero（事实）",
+"g.fl.5.1": "第一类（真实）",
+"g.fl.5.2": "第二类（假设）",
+"g.fl.5.3": "第三类（遗憾）",
+"g.m.6": "指人：<b>who<\/b>。指物：<b>which<\/b>。所属：<b>whose<\/b>。地点：<b>where<\/b>。<b>that<\/b> 两者都能用，但不能放在逗号之间。",
+"g.fl.6.0": "指人",
+"g.fl.6.1": "指物",
+"g.fl.6.2": "所属",
+"g.ff.6.2": "whose + 名词",
+"g.fl.6.3": "地点",
+"g.fl.6.4": "带逗号",
+"g.ff.6.4": "名词, who/which ...,",
+"g.m.7": "看词尾：<b>-ly<\/b> = 副词，<b>-tion/-ment/-ness<\/b> = 名词，<b>-ful/-less/-ous<\/b> = 形容词。",
+"g.fl.7.0": "副词",
+"g.ff.7.0": "形容词 + -ly",
+"g.fl.7.1": "名词",
+"g.ff.7.1": "动词 + -tion / -ment / -ness",
+"g.fl.7.2": "形容词",
+"g.ff.7.2": "名词 + -ful / -less / -ous / -able",
+"g.fl.7.3": "否定",
+"g.m.8": "<b>-ing<\/b> = 带来影响（boring film）。<b>-ed<\/b> = 感受到（I am bored）。分词可以把从句缩短。",
+"g.ff.8.0": "令人……的 / 同时进行",
+"g.ff.8.1": "感到…… / 受到影响的",
+"g.ff.8.2": "V3 + 名词",
+"g.m.9": "<b>enjoy, avoid, finish + V-ing<\/b>。<b>decide, want, hope + to V<\/b>。<b>介词之后<\/b>永远用 V-ing。",
+"g.fl.9.2": "介词 + V-ing",
+"g.fl.9.3": "情态动词之后",
+"g.ff.9.3": "can / must + V1（不带 to）",
+"g.m.10": "<b>a/an<\/b> = 第一次提到，<b>the<\/b> = 我们都知道指哪个。发音很重要：<b>an<\/b> hour，<b>a<\/b> university。",
+"g.ff.10.0": "辅音发音之前",
+"g.ff.10.1": "元音发音之前",
+"g.ff.10.2": "特指 / 唯一 / 已提到过",
+"g.ff.10.3": "泛指、复数、抽象",
+"g.m.11": "<b>IN<\/b> = 在内部（月、年）。<b>ON<\/b> = 在表面（日、日期）。<b>AT<\/b> = 点（钟点）。先把这三个记牢。",
+"g.ff.11.0": "月份、年份、季节、较大的地方",
+"g.ff.11.1": "某天、日期、表面",
+"g.ff.11.2": "钟点、点",
+"g.ff.11.3": "起点 / 一段时间",
+"g.fl.11.4": "动词 + 介词",
+"g.m.12": "<b>must<\/b> = 必须。<b>mustn't<\/b> = 禁止。<b>don't have to<\/b> = 不必。千万别把这三个混在一起！",
+"g.fl.12.0": "义务",
+"g.fl.12.1": "禁止",
+"g.fl.12.2": "不必",
+"g.fl.12.3": "建议",
+"g.fl.12.4": "后悔",
+"g.fl.12.5": "客气的请求",
+"g.m.13": "链条：<b>I → me → my → mine → myself<\/b>。每个代词都在自己的位置上起作用。",
+"g.fl.13.0": "主语",
+"g.fl.13.1": "宾语",
+"g.fl.13.2": "所属",
+"g.fl.13.3": "反身",
+"g.ff.13.4": "肯定 / 否定 + 疑问",
+"g.fl.13.5": "相互",
+"g.m.14": "<b>Simple<\/b> = 1 个分句。<b>Compound<\/b> = 两个平等的分句（and/but/so）。<b>Complex<\/b> = 主句 + 从句（because/although）。",
+"g.ff.14.1": "分句 , and/but/so 分句",
+"g.ff.14.2": "分句 + because/although 分句",
+"g.m.15": "<b>Although + 句子<\/b>，<b>Despite + 名词<\/b>。<b>Because + 句子<\/b>，<b>because of + 名词<\/b>。先判断后面是句子还是名词。",
+"g.fl.15.0": "转折（句子）",
+"g.fl.15.1": "转折（名词）",
+"g.ff.15.1": "despite + 名词 / V-ing",
+"g.fl.15.2": "原因",
+"g.ff.15.2": "because + 句子",
+"g.fl.15.3": "结果",
+"g.fl.15.4": "但是",
+"g.ff.15.4": "however（配分号使用）"
+}
+});</script>
+<script src="../i18n.js"></script>
 <script src="g16-extra.js?v=4"></script>
 <script>
 const T=[
@@ -454,6 +1490,18 @@ IC.sound='<path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5
 IC.help='<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"/><path d="M12 17h.01"/>';
 IC.snow='<path d="M12 2v20M4.9 7l14.2 10M19.1 7 4.9 17"/><path d="M9.5 4 12 6l2.5-2M9.5 20 12 18l2.5 2"/>';
 IC.sliders='<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>';
+const L=(k,d,v)=>window.I18N?I18N.t('g.'+k,v||null,d):(v?String(d).replace(/\{(\w+)\}/g,(m,x)=>x in v?v[x]:m):d);
+const ttl=k=>L('ui.t'+k,{rv:'Takrorlash',bl:'Blits'}[k]);
+const T0=JSON.parse(JSON.stringify(T)),V0=JSON.parse(JSON.stringify(V));
+function trData(){
+  T.forEach((t,i)=>{const o=T0[i],K=(a,j)=>a+'.'+i+'.'+j;t.t=L('t.'+i,o.t);
+    t.r=o.r.map((r,j)=>[L(K('r',j),r[0]),L(K('re',j),r[1])]);
+    t.x=o.x.map((r,j)=>[L(K('x',j),r[0]),L(K('xe',j),r[1])]);
+    t.q=o.q.map((r,j)=>[L(K('q',j),r[0]),L(K('qa',j),r[1])])});
+  V.forEach((v,i)=>{const o=V0[i],K=(a,j)=>a+'.'+i+'.'+j;v.m=L('m.'+i,o.m);
+    if(o.f)v.f=o.f.map((f,j)=>[L(K('fl',j),f[0]),L(K('ff',j),f[1]),L(K('fe',j),f[2])]);
+    if(o.tl)v.tl=o.tl.map((r,j)=>[r[0],r[1],r[2],L(K('tt',j),r[3])])})
+}
 const DAY=864e5,GAP=[0,1,3,7,14,30];
 let S=Object.assign({srs:{},xp:0,streak:0,last:''},JSON.parse(localStorage.getItem('gram16v2')||'{}'));
 const save=()=>localStorage.setItem('gram16v2',JSON.stringify(S));
@@ -462,9 +1510,10 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const norm=s=>String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/n't/g," not").replace(/'m/g," am").replace(/[^a-z0-9' ]+/g," ").replace(/\s+/g," ").trim();
 
+const cutAt=txt=>{const m=/(: |：)/.exec(txt);return m&&m.index>0&&m.index<60?[txt.slice(0,m.index),txt.slice(m.index+m[0].length)]:null};
 function cardsOf(ti){
   const t=T[ti],c=[];
-  const split=txt=>{const k=txt.indexOf(': ');return k>0&&k<60?[txt.slice(0,k),txt.slice(k+2)]:[txt.length>55?txt.slice(0,52)+'…':txt,txt]};
+  const split=txt=>cutAt(txt)||[txt.length>55?txt.slice(0,52)+'…':txt,txt];
   t.r.forEach((r,i)=>{const [a,b]=split(r[0]);c.push({id:ti+'r'+i,ti,kind:'r',front:a,back:b,ex:r[1]})});
   t.x.forEach((x,i)=>{const [a,b]=split(x[0]);c.push({id:ti+'x'+i,ti,kind:'x',front:a,back:b,ex:x[1]})});
   t.q.forEach((q,i)=>c.push({id:ti+'q'+i,ti,kind:'q',front:q[0],ans:q[1]}));
@@ -484,17 +1533,17 @@ function dueCards(){const n=Date.now();return allCards().filter(c=>S.srs[c.id]&&
 /* ---------- views ---------- */
 function home(){
   const due=dueCards().length,seen=Object.keys(S.srs).length;
-  let h=`<nav class="bkn"><a href="./">${ic('left')} Qo'llanmalarga qaytish</a></nav><h1>16 ta asosiy grammatika</h1><p class="lead">Matn o'qib chiqish yetmaydi. Bu yerda ko'rasiz, o'zingiz eslaysiz va tizim xatolaringizni kerakli kunda qayta so'raydi.</p>
+  let h=`<nav class="bkn"><a href="./">${ic('left')} ${L('ui.back',"Qo'llanmalarga qaytish")}</a></nav><h1>${L('ui.h1','16 ta asosiy grammatika')}</h1><p class="lead">${L('ui.lead',"Matn o'qib chiqish yetmaydi. Bu yerda ko'rasiz, o'zingiz eslaysiz va tizim xatolaringizni kerakli kunda qayta so'raydi.")}</p>
   <div class="acts">
-  <button class="act" onclick="location.hash='#review'"><b>${ic('refresh')} Bugungi takrorlash</b><span>${due?due+' ta karta vaqti keldi':(seen?'Hammasi joyida, yangi mavzu o\'rganing':'Avval biror mavzuni mashq qiling')}</span></button>
-  <button class="act" onclick="location.hash='#mix'"><b>${ic('bolt')} Aralash blits</b><span>16 mavzudan 10 ta tasodifiy savol</span></button>
+  <button class="act" onclick="location.hash='#review'"><b>${ic('refresh')} ${L('ui.rev','Bugungi takrorlash')}</b><span>${due?L('ui.due','{n} ta karta vaqti keldi',{n:due}):(seen?L('ui.ok',"Hammasi joyida, yangi mavzu o'rganing"):L('ui.first','Avval biror mavzuni mashq qiling'))}</span></button>
+  <button class="act" onclick="location.hash='#mix'"><b>${ic('bolt')} ${L('ui.mix','Aralash blits')}</b><span>${L('ui.mixd','16 mavzudan 10 ta tasodifiy savol')}</span></button>
   </div><div class="grid">`;
   T.forEach((t,i)=>{const p=Math.round(mastery(i)*100);
-    h+=`<button class="tc" style="--h:${V[i].h}" onclick="location.hash='#t/${i}/rule'"><span class="n">${i+1}</span><div class="ic">${ic(ICN[i])}</div><h3>${esc(t.t)}</h3><div class="pbar"><i style="width:${p}%"></i></div><small>${p}% o'zlashtirildi</small></button>`});
+    h+=`<button class="tc" style="--h:${V[i].h}" onclick="location.hash='#t/${i}/rule'"><span class="n">${i+1}</span><div class="ic">${ic(ICN[i])}</div><h3>${esc(t.t)}</h3><div class="pbar"><i style="width:${p}%"></i></div><small>${L('ui.mast',"{p}% o'zlashtirildi",{p:p})}</small></button>`});
   app.innerHTML=h+'</div>';
 }
 function tlHtml(rows){
-  return `<div class="axl"><span>o'tgan</span><span>hozir</span><span>kelasi</span></div>`+rows.map(([n,pts,sp,note])=>
+  return `<div class="axl"><span>${L('ui.past',"o'tgan")}</span><span>${L('ui.now','hozir')}</span><span>${L('ui.next','kelasi')}</span></div>`+rows.map(([n,pts,sp,note])=>
    `<div class="tl"><div class="tln">${esc(n)}</div><div class="ax"><i class="now"></i>${sp.map(([a,b])=>`<b class="sp" style="left:${a}%;width:${b-a}%"></b>`).join('')}${pts.map(p=>`<u style="left:${p}%"></u>`).join('')}</div><div class="tlt">${esc(note)}</div></div>`).join('');
 }
 function fHtml(f){
@@ -502,20 +1551,20 @@ function fHtml(f){
     return `<div class="fb"><div class="lb">${esc(l)}</div><div class="pills">${parts.map((p,i)=>`<span class="pill" style="--o:${i*38}">${esc(p)}</span>`).join('<span class="plus">+</span>')}</div><div class="e">${rich(e)}</div></div>`}).join('')+`</div>`;
 }
 function ruleBlock(r,cls){
-  const k=r[0].indexOf(': ');const has=k>0&&k<60;
-  return `<div class="rl ${cls||''}"><div class="lt">${esc(has?r[0].slice(0,k):'')}</div><p>${esc(has?r[0].slice(k+2):r[0])}</p><div class="ex">${rich(r[1])}</div></div>`;
+  const c=cutAt(r[0]);
+  return `<div class="rl ${cls||''}"><div class="lt">${esc(c?c[0]:'')}</div><p>${esc(c?c[1]:r[0])}</p><div class="ex">${rich(r[1])}</div></div>`;
 }
 function topic(ti,tab){
   const t=T[ti],v=V[ti];
-  let h=`<button class="back" onclick="location.hash='#home'">${ic('left')} Barcha mavzular</button>
+  let h=`<button class="back" onclick="location.hash='#home'">${ic('left')} ${L('ui.all','Barcha mavzular')}</button>
   <div class="th" style="--h:${v.h}"><span class="ic">${ic(ICN[ti])}</span><h2>${ti+1}. ${esc(t.t)}</h2></div>
-  <div class="tabs" style="--h:${v.h}">${[['rule',ic('book')+' Qoida'],['cards',ic('cards')+' Kartalar'],['quiz',ic('pencil')+' Mashq']].map(([k,l])=>`<button class="tab ${k==tab?'on':''}" onclick="location.hash='#t/${ti}/${k}'">${l}</button>`).join('')}</div><p class="tabhelp">${({rule:'Formulalarni rang bo\'yicha eslab qoling. Ingliz so\'zini bossangiz tarjimasi, sinonimlari va talaffuzi chiqadi, dinamik tugma gapni o\'qib beradi.',cards:'Avval o\'zingiz eslang, keyin javobni oching va baholang.',quiz:'Gapni to\'ldiring. Qiynalsangiz Maslahat tugmasini bosing.'})[tab]}</p>`;
+  <div class="tabs" style="--h:${v.h}">${[['rule',ic('book')+' '+L('ui.rule','Qoida')],['cards',ic('cards')+' '+L('ui.cards','Kartalar')],['quiz',ic('pencil')+' '+L('ui.quiz','Mashq')]].map(([k,l])=>`<button class="tab ${k==tab?'on':''}" onclick="location.hash='#t/${ti}/${k}'">${l}</button>`).join('')}</div><p class="tabhelp">${({rule:L('ui.hrule',"Formulalarni rang bo'yicha eslab qoling. Ingliz so'zini bossangiz tarjimasi, sinonimlari va talaffuzi chiqadi, dinamik tugma gapni o'qib beradi."),cards:L('ui.hcards',"Avval o'zingiz eslang, keyin javobni oching va baholang."),quiz:L('ui.hquiz',"Gapni to'ldiring. Qiynalsangiz Maslahat tugmasini bosing.")})[tab]}</p>`;
   if(tab=='rule'){
-    h+=`<div style="--h:${v.h}"><div class="mn">${ic('bulb')} ${v.m}</div><h4>Formulalar (ranglar = gap bo'laklari)</h4>${fHtml(v.f)}`;
-    if(v.tl)h+=`<h4>Vaqt chizig'i</h4>${tlHtml(v.tl)}`;
+    h+=`<div style="--h:${v.h}"><div class="mn">${ic('bulb')} ${v.m}</div><h4>${L('ui.fm',"Formulalar (ranglar = gap bo'laklari)")}</h4>${fHtml(v.f)}`;
+    if(v.tl)h+=`<h4>${L('ui.tl',"Vaqt chizig'i")}</h4>${tlHtml(v.tl)}`;
     h+=gHtml(ti);
-    h+=`<h4>Qoidalar va misollar ${listenAll(ti)}</h4>${t.r.map(r=>ruleBlock(r)).join('')}<h4>${ic('alert')} Odatiy xatolar</h4>${t.x.map(x=>ruleBlock(x,'x')).join('')}
-    <button class="go" onclick="location.hash='#t/${ti}/cards'">${ic('cards')} Endi o'zingizni sinang</button></div>`;
+    h+=`<h4>${L('ui.rules','Qoidalar va misollar')} ${listenAll(ti)}</h4>${t.r.map(r=>ruleBlock(r)).join('')}<h4>${ic('alert')} ${L('ui.mist','Odatiy xatolar')}</h4>${t.x.map(x=>ruleBlock(x,'x')).join('')}
+    <button class="go" onclick="location.hash='#t/${ti}/cards'">${ic('cards')} ${L('ui.test',"Endi o'zingizni sinang")}</button></div>`;
     app.innerHTML=h;return;
   }
   app.innerHTML=h+`<div id="sess" style="--h:${v.h}"></div>`;
@@ -536,19 +1585,19 @@ function card(){
   const c=cur.q[cur.i],box=document.getElementById('sess')||app;
   if(!c){return done()}
   const pct=cur.i/cur.total*100;
-  const fr=(c.kind=='q'?tw(c.front):esc(c.front+(c.kind=='r'?' — formula va qachon ishlatiladi?':' — qanday to\'g\'rilanadi?'))).replace(/_{3,}/g,'<span class="blank">______</span>');
-  const tag=c.kind=='q'?ic('pencil')+' To\'ldiring':c.kind=='r'?ic('book')+' Qoida: eslang':ic('alert')+' Odatiy xato: eslang';
-  box.innerHTML=`<div class="sess" style="--h:${cur.hue}"><div class="meta"><span>${cur.title?esc(cur.title)+' · ':''}${cur.i+1} / ${cur.total}</span><span>${ic('check')} ${cur.ok}</span></div><div class="sp2"><i style="width:${pct}%"></i></div>
+  const fr=(c.kind=='q'?tw(c.front):esc(c.front+(c.kind=='r'?L('ui.qr',' — formula va qachon ishlatiladi?'):L('ui.qx'," — qanday to'g'rilanadi?")))).replace(/_{3,}/g,'<span class="blank">______</span>');
+  const tag=c.kind=='q'?ic('pencil')+' '+L('ui.tfill',"To'ldiring"):c.kind=='r'?ic('book')+' '+L('ui.trule','Qoida: eslang'):ic('alert')+' '+L('ui.tmist','Odatiy xato: eslang');
+  box.innerHTML=`<div class="sess" style="--h:${cur.hue}"><div class="meta"><span>${cur.title?esc(ttl(cur.title))+' · ':''}${cur.i+1} / ${cur.total}</span><span>${ic('check')} ${cur.ok}</span></div><div class="sp2"><i style="width:${pct}%"></i></div>
   <div class="cd"><span class="tag ${c.kind=='x'?'x':''}">${tag}</span><div class="fr">${fr}</div>
-  ${c.kind=='q'?`<input id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Javobingizni yozing..."><button class="hb" id="hint" onclick="hint()">${ic('bulb')} Maslahat</button><div id="hbox"></div>`:''}
-  <div id="rev"></div><button class="go" id="show" onclick="reveal()">${c.kind=='q'?'Tekshirish (Enter)':'Javobni ko\'rish (Enter)'}</button></div></div>`;
+  ${c.kind=='q'?`<input id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(L('ui.ph','Javobingizni yozing...'))}"><button class="hb" id="hint" onclick="hint()">${ic('bulb')} ${L('ui.hint','Maslahat')}</button><div id="hbox"></div>`:''}
+  <div id="rev"></div><button class="go" id="show" onclick="reveal()">${c.kind=='q'?L('ui.check','Tekshirish (Enter)'):L('ui.show',"Javobni ko'rish (Enter)")}</button></div></div>`;
   const inp=document.getElementById('inp');if(inp)inp.focus();
 }
 function hint(){
   const c=cur.q[cur.i],b=document.getElementById('hbox');cur.h=(cur.h||0)+1;cur.used=true;
   const m=V[c.ti].m;
   let h=`<div class="hbox">${ic('bulb')} ${m}</div>`;
-  if(cur.h>=2){const w=c.ans.split(/\s+/).map(x=>x.length>1?x[0]+'_'.repeat(x.length-1):x).join(' ');h+=`<div class="hbox">Javob boshi: <b>${esc(w)}</b></div>`;document.getElementById('hint').style.display='none'}
+  if(cur.h>=2){const w=c.ans.split(/\s+/).map(x=>x.length>1?x[0]+'_'.repeat(x.length-1):x).join(' ');h+=`<div class="hbox">${L('ui.ansb','Javob boshi:')} <b>${esc(w)}</b></div>`;document.getElementById('hint').style.display='none'}
   b.innerHTML=h;const i=document.getElementById('inp');if(i)i.focus();
 }
 function reveal(){
@@ -560,11 +1609,11 @@ function reveal(){
   }
   document.getElementById('show').style.display='none';if(inp)inp.disabled=true;
   const back=c.kind=='q'?`<div class="ans">${esc(c.ans)}</div><div class="ex">${rich(fillAns(c.front,c.ans))}</div>`:`<div>${esc(c.back)}</div><div class="ex">${rich(c.ex)}</div>`;
-  let h=`<div class="bk">${back}</div>`+(c.kind=='q'?`<div class="note">${ic('bulb')} <b>Eslatma:</b> ${V[c.ti].m}</div>`:'');
-  if(auto){h+=`<div class="msg ok">${ic('check')} To'g'ri!</div><div class="gr" style="grid-template-columns:1fr"><button class="r" id="nx" onclick="grade(true)">Keyingisi ${ic('right')}</button></div>`}
+  let h=`<div class="bk">${back}</div>`+(c.kind=='q'?`<div class="note">${ic('bulb')} <b>${L('ui.note','Eslatma:')}</b> ${V[c.ti].m}</div>`:'');
+  if(auto){h+=`<div class="msg ok">${ic('check')} ${L('ui.right',"To'g'ri!")}</div><div class="gr" style="grid-template-columns:1fr"><button class="r" id="nx" onclick="grade(true)">${L('ui.nextb','Keyingisi')} ${ic('right')}</button></div>`}
   else{
-    if(c.kind=='q'&&typed.trim())h+=`<div class="msg no">Sizning javobingiz: ${esc(typed)}</div>`;
-    h+=`<div class="gr"><button class="w" onclick="grade(false)">${ic('x')} Bilmadim (1)</button><button class="r" id="nx" onclick="grade(true)">${ic('check')} Bildim (2)</button></div>`;
+    if(c.kind=='q'&&typed.trim())h+=`<div class="msg no">${L('ui.yours','Sizning javobingiz:')} ${esc(typed)}</div>`;
+    h+=`<div class="gr"><button class="w" onclick="grade(false)">${ic('x')} ${L('ui.dk','Bilmadim (1)')}</button><button class="r" id="nx" onclick="grade(true)">${ic('check')} ${L('ui.kn','Bildim (2)')}</button></div>`;
   }
   rev.innerHTML=h;
   cur.revealed=true;
@@ -575,7 +1624,7 @@ function grade(ok){
   else{r.b=1;cur.combo=0;cur.bad.push(c);cur.gain+=2}
   r.due=Date.now()+GAP[r.b]*DAY;S.srs[c.id]=r;
   S.xp+=ok?(cur.used?5:10)+(cur.combo%3==0&&cur.combo?5:0):2;save();head();
-  if(ok&&cur.combo>=3&&cur.combo%3==0)toast(ic('flame')+' '+cur.combo+' ta ketma-ket! +5 XP');
+  if(ok&&cur.combo>=3&&cur.combo%3==0)toast(ic('flame')+' '+L('ui.combo','{n} ta ketma-ket! +5 XP',{n:cur.combo}));
   cur.revealed=false;cur.i++;card();
 }
 function toast(m){const d=document.createElement('div');d.className='cb';d.innerHTML=m;document.body.appendChild(d);setTimeout(()=>d.remove(),1400)}
@@ -585,24 +1634,24 @@ function done(){
   if(S.last!==today){S.streak=S.last===y?S.streak+1:1;S.last=today;save();head()}
   const p=Math.round(cur.ok/cur.total*100);
   const emo=p>=90?'trophy':p>=60?'trend':'sprout';
-  const msg=p>=90?'Zo\'r! Bu mavzuni deyarli o\'zlashtirdingiz.':p>=60?'Yaxshi! Xatolaringizni yana bir bor ko\'rib chiqing.':'Hechqisi yo\'q, takrorlash aynan shu uchun.';
-  box.innerHTML=`<div class="sess" style="--h:${cur.hue}"><div class="sum"><div class="big">${ic(emo)}</div><h3>${cur.ok} / ${cur.total} to'g'ri (${p}%)</h3><p>${msg}</p><p>+${cur.gain} XP · ${ic('flame')} ${S.streak} kunlik seriya</p></div>
-  ${cur.bad.length?`<button class="go" onclick="again()">${ic('x')} Xatolarni qayta ishlash (${cur.bad.length})</button>`:''}
-  ${cur.ti!==null?`<button class="go sec" onclick="location.hash='#t/${cur.ti}/rule'">${ic('book')} Qoidaga qaytish</button>`:''}
-  <button class="go sec" onclick="location.hash='#home'">${ic('home')} Bosh sahifa</button></div>`;
+  const msg=p>=90?L('ui.s90',"Zo'r! Bu mavzuni deyarli o'zlashtirdingiz."):p>=60?L('ui.s60',"Yaxshi! Xatolaringizni yana bir bor ko'rib chiqing."):L('ui.s0',"Hechqisi yo'q, takrorlash aynan shu uchun.");
+  box.innerHTML=`<div class="sess" style="--h:${cur.hue}"><div class="sum"><div class="big">${ic(emo)}</div><h3>${L('ui.res',"{ok} / {total} to'g'ri ({p}%)",{ok:cur.ok,total:cur.total,p:p})}</h3><p>${msg}</p><p>+${cur.gain} XP · ${ic('flame')} ${L('ui.streak','{s} kunlik seriya',{s:S.streak})}</p></div>
+  ${cur.bad.length?`<button class="go" onclick="again()">${ic('x')} ${L('ui.again','Xatolarni qayta ishlash ({n})',{n:cur.bad.length})}</button>`:''}
+  ${cur.ti!==null?`<button class="go sec" onclick="location.hash='#t/${cur.ti}/rule'">${ic('book')} ${L('ui.toRule','Qoidaga qaytish')}</button>`:''}
+  <button class="go sec" onclick="location.hash='#home'">${ic('home')} ${L('ui.home','Bosh sahifa')}</button></div>`;
 }
 function again(){const l=shuf(cur.bad),t=cur.ti,h=cur.hue,ti=cur.title;cur={q:l,i:0,ok:0,bad:[],combo:0,gain:0,hue:h,ti:t,title:ti,total:l.length};card()}
 function simple(list,title,hue){
-  app.innerHTML=`<button class="back" onclick="location.hash='#home'">${ic('left')} Barcha mavzular</button><div id="sess"></div>`;
-  if(!list.length){document.getElementById('sess').innerHTML=`<div class="empty">Hozircha takrorlaydigan karta yo'q.<br><br><button class="go" style="max-width:340px" onclick="location.hash='#mix'">${ic('bolt')} Aralash blitsni boshlash</button></div>`;return}
+  app.innerHTML=`<button class="back" onclick="location.hash='#home'">${ic('left')} ${L('ui.all','Barcha mavzular')}</button><div id="sess"></div>`;
+  if(!list.length){document.getElementById('sess').innerHTML=`<div class="empty">${L('ui.empty',"Hozircha takrorlaydigan karta yo'q.")}<br><br><button class="go" style="max-width:340px" onclick="location.hash='#mix'">${ic('bolt')} ${L('ui.startmix','Aralash blitsni boshlash')}</button></div>`;return}
   run(list,hue,title,true);
 }
-function route(){
+function route(keep){
   const h=location.hash.slice(1)||'home',p=h.split('/');
-  window.scrollTo(0,0);head();
+  if(!keep)window.scrollTo(0,0);head();
   if(p[0]=='t'&&T[+p[1]])return topic(+p[1],p[2]||'rule');
-  if(p[0]=='review')return simple(shuf(dueCards()).slice(0,15),'Takrorlash',265);
-  if(p[0]=='mix')return simple(shuf(allCards().filter(c=>c.kind=='q')).slice(0,10),'Blits',335);
+  if(p[0]=='review')return simple(shuf(dueCards()).slice(0,15),'rv',265);
+  if(p[0]=='mix')return simple(shuf(allCards().filter(c=>c.kind=='q')).slice(0,10),'bl',335);
   home();
 }
 document.addEventListener('keydown',e=>{
@@ -611,11 +1660,18 @@ document.addEventListener('keydown',e=>{
   if(e.key=='Enter'){e.preventDefault();if(document.getElementById('show').style.display!=='none')reveal();else{const n=document.getElementById('nx');if(n)n.click()}}
   else if(cur.revealed&&(e.key=='1'||e.key=='2')&&rev.querySelector('.gr button.w')){rev.querySelectorAll('.gr button')[e.key=='1'?0:1].click()}
 });
-window.addEventListener('hashchange',route);route();
+window.addEventListener('hashchange',()=>route());trData();route();
+function reL(){trData();head();
+  if(cur&&document.getElementById('show')){const m=new Map(allCards().map(c=>[c.id,c]));cur.q=cur.q.map(c=>m.get(c.id)||c);cur.bad=cur.bad.map(c=>m.get(c.id)||c);card()}
+  else if(cur&&document.querySelector('.sum'))done();
+  else route(true);
+  if(window.I18N)I18N.apply()}
+window.T=T;
+if(window.I18N){I18N.on(reL);I18N.apply()}
 /* sozlamalar va yordam (qor, mavzu va bosh sahifa tugmasi: umumiy eh-uy.js, mavzu.js orqali) */
 const $=id=>document.getElementById(id);
 $('bst').innerHTML=ic('sliders');$('hq').innerHTML=ic('help');
-document.querySelectorAll('#hm dt').forEach(d=>d.innerHTML=ic(d.dataset.i)+' '+d.textContent);
+document.querySelectorAll('#hm dt').forEach(d=>d.insertAdjacentHTML('afterbegin',ic(d.dataset.i)+' '));
 const hm=$('hm');
 $('hq').onclick=()=>{hm.hidden=false;$('pop').hidden=true};
 $('hc').onclick=()=>hm.hidden=true;
@@ -625,7 +1681,7 @@ let zm=+(localStorage.getItem('g16zoom')||100);
 function zoomSet(v){zm=v;app.style.zoom=v/100;$('zr').value=v;localStorage.setItem('g16zoom',v)}
 zoomSet(zm);$('zr').oninput=e=>zoomSet(+e.target.value);
 $('bst').onclick=e=>{e.stopPropagation();const p=$('pop');p.hidden=!p.hidden};
-$('rs').onclick=()=>{if(confirm("Barcha progress (XP, seriya, kartalar) o'chiriladi. Davom etasizmi?")){localStorage.removeItem('gram16v2');S={srs:{},xp:0,streak:0,last:''};head();route();$('pop').hidden=true}};
+$('rs').onclick=()=>{if(confirm(L('ui.reset',"Barcha progress (XP, seriya, kartalar) o'chiriladi. Davom etasizmi?"))){localStorage.removeItem('gram16v2');S={srs:{},xp:0,streak:0,last:''};head();route();$('pop').hidden=true}};
 document.addEventListener('click',e=>{if(!e.target.closest('#pop,#bst'))$('pop').hidden=true});
 </script>
 <script src="../mavzu.js"></script>
