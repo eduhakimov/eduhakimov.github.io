@@ -1,18 +1,42 @@
 {
- "_izoh": "Discord: 'invite' = doimiy umumiy taklif havolasi, 'games' = o'yin slug -> alohida havola. media: o'yin slug -> {screens:[https rasm havolalari], youtube:'11 belgili video ID'}. players: odam kaliti -> {nick, id64 (Steam 64-bit ID)}. with: o'yin slug -> sherik kalitlari (o'zim doim birinchi bo'lib chiqadi). id64 = 76561197960265728 + hisob raqami.",
- "discord": {
-  "invite": "https://discord.gg/vdVWnAvY7k",
-  "games": {}
- },
- "media": {"93-kuindzhi": {"youtube": ["wcai2PNbGYA"]}},
- "me": "bahtiyor",
- "players": {
-  "bahtiyor": {"nick": "TN | BAHTIYOR", "id64": "76561199881196968"},
-  "komilov": {"nick": "TN | KOMILOV", "id64": "76561199787493431"}
- },
- "solo": ["93-kuindzhi"],
- "home_hide": ["Pony Island"],
- "with": {
-  "scrapscrap": ["komilov"]
- }
+  "_izoh": "Discord: 'invite' = doimiy umumiy taklif havolasi, 'games' = o'yin slug -> alohida havola. media: o'yin slug -> {screens:[https rasm havolalari], youtube:'11 belgili video ID'}. players: odam kaliti -> {nick, id64 (Steam 64-bit ID)}. with: o'yin slug -> sherik kalitlari (o'zim doim birinchi bo'lib chiqadi). id64 = 76561197960265728 + hisob raqami.",
+  "discord": {
+    "invite": "https://discord.gg/vdVWnAvY7k",
+    "games": {}
+  },
+  "media": {
+    "93-kuindzhi": {
+      "youtube": [
+        "wcai2PNbGYA"
+      ]
+    },
+    "scrapscrap": {
+      "youtube": [
+        "yxiLMaBdERI",
+        "uDdWJJPYtXE"
+      ]
+    }
+  },
+  "me": "bahtiyor",
+  "players": {
+    "bahtiyor": {
+      "nick": "TN | BAHTIYOR",
+      "id64": "76561199881196968"
+    },
+    "komilov": {
+      "nick": "TN | KOMILOV",
+      "id64": "76561199787493431"
+    }
+  },
+  "solo": [
+    "93-kuindzhi"
+  ],
+  "home_hide": [
+    "Pony Island"
+  ],
+  "with": {
+    "scrapscrap": [
+      "komilov"
+    ]
+  }
 }
