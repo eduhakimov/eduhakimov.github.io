@@ -93,3 +93,19 @@
 .og-tl{margin:0}.og-tl img{width:100%;height:auto;border-radius:14px}
 .og-tl figcaption{display:flex;align-items:baseline;gap:8px;padding:8px 4px 0;font:600 13px var(--fb);color:var(--mut)}
 .og-tl figcaption b{color:var(--fg)}.og-tl figcaption span{margin-left:auto}
+
+/* Steam bloki: Steam ranglari */
+.og-st2{background:linear-gradient(135deg,#1b2838 0%,#2a475e 100%);border:1px solid #3d5a73;border-radius:16px;padding:0;overflow:hidden;color:#c7d5e0}
+.og-sth{display:flex;align-items:center;gap:10px;padding:12px 18px;background:#171a21;border-bottom:1px solid #2a475e}
+.og-sth svg{width:24px;height:24px;fill:#fff;flex:none}.og-sth b{font:700 16px var(--fb);color:#fff;letter-spacing:.2px}
+.og-pr{margin-left:auto;font:700 14px var(--fb);font-style:normal;color:#beee11;background:rgba(0,0,0,.35);padding:5px 12px;border-radius:6px}
+.og-stb{display:grid;grid-template-columns:1fr auto;gap:18px 24px;padding:18px;align-items:end}
+.og-std p{margin:0 0 12px;font-size:14.5px;line-height:1.6;color:#c7d5e0;max-width:68ch}
+.og-stg,.og-stm{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.og-stg span,.og-stm span{font-size:12.5px;padding:3px 10px;border-radius:4px;background:rgba(102,192,244,.16);color:#66c0f4}
+.og-stm span{background:rgba(0,0,0,.28);color:#9fb3c4}
+.og-sti{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13.5px;color:#9fb3c4}
+.og-sti b{color:#fff}.og-sti b.pos{color:#66c0f4}.og-sti b.mix{color:#b9a074}.og-sti b.neg{color:#a34c25}.og-sti small{color:#7d93a6}
+.og-sto{display:inline-block;padding:12px 22px;border-radius:4px;background:linear-gradient(to right,#75b022 5%,#588a1b 95%);color:#d2efa9;font:600 14px var(--fb);text-decoration:none;white-space:nowrap;transition:filter .15s}
+.og-sto:hover{filter:brightness(1.12);color:#fff}
+@media(max-width:640px){.og-stb{grid-template-columns:1fr}.og-sto{text-align:center}}

@@ -27,7 +27,8 @@
       fetch('/data/steam/screens.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}),
       fetch('/data/steam/headers.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}),
       fetch('/data/steam/mine.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}),
-      fetch('/data/steam/mine_t.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return {}})
+      fetch('/data/steam/mine_t.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}),
+      fetch('/data/steam/store.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return {}})
     ]).then(function(a){HD=a[3]||{};var mine=a[4]||{},mt=a[5]||{};
       var d=a[0],cfg=a[1]||{},scr=a[2]||{},used={},games=d.games.map(function(r){
         var s=slug(r[0]);while(used[s])s+='-2';used[s]=1;
@@ -40,7 +41,7 @@
         d.collections[k].games.forEach(function(n){var g=by[n];if(!g){g=by[n]={name:n,min:0,last:null,ach:null,id:null,slug:slug(n),cols:[],fav:false};games.push(g)}g.cols.push(c);c.games.push(g)});
         if(k==='Favorites')c.games.forEach(function(g){g.fav=true});
         cols.push(c)});
-      return {date:d.date,games:games,cols:cols,cfg:cfg,total:d.profile.games_in_library,
+      return {date:d.date,games:games,cols:cols,cfg:cfg,store:a[6]||{},total:d.profile.games_in_library,
         minutes:games.reduce(function(s,g){return s+g.min},0)};
     });
   }
@@ -119,10 +120,27 @@
     var pl=cfg.players||{},wl=[cfg.me].concat((cfg.with||{})[g.slug]||[]).filter(function(k,i,a){return pl[k]&&a.indexOf(k)===i});
     var solo=(cfg.solo||[]).indexOf(g.slug)>-1;
     var crew=wl.length&&!solo?'<section class="og-blk"><h2>Kim bilan o\'ynalgan</h2><div class="og-crew">'+wl.map(function(k,i){var p=pl[k],id=esc(p.id64);return '<div class="og-pl"><a class="og-pn" href="https://steamcommunity.com/profiles/'+id+'" target="_blank" rel="noopener">'+esc(p.nick)+(i?'':'<small>muallif</small>')+'</a><a class="og-fr" href="steam://friends/add/'+id+'" title="Steam ilovasida do\'stlikka taklif qiladi">'+STEAMI+'Do\'st qo\'shish</a></div>'}).join('')+'</div></section>':'';
+
+    var st=(D.store||{})[g.id]||null,steam='';
+    if(g.id){
+      var su='https://store.steampowered.com/app/'+g.id+'/',rv=st&&st.r&&st.r[1]>=10?Math.round(100*st.r[0]/st.r[1]):null,
+        pr=st?(st.f?'Bepul':(st.p||'')):'',
+        gp=st&&st.gp?(st.gp==='full'?"Gamepad to'liq qo'llanadi":"Gamepad qisman qo'llanadi"):'',
+        PN={windows:'Windows',mac:'macOS',linux:'Linux'},
+        pf=st&&st.pl?st.pl.map(function(k){return PN[k]||k}).join(', '):'',
+        MD={'Single-player':"Yakka o'yin",'Multi-player':"Ko'p o'yinchi",'Co-op':'Hamkorlikda','Online Co-op':'Onlayn hamkorlik','PvP':'PvP','Online PvP':'Onlayn PvP','Shared/Split Screen':'Bitta ekranda','Steam Achievements':'Yutuqlar','Remote Play Together':'Remote Play'},
+        md=st&&st.c?st.c.map(function(k){return '<span>'+esc(MD[k]||k)+'</span>'}).join(''):'',
+        gn=st&&st.g?st.g.map(function(k){return '<span class="g">'+esc(k)+'</span>'}).join(''):'';
+      steam='<section class="og-blk og-st2"><div class="og-sth">'+STEAMI+'<b>Steam</b>'+(pr?'<em class="og-pr'+(st&&st.f?' free':'')+'">'+esc(pr)+'</em>':'')+'</div><div class="og-stb"><div class="og-std">'+
+        (st&&st.d?'<p>'+esc(st.d)+'</p>':'')+(gn?'<div class="og-stg">'+gn+'</div>':'')+(md?'<div class="og-stm">'+md+'</div>':'')+
+        '<ul class="og-sti">'+(rv!==null?'<li><b class="'+(rv>=70?'pos':rv>=40?'mix':'neg')+'">'+rv+'%</b> ijobiy sharh <small>('+st.r[1].toLocaleString('en-US')+' ta sharh)</small></li>':'')+
+        (st&&st.rd?'<li>Chiqqan sana: <b>'+esc(st.rd)+'</b></li>':'')+(pf?'<li>Platforma: <b>'+esc(pf)+'</b></li>':'')+(gp?'<li>'+esc(gp)+'</li>':'')+'</ul></div>'+
+        '<a class="og-sto" href="'+su+'" target="_blank" rel="noopener">'+(st&&st.f?"Steam'da ochish":"Steam'da ochish yoki sotib olish")+'</a></div></section>';
+    }
     root.innerHTML='<nav class="bk"><a href="./">← Barcha o\'yinlar</a></nav>'+
       '<div class="og-hero" style="--h:'+h+'">'+(g.id?'<img class="og-bg og-img" alt="" src="'+hurl(g)+'">':'')+'<div class="og-hin"><i class="og-i big">'+esc(glyph(g.name))+'</i><div><h1>'+esc(g.name)+(g.fav?' <em class="og-f big" title="Sevimli">'+STAR+'</em>':'')+'</h1>'+
       '<div class="og-meta"><span><b>'+esc(hrs(g.min))+'</b> o\'ynalgan</span>'+(g.last?'<span>oxirgi marta: <b>'+esc(when(g.last))+'</b></span>':'')+ach+'</div><div class="og-chips">'+cs+'</div></div></div></div>'+
-      (yt?'<section class="og-blk og-vids"><h2>Video'+(med.youtube.length>1?'lar':'')+'</h2>'+yt+'</section>':'')+
+      steam+(yt?'<section class="og-blk og-vids"><h2>Video'+(med.youtube.length>1?'lar':'')+'</h2>'+yt+'</section>':'')+
       crew+'<section class="og-blk"><h2>Discord guruhi</h2>'+dis+'</section>'+
       '<section class="og-blk"><h2>Skrinshotlar</h2>'+(shots||mine?(mine?'<h3 class="og-h3">Mening skrinshotlarim <small>'+g.mine.length+'</small></h3><div class="og-shots og-tls">'+mine+'</div>':'')+(shots?'<h3 class="og-h3">Do\'kon rasmlari</h3><div class="og-shots">'+shots+'</div>':'')+(g.shots.length?'<p class="og-nt">Rasmlar Steam do\'koni sahifasidan.</p>':''):'<p class="og-nt">Bu o\'yin uchun rasm va video hali qo\'shilmagan.</p>')+'</section>'+
       '<p class="og-nt">Statistika Steam profilidan olingan ('+esc(D.date)+').</p>';
