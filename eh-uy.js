@@ -39,7 +39,7 @@
     var st = document.createElement("style");
     st.textContent =
       ".eh-mualliflik,.ks-mual a{display:none!important}" +   // eski "© 2026 ... Bosh sahifa" yozuvi o'rniga
-      "#eh-uy{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2147483000;box-sizing:border-box;display:inline-flex;align-items:center;gap:0;height:40px;min-width:40px;padding:0;border-radius:999px;" +
+      "#eh-uy{position:fixed;left:var(--eh-sol,14px);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2147483000;box-sizing:border-box;display:inline-flex;align-items:center;gap:0;height:40px;min-width:40px;padding:0;border-radius:999px;" +
       "border:1px solid rgba(255,255,255,.28);background:rgba(20,22,26,.78);color:#fff;text-decoration:none;font:600 13px/1 system-ui,-apple-system,'Segoe UI',sans-serif;" +
       "box-shadow:0 4px 16px rgba(0,0,0,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);overflow:hidden;transition:bottom .2s,background .2s,border-color .2s;-webkit-tap-highlight-color:transparent}" +
       "#eh-uy svg{width:19px;height:19px;flex:none;margin:0 9.5px}" +
@@ -476,9 +476,9 @@
   function qur() {
     var st = document.createElement("style");
     st.textContent =
-      "#eh-kor{position:fixed;left:14px;z-index:2147483000;width:40px;height:40px;padding:0;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(20,22,26,.78);color:#fff;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.28)}" +
+      "#eh-kor{position:fixed;left:var(--eh-sol,14px);z-index:2147483000;width:40px;height:40px;padding:0;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(20,22,26,.78);color:#fff;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.28)}" +
       "#eh-kor:hover,#eh-kor:focus-visible{border-color:#ff8a4c;outline:none}#eh-kor svg{width:19px;height:19px;vertical-align:middle}" +
-      "#eh-kp{position:fixed;left:14px;z-index:2147483002;width:min(330px,calc(100vw - 28px));overflow:auto;box-sizing:border-box;padding:14px;border-radius:16px;border:1px solid rgba(255,255,255,.18);background:#16181d;color:#f2f3f5;font:13px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.45);text-align:left}" +
+      "#eh-kp{position:fixed;left:var(--eh-sol,14px);z-index:2147483002;width:min(330px,calc(100vw - 28px));overflow:auto;box-sizing:border-box;padding:14px;border-radius:16px;border:1px solid rgba(255,255,255,.18);background:#16181d;color:#f2f3f5;font:13px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.45);text-align:left}" +
       "#eh-kp[hidden]{display:none}#eh-kp p{margin:0 0 10px;opacity:.7;font-size:12px}#eh-kp .g{margin:0 0 10px}#eh-kp .g b{display:block;margin:0 0 5px;font-size:12px;opacity:.8}#eh-kp .g div{display:flex;flex-wrap:wrap;gap:5px}" +
       "#eh-kp button{font:inherit;color:inherit;cursor:pointer;margin:0;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:transparent}" +
       "#eh-kp button[aria-pressed=true]{border-color:#ff8a4c;background:rgba(255,138,76,.22)}" +
@@ -535,4 +535,49 @@
   if (window.SSO || window.__ehSsoYuk) { return; } window.__ehSsoYuk = 1;
   try { if (window.top !== window.self) { return; } } catch (e) { return; }
   var s = document.createElement("script"); s.src = "https://eduhakimov.github.io/sso.js"; s.async = true; document.head.appendChild(s);
+})();
+
+
+/* Tor ekranda suzuvchi tugmalar (kirish, bosh sahifa, ko'rinish, fasl) chetga yig'iladi: sahifa mazmuni ustiga tushmaydi.
+   Faqat chetda kichik tutqich turadi; bosilsa tugmalar chiqadi, boshqa joy bosilsa yana yig'iladi.
+   Joylashuv --eh-sol (chap masofa) orqali boshqariladi: uchala fayl ham shu o'zgaruvchidan foydalanadi. */
+(function () {
+  if (window.__ehYig) { return; } window.__ehYig = 1;
+  var Q = window.matchMedia("(max-width:1340px)"), root = document.documentElement, tut = null, ochiq = false;
+  var ID = ["eh-uy", "eh-kor", "eh-fasl", "eh-kp", "eh-fp", "eh-sso-ui", "eh-yig"];
+  var st = document.createElement("style");
+  st.textContent = "html.eh-yig-y #eh-uy,html.eh-yig-y #eh-kor,html.eh-yig-y #eh-fasl,html.eh-yig-y #eh-kp,html.eh-yig-y #eh-fp{visibility:hidden}" +
+    "#eh-yig{position:fixed;left:0;z-index:2147483000;width:22px;height:52px;padding:0;display:grid;place-items:center;border:1px solid rgba(255,255,255,.28);border-left:0;border-radius:0 14px 14px 0;background:rgba(20,22,26,.78);color:#fff;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.28)}" +
+    "#eh-yig[hidden]{display:none}#eh-yig svg{width:14px;height:14px}#eh-yig:focus-visible{outline:2px solid #ff8a4c;outline-offset:2px}@media print{#eh-yig{display:none!important}}";
+  document.head.appendChild(st);
+  function joy() {
+    if (!tut) { return; }
+    var uy = document.getElementById("eh-uy");
+    tut.style.bottom = (uy ? getComputedStyle(uy).bottom : "14px");
+  }
+  function qo() {
+    var yop = Q.matches && !ochiq;
+    root.style.setProperty("--eh-sol", Q.matches && !ochiq ? "-120px" : "14px");
+    root.classList.toggle("eh-yig-y", yop);
+    if (tut) { tut.hidden = !Q.matches || ochiq; tut.setAttribute("aria-expanded", ochiq ? "true" : "false"); }
+    joy(); window.dispatchEvent(new Event("eh-uy-joy"));
+  }
+  function qur() {
+    tut = document.createElement("button"); tut.type = "button"; tut.id = "eh-yig"; tut.setAttribute("aria-label", "Tugmalar");
+    tut.innerHTML = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M9 5l7 7-7 7'/></svg>";
+    tut.addEventListener("click", function (e) { e.stopPropagation(); ochiq = true; qo(); });
+    document.body.appendChild(tut);
+    document.addEventListener("click", function (e) {
+      if (!ochiq) { return; }
+      var yol = e.composedPath ? e.composedPath() : [];
+      for (var i = 0; i < yol.length; i++) { if (yol[i].id && ID.indexOf(yol[i].id) >= 0) { return; } }
+      ochiq = false; setTimeout(qo, 0);
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && ochiq && Q.matches) { ochiq = false; qo(); } });
+    window.addEventListener("eh-uy-joy", joy);
+    if (Q.addEventListener) { Q.addEventListener("change", function () { ochiq = false; qo(); }); }
+    qo(); [600, 1500, 3000].forEach(function (ms) { setTimeout(qo, ms); });
+  }
+  qo();   // darhol: tugmalar yig'ilgan holda paydo bo'ladi (sakramaydi)
+  if (document.body) { qur(); } else { document.addEventListener("DOMContentLoaded", qur); }
 })();

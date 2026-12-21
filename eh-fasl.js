@@ -194,10 +194,10 @@
   /* ---------- boshqaruv: hamma saytda bir xil joyda, "Ko'rinish" va "Bosh sahifa" tugmalari ustida ---------- */
   var AK = 'var(--acc,var(--accent,var(--primary,#ff8a4c)))', CHZ = 'var(--line2,var(--line,var(--rule,var(--border,rgba(127,127,127,.4)))))';
   var CSS = '.fasl-cv{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}' +
-    '#eh-fasl{position:fixed;left:14px;z-index:2147483000;display:grid;place-items:center;width:40px;height:40px;margin:0;padding:0;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(20,22,26,.78);color:#fff;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.28);-webkit-tap-highlight-color:transparent}' +
+    '#eh-fasl{position:fixed;left:var(--eh-sol,14px);z-index:2147483000;display:grid;place-items:center;width:40px;height:40px;margin:0;padding:0;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(20,22,26,.78);color:#fff;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.28);-webkit-tap-highlight-color:transparent}' +
     '#eh-fasl:hover,#eh-fasl:focus-visible,#eh-fasl[aria-expanded=true]{border-color:' + AK + ';outline:none}#eh-fasl svg{width:19px;height:19px}#eh-fasl[data-on="0"] svg{opacity:.45}' +
     '#eh-fasl[hidden],#eh-fp[hidden]{display:none}' +
-    '#eh-fp{position:fixed;left:14px;z-index:2147483002;width:min(300px,calc(100vw - 28px));overflow:auto;box-sizing:border-box;padding:14px;border-radius:16px;border:1px solid rgba(255,255,255,.18);background:#16181d;color:#f2f3f5;font:13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.45);text-align:left}' +
+    '#eh-fp{position:fixed;left:var(--eh-sol,14px);z-index:2147483002;width:min(300px,calc(100vw - 28px));overflow:auto;box-sizing:border-box;padding:14px;border-radius:16px;border:1px solid rgba(255,255,255,.18);background:#16181d;color:#f2f3f5;font:13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.45);text-align:left}' +
     '#eh-fp.eh-ss,#eh-fasl.eh-ss{background:var(--card,var(--bg-2,var(--card-bg,#16181d)));color:var(--fg,var(--ink,var(--text,#f2f3f5)));border-color:' + CHZ + '}' +
     '#eh-fasl.eh-ss:hover,#eh-fasl.eh-ss[aria-expanded=true]{border-color:' + AK + '}' +
     '#eh-fp .fq{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 4px;font-weight:700;font-size:14px}' +

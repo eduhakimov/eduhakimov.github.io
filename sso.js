@@ -317,7 +317,7 @@
     var host, root, chip, pop, toastEl, tt, open = false, sitesCache = null;
     /* Asosiy sayt dizayn tizimiga (dizayn.css) moslashadi: yorug'/qorong'i rejim va rang (data-rang) avtomatik */
     var CSS = ':host{all:initial}*{box-sizing:border-box;font-family:var(--fb)}' +
-      '.w{position:fixed;left:14px;bottom:14px;z-index:2147483000;color:var(--fg);font-size:13px;line-height:1.35}' +
+      '.w{position:fixed;left:var(--eh-sol,14px);bottom:14px;z-index:2147483000;color:var(--fg);font-size:13px;line-height:1.35}' +
       '.chip{display:inline-flex;align-items:center;gap:9px;height:38px;padding:0 16px 0 5px;border-radius:999px;cursor:pointer;border:1px solid var(--line2);background:var(--card);color:var(--fg);' +
       'font:700 13px/1 var(--fb);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:.25s}' +
       '.chip:hover{border-color:var(--acc);color:var(--acct);transform:translateY(-1px)}.chip:focus-visible{outline:2px solid var(--acc);outline-offset:3px}' +

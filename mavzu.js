@@ -115,3 +115,24 @@
 
 (function(){var s=document.createElement("script");s.src="/eh-uy.js";s.defer=true;document.head.appendChild(s);})(); /* eh-uy */
 (function(){var s=document.createElement("script");s.src="/huquq.js";s.defer=true;document.head.appendChild(s);})(); /* mualliflik belgisi */
+
+
+/* Pochta havolalari (mailto:). Kompyuterda pochta dasturi o'rnatilmagan bo'lsa bosganda hech narsa bo'lmasdi:
+   shunda Gmail yozish oynasi yangi varaqda ochiladi va manzil nusxalanadi. Telefonda pochta ilovasi ochilsa, qo'shimcha hech narsa bo'lmaydi. */
+(function () {
+  'use strict';
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="mailto:"]') : null;
+    if (!a || e.defaultPrevented || e.button) return;
+    var to = a.getAttribute('href').slice(7).split('?')[0], left = false;
+    function gone() { left = true; }
+    window.addEventListener('blur', gone, { once: true });
+    document.addEventListener('visibilitychange', gone, { once: true });
+    setTimeout(function () {
+      window.removeEventListener('blur', gone); document.removeEventListener('visibilitychange', gone);
+      if (left) return;                                   // pochta dasturi ochildi
+      try { navigator.clipboard && navigator.clipboard.writeText(to); } catch (x) { /* nusxalanmadi */ }
+      window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to), '_blank', 'noopener');
+    }, 900);
+  });
+})();
