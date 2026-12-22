@@ -1,0 +1,143 @@
+(window.GR = window.GR || []).push(
+{id:'e2-6',book:2,n:6,t:'Some/any, much/many, a few/a little, maslahat, 0-tur shart',d:'Miqdor so\'zlari · should · if + Present, Present',
+th:[
+{h:'Miqdor so\'zlari',p:'<table><tr><th></th><th>Sanaladigan</th><th>Sanalmaydigan</th></tr><tr><td>darak</td><td>some, a lot of, a few</td><td>some, a lot of, a little</td></tr><tr><td>so\'roq/inkor</td><td>any, many</td><td>any, much</td></tr><tr><td>ko\'p / oz</td><td>many / few</td><td>much / little</td></tr></table><div class="note"><b>a few / a little</b> — "bir oz bor"; <b>few / little</b> — "deyarli yo\'q" (salbiy).</div>',ex:[['There aren\'t many people here.','Bu yerda odam ko\'p emas.'],['I have little time.','Vaqtim deyarli yo\'q.']]},
+{h:'Maslahat va 0-tur shart',p:'<p>Maslahat: <b class="k">should / shouldn\'t</b>, <b>ought to</b>, <b>If I were you, I\'d…</b>, <b>Why don\'t you…?</b></p><p><b class="k">Zero conditional</b>: <b>If + Present Simple, Present Simple</b> — doim to\'g\'ri bo\'lgan narsa: <i>If you heat ice, it melts.</i></p><p>Vaqt so\'zlari: <i>when, as soon as, before, after, until, while</i>. Ulardan keyin kelasi zamon ham Present Simple bilan: <i>I\'ll wait until you come.</i></p>',ex:[['If you mix red and blue, you get purple.','Qizil bilan ko\'kni aralashtirsangiz, binafsha chiqadi.'],['You should drink more water.','Ko\'proq suv ichishingiz kerak.']]}],
+m:[
+['How ___ time have we got?',['many','much','few'],1,'time sanalmaydi.'],
+['There aren\'t ___ chairs.',['much','many','little'],1,'chairs sanaladi.'],
+['I have ___ friends in this city. (deyarli yo\'q)',['a few','few','a little'],1,'few — deyarli yo\'q.'],
+['Add ___ sugar, please. (ozgina)',['a few','a little','many'],1,'sanalmaydi: a little.'],
+['If you heat water to 100°C, it ___ .',['will boil','boils','boiled'],1,'0-tur: Present, Present.'],
+['You ___ see a doctor. (maslahat)',['should','must to','shall'],0,'should.'],
+['If I ___ you, I\'d take a taxi.',['am','was','were'],2,'If I were you.'],
+['I\'ll wait ___ you finish.',['until','while','since'],0,'until.'],
+['She gave me ___ good advice. (a/an/—)',['a','an','some'],2,'advice sanalmaydi: some.'],
+['___ don\'t you ask him?',['Why','How','What'],0,'Why don\'t you…?']],
+g:[
+['I haven\'t got ___ money. (much/many)','much','money sanalmaydi.'],
+['How ___ students are there? (much/many)','many','students sanaladi.'],
+['Would you like ___ tea? (some/any)','some','Taklif: some.'],
+['If you ___ (press) this button, the door opens.','press','0-tur: Present.'],
+['You ___ (should/must) eat healthy food. Maslahat.','should','Maslahat.'],
+['I will call you as soon as I ___ (arrive).','arrive','as soon as + Present.'],
+['There is ___ milk left. (little/few) Deyarli yo\'q.','little','Sanalmaydi — little.'],
+['If I ___ you, I would stay. (be/were)','were','If I were you.']],
+t2:[
+['Menda ozgina vaqt bor.','I have a little time.|I\'ve got a little time.'],
+['Siz ko\'proq suv ichishingiz kerak.','You should drink more water.'],
+['Agar muzni isitsangiz, u eriydi.','If you heat ice, it melts.'],
+['Sizning o\'rningizda bo\'lsam, men shifokorga borardim.','If I were you, I would see a doctor.|If I were you, I\'d see a doctor.']]},
+
+{id:'e2-7',book:2,n:7,t:'Present Perfect, Past Simple, Present Perfect Continuous',d:'have + V3 · have been + -ing',
+th:[
+{h:'Present Perfect Simple va Past Simple',p:'<ul><li><b>Present Perfect</b> — vaqt aniq emas yoki hozirgacha: <i>I have lost my keys.</i> (hozir yo\'q) · belgilar: <i>ever, never, just, already, yet, for, since, so far, recently</i></li><li><b>Past Simple</b> — aniq o\'tgan vaqt: <i>I lost my keys yesterday.</i></li></ul>',ex:[['She has lived here since 2015.','U 2015-yildan beri shu yerda yashaydi.'],['I met him last year.','Men uni o\'tgan yili uchratdim.']]},
+{h:'Present Perfect Continuous',p:'<p><b class="k">have/has been + fe\'l-ing</b> — o\'tgan zamonda boshlangan va hali davom etayotgan yoki endigina tugagan ish; <b>jarayon</b> va <b>davomiylik</b> ta\'kidlanadi.</p><p><i>I have been waiting for an hour.</i> · <i>How long have you been studying?</i></p><div class="note">Natija ta\'kidlansa — Simple: <i>I have written three letters.</i> Jarayon ta\'kidlansa — Continuous: <i>I have been writing letters all day.</i></div>',ex:[['It has been raining since morning.','Ertalabdan beri yomg\'ir yog\'yapti.']]}],
+m:[
+['I ___ him yesterday.',['have seen','saw','have been seeing'],1,'yesterday — Past Simple.'],
+['She ___ here since 2015.',['lives','has lived','lived'],1,'since — Present Perfect.'],
+['How long have you been ___ English?',['learn','learning','learned'],1,'have been + -ing.'],
+['They ___ for two hours.',['have been playing','played','are played'],0,'for + davomiy ish.'],
+['I ___ my keys. Can you help me look?',['lost','have lost','was losing'],1,'Hozirgi natija: have lost.'],
+['He ___ a letter. It\'s on the table. (natija)',['has written','has been writing','wrote yesterday'],0,'Natija: has written.'],
+['Have you ___ been to Spain?',['yet','ever','since'],1,'ever.'],
+['I haven\'t finished ___ .',['already','yet','ever'],1,'yet — oxirida.']],
+g:[
+['I ___ (live) here for ten years.','have lived','for — Present Perfect.'],
+['She ___ (study) since morning. (has been)','has been studying','Davomiylik.'],
+['I ___ (see) him last week.','saw','last week — Past Simple.'],
+['How long have you been ___? (wait)','waiting','have been + -ing.'],
+['We have already ___ the work. (finish)','finished','have already + V3.'],
+['They ___ (go) to Rome in 2010.','went','Aniq vaqt.'],
+['He has ___ (write) three emails today.','written','write — wrote — written.'],
+['It ___ (rain) all day. (has been)','has been raining','Davomiylik.']],
+t2:[
+['Men bu yerda uch yildan beri yashayman.','I have lived here for three years.|I\'ve lived here for three years.'],
+['Siz qancha vaqtdan beri kutyapsiz?','How long have you been waiting?'],
+['Men uni kecha ko\'rdim.','I saw him yesterday.|I saw her yesterday.'],
+['Ertalabdan beri yomg\'ir yog\'yapti.','It has been raining since morning.']]},
+
+{id:'e2-8',book:2,n:8,t:'Past Perfect, Past Continuous va Past Simple',d:'had + V3 · "oldinroq" bo\'lgan ish',
+th:[
+{h:'Past Perfect',p:'<p><b class="k">had + V3</b> — o\'tgan zamondagi boshqa bir ishdan <b>oldin</b> tugagan ish.</p><p><i>When I arrived, the film had already started.</i> (avval film boshlangan, keyin men keldim)</p><p>Inkor: <i>hadn\'t + V3</i>. So\'roq: <i>Had you…?</i></p><p>Belgilar: <i>before, after, already, just, by the time, when</i>.</p>',ex:[['She had left before I arrived.','Men kelgunimcha u ketib bo\'lgan edi.'],['After he had eaten, he went out.','Ovqatlanib bo\'lgach, u chiqib ketdi.']]},
+{h:'Past Simple, Continuous va Perfect',p:'<table><tr><th>Zamon</th><th>Ma\'nosi</th></tr><tr><td>Past Simple</td><td>o\'tgan ish, ketma-ketlik: <i>He came and sat down.</i></td></tr><tr><td>Past Continuous</td><td>o\'sha paytda davom etgan: <i>I was cooking.</i></td></tr><tr><td>Past Perfect</td><td>undan oldin tugagan: <i>I had cooked.</i></td></tr></table>',ex:[['I was cooking when he came. I had already bought the food.','U kelganda men ovqat pishirayotgan edim. Mahsulotni allaqachon sotib olgan edim.']]}],
+m:[
+['When I arrived, the train ___ .',['left','had left','was leave'],1,'Oldinroq tugagan: had left.'],
+['She ___ already eaten when I called.',['has','had','was'],1,'had eaten.'],
+['After he ___ his homework, he watched TV.',['finished','had finished','has finished'],1,'After + Past Perfect.'],
+['I ___ him before, so I recognised him.',['met','had met','was meeting'],1,'Oldin: had met.'],
+['We ___ dinner when the lights went out.',['had','were having','have had'],1,'Davomli: were having.'],
+['They ___ the house before it rained.',['painted','had painted','were painted'],1,'before + had painted.'],
+['___ you finished the work by 5?',['Did','Had','Were'],1,'Had you finished…?'],
+['He ___ lost his bag, so he was upset.',['has','had','was'],1,'had lost.']],
+g:[
+['When we arrived, they ___ (leave).','had left','Oldin tugagan.'],
+['She ___ (not/see) the film before. (hadn\'t)','hadn\'t seen|had not seen','had not + V3.'],
+['After I ___ (eat), I went out.','had eaten','After + had + V3.'],
+['By the time he came, I ___ (finish).','had finished','By the time + had.'],
+['Had they ___ when you called? (arrive)','arrived','Had they arrived…?'],
+['I was tired because I had ___ all day. (work)','worked','had + V3.'],
+['He told me he ___ (be) there before.','had been','Oldin: had been.'],
+['When I woke up, it ___ (snow). (had/was) davomli','was snowing','Past Continuous.']],
+t2:[
+['Men kelganimda poyezd ketib bo\'lgan edi.','When I arrived, the train had left.|The train had left when I arrived.'],
+['U ovqatlanib bo\'lgach, chiqib ketdi.','After he had eaten, he went out.|After she had eaten, she went out.'],
+['Men bu filmni ilgari ko\'rmagan edim.','I hadn\'t seen this film before.|I had not seen this film before.'],
+['Siz soat beshgacha ishni tugatgan edingizmi?','Had you finished the work by five?']]},
+
+{id:'e2-9',book:2,n:9,t:'Majhul nisbat (Passive), too / enough',d:'be + V3 · "qilindi", "qilinadi"',
+th:[
+{h:'Passive (majhul nisbat)',p:'<p><b class="k">be + V3</b>. Ish qiluvchi noma\'lum yoki muhim emas, ish bajarilgan narsa muhim.</p><table><tr><th>Zamon</th><th>Passive</th></tr><tr><td>Present Simple</td><td>The room <b>is cleaned</b> every day.</td></tr><tr><td>Past Simple</td><td>The room <b>was cleaned</b> yesterday.</td></tr><tr><td>Present Perfect</td><td>The room <b>has been cleaned</b>.</td></tr><tr><td>Future</td><td>The room <b>will be cleaned</b>.</td></tr></table><p>Ish qiluvchi aytilsa — <b>by</b>: <i>The book was written by Orwell.</i></p>',ex:[['English is spoken all over the world.','Ingliz tilida butun dunyoda gaplashiladi.'],['The window was broken last night.','Deraza kecha tunda sindirilgan.']]},
+{h:'too va enough',p:'<ul><li><b class="k">too + sifat (+ to + fe\'l)</b> — ortiqcha: <i>too tired to walk</i></li><li><b class="k">sifat + enough</b> — yetarli: <i>old enough</i> (enough sifatdan KEYIN)</li><li><b class="k">enough + ot</b>: <i>enough money</i></li><li>too much / too many: <i>too much noise, too many cars</i></li></ul>',ex:[['He is old enough to drive.','U mashina haydashi uchun yetarlicha katta.']]}],
+m:[
+['The letter ___ yesterday.',['wrote','was written','is written'],1,'Past Simple Passive.'],
+['English ___ in many countries.',['speaks','is spoken','spoke'],1,'Present Passive.'],
+['The cake ___ by my mother.',['made','was made','makes'],1,'was made.'],
+['The work ___ tomorrow.',['will finish','will be finished','finished'],1,'will be + V3.'],
+['This room ___ every day.',['cleans','is cleaned','cleaned'],1,'is cleaned.'],
+['He is ___ tired to drive.',['too','enough','very much'],0,'too tired.'],
+['She isn\'t tall ___ to reach the shelf.',['too','enough','very'],1,'sifat + enough.'],
+['We have ___ food for everyone.',['too','enough','very'],1,'enough + ot.']],
+g:[
+['The book ___ (write) by Tolstoy. (was)','written','V3.'],
+['Rice ___ (grow) in warm countries. (is)','grown','V3.'],
+['The house ___ (build) in 1990. (was)','built','build — built — built.'],
+['The car ___ (repair) now. (is being)','being repaired','Hozir: is being repaired.'],
+['It\'s ___ cold to swim. (too/enough)','too','Ortiqcha.'],
+['She is old ___ to vote. (enough/too)','enough','Sifatdan keyin.'],
+['We haven\'t got ___ chairs. (enough/too)','enough','enough + ot.'],
+['The thief ___ (catch). (has been)','caught','catch — caught — caught.']],
+t2:[
+['Bu kitob Orwell tomonidan yozilgan.','This book was written by Orwell.|The book was written by Orwell.'],
+['Ingliz tilida butun dunyoda gaplashiladi.','English is spoken all over the world.'],
+['Deraza sindirildi.','The window was broken.'],
+['U juda charchagan, yura olmaydi.','He is too tired to walk.|She is too tired to walk.']]},
+
+{id:'e2-10',book:2,n:10,t:'Buyruq, o\'zlik olmoshlari, might/could, must/have to, allowed to',d:'myself, yourself · majburiyat va ruxsat',
+th:[
+{h:'O\'zlik olmoshlari',p:'<table><tr><th>I</th><th>you</th><th>he</th><th>she</th><th>it</th><th>we</th><th>you</th><th>they</th></tr><tr><td>myself</td><td>yourself</td><td>himself</td><td>herself</td><td>itself</td><td>ourselves</td><td>yourselves</td><td>themselves</td></tr></table><p>Ish qiluvchi va ish bajariladigan shaxs bitta bo\'lsa: <i>She cut herself.</i> Shuningdek: <i>by myself</i> — o\'zim (yolg\'iz).</p>',ex:[['He taught himself to play the guitar.','U gitarani o\'zi o\'rgandi.'],['I did it by myself.','Men buni o\'zim qildim.']]},
+{h:'must, have to, allowed to, might/could',p:'<ul><li><b class="k">must</b> — ichki majburiyat · <b class="k">have to</b> — tashqi qoida: <i>I have to wear a uniform.</i></li><li><b>mustn\'t</b> — taqiq · <b>don\'t have to</b> — shart emas</li><li><b>can / be allowed to</b> — ruxsat: <i>You are allowed to park here.</i></li><li><b>might / could</b> — ehtimol: <i>It might rain.</i></li></ul>',ex:[['You don\'t have to come. It\'s optional.','Kelishingiz shart emas.'],['Visitors aren\'t allowed to touch the pictures.','Tashrif buyuruvchilarga suratlarga tegish mumkin emas.']]}],
+m:[
+['She cut ___ with a knife.',['her','herself','she'],1,'O\'zlik olmoshi.'],
+['I did it ___ .',['myself','me','I'],0,'myself.'],
+['You ___ wear a uniform at school. (qoida)',['have to','mustn\'t to','can\'t to'],0,'have to.'],
+['You ___ smoke here. It\'s forbidden.',['don\'t have to','mustn\'t','might'],1,'Taqiq: mustn\'t.'],
+['You ___ come early. The meeting is at noon.',['mustn\'t','don\'t have to','can\'t'],1,'Shart emas: don\'t have to.'],
+['Children ___ to swim here.',['aren\'t allowed','don\'t allow','not allowed'],0,'be allowed to.'],
+['It ___ snow tonight. I\'m not sure.',['might','must','has to'],0,'Ehtimol: might.'],
+['They enjoyed ___ at the party.',['themselves','them','theirselves'],0,'themselves.']],
+g:[
+['He hurt ___ . (himself/herself)','himself','he → himself.'],
+['We enjoyed ___ . (ourselves/us)','ourselves','we → ourselves.'],
+['You ___ (have) to wear a helmet.','have','You have to.'],
+['Students ___ use phones in class. (aren\'t allowed to)','aren\'t allowed to','Ruxsat yo\'q.'],
+['You ___ pay. It\'s free. (don\'t have to)','don\'t have to','Shart emas.'],
+['She ___ be at home. I\'m not sure. (might)','might','Ehtimol.'],
+['Open the door, ___ ? (please)','please','Iltimos.'],
+['She made the cake ___ . (by herself/herself) o\'zi','by herself','O\'zi yolg\'iz.']],
+t2:[
+['U o\'zini pichoq bilan kesib oldi.','He cut himself with a knife.|She cut herself with a knife.'],
+['Men buni o\'zim qildim.','I did it myself.|I did it by myself.'],
+['Siz bu yerda chekishingiz mumkin emas.','You mustn\'t smoke here.|You are not allowed to smoke here.|You aren\'t allowed to smoke here.'],
+['Kelishingiz shart emas.','You don\'t have to come.']]}
+);
