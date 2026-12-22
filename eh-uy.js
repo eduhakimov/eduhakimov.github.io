@@ -363,6 +363,18 @@
       st.textContent = "#eh-kt{position:fixed;top:12px;right:14px;z-index:2147482990;width:40px;height:40px;padding:0;display:grid;place-items:center;border-radius:999px;border:1px solid rgba(127,127,127,.45);background:rgba(127,127,127,.2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:inherit;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.2)}#eh-kt:hover,#eh-kt:focus-visible{border-color:#ff8a4c;outline:none}#eh-kt svg{width:19px;height:19px}@media(max-width:700px){#eh-kt{top:68px;right:10px;width:36px;height:36px}}";
       document.head.appendChild(st);
       b = document.createElement("button"); b.type = "button"; b.id = "eh-kt"; document.body.appendChild(b);
+      /* Tugma sahifaning yopishqoq sarlavhasi bilan tekislanadi: keng ekranda sarlavha o'rtasida, tor ekranda sarlavhadan 8px pastda. */
+      var tekisla = function () {
+        var hs = document.querySelectorAll("header,.top,.topbar,nav"), h = null, i, r, p;
+        for (i = 0; i < hs.length; i++) {
+          r = hs[i].getBoundingClientRect(); p = getComputedStyle(hs[i]).position;
+          if (r.top <= 2 && r.height > 30 && r.height < 130 && r.width > innerWidth * 0.5 && (p === "sticky" || p === "fixed")) { h = r; break; }
+        }
+        if (!h) { b.style.top = ""; return; }
+        b.style.top = Math.round(innerWidth <= 700 ? h.bottom + 8 : (h.height - b.offsetHeight) / 2) + "px";
+      };
+      tekisla(); window.addEventListener("resize", tekisla); window.addEventListener("load", tekisla);
+      setTimeout(tekisla, 600); setTimeout(tekisla, 2000);
     }
     function yangila() {
       var t = qorongi(), w = window.I18N && window.I18N.t, s = t ? (w ? w("tema.light", null, "Yorug' rejim") : "Yorug' rejim") : (w ? w("tema.dark", null, "Qorong'i rejim") : "Qorong'i rejim");
