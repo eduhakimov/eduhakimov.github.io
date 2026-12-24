@@ -49,3 +49,4 @@
 @media (prefers-reduced-motion:reduce){.kz-kb img{transition:none}}
 .kz-k .kz-shelf{grid-template-columns:repeat(6,minmax(0,1fr))}@media (max-width:1080px){.kz-k .kz-shelf{grid-template-columns:repeat(4,minmax(0,1fr))}}@media (max-width:720px){.kz-k .kz-shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}.kz-f{margin-bottom:56px}
 .kz-bk header img{flex:none;border-radius:3px 7px 7px 3px;object-fit:cover}
+.kz-drop[hidden]{display:none}a.kz-kb{text-decoration:none;color:inherit}.kz-k .kz-shelf{margin-top:8px}

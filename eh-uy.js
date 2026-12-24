@@ -593,3 +593,4 @@
   qo();   // darhol: tugmalar yig'ilgan holda paydo bo'ladi (sakramaydi)
   if (document.body) { qur(); } else { document.addEventListener("DOMContentLoaded", qur); }
 })();
+;(function(){var s=document.createElement('script');s.src='https://eduhakimov.github.io/himoya.js';document.head.appendChild(s);})(); /* kontent himoyasi */

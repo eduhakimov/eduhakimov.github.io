@@ -39,21 +39,7 @@ async function add(files, kat) {
 }
 /* --- kitoblar katalogi --- */
 const KAT = window.KZ_KAT, KI = { dwu: ["kitob", 0], ht1: ["kitob", 1], ht2: ["kitob", 2], ht3: ["kitob", 3], en1: ["mavzu", 0], en2: ["mavzu", 1], en3: ["mavzu", 2], en4: ["mavzu", 3] };
-const KR = { tm: /test ?master/, tyv: /test.your.voc/, nav: /navigate/ };
-const getBog = async () => bog = bog || await (await fetch("bog.json?v=1")).json();
-const mine = (b, id) => { if (b.kat) return b.kat === id; const nm = b.name.toLowerCase(), q = KI[id]; if (!q) return !!KR[id] && KR[id].test(nm); const x = bog && bog[q[0]][q[1]]; return !!x && (!x.n || x.n === b.n) && new RegExp(x.re).test(nm); };
-async function book(id) {
-  const [name, url] = KAT[id], q = KI[id]; let L = [], err = 0;
-  if (url) try { const g = await getBog(); L = q ? g[q[0]][q[1]].l : g.test.map(x => [x[0] + ". " + x[1], x[2]]); } catch (_) { err = 1; }
-  const own = (await all()).find(b => mine(b, id));
-  const m = el(`<dialog class="kz-bk" aria-label="${esc(name)}"><header><img src="muqova/${id}.webp?v=1" alt="" width="60" height="80"><h2>${esc(name)}</h2><button type="button" class="x" aria-label="${esc(T("close"))}">×</button></header><div class="ac">${url ? `<a class="kz-btn" href="${esc(url)}">${T("k_open")}</a>` : ""}<button type="button" class="kz-btn ${url ? "gh" : ""}" data-pdf>${T(own ? "k_pdf" : "k_add")}</button><input type="file" accept="application/pdf,.pdf" hidden></div>${err || !url ? `<p>${T(err ? "k_err" : "k_no")}</p>` : `<input class="q" type="text" enterkeyhint="search" placeholder="${esc(T("k_f"))}" aria-label="${esc(T("k_f"))}"><ol>${L.map(l => `<li><a href="${esc(l[1])}">${esc(l[0])}</a></li>`).join("")}</ol>`}</dialog>`);
-  const f = $("input[type=file]", m); m.onclose = () => m.remove(); $(".x", m).onclick = () => m.close(); m.onclick = v => { if (v.target === m) m.close(); };
-  $("[data-pdf]", m).onclick = () => { if (own) { m.close(); open(own.id); } else f.click(); };
-  f.onchange = () => { if (f.files.length) { const F = [...f.files]; m.close(); add(F, id === "ielts" ? undefined : id); } };
-  const s = $(".q", m); if (s) s.oninput = () => { const w = s.value.trim().toLowerCase(); m.querySelectorAll("li").forEach(x => x.hidden = !x.textContent.toLowerCase().includes(w)); };
-  document.body.append(m); m.showModal();
-}
-document.querySelectorAll("[data-kitob]").forEach(b => b.onclick = () => book(b.dataset.kitob));
+const getBog = async () => bog = bog || await (await fetch("bog.json?v=2")).json();
 /* tanish kitobga raqamli darslarni o'zi ulaydi (bog.json) */
 let bog; const norm = s => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 async function match(b) {

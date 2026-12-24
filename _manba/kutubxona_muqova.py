@@ -15,7 +15,6 @@ def asl(pdf, k):
     x = pymupdf.open(pdf)[0].get_pixmap(dpi=150); save(Image.frombytes("RGB", (x.width, x.height), x.samples), k)
 K = "D:/5. Ingliz tili/Kitoblar PDF/"
 asl(K + "Daily Warm-Ups Reading.pdf", "dwu"); asl(K + "Thematic IELTS Reading.pdf", "ielts")
-if len(sys.argv) > 1: save(Image.open(sys.argv[1]), "nav")
 IC = {  # 24x24 chizma belgilar
  "paw": '<g fill="currentColor" stroke="none"><ellipse cx="6" cy="10" rx="2" ry="2.700"/><ellipse cx="10" cy="6.500" rx="2" ry="2.800"/><ellipse cx="14.500" cy="6.500" rx="2" ry="2.800"/><ellipse cx="18.500" cy="10" rx="2" ry="2.700"/><path d="M12.200 11.500c-3 0-5.700 3.300-5.700 5.800 0 1.700 1.300 2.500 2.800 2.300 1-.1 1.900-.5 2.900-.5s1.900.4 2.900.5c1.500.2 2.800-.6 2.800-2.300 0-2.500-2.700-5.800-5.700-5.800z"/></g>',
  "ball": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.600 5.600c4 3.500 4 9.300 0 12.800M18.400 5.600c-4 3.500-4 9.300 0 12.800"/>',
@@ -60,13 +59,13 @@ def tm():
         for k in range(4):
             on = a[r] == k; s += f'<div style="position:absolute;left:{94+k*76}px;top:{34+r*68}px;width:50px;height:50px;border-radius:50%;border:3px solid {"#ff7a2e" if on else "#9aa3c2"};background:{"#ff7a2e" if on else "none"};color:{"#fff" if on else "#5d688f"};font:800 23px Manrope;display:grid;place-items:center">{"ABCD"[k]}</div>'
     return s + '</div><div class="u" style="left:46px;top:50px;font-size:92px;line-height:.98">Test<br><span style="color:#ffb066">Master</span></div></div>'
-def tyv():
-    C = [("cup", "cup", "#ffd166"), ("key", "key", "#8fd3c8"), ("scissors", "sc", "#ff9e80"), ("lamp", "lamp", "#b9c4ff"), ("clock", "clock", "#f7a8c4"), ("umbrella", "umb", "#a6dd8b")]
-    s = '<div class="c" style="background:linear-gradient(155deg,#17685f,#0a2f33 78%);color:#fff"><div class="g"></div>'
+def tyv(v=1, bg="linear-gradient(155deg,#17685f,#0a2f33 78%)", hl="#ffd166", S=None):
+    C = S or [("cup", "cup", "#ffd166"), ("key", "key", "#8fd3c8"), ("scissors", "sc", "#ff9e80"), ("lamp", "lamp", "#b9c4ff"), ("clock", "clock", "#f7a8c4"), ("umbrella", "umb", "#a6dd8b")]
+    s = f'<div class="c" style="background:{bg};color:#fff"><div class="g"></div>'
     for i, (w, k, c) in enumerate(C):
         x, y = 44 + i % 3 * 177, 344 + i // 3 * 216
         s += f'<div style="left:{x}px;top:{y}px;width:158px;height:196px;border-radius:22px;background:{c};color:#0d2a2c;box-shadow:0 16px 26px rgba(0,0,0,.3)">{ic(k,"width:88px;height:88px;margin:24px auto 12px")}<div style="text-align:center;font:800 24px Manrope">{w}</div></div>'
-    return s + '<div class="u" style="left:46px;top:50px;font-size:54px;line-height:1.06">Test Your<br>Vocabulary</div><div class="u" style="right:44px;top:166px;font-size:128px;line-height:.9;color:#ffd166">1</div></div>'
+    return s + f'<div class="u" style="left:46px;top:50px;font-size:54px;line-height:1.06">Test Your<br>Vocabulary</div><div class="u" style="right:44px;top:166px;font-size:128px;line-height:.9;color:{hl}">{v}</div></div>'
 Y = {
  "ht1": hot(1, "linear-gradient(155deg,#e2433f,#8c1236 80%)", "#8c1236", ["#ffd34f", "#fff3e6", "#ff9a5c", "#ffc2b0"], ["ball", "paw", "bag", "dice"]),
  "ht2": hot(2, "linear-gradient(155deg,#7a3fd0,#34106e 80%)", "#34106e", ["#5ee0d2", "#fdf0ff", "#ffb4e1", "#c9b2ff"], ["tv", "mega", "shirt", "heart"]),
@@ -75,7 +74,7 @@ Y = {
  "en2": ent(2, "linear-gradient(155deg,#e0901b,#7a3706 80%)", ["She", "was", "reading."], ["#fff0a8", "#ffe3c4", "#ffc56b"], "Elementary"),
  "en3": ent(3, "linear-gradient(155deg,#2a86d1,#0c2f66 80%)", ["They", "have", "been", "there."], ["#a8f0ff", "#e4f3ff", "#8fc4ff"], "Pre-Intermediate"),
  "en4": ent(4, "linear-gradient(155deg,#c0397f,#4e0f45 80%)", ["If", "I", "had", "known…"], ["#ffd0e8", "#fff0f8", "#ff9ecb"], "Intermediate"),
- "tm": tm(), "tyv": tyv()}
+ "tm": tm()}
 with sync_playwright() as p:
     b = p.chromium.launch(channel="chrome"); g = b.new_page(viewport={"width": W, "height": H}, device_scale_factor=1.5)
     for k, h in Y.items():

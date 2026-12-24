@@ -34,8 +34,8 @@ COMMON = {
 # ---------------------------------------------------------------- index.html
 INDEX = {
     "tn.lib": "Reading room",
-    "e.kz.d": "Open your PDF book, mark it with a pen, write notes and show it on the big screen in class. The book stays on your device.",
-    "e.kz.m": "PDF books · notes · big screen",
+    "e.kz.d": "Open English books and page through them, highlight the text, write notes and do the exercises on the page.",
+    "e.kz.m": "10 books · page turning · highlighting",
     "e.kz.n": "Reading room",
     "k.typ": "Tools",
     "h.typ": "Typing and reading tools",
