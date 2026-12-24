@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hujjatlar | Eduhakimov</title>
+<meta name="description" content="O'quv hujjatlari: ro'yxatdan tanlang va shu sahifaning o'zida o'qing.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{color-scheme:dark;--bg:#0c0d12;--card:#161821;--line:#272a37;--fg:#eef0f6;--mut:#a3a8b8;--a:#ff8a3c;--b:#ffb978}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;font:500 17px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fg);background:radial-gradient(90% 520px at 15% -80px,#43230f 0,transparent 70%),radial-gradient(70% 460px at 95% -60px,#1d2350 0,transparent 70%),var(--bg)}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(40px,8vw,88px) 20px 72px}
+h1{margin:0;font-size:clamp(34px,6vw,58px);line-height:1.08;font-weight:800;letter-spacing:-.035em}
+.back{margin:0 0 28px}
+.lead{margin:14px 0 36px;max-width:56ch;color:var(--mut)}
+.list{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin:0;padding:0;list-style:none}
+.card{display:flex;flex-direction:column;height:100%;padding:24px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(160deg,#1d202c,var(--card) 60%)}
+.card h2{margin:0 0 8px;font-size:20px;line-height:1.3;font-weight:800;overflow-wrap:anywhere}
+.card p{margin:0 0 22px;color:var(--mut);font-size:16px}
+.btn{min-height:46px;padding:0 22px;border:0;border-radius:999px;font:inherit;font-weight:800;color:var(--fg);background:#262a38;cursor:pointer}
+.btn.main{margin-top:auto;align-self:flex-start;color:#1c0e03;background:linear-gradient(120deg,var(--a),var(--b))}
+a{color:var(--b);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+dialog{width:min(1180px,100vw - 32px);height:calc(100dvh - 32px);max-width:none;max-height:none;padding:0;border:1px solid var(--line);border-radius:20px;color:var(--fg);background:var(--card);overflow:hidden}
+dialog::backdrop{background:rgba(5,6,10,.78)}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.top,.src{display:flex;align-items:center;gap:12px;padding:12px 16px 12px 20px}
+.top h2{flex:1;min-width:0;margin:0;font-size:18px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.view{min-height:0;background:#22242e}
+iframe{display:block;width:100%;height:100%;border:0}
+.msg{display:grid;place-items:center;height:100%;margin:0;padding:24px;text-align:center}
+.src{margin:0;font-size:15px;color:var(--mut)}
+.src a{min-width:0;overflow-wrap:anywhere}
+@media(max-width:600px){dialog{width:100vw;height:100dvh;border:0;border-radius:0}.top{padding:10px 12px;gap:8px}.btn{padding:0 16px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="back"><a href="../">← Bosh sahifa</a></p>
+  <h1>Hujjatlar</h1>
+  <p class="lead">Kerakli hujjatni tanlang, u shu sahifaning o'zida ochiladi.</p>
+  <ul class="list" id="list"></ul>
+</main>
+
+<dialog id="oyna" aria-labelledby="nom">
+  <div class="top">
+    <h2 id="nom"></h2>
+    <button class="btn" type="button" id="yangi">Alohida ochish</button>
+    <button class="btn" type="button" id="yop">Yopish</button>
+  </div>
+  <div class="view" id="view"></div>
+  <p class="src">Rasmiy manba: <a id="manba" target="_blank" rel="noopener noreferrer"></a></p>
+</dialog>
+
+<script>
+/* ===== HUJJATLAR RO'YXATI: faqat shu joyni o'zgartirasiz =====
+   nomi   - kartochkadagi sarlavha
+   tavsif - qisqacha izoh
+   fayl   - PDF yo'li (shu sahifaga nisbatan)
+   manba  - hujjatning rasmiy sahifasi, https:// bilan */
+const HUJJATLAR = [
+  // Namuna (oldidagi // belgisini olib tashlab, o'zingizniki bilan almashtiring):
+  // { nomi: "Birinchi hujjat", tavsif: "Hujjat nima haqida ekanini bir-ikki gapda yozing.", fayl: "books/document1.pdf", manba: "https://example.com/document1" },
+  // { nomi: "Ikkinchi hujjat", tavsif: "Hujjat nima haqida ekanini bir-ikki gapda yozing.", fayl: "books/document2.pdf", manba: "https://example.com/document2" }
+];
+
+const $ = id => document.getElementById(id);
+const oyna = $("oyna"), view = $("view");
+let joriy = null;
+
+// Kartochkalarni yasash (textContent ishlatiladi, shuning uchun matndagi belgilar xavfsiz)
+for (const h of HUJJATLAR) {
+  const li = document.createElement("li"), card = document.createElement("article");
+  const t = document.createElement("h2"), p = document.createElement("p"), b = document.createElement("button");
+  card.className = "card"; t.textContent = h.nomi; p.textContent = h.tavsif;
+  b.className = "btn main"; b.type = "button"; b.textContent = "Ko'rish";
+  b.setAttribute("aria-label", "Ko'rish: " + h.nomi);
+  b.onclick = () => och(h);
+  card.append(t, p, b); li.append(card); $("list").append(li);
+}
+
+if (!HUJJATLAR.length) document.querySelector(".lead").textContent = "Hozircha hujjat qo'shilmagan.";
+
+function xabar(matn) {
+  const p = document.createElement("p"); p.className = "msg"; p.textContent = matn; view.replaceChildren(p);
+}
+
+// Hujjatni oynada ochish. Avval fayl borligi tekshiriladi
+async function och(h) {
+  joriy = h;
+  $("nom").textContent = h.nomi;
+  $("manba").href = h.manba; $("manba").textContent = h.manba;
+  xabar("Hujjat ochilmoqda…");
+  oyna.showModal();
+  try {
+    const r = await fetch(h.fayl, { method: "HEAD" });
+    if (joriy !== h) return;
+    if (!r.ok) return xabar("Fayl topilmadi: " + h.fayl);
+    const f = document.createElement("iframe"); f.title = h.nomi; f.src = h.fayl; view.replaceChildren(f);
+  } catch (e) {
+    if (joriy === h) xabar("Hujjat yuklanmadi. Internetni tekshirib, qayta oching.");
+  }
+}
+
+$("yangi").onclick = () => joriy && window.open(joriy.fayl, "_blank", "noopener");
+$("yop").onclick = () => oyna.close();
+oyna.onclick = e => { if (e.target === oyna) oyna.close(); };        // chetini bosganda yopiladi
+oyna.onclose = () => { joriy = null; view.replaceChildren(); };      // xotirani bo'shatish
+</script>
+<script src="../himoya.js"></script>
+</body>
+</html>
