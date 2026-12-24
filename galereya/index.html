@@ -15,6 +15,7 @@ nav a:hover{border-color:var(--acc);color:var(--acct)}
 h2{margin:48px 0 16px;font:700 clamp(20px,2.4vw,28px)/1.15 var(--fd);letter-spacing:-.02em}
 .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
 figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:zoom-in;box-shadow:var(--shadow);transition:transform .25s,border-color .25s}
+figure:focus-within{border-color:var(--acc);outline:2px solid var(--acc);outline-offset:3px}figure img:focus{outline:none}
 figure:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}
 figure img{display:block;width:100%;height:220px;object-fit:cover;object-position:top;-webkit-user-drag:none;user-select:none}
 figcaption{padding:12px 14px;font:600 14px/1.4 var(--fb)}figcaption span{display:block;margin-top:3px;color:var(--mut);font-weight:500;font-size:12px}
@@ -43,25 +44,25 @@ footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:v
 <h2 data-i18n="gal.h.posters">Fan posterlari seriyasi</h2>
 <p class="sub" data-i18n="gal.sub.posters">Kafedra fanlari uchun axborot posterlari: har bir fanning asosiy tushunchalari bitta varaqda.</p>
 <div class="g">
-<figure tabindex="0" role="button" aria-haspopup="dialog"><img data-i18n-attr="alt:gal.a1" src="img/kichik/kompyuter-tarmoqlari.webp" data-katta="img/kompyuter-tarmoqlari.jpg" width="720" height="541" alt="Kompyuter tarmoq texnologiyalari posteri" fetchpriority="high" decoding="async"><figcaption data-i18n="gal.f1">Kompyuter tarmoq texnologiyalari<span>Axborot posteri</span></figcaption></figure>
-<figure tabindex="0" role="button" aria-haspopup="dialog"><img data-i18n-attr="alt:gal.a2" src="img/kichik/dasturlash-asoslari.webp" data-katta="img/dasturlash-asoslari.jpg" width="720" height="576" alt="Dasturlash asoslari posteri" loading="lazy" decoding="async"><figcaption data-i18n="gal.f2">Dasturlash asoslari<span>Axborot posteri</span></figcaption></figure>
-<figure tabindex="0" role="button" aria-haspopup="dialog"><img data-i18n-attr="alt:gal.a3" src="img/kichik/malumotlar-bazalari.webp" data-katta="img/malumotlar-bazalari.jpg" width="720" height="576" alt="Ma'lumotlar bazalari posteri" loading="lazy" decoding="async"><figcaption data-i18n="gal.f3">Ma'lumotlar bazalari<span>Axborot posteri</span></figcaption></figure>
-<figure tabindex="0" role="button" aria-haspopup="dialog"><img data-i18n-attr="alt:gal.a4" src="img/kichik/axborot-xavfsizligi.webp" data-katta="img/axborot-xavfsizligi.jpg" width="720" height="576" alt="Axborot xavfsizligi posteri" loading="lazy" decoding="async"><figcaption data-i18n="gal.f4">Axborot xavfsizligi<span>Axborot posteri</span></figcaption></figure>
-<figure tabindex="0" role="button" aria-haspopup="dialog"><img data-i18n-attr="alt:gal.a5" src="img/kichik/mobil-ilovalar.webp" data-katta="img/mobil-ilovalar.jpg" width="720" height="576" alt="Mobil ilovalar ishlab chiqish posteri" loading="lazy" decoding="async"><figcaption data-i18n="gal.f5">Mobil ilovalar ishlab chiqish<span>Axborot posteri</span></figcaption></figure>
+<figure><img tabindex="0" role="button" aria-haspopup="dialog" data-i18n-attr="alt:gal.a1" src="img/kichik/kompyuter-tarmoqlari.webp" data-katta="img/kompyuter-tarmoqlari.jpg" width="720" height="541" alt="Kompyuter tarmoq texnologiyalari posteri" fetchpriority="high" decoding="async"><figcaption data-i18n="gal.f1">Kompyuter tarmoq texnologiyalari<span>Axborot posteri</span></figcaption></figure>
+<figure><img tabindex="0" role="button" aria-haspopup="dialog" data-i18n-attr="alt:gal.a2" src="img/kichik/dasturlash-asoslari.webp" data-katta="img/dasturlash-asoslari.jpg" width="720" height="576" alt="Dasturlash asoslari posteri" loading="lazy" decoding="async"><figcaption data-i18n="gal.f2">Dasturlash asoslari<span>Axborot posteri</span></figcaption></figure>
+<figure><img tabindex="0" role="button" aria-haspopup="dialog" data-i18n-attr="alt:gal.a3" src="img/kichik/malumotlar-bazalari.webp" data-katta="img/malumotlar-bazalari.jpg" width="720" height="576" alt="Ma'lumotlar bazalari posteri" loading="lazy" decoding="async"><figcaption data-i18n="gal.f3">Ma'lumotlar bazalari<span>Axborot posteri</span></figcaption></figure>
+<figure><img tabindex="0" role="button" aria-haspopup="dialog" data-i18n-attr="alt:gal.a4" src="img/kichik/axborot-xavfsizligi.webp" data-katta="img/axborot-xavfsizligi.jpg" width="720" height="576" alt="Axborot xavfsizligi posteri" loading="lazy" decoding="async"><figcaption data-i18n="gal.f4">Axborot xavfsizligi<span>Axborot posteri</span></figcaption></figure>
+<figure><img tabindex="0" role="button" aria-haspopup="dialog" data-i18n-attr="alt:gal.a5" src="img/kichik/mobil-ilovalar.webp" data-katta="img/mobil-ilovalar.jpg" width="720" height="576" alt="Mobil ilovalar ishlab chiqish posteri" loading="lazy" decoding="async"><figcaption data-i18n="gal.f5">Mobil ilovalar ishlab chiqish<span>Axborot posteri</span></figcaption></figure>
 </div>
 
 <h2 data-i18n="gal.h.cards">Tabriknomalar</h2>
 <div class="g">
-<figure tabindex="0" role="button" aria-haspopup="dialog"><img data-i18n-attr="alt:gal.a6" src="img/kichik/tabriknoma.webp" data-katta="img/tabriknoma.jpg" width="720" height="620" alt="8-mart tabriknomasi" loading="lazy" decoding="async"><figcaption data-i18n="gal.f6">8-mart tabriknomasi<span>Universitet uchun</span></figcaption></figure>
-<figure tabindex="0" role="button" aria-haspopup="dialog"><img data-i18n-attr="alt:gal.a7" src="img/kichik/hayit-tabrik.webp" data-katta="img/hayit-tabrik.jpg" width="720" height="620" alt="Qurbon hayiti tabriknomasi" loading="lazy" decoding="async"><figcaption data-i18n="gal.f7">Qurbon hayiti tabrigi<span>Universitet uchun</span></figcaption></figure>
+<figure><img tabindex="0" role="button" aria-haspopup="dialog" data-i18n-attr="alt:gal.a6" src="img/kichik/tabriknoma.webp" data-katta="img/tabriknoma.jpg" width="720" height="620" alt="8-mart tabriknomasi" loading="lazy" decoding="async"><figcaption data-i18n="gal.f6">8-mart tabriknomasi<span>Universitet uchun</span></figcaption></figure>
+<figure><img tabindex="0" role="button" aria-haspopup="dialog" data-i18n-attr="alt:gal.a7" src="img/kichik/hayit-tabrik.webp" data-katta="img/hayit-tabrik.jpg" width="720" height="620" alt="Qurbon hayiti tabriknomasi" loading="lazy" decoding="async"><figcaption data-i18n="gal.f7">Qurbon hayiti tabrigi<span>Universitet uchun</span></figcaption></figure>
 </div>
 
 <h2 data-i18n="gal.h.ads">Reklama, brosyura va shablonlar</h2>
 <div class="g">
-<figure tabindex="0" role="button" aria-haspopup="dialog"><img data-i18n-attr="alt:gal.a8" src="img/kichik/brosyura-1.webp" data-katta="img/brosyura-1.jpg" width="720" height="620" alt="Qizlar uchun maxsus kurs brosyurasi muqovasi" loading="lazy" decoding="async"><figcaption data-i18n="gal.f8">"Qizlar uchun maxsus kurs" brosyurasi<span>Muqova</span></figcaption></figure>
-<figure tabindex="0" role="button" aria-haspopup="dialog"><img data-i18n-attr="alt:gal.a9" src="img/kichik/brosyura-3.webp" data-katta="img/brosyura-3.jpg" width="720" height="509" alt="Brosyuraning ichki sahifalari" loading="lazy" decoding="async"><figcaption data-i18n="gal.f9">Brosyura: ichki sahifalar<span>Uch qismli buklet</span></figcaption></figure>
-<figure tabindex="0" role="button" aria-haspopup="dialog"><img data-i18n-attr="alt:gal.a10" src="img/kichik/travel-poster.webp" data-katta="img/travel-poster.jpg" width="720" height="576" alt="Tashkent Business Travel posteri" loading="lazy" decoding="async"><figcaption data-i18n="gal.f10">Tashkent Business Travel<span>Poster maketi</span></figcaption></figure>
-<figure tabindex="0" role="button" aria-haspopup="dialog"><img data-i18n-attr="alt:gal.a11" src="img/kichik/sertifikat.webp" data-katta="img/sertifikat.jpg" width="720" height="509" alt="InnoWomen sertifikat shabloni" loading="lazy" decoding="async"><figcaption data-i18n="gal.f11">Sertifikat shabloni<span>Tanlov uchun</span></figcaption></figure>
+<figure><img tabindex="0" role="button" aria-haspopup="dialog" data-i18n-attr="alt:gal.a8" src="img/kichik/brosyura-1.webp" data-katta="img/brosyura-1.jpg" width="720" height="620" alt="Qizlar uchun maxsus kurs brosyurasi muqovasi" loading="lazy" decoding="async"><figcaption data-i18n="gal.f8">"Qizlar uchun maxsus kurs" brosyurasi<span>Muqova</span></figcaption></figure>
+<figure><img tabindex="0" role="button" aria-haspopup="dialog" data-i18n-attr="alt:gal.a9" src="img/kichik/brosyura-3.webp" data-katta="img/brosyura-3.jpg" width="720" height="509" alt="Brosyuraning ichki sahifalari" loading="lazy" decoding="async"><figcaption data-i18n="gal.f9">Brosyura: ichki sahifalar<span>Uch qismli buklet</span></figcaption></figure>
+<figure><img tabindex="0" role="button" aria-haspopup="dialog" data-i18n-attr="alt:gal.a10" src="img/kichik/travel-poster.webp" data-katta="img/travel-poster.jpg" width="720" height="576" alt="Tashkent Business Travel posteri" loading="lazy" decoding="async"><figcaption data-i18n="gal.f10">Tashkent Business Travel<span>Poster maketi</span></figcaption></figure>
+<figure><img tabindex="0" role="button" aria-haspopup="dialog" data-i18n-attr="alt:gal.a11" src="img/kichik/sertifikat.webp" data-katta="img/sertifikat.jpg" width="720" height="509" alt="InnoWomen sertifikat shabloni" loading="lazy" decoding="async"><figcaption data-i18n="gal.f11">Sertifikat shabloni<span>Tanlov uchun</span></figcaption></figure>
 </div>
 
 <p style="margin-top:28px"><a href="https://t.me/GrafikDizayn_Hakimov" style="display:inline-block;padding:13px 20px;border-radius:999px;background:linear-gradient(135deg,var(--acct),color-mix(in srgb,var(--acct) 84%,var(--acc2)));color:var(--accfg);text-decoration:none;font:700 15px/1.2 var(--fb)" data-i18n="gal.cta">Ko'proq ishlar: Telegram portfolio →</a></p>
@@ -73,7 +74,7 @@ footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:v
 var yop=lb.querySelector('button'),oldin=null;
 function och(f){var i=f.querySelector('img');oldin=f;im.src=i.src;im.alt=i.alt;lb.classList.add('on');yop.focus();
   var k=new Image();k.onload=function(){if(oldin===f)im.src=k.src};k.src=i.getAttribute('data-katta')}
-function berk(){if(!lb.classList.contains('on'))return;lb.classList.remove('on');if(oldin)oldin.focus();oldin=null}
+function berk(){if(!lb.classList.contains('on'))return;lb.classList.remove('on');if(oldin)oldin.querySelector('img').focus();oldin=null}
 document.querySelectorAll('figure').forEach(function(f){f.addEventListener('click',function(){och(f)});
   f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();och(f)}})});
 lb.addEventListener('click',berk);
