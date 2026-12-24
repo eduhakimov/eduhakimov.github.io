@@ -1,5 +1,9 @@
 /* Hujjat ustasi. Ranglar dizayn.css dan (--bg, --card, --acc ...). Varaqdagi o'lchamlar bu yerda emas: ular docx.js dagi USLUB dan yasaladi. */
 [hidden]{display:none!important}
+/* holat ranglari: rejim tanlanmagan bo'lsa ham qurilma sozlamasiga ergashadi */
+:root{--hy:#0d7a45;--hs:#8a5a00;--hq:#b3261e}
+:root[data-theme=dark]{--hy:#5fd39a;--hs:#f0bd4f;--hq:#ff8f7a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--hy:#5fd39a;--hs:#f0bd4f;--hq:#ff8f7a}}
 .hu-b{padding-bottom:0;overflow-x:clip}
 /* dizayn.css da ham .hu bor (bosh sahifadagi hero): padding shu yerda to'liq beriladi */
 .hu{--bosh:66px;padding:34px 20px 40px;font-size:17px}
@@ -53,7 +57,7 @@
 .hu-hb h1{margin:0 0 8px;font:800 clamp(28px,3.8vw,42px)/1.1 var(--fd);letter-spacing:-.03em;outline:0}
 .hu-hb p{margin:0;max-width:64ch;color:var(--mut);font-size:18px;line-height:1.5}
 .hu-hb .hu-ikki{flex:none}
-.hu-manba{margin-bottom:34px;padding:20px 24px 22px;border-radius:20px;background:linear-gradient(120deg,color-mix(in srgb,var(--acc) 15%,var(--card)),var(--card) 60%)}
+.hu-manba{margin-top:44px;padding:20px 24px 22px;border-radius:20px;background:linear-gradient(120deg,color-mix(in srgb,var(--acc) 15%,var(--card)),var(--card) 60%)}
 .hu-mh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 20px;margin-bottom:6px}
 .hu-mh h2{margin:0;font:800 20px/1.25 var(--fb)}
 .hu-mh p{margin:0;color:var(--mut);font-size:16px}
@@ -65,8 +69,8 @@
 .hu-mb b{line-height:1.35}
 .hu-mb small{color:var(--mut);font-size:16px;line-height:1.45}
 .hu-mq{display:inline-block;margin-bottom:3px;color:var(--mut);font-size:16px;font-weight:600}
-.rasmiy .hu-mq{color:#5fd39a}[data-theme=light] .rasmiy .hu-mq{color:#0d7a45}
-.amaliyot .hu-mq{color:#f0bd4f}[data-theme=light] .amaliyot .hu-mq{color:#8a5a00}
+.rasmiy .hu-mq{color:var(--hy)}
+.amaliyot .hu-mq{color:var(--hs)}
 .hu-mj p{margin:0;line-height:1.5}
 .hu-mj p+p{margin-top:2px}
 .hu-mj a{display:inline-flex;align-items:center;min-height:44px;margin:-9px 4px -9px 0;color:var(--acct);font-weight:700;text-underline-offset:4px}
@@ -99,8 +103,7 @@
 .hu ::placeholder{color:var(--mut);opacity:.8}
 .hu input:focus,.hu textarea:focus,.hu select:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 3px var(--glow)}
 .hu-y{margin:7px 0 0;color:var(--mut);font-size:16px;line-height:1.45}
-.hu-x{margin:7px 0 0;color:#ff8f7a;font-weight:600;font-size:16px;line-height:1.45}
-[data-theme=light] .hu-x{color:#b3261e}
+.hu-x{margin:7px 0 0;color:var(--hq);font-weight:600;font-size:16px;line-height:1.45}
 .hu [aria-invalid=true]{border-color:#ff7a63}
 .hu-chip{display:flex;flex-wrap:wrap;gap:8px}
 .hu-chip button{min-height:46px;padding:0 17px;border-radius:999px;border:1px solid var(--line2);background:none;font-weight:600;cursor:pointer;transition:.15s}
@@ -118,7 +121,7 @@
 .hu-tk>div{display:grid;grid-template-columns:26px minmax(0,1fr) 46px;align-items:center;gap:8px}
 .hu-tk span{color:var(--mut);font-weight:700;text-align:right}
 .hu-tk .ol{width:46px;height:46px;padding:0;border:0;border-radius:50%;background:none;color:var(--mut);cursor:pointer;font-size:24px}
-.hu-tk .ol:hover{color:#ff8f7a}.hu-tk .ol:disabled{visibility:hidden}
+.hu-tk .ol:hover{color:var(--hq)}.hu-tk .ol:disabled{visibility:hidden}
 .hu-tk+.hu-ikki{margin:12px 0 0 34px}
 .hu-ogoh{display:flex;gap:14px;margin:0 0 24px;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,#f5b80f 20%,var(--card)),var(--card));line-height:1.5}
 .hu-ogoh svg{flex:none;width:28px;height:28px;color:#f5b80f}
@@ -207,7 +210,7 @@
   .hu-kv{height:auto;padding:16px 0 16px 8px;-webkit-mask:none;mask:none}
   .hu-ki{padding:14px 16px 16px 8px}
   .hu-hb{flex-direction:column;align-items:stretch}
-  .hu-manba{margin:0 -8px 28px;padding:18px 16px}
+  .hu-manba{margin:32px -8px 0;padding:18px 16px}
   .hu-manba li{grid-template-columns:minmax(0,1fr);gap:6px}
   .hu-port{padding:20px}
 }
