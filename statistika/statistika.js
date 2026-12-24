@@ -79,22 +79,43 @@
     /* kunlar grafigi: bitta qator, eng kattasi yozilgan, qolgani ustiga borganda */
     $('grafik').hidden = davr === 1; $('ik').className = davr === 1 ? 'ik bir' : 'ik';
     if (davr > 1) {
-      var us = $('us'), nn = $('kn'), i, d, mx = 1, dl = []; us.textContent = nn.textContent = '';
-      for (i = davr - 1; i >= 0; i--) { d = kun(Date.now() - i * KUN); dl.push(d); mx = Math.max(mx, kn[d] || 0); }
-      var yozildi = false;
-      dl.forEach(function (d, i) {
-        var v = kn[d] || 0, li = el('li'), b = el('i'), h = v / mx * 86, m = sana(d) + ': ' + (v ? vaqt(v) : 'faollik yo\'q');
-        b.style.height = v ? Math.max(h, 1.5) + '%' : '0'; li.style.setProperty('--h', h + '%'); li.tabIndex = 0; li.setAttribute('aria-label', m); li.appendChild(b);
-        if (v && v === mx && !yozildi) { yozildi = true; var t = el('b', '', vaqt(v)); if (i < davr * .12) { t.style.left = '0'; t.style.transform = 'none'; } else if (i > davr * .85) { t.style.left = 'auto'; t.style.right = '0'; t.style.transform = 'none'; } li.appendChild(t); }
-        function k() { var r = b.getBoundingClientRect(), tp = $('tp'); tp.textContent = m; tp.hidden = false; tp.style.left = Math.min(innerWidth - 90, Math.max(90, r.left + r.width / 2)) + 'px'; tp.style.top = r.top - 8 + 'px'; }
-        li.onpointerenter = li.onfocus = k; li.onpointerleave = li.onblur = function () { $('tp').hidden = true; };
-        us.appendChild(li); nn.appendChild(el('span', '', davr === 7 || (davr - 1 - i) % 7 === 0 ? sana(d) : ''));
-      });
+      var i, dl = []; for (i = davr - 1; i >= 0; i--) dl.push(kun(Date.now() - i * KUN));
+      ustun($('us'), $('kn'), dl, kn, vaqt, "faollik yo'q");
     }
     var ul = $('bl'), bt = tartib(bl).slice(0, 8); ul.textContent = '';
     if (!bt.length) ul.appendChild(el('li', '', 'Bu davrda faollik yo\'q.'));
     bt.forEach(function (b) { var li = el('li'), a = el('a', '', nom(b)), i = el('i'); a.href = b === 'bosh' ? '/' : '/' + b + '/'; li.appendChild(a); li.appendChild(el('span', '', vaqt(bl[b]))); i.style.setProperty('--w', bl[b] / bl[bt[0]] * 100 + '%'); li.appendChild(i); ul.appendChild(li); });
     royxat();
+  }
+  /* kunlik ustunlar: eng kattasi yozilgan, qolgani ustiga borganda */
+  function ustun(us, nn, dl, q, yoz, yoq) {
+    var n = dl.length, mx = 1, yozildi = false, qadam = n <= 7 ? 1 : 7; us.textContent = nn.textContent = '';
+    dl.forEach(function (d) { mx = Math.max(mx, q[d] || 0); });
+    dl.forEach(function (d, i) {
+      var v = q[d] || 0, li = el('li'), b = el('i'), h = v / mx * 86, m = sana(d) + ': ' + (v ? yoz(v) : yoq);
+      b.style.height = v ? Math.max(h, 1.5) + '%' : '0'; li.style.setProperty('--h', h + '%'); li.tabIndex = 0; li.setAttribute('aria-label', m); li.appendChild(b);
+      if (v && v === mx && !yozildi) { yozildi = true; var t = el('b', '', yoz(v)); if (i < n * .12) { t.style.left = '0'; t.style.transform = 'none'; } else if (i > n * .85) { t.style.left = 'auto'; t.style.right = '0'; t.style.transform = 'none'; } li.appendChild(t); }
+      function k() { var r = b.getBoundingClientRect(), tp = $('tp'); tp.textContent = m; tp.hidden = false; tp.style.left = Math.min(innerWidth - 90, Math.max(90, r.left + r.width / 2)) + 'px'; tp.style.top = r.top - 8 + 'px'; }
+      li.onpointerenter = li.onfocus = k; li.onpointerleave = li.onblur = function () { $('tp').hidden = true; };
+      us.appendChild(li); nn.appendChild(el('span', '', (n - 1 - i) % qadam === 0 ? sana(d) : ''));
+    });
+  }
+  /* ---------- sahifalar ochilishi: GoatCounter ochiq hisoblagichi (ismsiz, 1-dekabrdan) ----------
+     Har kun alohida so'raladi. O'tib ketgan kunlar o'zgarmaydi: qurilmada saqlanadi, keyingi safar faqat oxirgi ikki kun so'raladi. */
+  var GC = 'https://eduhakimov.goatcounter.com/counter/TOTAL.json', GCB = '2026-12-01', gcT = 0;
+  function son(a, b) { return fetch(GC + '?start=' + a + '&end=' + b).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { return +String(j.count).replace(/\D/g, '') || 0; }); }
+  function ochilish(majbur) {
+    if (!majbur && Date.now() - gcT < 300000) return; gcT = Date.now();
+    var x = {}, dl = [], i, d, bug = kun(Date.now()), kecha = kun(Date.now() - KUN); try { x = JSON.parse(localStorage.getItem('__ehst:g')) || {}; } catch (e) { }
+    for (i = 59; i >= 0; i--) { d = kun(Date.now() - i * KUN); if (d >= GCB) dl.push(d); }
+    var kerak = dl.filter(function (d) { return d >= kecha || typeof x[d] !== 'number'; }), nv = kerak.slice();
+    function ishchi() { var d = nv.shift(); return d ? son(d, new Date(Date.parse(d) + KUN).toISOString().slice(0, 10)).then(function (v) { x[d] = v; return ishchi(); }) : null; }
+    Promise.all([ishchi(), ishchi(), ishchi()].concat(dl[0] > GCB ? son(GCB, kun(Date.now() + KUN)) : [])).then(function (a) {
+      var s = {}, jm = 0; dl.forEach(function (d) { jm += x[d]; if (d < kecha) s[d] = x[d]; }); if (a.length > 3) jm = a[3];
+      try { localStorage.setItem('__ehst:g', JSON.stringify(s)); } catch (e) { }
+      var p = $('kt'); p.textContent = '1-dekabrdan beri jami '; p.appendChild(el('b', '', jm + ' marta')); p.appendChild(document.createTextNode(', bugun ' + x[bug] + ' marta. Bu umumiy son: kim ochgani ko\'rsatilmaydi, bir necha soat kechikishi mumkin.'));
+      ustun($('us2'), $('kn2'), dl, x, function (v) { return v + ' marta'; }, 'ochilmagan');
+    }).catch(function () { gcT = 0; $('kt').textContent = "Ochilishlar soni kelmadi. Yangilash tugmasini bosib, qayta urinib ko'ring."; });
   }
   function jadval(q) { var t = el('table', 'jd'); q.forEach(function (x) { var r = t.insertRow(); r.insertCell().textContent = x[0]; r.insertCell().textContent = x[1]; }); return t; }
   function royxat() {
@@ -125,7 +146,7 @@
   function yangila(majbur) {
     var n = ++navbat, u = SSO.user; if (!u) return kirish();
     $('yan').classList.add('ay');
-    ol(davr, majbur).then(function () { if (n !== navbat || !SSO.user) return; $('eshik').hidden = true; $('panel').hidden = false; chiz(); tozala(); }).catch(function (e) {
+    ol(davr, majbur).then(function () { if (n !== navbat || !SSO.user) return; $('eshik').hidden = true; $('panel').hidden = false; chiz(); tozala(); ochilish(majbur); }).catch(function (e) {
       if (n !== navbat) return;
       if (e.kod === 403 || e.kod === 401) { yozuv = []; dan = null; eshik("Sizga ruxsat yo'q", 'Bu hisobga statistika ochilmagan. Sayt muallifi bo\'lsangiz, o\'z Google hisobingiz bilan kiring.', 'Boshqa hisob bilan kirish', function () { SSO.signIn().catch(function () { }); }); }
       else if (!$('panel').hidden) $('hol').textContent = "Yangilab bo'lmadi. Internetni tekshiring.";

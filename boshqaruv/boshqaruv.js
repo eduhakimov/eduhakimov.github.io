@@ -52,24 +52,28 @@
     if (e === (SSO.user && SSO.user.email || '').toLowerCase()) { xabar('rx', 'Bu sizning hisobingiz: sizda hamma huquq bor.', 'xa'); return; }
     b.disabled = true; xabar('rx', 'Saqlanmoqda…');
     SSO.baza('/rollar/' + encodeURIComponent(e), { fields: { r: { stringValue: 'ustoz' }, n: { stringValue: n }, t: { integerValue: String(Date.now()) } } }, 'PATCH').then(function () {
-      $('em').value = $('is').value = ''; xabar('rx', e + " endi o'qituvchi. Unga eduhakimov.github.io/boshqaruv/ manzilini yuboring.", 'ok'); return oqi().catch(function () { });
+      $('em').value = $('is').value = ''; xabar('rx', e + " endi o'qituvchi. Unga eduhakimov.github.io/lingvix-listening/oqituvchi/ manzilini yuboring.", 'ok'); return oqi().catch(function () { });
     }, function (x) { xabar('rx', xato(x), 'xa'); }).then(function () { b.disabled = false; });
   };
 
-  /* ---------- o'qituvchi bo'limining kaliti ---------- */
-  var almash = false;
-  function kalitHolat(bor) { $('kh').className = bor ? 'kh bor' : 'kh'; $('kh').lastChild.textContent = bor ? 'Kalit saqlangan' : 'Kalit hali saqlanmagan'; $('kf').hidden = bor; $('ka').hidden = !bor; almash = false; if (!bor) qurilma(); }
-  $('ka').onclick = function () { almash = true; this.hidden = true; $('kf').hidden = false; qurilma(); xabar('kx', ''); $('ki').focus(); };
-  function qurilma() {   // shu qurilmada bo'lim havola orqali ochilgan bo'lsa, kalit tayyor turadi
-    var k = ''; try { k = localStorage.getItem('lxT') || ''; } catch (e) { }
-    var bor = !almash && /^[0-9a-f]{64}$/.test(k); $('ki').hidden = bor; $('kf').querySelector('button').textContent = bor ? 'Shu qurilmadagi kalitni saqlash' : 'Saqlash'; return bor ? k : '';
+  /* ---------- o'qituvchi bo'limini yoqish: kalit bazada bo'lmasa, shu qurilmadan yoki fayldan olinadi ---------- */
+  function yoq(k) {
+    xabar('kx', 'Yoqilmoqda…');
+    return SSO.baza('/sozlama/ustoz', { fields: { k: { stringValue: k }, t: { integerValue: String(Date.now()) } } }, 'PATCH').then(function () { $('ks').hidden = true; xabar('rx', "Listening bo'limi yoqildi. Endi faqat o'qituvchi emailini qo'shasiz.", 'ok'); });
   }
-  function kalitOqi() { return SSO.baza(':batchGet', { documents: ['projects/tez-yozish/databases/(default)/documents/sozlama/ustoz'] }).then(function (a) { kalitHolat(!!(a[0] && a[0].found)); }); }
-  $('kf').onsubmit = function (h) {
-    h.preventDefault(); var m = $('ki').value.trim().match(/(?:^|k=)([0-9a-f]{64})$/), k = qurilma() || m && m[1], b = this.querySelector('button');
-    if (!k) { xabar('kx', "Havola to'liq emas. U #k= bilan tugaydigan uzun havola.", 'xa'); return; }
-    b.disabled = true; xabar('kx', 'Saqlanmoqda…');
-    SSO.baza('/sozlama/ustoz', { fields: { k: { stringValue: k }, t: { integerValue: String(Date.now()) } } }, 'PATCH').then(function () { $('ki').value = ''; kalitHolat(true); xabar('kx', "O'qituvchilar endi havolasiz kira oladi.", 'ok'); }, function (e) { xabar('kx', xato(e), 'xa'); }).then(function () { b.disabled = false; });
+  function kalitOqi() {
+    return SSO.baza(':batchGet', { documents: ['projects/tez-yozish/databases/(default)/documents/sozlama/ustoz'] }).then(function (a) {
+      if (a[0] && a[0].found) { $('ks').hidden = true; return; }
+      $('ks').hidden = false; var k = ''; try { k = localStorage.getItem('lxT') || ''; } catch (e) { }
+      if (/^[0-9a-f]{64}$/.test(k)) return yoq(k);
+    });
+  }
+  $('ki').onchange = function () {
+    var f = this.files[0], i = this; if (!f) return;
+    (f.size > 20000 ? Promise.resolve('') : f.text()).then(function (s) {
+      var m = s.match(/k=([0-9a-f]{64})(?![0-9a-f])/); if (!m) { xabar('kx', "Bu fayl mos emas. lingvix-oqituvchi-kalit.txt faylini tanlang.", 'xa'); return; }
+      return yoq(m[1]);
+    }).catch(function (e) { xabar('kx', xato(e), 'xa'); }).then(function () { i.value = ''; });
   };
 
   /* ---------- ishga tushirish ---------- */

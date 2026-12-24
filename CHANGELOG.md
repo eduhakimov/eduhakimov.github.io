@@ -1,6 +1,8 @@
 # O'zgarishlar tarixi
 
 ## 2026-12-24
+- Statistika: 1-dekabrdan beri sahifalar ochilishi kunlik grafikda (GoatCounter). Sahifa ostidagi hisoblagich bosh va yangi sahifalarda ham chiqadi.
+- O'qituvchi bo'limi: kalit bazaga o'zi yoziladi, muallif faqat o'qituvchi emailini qo'shadi.
 - Foydalanish vaqti hisobi (faqat faol vaqt, emailsiz) va muallif uchun yopiq `/statistika/` sahifasi.
 - Yangi: `/maxfiylik/` sahifasi (4 til): nima yig'iladi, kim ko'radi, qanday o'chirib qo'yiladi.
 - 3 kundan ortiq faol qurilmalarga Google bilan kirish eslatmasi (4 til).

@@ -22,18 +22,16 @@
   function hisob() {
     if (document.getElementById("eh-hisob") || !window.fetch) { return; }
     var API = "https://eduhakimov.goatcounter.com/counter/";
-    function ol(y) { return fetch(API + y + ".json").then(function (r) { if (!r.ok) { throw 0; } return r.json(); }).then(function (d) { return d.count; }); }
+    function ol(y) { return fetch(API + y + ".json").then(function (r) { if (!r.ok && r.status !== 404) { throw 0; } return r.json(); }).then(function (d) { return d.count; }); }
     Promise.all([ol(encodeURIComponent(ASOSIY ? "/" : location.pathname)), ol("TOTAL")]).then(function (v) {
       var L = { uz: ["Sahifa ko'rilishi", "Barcha saytlar"], en: ["Page views", "All sites"], ru: ["Просмотров страницы", "Все сайты"], zh: ["本页浏览", "全站"] }[til()];
       var d = document.createElement("div"); d.id = "eh-hisob";
-      d.style.cssText = "text-align:center;font:12px/1.4 system-ui,sans-serif;opacity:.6;padding:10px 12px 70px";
-      d.textContent = L[0] + ": " + v[0] + " · " + L[1] + ": " + v[1];
+      d.style.cssText = "text-align:center;font:600 13.5px/1.4 system-ui,sans-serif;opacity:.85;padding:10px 12px 70px";
+      d.textContent = (v[0] !== "0" ? L[0] + ": " + v[0] + " · " : "") + L[1] + ": " + v[1];   // hali sanalmagan sahifa 404 va 0 qaytaradi
       document.body.appendChild(d);
     }).catch(function () { });
   }
   if (document.readyState === "complete") { setTimeout(hisob, 1200); } else { window.addEventListener("load", function () { setTimeout(hisob, 1200); }); }
-  // asosiy sahifaning o'zida uy tugmasi kerak emas
-  if (ASOSIY) { return; }
   var M = {
     uz: ["Bosh sahifa", "Muallif sayti: eduhakimov.github.io"],
     en: ["Home", "Author's site: eduhakimov.github.io"],
@@ -45,6 +43,8 @@
     if (!M[l]) { try { l = localStorage.getItem("eduhakimov.lang") || ""; } catch (e) { } }
     return M[l] ? l : "uz";
   }
+  // asosiy sahifaning o'zida uy tugmasi kerak emas (M va til() dan keyin tursin: ular hisob() ga ham kerak)
+  if (ASOSIY) { return; }
   function qur() {
     if (document.getElementById("eh-uy")) { return; }
     var st = document.createElement("style");

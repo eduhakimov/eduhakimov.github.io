@@ -323,7 +323,7 @@
     if (rolP && rolUid === u && !yangi) return rolP;
     rolUid = u;
     var k = null; try { k = JSON.parse(rawGet.call(LS, 'sso:rol') || 'null'); } catch (e) { }
-    if (!yangi && k && k.u === u && Date.now() - k.t < 43200000) { rol = k.r; return (rolP = Promise.resolve(rol)); }
+    if (!yangi && k && k.u === u && Date.now() - k.t < (k.r ? 43200000 : 900000)) { rol = k.r; return (rolP = Promise.resolve(rol)); }
     rolP = (em ? baza(':batchGet', { documents: [DOCS + '/rollar/' + em] }) : Promise.resolve([])).then(function (a) {
       var f = a[0] && a[0].found && a[0].found.fields, r = f && f.r && f.r.stringValue === 'ustoz' ? 'ustoz' : '';
       if (user && user.uid === u) { rol = r; try { rawSet.call(LS, 'sso:rol', JSON.stringify({ u: u, r: r, t: Date.now() })); } catch (e) { } }
@@ -471,7 +471,7 @@
       });
     }
     function rolMenyu() {
-      var l = rol === 'admin' ? [['/boshqaruv/', 'bsh'], ['/statistika/', 'stat'], ['/lingvix-listening/oqituvchi/', 'ust']] : rol === 'ustoz' ? [['/boshqaruv/', 'ust']] : [];
+      var l = rol === 'admin' ? [['/boshqaruv/', 'bsh'], ['/statistika/', 'stat'], ['/lingvix-listening/oqituvchi/', 'ust']] : rol === 'ustoz' ? [['/lingvix-listening/oqituvchi/', 'ust']] : [];
       return l.length ? '<nav class="rl">' + l.map(function (x) { return '<a href="' + x[0] + '">' + esc(T(x[1])) + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>'; }).join('') + '</nav>' : '';
     }
     function toast(msg, btn, fn, ms) {
