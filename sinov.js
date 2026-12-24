@@ -39,7 +39,7 @@
     'tez.y': ["Tayyor! Daqiqasiga {n} ta belgi, xato {m} ta.", 'Done! {n} characters per minute, {m} mistakes.', 'Готово! Знаков в минуту: {n}, ошибок: {m}.', '完成！每分钟 {n} 个字符，错误 {m} 个。'],
     'juft.h': ["Beshta so'zni xatosiz juftlaysizmi?", 'Can you match all five words?', 'Соедините пять слов без ошибок?', '你能一次配对五个词吗？'],
     'juft.p': ["Avval inglizcha so'zni, keyin tarjimasini bosing.", 'Tap an English word, then its Uzbek translation.', 'Нажмите английское слово, затем перевод.', '先点英文单词，再点它的翻译。'],
-    'juft.l': ["42 kunlik lug'at kursi", '42-day vocabulary course', '42-дневный курс лексики', '42 天词汇课程'],
+    'juft.l': ["43 kunlik lug'at kursi", '43-day vocabulary course', '43-дневный курс лексики', '43 天词汇课程'],
     'juft.y': ["Hammasi topildi! {n} soniya, xato {m} ta.", 'All matched! {n} seconds, {m} mistakes.', 'Всё верно! Секунд: {n}, ошибок: {m}.', '全部配对！{n} 秒，错误 {m} 次。']
   };
   var GAP = [

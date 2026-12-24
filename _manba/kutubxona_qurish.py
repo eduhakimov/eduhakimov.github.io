@@ -27,7 +27,7 @@ S.update({
 })
 # faqat o'zimizning kitoblar (boshqalar yozma ruxsat kelgach qo'shiladi): id, nom (4 tilda), rang, darslar soni
 KAT = [["gm", ("Ingliz tili grammatikasi", "English Grammar", "Грамматика английского языка", "英语语法"), "#1c2350", 43],
-       ["lx", ("Ingliz tili lug'ati: 42 kun", "English Vocabulary: 42 days", "Английская лексика: 42 дня", "英语词汇：42天"), "#5b1f63", 42]]
+       ["lx", ("Ingliz tili lug'ati: 43 kun", "English Vocabulary: 43 days", "Английская лексика: 43 дня", "英语词汇：43天"), "#5b1f63", 43]]
 S.update({"n." + k: n for k, n, a, c in KAT})
 T = {
  

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""O'qish zalidagi O'ZIMIZNING kitoblar ma'lumoti: kutubxona/kitob/gm.json, gm-ru.json (Grammatika Metro darslari) va lx.json (Lingvix, 42 kunlik lug'at).
+"""O'qish zalidagi O'ZIMIZNING kitoblar ma'lumoti: kutubxona/kitob/gm.json, gm-ru.json (Grammatika Metro darslari) va lx.json (Lingvix, 43 kunlik lug'at).
 Manba saytlarning o'zi. Ishga tushirish: python _manba/kutubxona_kitob.py (playwright bor python).
 Boshqa mualliflarning kitoblari bu yerga yozma ruxsatsiz qo'shilmaydi."""
 import http.server, io, json, os, re, threading
