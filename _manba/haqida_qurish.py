@@ -265,13 +265,16 @@ def build():
 <div class="bl two"><section><h2 {k("h.res")}>{UZ["h.res"]}</h2><ul class="res">{res}</ul></section>
 <section><h2 {k("k.tools")}>{UZ["k.tools"]}</h2><div class="tls">{"".join(tiles)}</div>
 <div class="pl"><h3 {k("k.proj")}>{UZ["k.proj"]}</h3>{pj}<a class="btn btn-g" href="../ishlar/" {k("all")}>{UZ["all"]}</a></div></section></div>
-{R("_manba/haqida_nashrlar.html")}{R("_manba/haqida_profillar.html")}<section class="ctc" id="aloqa"><div><h2 {k("c.h")}>{UZ["c.h"]}</h2><p {k("c.t")}>{UZ["c.t"]}</p></div><div class="act">{mail}{tg}</div></section>
+{R("_manba/haqida_nashrlar.html")}{R("_manba/haqida_profillar.html")}{R("_manba/haqida_oyinlar.html")}<section class="ctc" id="aloqa"><div><h2 {k("c.h")}>{UZ["c.h"]}</h2><p {k("c.t")}>{UZ["c.t"]}</p></div><div class="act">{mail}{tg}</div></section>
 <details class="oth"><summary {k("k.lang")}>{UZ["k.lang"]}</summary><div class="lng">{lang_ps}</div><p class="alt" {k("alt")}>{UZ["alt"]}</p></details>
 </main>
 '''
     head = head.replace("</head>", CSS + "</head>")
     head = re.sub(r"<title[^>]*>.*?</title>", lambda m: f'<title {k("title")}>{UZ["title"]}</title>', head, flags=re.S)
     foot = foot.replace("</body>", JS + "</body>") if "</body>" in foot else foot + JS
+    if "oyinlar/oyinlar.js" not in foot:  # Steam kutubxonasi (haqida_oyinlar.html)
+        oy = '<link rel="stylesheet" href="/oyinlar/oyinlar.css?v=11"><script src="/oyinlar/oyinlar.js?v=10"></script>\n'
+        foot = foot.replace("</body>", oy + "</body>") if "</body>" in foot else foot + oy
     W("haqida/index.html", head + hd + body + foot)
 
     for l, i in (("en", 0), ("ru", 1), ("zh", 2)):

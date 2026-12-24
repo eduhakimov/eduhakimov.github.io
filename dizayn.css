@@ -364,3 +364,9 @@ a{color:var(--acct)}
 .goals .go{width:20px;height:20px;color:var(--mut)}
 @media (max-width:900px){.hu{grid-template-columns:minmax(0,1fr);gap:30px;padding:36px 0 32px}.hu .sub,.hq{max-width:none}}
 @media (max-width:760px){.goals a{padding:15px 16px;gap:14px}}
+/* Bosh sahifa: qatorlar to'liq to'lsin (4 ta karta 2x2, yolg'iz karta butun eniga, 12 dastur 6+6) */
+.kurslar.ing{grid-template-columns:repeat(2,1fr)}.kurslar.ing .kc{min-height:0}.kurslar.ing .kc:only-child{grid-column:1/-1}
+@media (min-width:761px){#dasturlar .tools{grid-template-columns:repeat(6,1fr)}}
+@media (max-width:760px){.kurslar.ing{grid-template-columns:1fr}}
+body>.foot{width:min(1040px,calc(100% - 40px));margin-inline:auto}
+@media (max-width:760px){.stats div:nth-child(3),.stats div:nth-child(5){border-left:1px solid var(--line)}}
