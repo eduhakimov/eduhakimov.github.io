@@ -50,6 +50,8 @@ M = {
  "m.logo": ("Logo va emblemalar", "Logos and emblems", "Логотипы и эмблемы", "标志与徽章"),
  "m.game": ("O'yinlar", "Games", "Игры", "游戏"),
  "m.prof": ("Ilmiy profillar va tarmoqlar", "Research profiles and networks", "Научные профили и сети", "学术主页与社交网络"),
+ "m.con": ("Aloqa", "Contact", "Контакты", "联系方式"),
+ "m.priv": ("Maxfiylik", "Privacy", "Конфиденциальность", "隐私"),
  "m.terms": ("Foydalanish shartlari", "Terms of use", "Условия использования", "使用条款"),
 }
 for key, v in M.items():
@@ -110,7 +112,7 @@ def build():
                      x("/qollanmalar/", "q.all")]),
         ("g.me", [x("/haqida/", "m.about"), x("/ilmiy-ishlar/", "m.papers"), x("/ishlar/", "m.works"), x("/yutuqlar/", "m.cert"),
                   x("/galereya/", "m.gal"), x("/ishlar/logolar.html", "m.logo"), x("/haqida/#profillar", "m.prof"),
-                  x("/oyinlar/", "m.game"), x("/huquq/", "m.terms")]),
+                  x("/oyinlar/", "m.game"), x("/aloqa/", "m.con"), x("/huquq/", "m.terms"), x("/maxfiylik/", "m.priv")]),
         ("g.proj", p), ("g.app", d),
     ]
     body = "".join(f'<section class="xg" id="{k[2:]}"><h2><span data-i18n="xr.{k}">{html.escape(M[k][0], quote=False)}</span>'

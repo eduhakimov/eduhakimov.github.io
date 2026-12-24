@@ -535,6 +535,7 @@ E = lambda s: html.escape(s, quote=True)
 BOSH = """<!doctype html>
 <html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} | Word darslik | Hakimov B.M.</title><meta name="description" content="{desc}">
+<link rel="canonical" href="https://eduhakimov.github.io/word/hujjatlar/{fayl_nomi}">
 <link rel="icon" href="../panel/belgi-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
@@ -591,7 +592,7 @@ def sahifa(h):
                      % (joy, i, E(kalit), oldin / 14.0, keyin / 14.0, ('<small class="m sp">%s</small>' % orl) if orl else "", i + 1, varaq_matn(matn)))
     izohlar = json.dumps([[q[0], q[3], q[6], q[7]] for q in qs], ensure_ascii=False)
     qadamlar = json.dumps(qadam_tuz(h), ensure_ascii=False)
-    s = BOSH.format(title=h["nom"] + ": namuna va tayyorlash qadamlari", desc=E(h["mazmun"]), h1=h["nom"], sub=h["guruh"], orqa="./", orqanom="Hujjatlar")
+    s = BOSH.format(fayl_nomi=h["id"] + ".html", title=h["nom"] + ": namuna va tayyorlash qadamlari", desc=E(h["mazmun"]), h1=h["nom"], sub=h["guruh"], orqa="./", orqanom="Hujjatlar")
     s += '<main>\n<section class="kirish"><h2>%s</h2><p>%s</p><p class="izoh">Asosi: %s</p></section>\n' % (E(h["mazmun"]), E("Qachon yoziladi: " + h["qachon"]), E(h["asos"]))
     s += ('<section class="vb"><h3>Varaqda nima qayerda turadi</h3><p class="izoh">Raqamni bosing: shu qism nima ekani va nima uchun kerakligini ko\'rasiz.</p>'
           '<label class="almash"><input type="checkbox" id="belgi"><span>¶ Enter, Shift+Enter, Tab va oraliqlarni ko\'rsat</span></label>')
@@ -607,7 +608,7 @@ def sahifa(h):
 
 
 def qoidalar():
-    s = BOSH.format(title="Terish qoidalari: Enter, Shift+Enter, abzas oralig'i", desc="Word'da hujjat terishning aniq qoidalari va ularning asoslari: qachon Enter, qachon Shift+Enter, abzas oralig'i, xatboshi, hoshiyalar.",
+    s = BOSH.format(fayl_nomi="qoidalar.html", title="Terish qoidalari: Enter, Shift+Enter, abzas oralig'i", desc="Word'da hujjat terishning aniq qoidalari va ularning asoslari: qachon Enter, qachon Shift+Enter, abzas oralig'i, xatboshi, hoshiyalar.",
                     h1="Terish qoidalari", sub="Har hujjatda bir xil", orqa="./", orqanom="Hujjatlar")
     s += ('<main>\n<section class="kirish"><h2>Hujjat bir marta to\'g\'ri teriladi</h2>'
           '<p>Har qoidada: nima qilinadi, nima uchun va qayerdan kelib chiqqan. Belgilar: ¶ Enter, ↵ Shift+Enter, · probel, ° ajralmas probel, → Tab (Word\'da Home → ¶ tugmasi ko\'rsatadi).</p></section>\n')
@@ -633,7 +634,7 @@ def qoidalar():
 
 
 def indeks():
-    s = BOSH.format(title="Hujjat namunalari", desc="Ariza, bildirgi, ma'lumotnoma va boshqa hujjatlar: namuna, tayyorlash qadamlari va tekshiruv.",
+    s = BOSH.format(fayl_nomi="", title="Hujjat namunalari", desc="Ariza, bildirgi, ma'lumotnoma va boshqa hujjatlar: namuna, tayyorlash qadamlari va tekshiruv.",
                     h1="Hujjat namunalari", sub="Namuna, qadamlar, tekshiruv", orqa="../", orqanom="Darslik")
     s += ('<main>\n<section class="kirish"><h2>Har hujjatni bir marta o\'zingiz yasang</h2><p>Namunani ko\'ring, Word\'da tayyorlang, tekshirgich xatoni ko\'rsatadi.</p>'
           '<a class="tugma ikkinchi" href="qoidalar.html">Avval: terish qoidalari va asoslari</a></section>\n<div class="rst">')
