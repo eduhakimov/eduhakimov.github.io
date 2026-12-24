@@ -33,9 +33,13 @@ COMMON = {
 
 # ---------------------------------------------------------------- index.html
 INDEX = {
-    "k.typ": "Typing",
-    "h.typ": "Let's learn to type fast!",
-    "typ.sub": "A free typing trainer for Uzbek: Latin, the new alphabet and Cyrillic. Works in the browser.",
+    "tn.lib": "Reading room",
+    "e.kz.d": "Open your PDF book, mark it with a pen, write notes and show it on the big screen in class. The book stays on your device.",
+    "e.kz.m": "PDF books · notes · big screen",
+    "e.kz.n": "Reading room",
+    "k.typ": "Tools",
+    "h.typ": "Typing and reading tools",
+    "typ.sub": "A touch-typing trainer and a reading room for PDF books. Free, right in your browser.",
     "e.typ.m": "Typing trainer · Latin, new alphabet, Cyrillic",
     "e.typ.d": "Step-by-step lessons, stars, timed tests and mistake analysis: learn to type fast and accurately in Uzbek.",
     "men.btn": "About the author",
