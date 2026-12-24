@@ -33,6 +33,7 @@ COMMON = {
 
 # ---------------------------------------------------------------- index.html
 INDEX = {
+    "sn.k": "Another challenge", "sn.l": "Courses",
     "e.hu.n": "Document Maker",
     "e.hu.m": "Application · title page · essay · Word file",
     "e.hu.d": "See the A4 page while you fill in the fields. Application, explanatory note, certificate, title page and essay in a ready Word file.",
