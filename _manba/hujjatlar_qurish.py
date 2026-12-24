@@ -117,6 +117,12 @@ def yangila(s, slug, exe):
         (r"GitHub sahifasidan yangi versiyani", "dastur sahifasidan yangi versiyani"),
         (r"Dastur faylini faqat muallifdan oling", "Dastur faylini faqat muallifning rasmiy sahifasidan oling"),
         (r"PyInstaller", "Nuitka"),
+        (r"Internet: talab qilinmaydi\. Nutqni aniqlash modellari \(small va base\) va FFmpeg dastur bilan birga keladi",
+         "Internet: faqat o‘rnatish paytida kerak, chunki nutqni aniqlash modellari (small va base) shu vaqtda yuklanadi. Keyin dastur internetsiz ishlaydi, FFmpeg dastur bilan birga keladi"),
+        (r"Internet: nutqni aniqlash uchun talab qilinmaydi, model dastur bilan birga keladi\. Faqat Google qidiruvi",
+         "Internet: o‘rnatish paytida kerak, chunki nutqni aniqlash modeli shu vaqtda yuklanadi. Keyin nutq internetsiz aniqlanadi, faqat Google qidiruvi"),
+        (r"nutqni aniqlash modeli va barcha kutubxonalar dastur bilan birga keladi",
+         "barcha kutubxonalar dastur bilan birga keladi, nutqni aniqlash modelini o‘rnatgich internetdan yuklaydi"),
         (r"dasturning ochiq manba kodi", "dasturning tuzilishi"),
         (r"- Dasturning GitHub sahifasidagi manba kodi bilan tanishing: mantiq moduli va testlarni o‘rganib, avtomatik testlar",
          "- Ilmiy maqoladagi algoritmlar va sinovlar tavsifi bilan tanishing: avtomatik testlar"),
@@ -124,6 +130,8 @@ def yangila(s, slug, exe):
          "Uning ilmiy maqolada bayon qilingan modeli va algoritmlari talabaga nazariy tushunchalarni real loyihada ko‘rish imkonini beradi"),
     ]:
         s = re.sub(a, b, s)
+    if slug in MODELLI:
+        s = s.replace("Internet talab qilinmaydi", "Internet faqat dasturni o‘rnatishda kerak (nutq modeli yuklanadi), mashg‘ulot paytida talab qilinmaydi")
     return s
 
 

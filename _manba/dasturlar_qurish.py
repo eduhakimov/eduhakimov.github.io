@@ -46,6 +46,14 @@ UI = {
                 "Windows 10 (1809+) or 11 · no internet required · Uzbek, Russian, English",
                 "Windows 10 (1809+) или 11 · интернет не требуется · узбекский, русский, английский",
                 "Windows 10（1809 及以上）或 11 · 无需联网 · 乌兹别克语、俄语、英语"),
+    "dst.reqm": ("Windows 10 (1809+) yoki 11 · internet faqat o‘rnatishda kerak (nutq modeli yuklanadi) · o‘zbek, rus, ingliz tillari",
+                 "Windows 10 (1809+) or 11 · internet needed only during installation (speech model download) · Uzbek, Russian, English",
+                 "Windows 10 (1809+) или 11 · интернет нужен только при установке (загрузка речевой модели) · узбекский, русский, английский",
+                 "Windows 10（1809 及以上）或 11 · 仅安装时需要联网（下载语音模型） · 乌兹别克语、俄语、英语"),
+    "dst.reqb": ("Windows 10 (1809+) yoki 11 · bot Discord serverlariga ulanishi uchun internet kerak · o‘zbek, rus, ingliz tillari",
+                 "Windows 10 (1809+) or 11 · the bot needs internet to connect to Discord · Uzbek, Russian, English",
+                 "Windows 10 (1809+) или 11 · боту нужен интернет для подключения к Discord · узбекский, русский, английский",
+                 "Windows 10（1809 及以上）或 11 · 机器人连接 Discord 需要联网 · 乌兹别克语、俄语、英语"),
     "dst.btn.dl": ("Yuklab olish", "Download", "Скачать", "下载"),
     "dst.btn.gh": ("GitHub sahifasi", "GitHub page", "Страница на GitHub", "GitHub 页面"),
     "dst.h.docs": ("Hujjatlar", "Documentation", "Документация", "文档"),
@@ -218,7 +226,7 @@ def sahifalar(OUT, g):
             html += ('<div class="btns">'
                      + _el(L, "a", "dst.btn.dl", ' class="btn p" href="%s"' % e(fayl))
                      + _el(L, "a", "dst.btn.gh", ' class="btn s" href="%s"' % e(sah)) + "</div>")
-        html += _el(L, "p", "dst.req", ' class="t"') + "\n"
+        html += _el(L, "p", "dst.reqm" if d.get("model") else "dst.reqb" if s == "discord-bot-panel" else "dst.req", ' class="t"') + "\n"
         html += (L.el("h2", "p.h.nima", "Bu nima", g["S"]("p.h.nima"))
                  + L.el("p", "p.nima", d["nima"]["uz"], {l: d["nima"][l] for l in LANGS}) + "\n")
         if d.get("kerak"):
