@@ -116,7 +116,7 @@
       var u = HU.hisob(id, o);
       return '.v-' + id + '{font-size:' + u.kegl + 'pt;line-height:' + (u.oraliq * 1.149).toFixed(4) + (u.oraliq > 1 ? ';top:-' + ((u.oraliq - 1) * 0.5745).toFixed(3) + 'em' : '') + /* Word qo'shimcha oraliqni satr ostiga qo'yadi */
         ';text-align:' + (u.tekis === 'both' ? 'justify' : u.tekis) + ';font-weight:' + (u.qalin ? 700 : 400) +
-        ';margin:' + u.oldin + 'pt ' + u.ong + 'cm ' + u.keyin + 'pt ' + u.chap + 'cm!important;text-indent:' + (u.osma ? -u.osma : u.birinchi) + 'cm' + (u.bet ? ';break-before:column' : '') + (u.keyingi ? ';break-after:avoid' : '') + (u.keyingi || u.birga ? ';break-inside:avoid' : '') + '}';
+        ';margin:' + u.oldin + 'pt ' + u.ong + 'cm ' + u.keyin + 'pt ' + u.chap + 'cm!important;text-indent:' + u.birinchi + 'cm' + (u.bet ? ';break-before:column' : '') + (u.keyingi ? ';break-after:avoid' : '') + (u.keyingi ? ';break-inside:avoid' : '') + (u.kursiv ? ';font-style:italic' : '') + '}';
     }).join('\n');
   }
   function izla(b) {   /* shu blokdagi hali to'ldirilmagan (namuna) bo'laklar */
@@ -125,7 +125,7 @@
     qism.maydon.forEach(function (m) {
       var y = natija.yoq[m.id]; if (y == null || (m.hosila)) return;
       [].concat(y).forEach(function (s) {
-        var n = m.tur === 'sana' ? [t.sana(s), t.sana(s).split(' ')[1]] : m.id === 'kurs' ? [s + '-kurs'] : m.id === 'guruh' ? [s + '-guruh'] : m.id === 'daqiqa' ? [s + ' daqiqa'] : [s, t.bosh(s), t.ajralmas(s), t.qisqa(s), s.toUpperCase()];
+        var n = m.tur === 'sana' ? [t.sana(s), t.sana(s).split(' ')[1]] : m.id === 'kurs' ? [s + '-bosqich'] : m.id === 'guruh' ? [s + '-guruh'] : m.id === 'daqiqa' ? [s + ' daqiqa'] : [s, t.bosh(s), t.ajralmas(s), t.ismOldin(s), t.qisqa(s), s.toUpperCase()];
         n.forEach(function (z) { if (z) q.push(t.tutuq(z).replace(/(\d)-(?=[a-z])/g, '$1\u2011')); });
       });
     });
@@ -147,12 +147,14 @@
       parcha(d, q[0], N);
       for (var j = 1; j < q.length; j++) {
         var t = u.tab[j - 1]; if (!t) break;
-        if (t[2]) { var u1 = el('u'); u1.style.left = u.tab[j - 2][0] + 'cm'; u1.style.width = t[0] - u.tab[j - 2][0] + 'cm'; d.appendChild(u1); }
+        if (t[2]) { var u1 = el('u'), t0 = j > 1 ? u.tab[j - 2][0] : 0; u1.style.left = t0 + 'cm'; u1.style.width = t[0] - t0 + 'cm'; d.appendChild(u1); }
         if (q[j]) { var e = el('b'); if (t[1] === 'right') e.style.right = HU.ENI - o.left - o.right - t[0] + 'cm'; else e.style.left = t[0] + 'cm'; parcha(e, q[j], N); d.appendChild(e); }
       }
       p.appendChild(d);
     });
     else parcha(p, b.matn, N);
+    if (b.boshi) p.insertBefore(el('strong', { text: b.boshi + ' ' }), p.firstChild);
+    if (u.raqam > 1) p.insertBefore(el('span', { 'class': 'hu-rq r' + u.raqam, style: 'width:' + Math.max(0.5, 2 - o.xatboshi) + 'cm' }), p.firstChild);   /* ro'yxat raqami: matn 2 sm dan boshlanadi */
     if (b.raqam) p.insertBefore(document.createTextNode(b.raqam + '. '), p.firstChild);
     return p;
   }
@@ -171,7 +173,7 @@
       if (titul || M.raqam) {
         var f = el('div', { 'class': 'hu-oyoq v-' + (titul ? 'TitulJoy' : 'Footer'), text: titul ? M.joy : i + 1, 'data-q': titul ? M.joyq : null });
         if (titul && natija.yoq.shahar) f.classList.add('nm');
-        f.style.cssText = 'left:' + o.left + 'cm;width:' + w + 'cm;bottom:' + (titul ? o.bottom : 1.25) + 'cm'; bet.appendChild(f);
+        f.style.cssText = 'left:' + o.left + 'cm;width:' + w + 'cm;bottom:' + (titul ? o.bottom : 1.27) + 'cm'; bet.appendChild(f);
       }
       r = el('div', { 'class': 'hu-ramka', 'aria-hidden': i ? 'true' : null }, [bet]); return r;
     }
@@ -261,7 +263,7 @@
       J.appendChild(el('div', {}, [el('label', { 'for': 'o-' + s[0], text: T(s[1]) }), i]));
     });
     if (!natija.model.raqam) return;   /* faqat sahifa raqami bor hujjatda */
-    var t = el('select', { id: 'o-raqam', onchange: function () { profil.o.raqam = t.value; yoz(KP, profil); varaq(); } }, [el('option', { value: 'right', text: T("Pastda o'ngda") }), el('option', { value: 'center', text: T("Pastda o'rtada") })]);
+    var t = el('select', { id: 'o-raqam', onchange: function () { profil.o.raqam = t.value; yoz(KP, profil); varaq(); } }, [el('option', { value: 'center', text: T("Pastda o'rtada") }), el('option', { value: 'right', text: T("Pastda o'ngda") })]);
     t.value = HU.olcham(profil.o).raqam;
     J.appendChild(el('div', {}, [el('label', { 'for': 'o-raqam', text: T("Sahifa raqami") }), t]));
   }
@@ -269,7 +271,7 @@
   function hammasi() { turlar(); forma(); yangila(true); sozlar(); }
   function til() {   /* tarjima fayli faqat kerak bo'lganda yuklanadi */
     if (!window.I18N || window.I18N.lang() === 'uz' || til.yuk) return;
-    til.yuk = 1; document.head.appendChild(el('script', { src: '../i18n/hujjat-ustasi.js?v=2', onload: hammasi }));
+    til.yuk = 1; document.head.appendChild(el('script', { src: '../i18n/hujjat-ustasi.js?v=3', onload: hammasi }));
   }
 
   yukla(location.hash.slice(1)); hammasi(); til();

@@ -60,8 +60,8 @@ Yangi hujjat qo'shish = `shablonlar.js` ga bitta yozuv. Boshqa faylga tegish ker
   tuz: d => Model }
 
 // Model (ekran ham, Word ham shuni o'qiydi)
-{ sahifa:{ top:2, bottom:2, left:3, right:1.5 },          // sm
-  raqam:{ bor:true, joy:'past-ong', titulda:false },
+{ sahifa:{ top:2, bottom:2, left:3, right:2 },          // sm
+  raqam:{ bor:true, joy:'past-orta', titulda:false },
   blok:[ { tur:'abzas', uslub:'Matn', parcha:[{m:'...', qalin:true}] },
          { tur:'jadval', ... }, { tur:'mundarija' }, { tur:'bet' } ] }
 ```
@@ -82,15 +82,32 @@ Matn asosi: `_manba/word_hujjatlar.py` (`HUJJATLAR`, qismlar, `nega`, `asos`) va
 
 ## 6. O'lchamlar va ularning maqomi
 
-| O'lcham | Qiymat | Maqomi |
+2026-12-24 da foydalanuvchi talabi bilan qayta yozildi. Asos: uning qoidalar bo'yicha tayyorlagan magistrlik dissertatsiyasi (`v3.docx`, faqat o'qiladi). Hamma son `olcham-tekshir.py` dagi `JADVAL` da, twip birligida; `--manba` kaliti jadvalning o'zini dissertatsiya bilan solishtiradi.
+
+| O'lcham | Qiymat | Manba |
 |---|---|---|
-| Qog'oz | A4 | OAK qoidalari, 18-band (dissertatsiya uchun) |
-| Hoshiya | yuqori 2, pastki 2, chap 3, o'ng 1,5 sm | OAK 18-band; ariza kabi ish hujjatida amaliyot |
-| Shrift | Times New Roman 14 | OAK 18-band, tavsiya |
-| Oraliq | ilmiy ishda 1,5; manzil blokida 1 | 1,5 OAK 18-band; qolgani amaliyot |
-| Xatboshi | 1,25 sm; dissertatsiyada 1,27 sm | 1,27 OAK; 1,25 amaliyot |
-| Sahifa raqami | pastki o'ng, titulda yo'q, keyingi bet 2; "Kafedram boshqacha so'raydi" bo'limida pastki o'rta ham tanlanadi | OAK 19-band; o'rta: amaliyot |
-| Titul joylashuvi | kafedra namunasi bo'yicha | rasmiy yagona o'lcham topilmagan |
+| Varaq | A4, 11907×16839 | dissertatsiya |
+| Hoshiya | yuqori 2, pastki 2, chap 3, o'ng 2 sm | dissertatsiya |
+| Asosiy matn | Times New Roman 14, oraliq 1,5, xatboshi 1,25 sm, ikki tomonga | dissertatsiya |
+| Bosh sarlavha | bosh harf, qalin, markaz, keyin 12 pt, yangi betdan | dissertatsiya |
+| Kichik sarlavha | qalin, markaz, oldin 12, keyin 6 pt | dissertatsiya |
+| Mundarija | oraliq 1, keyin 2 pt, bosh sarlavhalar qalin, raqam tabi 9062 | dissertatsiya |
+| Adabiyotlar | guruhlab, umumiy raqam, xatboshidan, tab 2 sm | dissertatsiya |
+| Sahifa raqami | pastda o'rtada, titulda yo'q | dissertatsiya; OAK 19-band o'ngni aytadi, foydalanuvchi tanlay oladi |
+| Titul | tartib va oraliqlar dissertatsiya titulidan | dissertatsiya; "Bajardi" bloki talaba ishi uchun qo'shilgan |
+| Ariza, xat, ma'lumotnoma | kitob ular uchun shrift va hoshiya aytmaydi, shuning uchun yuqoridagi sonlar | dissertatsiya |
+
+"Davlat tilida ish yuritish" kitobidagi boshqa sonlar ko'chirilmagan, chunki ular boshqa hujjat turiga tegishli: 12 shrift, 1,2 oraliq, o'ng 1,5 sm idoraviy normativ hujjatga (46-bet); 11 shrift va 1,5/1/1/2 sm obyektivkaga.
+
+Kitobdan olingan tuzilma (matn ko'chirilmagan):
+
+- **Ariza, tushuntirish xati:** o'ngda kimga va kimdan bitta blokda, nom bosh harfda, matn birinchi shaxsda, ilova alohida satr, imzo va ism, eng oxirida ism ostida sana.
+- **Ma'lumotnoma:** tepada beruvchi tashkilot, raqam va sana, nom, shaxs va fakt, "... uchun berildi" alohida abzas, lavozim, imzo, ism, muhr o'rni. Kimga yo'llangani tepada yozilmaydi.
+- "Kurs" hujjatda "bosqich" deb yoziladi.
+- Ism tartibi: ism, ota ismi, familiya. "o'g'li, qizi" bilan yozilganda kitob namunasidagidek familiya oldin qoladi.
+- Kitob xat muallifini "-ning" bilan yozishni ma'qul ko'radi, lekin o'z namunalarining hammasida "-dan" turibdi: "-dan" olindi.
+
+Vazirlik nomi: "Ta'lim va ilm-fan vazirligi" (PF-213, 2026-yil 3-oktabr, lex.uz/docs/-8519155).
 
 O'z DSt 1157:2008 matni ochilmagan: unga tayanib son yozilmaydi. Foydalanuvchi "Kafedram boshqacha so'raydi" bo'limida hoshiya, shrift o'lchami, oraliq, xatboshi va sahifa raqami joyini o'zgartira oladi; qiymat profilda saqlanadi.
 
@@ -158,14 +175,14 @@ Keyingi versiya (hozir qilinmaydi): bildirgi, tarjimayi hol, tavsifnoma, hisobot
 ## 14. Qurishda aniqlashgan farqlar (kod ustun)
 
 - Shablon kalitlari: `variant`, `qism:[{id,nom,nega,asos,maydon}]`, `tekshir:[{v,maydon,kerak,shart,xabar}]`, `keyin`, `tuz(d,v)`. Varaqdagi blok `q` orqali formadagi qismga bog'lanadi.
-- Qo'shilgan uslublar: `Kimdan`, `Tashkilot`, `SanaRaqam`, `ImzoIsm`, `TitulFan`, `Band` (raqamli bosh sarlavha), `MundarijaNomi`, `TOC1`, `TOC2`, `Footer`.
+- Qo'shilgan uslublar: `Kimdan`, `Tashkilot`, `SanaRaqam`, `ImzoIsm`, `Sana`, `Muhr`, `TitulKafedra`, `TitulMuallif`, `TitulFan`, `TitulShaxsNomi`, `Vazifa`, `AdabiyotGuruhi`, faqat ilmiy ishda `JadvalRaqami`, `JadvalNomi`, `Rasm`, `RasmNomi`, `Formula`, `Kod`, `IlovaRaqami`, `IlovaNomi`, `FootnoteText`, `Band` (raqamli bosh sarlavha), `MundarijaNomi`, `TOC1`, `TOC2`, `Footer`.
 - Titul alohida Word bo'limida, shahar va yil uning kolontitulida: mavzu uzaysa ham pastda turadi.
 - Mundarija haqiqiy TOC maydoni, yozuvlari oldindan hisoblanadi (`HU.betdan`). `updateFields` ishlatilmaydi, chunki Word ochilganda oyna chiqaradi.
 - Referatdagi kulrang matn: vaqtinchalik `w:sdt`, yozilishi bilan yo'qoladi.
 - Tarjima: `i18n/hujjat-ustasi.js`, kalit o'zbekcha matnning o'zi. Matn o'zgarsa, `node _manba/hujjat-ustasi/tarjima-tekshir.js` ni ishga tushiring.
 - `dizayn.css` da ham `.hu` klassi bor (bosh sahifa), shuning uchun `uslub.css` padding'ni to'liq beradi.
 
-Sinov: `sinov.py <papka> --word` (51 fayl, haqiqiy Word), `brauzer.py <papka>` (haqiqiy Chrome, yuklash, 6 kenglik, 4 til), `word-pdf.py`, `yonma.py`, `pdf-rasm.py` (ko'z bilan solishtirish).
+Sinov: `sinov.py <papka> --word` (51 fayl, haqiqiy Word), `brauzer.py <papka>` (haqiqiy Chrome, yuklash, 6 kenglik, 4 til), `word-pdf.py`, `yonma.py`, `pdf-rasm.py` (ko'z bilan solishtirish), `olcham-tekshir.py <papka> --manba` (sonlar), `varaq-pdf.py` va `solishtir.py` (Word bilan sahifadagi varaqni satrma-satr solishtiradi).
 
 ## 15. Muallifning mavjud dasturlari bilan solishtirish (2026-12-24)
 
@@ -176,8 +193,8 @@ Manba (faqat o'qildi): `D:\4. Loyihalar\2. Dasturlar\Yangi dasturiy loyihalar\` 
 | Qayerda | brauzer, telefon, o'rnatishsiz | Windows | Windows |
 | Nima uchun | talaba bitta hujjatni noldan tayyorlaydi va sababini o'rganadi | shaxsiy va ish hujjatlari, o'z shabloni, Excel'dan ko'p nusxa | yozib bo'lingan ishni tekshirish va formatlash |
 
-- Mos keldi: hoshiya 3/1,5/2/2 sm, Times New Roman 14, ilmiy ishda oraliq 1,5, xatboshi 1,25 sm, qisqa ism va sana ko'rinishi.
+- Mos keldi: Times New Roman 14, ilmiy ishda oraliq 1,5, xatboshi 1,25 sm, qisqa ism va sana ko'rinishi.
 - Olindi: tushuntirish xatining yakuniy jumlasi (`make_templates.py`, `t_tushuntirish`), `keyin` maydonining namunasi sifatida.
-- Farq qoldi: sahifa raqami bizda pastki o'ngda (OAK 19-band), BMI formatlovchida pastda markazda (dastur andozasi, rasmiy manbasi ko'rsatilmagan). Foydalanuvchi ikkalasidan birini tanlaydi.
+- Farq: o'ng hoshiya bizda endi 2 sm (dissertatsiya), ularda 1,5 sm. Sahifa raqami BMI formatlovchidagidek pastda markazda.
 - Farq qoldi: tutuq belgisi bizda U+2018 va U+2019, BMI formatlovchida U+02BB va U+02BC. Shu amal yoqilsa, u bizning faylni o'z belgisiga o'tkazadi, matn buzilmaydi.
 - Ataylab olinmadi: pasport, JSHSHIR, telefon, Excel, ishonchnoma, rezyume, obyektivka va boshqa shablonlar. Ular o'sha dasturning vazifasi.

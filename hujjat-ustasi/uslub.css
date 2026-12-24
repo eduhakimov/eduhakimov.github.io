@@ -88,6 +88,9 @@
 .hu-bet .nm{color:#8d867b}
 .hu-oqim .orin{color:#767676}
 .hu-oqim .nb{white-space:nowrap}
+.hu-oqim{counter-reset:r2}
+.hu-rq{display:inline-block;text-indent:0;text-align:left}
+.hu-rq.r2{counter-increment:r2}.hu-rq.r2::before{content:counter(r2) "."}.hu-rq.r3::before{content:"\2013"}
 .hu-tb{position:relative;display:block;min-height:1lh}
 .hu-tb>u{position:absolute;bottom:.22em;border-bottom:1px solid;height:0}
 .hu-tb>b{position:absolute;bottom:0;font-weight:inherit;white-space:nowrap}

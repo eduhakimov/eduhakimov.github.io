@@ -14,6 +14,8 @@
   var KAFEDRA = ["kafedra", "Titul uchun yagona rasmiy o'lcham topilmadi. Kafedrangiz namunasi bilan solishtiring."];
   var OAK = ["rasmiy", "OAK dissertatsiya rasmiylashtirish qoidalari (ro'yxat raqami 2665), 19-23-bandlar. Referatda odat bo'yicha qo'llanadi, kafedra talabi ustun."];
 
+  var DISS = ["amaliyot", "Qoidalar bo'yicha tayyorlangan magistrlik dissertatsiyasining formati. Kafedra talabi ustun."];
+
   /* ---------- takrorlanadigan maydonlar ---------- */
   var FISH = { id: 'fish', nom: "Familiya, ism, otangizning ismi", tur: 'matn', majburiy: 1, namuna: "Rustamova Nodira Anvar qizi", profil: 1, avto: 'name' };
   var FAK = { id: 'fakultet', nom: "Fakultet", tur: 'matn', majburiy: 1, namuna: "Iqtisodiyot fakulteti", profil: 1 };
@@ -26,12 +28,12 @@
   function fakultet(s) { return s && !/fakultet|institut|bo\u2018lim|maktab|markaz/i.test(s) ? s + ' fakulteti' : s; }
   function kafedra(s) { return s && !/kafedra|bo\u2018lim/i.test(s) ? s + ' kafedrasi' : s; }
   function guruh(s) { return !s ? '' : /guruh/i.test(s) ? s : s + '-guruh'; }
-  function talaba(d) { return [fakultet(d.fakultet), d.kurs && d.kurs + '-kurs', guruh(d.guruh)].filter(Boolean).join(' '); }
+  function talaba(d) { return [fakultet(d.fakultet), d.kurs && d.kurs + '-bosqich', guruh(d.guruh)].filter(Boolean).join(' '); }
   function qosh() { return [].filter.call(arguments, Boolean).join(' '); }
   function sababsiz(s) { return T.bosh(T.uchsiz(s).replace(/\s+(tufayli|sababli|uchun)$/i, '')); }
   function tirnoq(s) { return '\u00ab' + T.uchsiz(s).replace(/^[\u00ab\u201c"]+|[\u00bb\u201d"]+$/g, '') + '\u00bb'; }
 
-  /* imzo satri: sana yoki lavozim, imzo chizig'i, ism. Uzun ism chiziq yoniga sig'maydi, u keyingi satrda o'ngda turadi */
+  /* imzo satri: lavozim (bo'lsa), imzo chizig'i, ism. Uzun ism chiziq yoniga sig'maydi, u keyingi satrda o'ngda turadi */
   function imzo(chap, ism) {
     var q = [], s = '';
     chap.split('\n').forEach(function (satr) { satr.split(' ').forEach(function (w) { if (s && (s + ' ' + w).length > 26) { q.push(s); s = w; } else s = s ? s + ' ' + w : w; }); if (s) q.push(s); s = ''; });
@@ -54,7 +56,7 @@
     return {
       id: 'kimdan', nom: "Kimdan", nega: nega, asos: asos,
       maydon: [FISH, FAK, KURS, GURUH,
-        { id: 'kimdan', nom: "Varaqda shunday chiqadi", tur: 'uzun', hosila: function (d) { return T.dan(qosh(talaba(d), 'talabasi', d.fish)); } }]
+        { id: 'kimdan', nom: "Varaqda shunday chiqadi", tur: 'uzun', hosila: function (d) { return T.dan(qosh(talaba(d), 'talabasi', T.ismOldin(d.fish))); } }]
     };
   }
   function sanaImzo(nega, asos) {
@@ -65,13 +67,16 @@
   }
   var ILOVA = {
     id: 'ilova', nom: "Ilova", nega: "Qo'shilgan hujjat yo'qolsa, nima topshirilgani shu satrdan ko'rinadi.", asos: KITOB,
-    maydon: [{ id: 'ilova', nom: "Qo'shiladigan hujjat (bo'lsa)", tur: 'matn', namuna: "ota-onam arizasi, 1 varaq", yordam: "Hujjat qo'shmasangiz, bo'sh qoldiring: satr chiqmaydi." }]
+    maydon: [{ id: 'ilova', nom: "Qo'shiladigan hujjat (bo'lsa)", tur: 'matn', namuna: "ota-onam arizasi, 1 varaq", yordam: "Hujjat qo'shmasangiz, bo'sh qoldiring. Bir nechta bo'lsa, nuqtali vergul bilan ajrating: o'zi raqamlanadi." }]
   };
-  function ilovaBlok(d) { var s = T.uchsiz(d.ilova).replace(/^ilova\s*:\s*/i, ''); return s ? [b('Izoh', 'ilova', 'Ilova: ' + T.gap(s))] : []; }
+  function ilovaBlok(d) {
+    var L = T.toza(d.ilova).replace(/^ilova\s*:\s*/i, '').split(';').map(T.uchsiz).filter(Boolean);
+    return L.map(function (s, i) { return b('Izoh', 'ilova', (i ? '' : 'Ilova: ') + (L.length > 1 ? i + 1 + '. ' + T.bosh(s) : s) + '.'); });
+  }
   function nomBlok(m) { return b('Nom', 'nom', m); }
   function xatBoshi(d, nom) { return [b('Manzil', 'kimga', d.kimga), b('Kimdan', 'kimdan', d.kimdan), nomBlok(nom)]; }
 
-  function xat(d, nom, matn) { return { blok: xatBoshi(d, nom).concat(abzaslar('Matn', 'matn', T.gap(matn)), ilovaBlok(d), imzo(T.sana(d.sana), d.ism)) }; }
+  function xat(d, nom, matn) { return { blok: xatBoshi(d, nom).concat(abzaslar('Matn', 'matn', T.gap(matn)), ilovaBlok(d), imzo('', d.ism), [b('Sana', 'imzo', T.sana(d.sana))]) }; }
 
   var ARIZA = {
     id: 'ariza', nom: "Ariza", kim: 'talaba',
@@ -153,7 +158,7 @@
     keyin: ["Faylni dekanat yoki o'quv bo'limiga bering.", "Vakolatli xodim ma'lumotni tekshiradi, raqam, imzo va muhr qo'yadi."],
     qism: [
       { id: 'tashkilot', nom: "Kim beradi", nega: "Faktni kim tasdiqlayotgani birinchi qarashda ko'rinishi kerak. Odatda blankada tayyor turadi.", asos: KITOB, maydon: [OTM, FAK] },
-      { id: 'raqam', nom: "Sana va raqam", nega: "Raqam bo'yicha hujjat muassasa daftaridan topiladi. Raqamni ish yurituvchi beradi, shuning uchun joyi bo'sh turadi.", asos: KITOB, maydon: [SANA] },
+      { id: 'raqam', nom: "Raqam va sana", nega: "Raqam bo'yicha hujjat muassasa daftaridan topiladi. Raqamni ish yurituvchi beradi, shuning uchun joyi bo'sh turadi.", asos: KITOB, maydon: [SANA] },
       {
         id: 'matn', nom: "Nima tasdiqlanadi", nega: "Faqat bitta fakt yoziladi: ortiqcha ma'lumot kerak emas.", asos: KITOB,
         maydon: [bilan(FISH, { nom: "Kim haqida: familiya, ism, otasining ismi" }), bilan(KURS, { v: ['oqish'] }),
@@ -161,7 +166,7 @@
           { id: 'fakt', nom: "Fakt", tur: 'uzun', majburiy: 1, v: ['erkin'], namuna: "2025/2026-o'quv yilida talabalar turar joyida yashagan.", yordam: "Ismdan keyin davom etadigan qilib yozing." },
           {
             id: 'matn', nom: "Varaqda shunday chiqadi", tur: 'uzun', hosila: function (d, v) {
-              return v === 'erkin' ? qosh(d.fish, T.past(T.gap(d.fakt))) : qosh(d.fish, "haqiqatan ham", d.otm, T.ning(fakultet(d.fakultet)), d.kurs + '-kurs', d.shakl, "ta'lim shakli talabasi hisoblanadi.");
+              return v === 'erkin' ? qosh(T.ismOldin(d.fish), T.past(T.gap(d.fakt))) : qosh(T.ismOldin(d.fish), "haqiqatan ham", d.otm, T.ning(fakultet(d.fakultet)), d.kurs + '-bosqich', d.shakl, "ta'lim shakli talabasi hisoblanadi.");
             }
           }]
       },
@@ -170,8 +175,8 @@
         maydon: [{ id: 'imzolavozim', nom: "Lavozimi", tur: 'matn', majburiy: 1, namuna: "Fakultet dekani" }, { id: 'imzoism', nom: "Ismi", tur: 'matn', majburiy: 1, namuna: "S. T. Qodirov" }] }
     ],
     tuz: function (d) {
-      return { blok: [b('Tashkilot', 'tashkilot', T.katta(d.otm) + '\n' + T.katta(fakultet(d.fakultet))), b('SanaRaqam', 'raqam', T.sana(d.sana) + '\t\t-son'), nomBlok("MA'LUMOTNOMA")]
-        .concat(abzaslar('Matn', 'matn', T.gap(d.matn)), [b('Matn', 'maqsad', "Ma'lumotnoma " + T.ga(d.joy) + " taqdim etish uchun berildi.")], imzo(T.uchsiz(d.imzolavozim), T.ajralmas(d.imzoism))) };
+      return { blok: [b('Tashkilot', 'tashkilot', T.katta(d.otm) + '\n' + T.katta(fakultet(d.fakultet))), b('SanaRaqam', 'raqam', "\t-son\t" + T.sana(d.sana)), nomBlok("MA'LUMOTNOMA")]
+        .concat(abzaslar('Matn', 'matn', T.gap(d.matn)), [b('Matn', 'maqsad', "Ma'lumotnoma " + T.ga(d.joy) + " taqdim etish uchun berildi.")], imzo(T.uchsiz(d.imzolavozim), T.ajralmas(d.imzoism)), [b('Muhr', 'imzo', "(muhr o'rni)")]) };
     }
   };
 
@@ -179,9 +184,9 @@
   var ISH = ['referat', 'mustaqil', 'kurs'], TUR = { referat: 'REFERAT', mustaqil: "MUSTAQIL ISH", kurs: "KURS ISHI", bmi: "BITIRUV MALAKAVIY ISHI", amaliyot: "AMALIYOT HISOBOTI" };
   var TITULQISM = [
     { id: 'muassasa', nom: "Universitet", nega: "Ish qayerda bajarilgani yuqoridan pastga aniqlashadi: vazirlik, universitet, fakultet, kafedra.", asos: KAFEDRA,
-      maydon: [{ id: 'vazirlik', nom: "Vazirlik", tur: 'uzun', profil: 1, boshlangich: "O'zbekiston Respublikasi Oliy ta'lim, fan va innovatsiyalar vazirligi", yordam: "Titulda kerak bo'lmasa, o'chiring." }, OTM, FAK,
+      maydon: [{ id: 'vazirlik', nom: "Vazirlik", tur: 'uzun', profil: 1, boshlangich: "O'zbekiston Respublikasi Ta'lim va ilm-fan vazirligi", yordam: "Titulda kerak bo'lmasa, o'chiring." }, OTM, FAK,
         { id: 'kafedra', nom: "Kafedra", tur: 'matn', majburiy: 1, namuna: "Iqtisodiyot nazariyasi kafedrasi", profil: 1 }] },
-    { id: 'ish', nom: "Ish", nega: "Tur, fan va mavzu titulning markazida turadi: o'qituvchi ishni shu uch satrdan taniydi.", asos: KAFEDRA,
+    { id: 'ish', nom: "Ish", nega: "Mavzu, fan va ish turi titulning markazida turadi: o'qituvchi ishni shu uch satrdan taniydi.", asos: KAFEDRA,
       maydon: [{ id: 'fan', nom: "Fan nomi", tur: 'matn', majburiy: 1, v: ISH, namuna: "Iqtisodiyot nazariyasi" },
         { id: 'yonalish', nom: "Ta'lim yo'nalishi", tur: 'matn', majburiy: 1, v: ['bmi'], namuna: "Iqtisodiyot (tarmoqlar va sohalar bo'yicha)" },
         { id: 'amaliyot', nom: "Amaliyot turi", tur: 'matn', majburiy: 1, v: ['amaliyot'], namuna: "Ishlab chiqarish amaliyoti" },
@@ -192,20 +197,27 @@
     { id: 'joy', nom: "Shahar va yil", nega: "Varaqning eng pastida, o'rtada turadi. Mavzu uzun bo'lsa ham joyidan siljimaydi.", asos: KAFEDRA,
       maydon: [{ id: 'shahar', nom: "Shahar", tur: 'matn', majburiy: 1, namuna: "Zarafshon", profil: 1, yarim: 1 }, { id: 'yil', nom: "Yil", tur: 'matn', majburiy: 1, boshlangich: bugun().slice(0, 4), namuna: bugun().slice(0, 4), yarim: 1 }] }
   ];
+  /* tartib va oraliqlar dissertatsiya titulidan: muassasa, muallif, mavzu, fan, ish turi, shaxslar, shahar va yil */
   function titul(d, v) {
-    var t = { titul: 1 }, ustoz = v === 'amaliyot' ? "Amaliyot rahbari" : v === 'kurs' || v === 'bmi' ? "Ilmiy rahbar" : "Tekshirdi", fan = v === 'bmi' ? "Ta'lim yo'nalishi: " + d.yonalish : v === 'amaliyot' ? T.uchsiz(d.amaliyot) + " bo'yicha" : tirnoq(d.fan) + " fanidan";
-    return [d.vazirlik && [T.katta(d.vazirlik), 'muassasa'], [T.katta(d.otm), 'muassasa'], [fakultet(d.fakultet), 'muassasa'], [kafedra(d.kafedra), 'muassasa']].filter(Boolean).map(function (x) { return b('TitulTashkilot', x[1], x[0], t); }).concat([
-      b('TitulTur', v === 'referat' && d.reja ? 'ish' : 'nom', TUR[v], t), b('TitulFan', 'ish', fan, t),
-      b('TitulMavzu', 'ish', v === 'amaliyot' ? "Amaliyot joyi: " + T.uchsiz(d.manzil) : "Mavzu: " + tirnoq(d.mavzu), t),
-      b('TitulShaxs', 'shaxslar', "Bajardi: " + qosh(d.kurs + '-kurs', guruh(d.guruh), 'talabasi', d.fish), t),
-      b('TitulShaxs', 'shaxslar', ustoz + ": " + qosh(d.unvon && T.past(T.uchsiz(d.unvon)), T.ajralmas(d.ustoz)), t)]);
+    var t = { titul: 1 }, yil = T.uchsiz(d.yil).replace(/\D+$/, ''), kod = /^(\d{6,9})[\s.\u2013\u2014-]*(.+)$/.exec(T.toza(d.yonalish || ''));
+    function q(u, m, qism) { return b(u, qism, m, t); }
+    function ajrat(s) { return T.katta(s).replace(/(RESPUBLIKASI|NOMIDAGI) (?=\S)/, '$1\n'); }   /* titulda ikki satr */
+    var B = [q('TitulTashkilot', ajrat(d.otm), 'muassasa'), q('TitulKafedra', T.katta(fakultet(d.fakultet)) + '\n' + T.katta(kafedra(d.kafedra)), 'muassasa'), q('TitulMuallif', T.katta(d.fish), 'shaxslar'),
+      q('TitulMavzu', T.katta(T.uchsiz(v === 'amaliyot' ? d.amaliyot : d.mavzu)), 'ish'),
+      q('TitulFan', v === 'amaliyot' ? "Amaliyot joyi: " + T.uchsiz(d.manzil) : v === 'bmi' ? (kod ? kod[1] + ' \u2013 ' : '') + tirnoq(kod ? kod[2] : d.yonalish) + " ta'lim yo'nalishi bo'yicha bakalavr darajasini olish uchun yozilgan" : tirnoq(d.fan) + " fanidan", 'ish'),
+      q('TitulTur', TUR[v], v === 'referat' && d.reja ? 'ish' : 'nom'),
+      q('TitulShaxsNomi', "Bajardi:", 'shaxslar'), q('TitulShaxs', qosh(d.kurs + '-bosqich', guruh(d.guruh), 'talabasi') + '\n' + T.qisqa(d.fish), 'shaxslar'),
+      q('TitulShaxsNomi', (v === 'amaliyot' ? "Amaliyot rahbari" : v === 'kurs' || v === 'bmi' ? "Ilmiy rahbar" : "Tekshirdi") + ':', 'shaxslar'), q('TitulShaxs', qosh(d.unvon && T.past(T.uchsiz(d.unvon)), T.ajralmas(d.ustoz)), 'shaxslar')];
+    if (d.vazirlik) B.unshift(q('TitulTashkilot', ajrat(d.vazirlik), 'muassasa'));
+    if (v === 'bmi') B.push(q('TitulShaxsNomi', "\u00abHimoyaga ruxsat etildi\u00bb", 'shaxslar'), q('TitulShaxs', "Kafedra mudiri: ______________\n\u00ab____\u00bb ______________ " + yil + "-yil", 'shaxslar'));
+    return B;
   }
   function joyi(d) { return T.uchsiz(d.shahar) + ' \u2013 ' + T.uchsiz(d.yil).replace(/\D+$/, ''); }
   var YIL = [{ maydon: 'yil', kerak: ['yil'], shart: function (d) { return /^20\d\d$/.test(joyi(d).slice(-4)); }, xabar: "Yilni to'rt xonali son bilan yozing." }];
   var TITUL = {
     id: 'titul', nom: "Titul varaq", kim: 'talaba',
     variant: [{ id: 'referat', nom: "Referat" }, { id: 'mustaqil', nom: "Mustaqil ish" }, { id: 'kurs', nom: "Kurs ishi" }, { id: 'bmi', nom: "Bitiruv ishi" }, { id: 'amaliyot', nom: "Amaliyot hisoboti" }],
-    nomNega: "Ish turi eng katta harfda turadi. Kafedralar joylashuvni turlicha so'raydi, topshirishdan oldin namuna bilan solishtiring.", nomAsos: KAFEDRA,
+    nomNega: "Mavzu va ish turi eng katta harfda turadi. Kafedralar joylashuvni turlicha so'raydi, topshirishdan oldin namuna bilan solishtiring.", nomAsos: KAFEDRA,
     keyin: ["Titulni kafedrangiz namunasi bilan solishtiring.", "Ishingiz matnini shu faylning davomiga yozing yoki titulni alohida chop eting."],
     qism: TITULQISM, tekshir: YIL,
     tuz: function (d, v) { return { blok: titul(d, v), joy: joyi(d), joyq: 'joy' }; }
@@ -213,18 +225,25 @@
 
   var REFERAT = {
     id: 'referat', nom: "Referat qolipi", kim: 'talaba', variant: [{ id: 'referat', nom: "Referat" }, { id: 'mustaqil', nom: "Mustaqil ish" }],
-    nomNega: "Titul, mundarija, sahifa raqami va sarlavhalar tayyor turadi, matnni o'zingiz yozasiz.", nomAsos: OAK,
+    nomNega: "Titul, mundarija, sahifa raqami va sarlavhalar tayyor turadi, matnni o'zingiz yozasiz.", nomAsos: DISS,
     keyin: ["Faylni Word'da oching va kulrang yozuvlar o'rniga o'z matningizni yozing.", "Tugatgach, mundarijani o'ng tugma bilan bosing va \"Update Field\" ni tanlang: betlar o'zi yangilanadi."],
     qism: [bilan(TITULQISM[1], { maydon: TITULQISM[1].maydon.filter(function (m) { return /^(fan|mavzu)$/.test(m.id); }) }), {
-      id: 'reja', nom: "Reja", nega: "Har band yangi betdan, bitta uslubdagi sarlavha bilan boshlanadi. Shuning uchun mundarija o'zi yig'iladi. Bosh sarlavhalar va raqam joyi OAK qoidasidan olingan.", asos: OAK,
+      id: 'reja', nom: "Reja", nega: "Har band yangi betdan, bitta uslubdagi sarlavha bilan boshlanadi. Shuning uchun mundarija o'zi yig'iladi. Bosh sarlavhalar bosh harflarda, markazda turadi.", asos: OAK,
       maydon: [{ id: 'reja', nom: "Bandlar", birlik: "Band", tur: 'takror', majburiy: 1, eng: 12, qosh: "Band qo'shish", namuna: ["Narx tushunchasi va uning turlari", "Talab va taklifning narxga ta'siri", "Narxni davlat tomonidan tartibga solish"], yordam: "Kirish, xulosa va adabiyotlar ro'yxati o'zi qo'shiladi." }]
     }, TITULQISM[0], TITULQISM[2], TITULQISM[3]], tekshir: YIL,
     tuz: function (d, v) {
       function sar(m) { return b('Heading1', 'reja', m, { nishon: 1 }); }
-      function orin(m, u) { return b(u || 'Matn', 'reja', m, { orin: 1 }); }
-      var B = titul(d, v).concat([b('MundarijaNomi', 'reja', 'MUNDARIJA'), { tur: 'mundarija', q: 'reja' }, sar('KIRISH'), orin("Mavzuning dolzarbligi, ishning maqsadi va vazifalari shu yerga yoziladi.")]);
-      d.reja.forEach(function (x, i) { B.push(b('Band', 'reja', T.bosh(x), { nishon: 1, raqam: i + 1 }), orin("Shu band matni yoziladi. Manbaga havola kvadrat qavsda beriladi: [1; 25-b.].")); });
-      B.push(sar('XULOSA'), orin("Har band bo'yicha asosiy natija va o'z xulosangiz yoziladi."), sar("FOYDALANILGAN ADABIYOTLAR RO'YXATI"), orin("Muallif. Asar nomi. Shahar: nashriyot, yil. Betlar soni.", 'Royxat'), orin("Muallif. Maqola nomi. Jurnal nomi, yil, son, betlar.", 'Royxat'));
+      function orin(m, u, boshi) { return b(u || 'Matn', 'reja', m, { orin: 1, boshi: boshi }); }
+      function guruhi(m) { return b('AdabiyotGuruhi', 'reja', m); }
+      var B = titul(d, v).concat([b('MundarijaNomi', 'reja', 'MUNDARIJA'), { tur: 'mundarija', q: 'reja' }, sar('KIRISH'),
+        orin("Mavzu bugun nima uchun muhimligi yoziladi.", 'Matn', "Mavzuning dolzarbligi."),
+        orin("Ishda nima aniqlanishi bitta gapda yoziladi.", 'Matn', "Ishning maqsadi."),
+        b('Matn', 'reja', "quyidagilardan iborat:", { boshi: "Ishning vazifalari" }), orin("birinchi vazifa;", 'Vazifa'), orin("ikkinchi vazifa.", 'Vazifa')]);
+      d.reja.forEach(function (x, i) { B.push(b('Band', 'reja', T.katta(x), { nishon: 1, raqam: i + 1 }), orin("Shu band matni yoziladi. Manbaga havola sahifa ostida beriladi: Word'da References, Insert Footnote.")); });
+      B.push(sar('XULOSA'), orin("Har band bo'yicha asosiy natija va o'z xulosangiz yoziladi."), sar("FOYDALANILGAN ADABIYOTLAR RO'YXATI"),
+        guruhi("I. Normativ-huquqiy hujjatlar"), orin("Hujjatning sanasi, raqami va nomi. \u2013 URL: manzil (murojaat sanasi: kun.oy.yil).", 'Royxat'),
+        guruhi("II. Monografiya, darslik va o'quv qo'llanmalar"), orin("Muallif. Asar nomi. \u2013 Shahar: Nashriyot, yil. \u2013 Betlar soni.", 'Royxat'),
+        guruhi("III. Ilmiy maqolalar va internet resurslari"), orin("Muallif. Maqola nomi // Jurnal nomi. \u2013 Yil. \u2013 Son. \u2013 Betlar.", 'Royxat'));
       return { blok: B, joy: joyi(d), joyq: 'joy', raqam: true, betlar: d.reja.length + 5 };
     }
   };
@@ -258,7 +277,7 @@
     (sh.tekshir || []).forEach(function (t) { if ((!t.v || t.v.indexOf(v) >= 0) && !t.kerak.some(function (k) { return xato[k]; }) && !t.shart(d, v)) xato[t.maydon] = t.xabar; });
     var model = sh.tuz(d, v);
     model.nom = model.nom || sh.nom + (d.fish ? ': ' + d.fish : '');
-    model.blok.forEach(function (q) { if (q.matn) q.matn = T.tutuq(q.matn).replace(/(\d)-(?=[a-z])/g, '$1\u2011'); });
+    model.blok.forEach(function (q) { if (q.boshi) q.boshi = T.tutuq(q.boshi); if (q.matn) q.matn = T.tutuq(q.matn).replace(/(\d)-(?=[a-z])/g, '$1\u2011'); });
     if (model.joy) model.joy = T.tutuq(model.joy);
     return { d: d, model: model, xato: xato, yoq: yoq };
   }

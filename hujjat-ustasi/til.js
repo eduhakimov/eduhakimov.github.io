@@ -50,5 +50,13 @@
     return bosh(m[1].toLowerCase()) + '.' + NB + w[0];
   }
 
-  HU.til = { NB: NB, tutuq: tutuq, toza: toza, bosh: bosh, past: past, uchsiz: uchsiz, gap: gap, katta: katta, sana: sana, oraliq: oraliq, ga: ga, dan: dan, ning: ning, ajralmas: ajralmas, qisqa: qisqa };
+  /* kitob: ism, ota ismi, familiya. "Karimov Anvar Salimovich" -> "Anvar Salimovich Karimov".
+     "o'g'li / qizi" bilan yozilganda tartib o'zgarmaydi: kitob namunasida ham "Familiya Ism Otaismi qizi" */
+  function ismOldin(s) {
+    s = toza(s);
+    var w = s.split(' ');
+    return w.length < 2 || s.indexOf('.') >= 0 || /\s(o\u2018g\u2018li|qizi)$/i.test(s) ? s : w.slice(1).concat(w[0]).join(' ');
+  }
+
+  HU.til = { ismOldin: ismOldin, NB: NB, tutuq: tutuq, toza: toza, bosh: bosh, past: past, uchsiz: uchsiz, gap: gap, katta: katta, sana: sana, oraliq: oraliq, ga: ga, dan: dan, ning: ning, ajralmas: ajralmas, qisqa: qisqa };
 })(typeof globalThis !== 'undefined' ? globalThis : window);
