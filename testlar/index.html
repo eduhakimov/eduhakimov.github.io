@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://eduhakimov.github.io/testlar/">
 <meta name="color-scheme" content="light dark">
 <script>try{var t=localStorage.getItem('eduhakimov.theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);var r=localStorage.getItem('eduhakimov.rang');if(r)document.documentElement.setAttribute('data-rang',r)}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap">
+<link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/fonts/fonts.css">
 <style>
 :root{--bg:#f4f2ee;--fg:#131313;--muted:#5d5a55;--accent:#c2410c;--accent-fg:#fff;--line:rgba(19,19,19,.13);--card:#ffffff;--soft:#ebe8e2;--ok:#1e7a3c;--ok-bg:#e8f5ec;--bad:#b3261e;--bad-bg:#fbeaea;--warn:#b45309;
   --serif:"Unbounded","Manrope",system-ui,sans-serif;
@@ -37,6 +37,7 @@ header.site .i18n-sw{margin:0}
 .qlang:empty{display:none}
 .intro p.qlang{border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:8px;padding:8px 12px;background:var(--card);font-size:.9rem;margin-top:10px}
 .brand{font-family:var(--serif);font-size:1.05rem;color:var(--muted)}
+@media(max-width:520px){.brand{display:none}}
 main{padding:28px 0 40px}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:.875rem;padding:18px 0 28px}
 .muted{color:var(--muted)}
@@ -58,17 +59,18 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.875rem;pad
 .row.between{justify-content:space-between}
 
 /* home */
-.intro{margin-bottom:24px}
+.intro{margin-bottom:24px;padding-top:18px}
 .intro p{margin:.2em 0;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 .card{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);
   border:1px solid var(--line);border-radius:12px;padding:18px;cursor:pointer;transition:border-color .15s,transform .15s}
 .card:hover{border-color:var(--accent);transform:translateY(-1px)}
 .card .tag{display:inline-block;font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
-.card h3{margin-bottom:.3em}
+.card h2{margin-bottom:.3em;font-size:1.02rem}
 .card p{margin:0 0 10px;color:var(--muted);font-size:.9rem}
 .card .meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.85rem;border-top:1px solid var(--line);padding-top:10px}
 .howto{margin-top:28px;font-size:.9rem;color:var(--muted)}
+.howto .hh{font-size:1.02rem}
 .howto ul{padding-left:1.2em;margin:.4em 0}
 
 /* panel */
@@ -174,7 +176,7 @@ dialog p{margin:0 0 16px}
     </div>
     <div class="grid" id="cards"></div>
     <div class="howto">
-      <h3 data-i18n="tst.howto.h">Qanday ishlaydi?</h3>
+      <h2 class="hh" data-i18n="tst.howto.h">Qanday ishlaydi?</h2>
       <ul>
         <li data-i18n="tst.howto.1"><b>Mashq</b> rejimida har bir javobdan soʻng toʻgʻri javob va izoh darhol koʻrsatiladi.</li>
         <li data-i18n="tst.howto.2"><b>Imtihon</b> rejimida natija faqat oxirida chiqadi; xohlasangiz vaqt cheklovini qoʻying.</li>
@@ -588,9 +590,8 @@ dialog p{margin:0 0 16px}
       var b = el('button', 'card');
       b.type = 'button';
       var bestTxt = (typeof best[s.id] === 'number') ? T('js.best', { pct: best[s.id] }) : T('js.notyet');
-      b.setAttribute('aria-label', sT(s, 'title') + '. ' + T('js.nq', { n: s.questions.length }) + '. ' + bestTxt);
       b.appendChild(el('span', 'tag', sT(s, 'tag')));
-      b.appendChild(el('h3', null, sT(s, 'title')));
+      b.appendChild(el('h2', null, sT(s, 'title')));
       b.appendChild(el('p', null, sT(s, 'desc')));
       var meta = el('span', 'meta');
       meta.appendChild(el('span', null, T('js.nq', { n: s.questions.length })));

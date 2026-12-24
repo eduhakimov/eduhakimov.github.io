@@ -297,8 +297,8 @@ img{max-width:100%}footer{margin-top:48px;padding-top:22px;border-top:1px solid 
 
 # Yuqori panel (logotip, til, rejim) va dizayn ulanishi — bosh sahifa bilan bir xil
 TEMA_HEAD = ("<script>try{var t=localStorage.getItem('eduhakimov.theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);var r=localStorage.getItem('eduhakimov.rang');if(r)document.documentElement.setAttribute('data-rang',r)}catch(e){}</script>\n"
-             '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap">'
+             ''
+             '<link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/fonts/fonts.css">'
              '<link rel="stylesheet" href="../dizayn.css">'
              '<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="/logo/icon-192.png"><link rel="apple-touch-icon" href="/logo/apple-touch-icon.png">\n')
 TOP = ('<header class="top"><div class="wrap"><a class="logo" href="../"><i>BH</i><span>Bahtiyorjon Hakimov</span></a>'

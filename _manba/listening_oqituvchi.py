@@ -8,6 +8,8 @@ openssl kerak (Git for Windows bilan keladi).
 """
 import base64, gzip, json, os, re, secrets, shutil, subprocess
 
+import listening_bolish
+
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP = os.path.join(REPO, "lingvix-listening")
 KALIT = os.path.join(os.path.dirname(REPO), "lingvix-oqituvchi-kalit.txt")
@@ -24,7 +26,7 @@ def malumot():
         m = re.search(r'<script id="%s"[^>]*>' % i, s)
         return json.loads(s[m.end():s.find("</script>", m.end())])
 
-    kitob, rasm, aud = blok("lsn-book"), blok("lsn-img"), blok("lsn-aud")
+    kitob, rasm, aud = listening_bolish.toliq(), blok("lsn-img"), blok("lsn-aud")
 
     def toza(h):
         return re.sub(r'(?is)<script.*?</script>|<img[^>]*>|\son\w+="[^"]*"', "", h or "")

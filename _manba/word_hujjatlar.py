@@ -537,8 +537,8 @@ BOSH = """<!doctype html>
 <title>{title} | Word darslik | Hakimov B.M.</title><meta name="description" content="{desc}">
 <link rel="canonical" href="https://eduhakimov.github.io/word/hujjatlar/{fayl_nomi}">
 <link rel="icon" href="../panel/belgi-32.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+
+<link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="../panel/panel.css?v=3"><link rel="stylesheet" href="hujjat.css?v=6"></head><body class="hj">
 <header class="bosh"><img src="../panel/belgi-64.png" alt="" width="36" height="36">
 <div><h1>{h1}</h1><p>{sub}</p></div><a class="sayt" href="{orqa}">{orqanom}</a></header>

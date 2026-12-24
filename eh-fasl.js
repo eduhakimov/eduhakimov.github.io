@@ -113,6 +113,12 @@
 
   /* ---------- sahna ---------- */
   var cv, cx, W = 0, H = 0, D = 1, Z = [], raf = 0, oldin = 0, vaqt = 0, fasl = '';
+  /* Yuk: telefonda soniyasiga 30 kadr va 1x aniqlik yetadi (zarralar yumshoq). Chizish baribir og'ir kelsa,
+     zarralar soni o'zi kamayadi (ulush); telefon qizimaydi va batareya tejaladi. */
+  var tel = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches), ulush = 1, sarf = 0, kadr = 0;
+  var zaif = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) || (navigator.connection && navigator.connection.saveData);
+  if (zaif) { ulush = 0.5; }
+  var ORA = tel || zaif ? 31 : 0;
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function yangi(z, tepadan) {
     z.d = rnd(0.35, 1); z.x = rnd(-20, W + 20); z.y = tepadan ? rnd(-60, -10) : rnd(0, H);
@@ -134,7 +140,7 @@
   function soni() {
     var zich = { qish: 10500, bahor: 40000, yoz: 34000, kuz: 46000 }[fasl], chek = { qish: 190, bahor: 60, yoz: 64, kuz: 46 }[fasl];
     var n = (W * H / zich) * [0, 0.5, 1, 1.8][S.kuch];
-    return Math.max(6, Math.min(Math.round(n), Math.round(chek * [0, 0.5, 1, 1.6][S.kuch])));
+    return Math.max(6, Math.round(Math.min(n, chek * [0, 0.5, 1, 1.6][S.kuch]) * ulush));
   }
   function toldir() {
     var n = soni();
@@ -143,14 +149,18 @@
   }
   function olcham() {
     if (!cv) { return; }
-    D = Math.min(window.devicePixelRatio || 1, 2); W = window.innerWidth; H = window.innerHeight;
+    var w = window.innerWidth, h = window.innerHeight;
+    // telefonda manzil qatori yashirinsa, faqat balandlik ozgina o'zgaradi: tuval qayta ochilmaydi (miltillash va ortiqcha ish bo'lmaydi)
+    if (fasl && Z.length && w === W && h <= H && H - h < 160) { return; }
+    D = tel || zaif ? 1 : Math.min(window.devicePixelRatio || 1, 1.5); W = w; H = h;
     cv.width = Math.round(W * D); cv.height = Math.round(H * D);
     cx.setTransform(D, 0, 0, D, 0, 0);
     if (fasl) { toldir(); }
   }
   function chiz(hozir) {
     raf = requestAnimationFrame(chiz);
-    var dt = Math.min((hozir - oldin) / 1000, 0.05); oldin = hozir; vaqt += dt;
+    if (ORA && hozir - oldin < ORA) { return; }
+    var dt = Math.min(Math.max(hozir - oldin, 0) / 1000, 0.05), bosh = performance.now(); oldin = hozir; vaqt += dt;
     cx.clearRect(0, 0, W, H);
     var shamol = Math.sin(vaqt * 0.23) * 14 + Math.sin(vaqt * 0.071) * 9, rs = RASM[fasl];
     for (var k = 0; k < Z.length; k++) {
@@ -172,6 +182,8 @@
       cx.drawImage(im, -z.s, -z.s, z.s * 2, z.s * 2); cx.restore();
     }
     cx.globalAlpha = 1;
+    sarf += performance.now() - bosh;
+    if (++kadr === 60) { if (sarf / 60 > 4 && ulush > 0.3) { ulush *= 0.6; toldir(); } sarf = kadr = 0; }
   }
   function toxta() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
   function yur() { if (!raf && S.on && !document.hidden) { oldin = performance.now(); raf = requestAnimationFrame(chiz); } }
@@ -187,7 +199,7 @@
       rasmlar();
     }
     cv.style.display = '';
-    var f = joriy(); if (f !== fasl) { fasl = f; Z = []; }
+    var f = joriy(); if (f !== fasl) { fasl = f; Z = []; W = 0; }
     olcham(); yur();
   }
 
@@ -277,8 +289,13 @@
     tugma.classList.toggle('eh-ss', ss); panel.classList.toggle('eh-ss', ss);
   }
 
+  // sahifa yuklanib, birinchi ko'rinish chizilgandan keyin boshlanadi: qor darsning ochilishini sekinlashtirmaydi
+  function kech(fn) {
+    function n() { setTimeout(function () { if (window.requestIdleCallback) { requestIdleCallback(fn, { timeout: 2500 }); } else { fn(); } }, 400); }
+    if (document.readyState === 'complete') { n(); } else { window.addEventListener('load', n); }
+  }
   function ishga() {
-    boshqaruv(); qur();
+    boshqaruv(); kech(qur);
     window.addEventListener('resize', olcham);
     document.addEventListener('visibilitychange', function () { if (document.hidden) { toxta(); } else { yur(); } });
     // boshqa varaqda o'zgartirilsa, bu yerda ham yangilanadi

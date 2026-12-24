@@ -11,7 +11,7 @@ KATEGORIYA = {
     "hujjat": {"uz": "Hujjatlar", "en": "Documents", "ru": "Документы", "zh": "文档", "rang": "#7a4fb5"},
     "media": {"uz": "Media", "en": "Media", "ru": "Медиа", "zh": "媒体", "rang": "#c0392b"},
     "biznes": {"uz": "Ish va biznes", "en": "Work and business", "ru": "Работа и бизнес", "zh": "工作与业务",
-               "rang": "#b9770e"},
+               "rang": "#955a00"},
     "muhandislik": {"uz": "Muhandislik", "en": "Engineering", "ru": "Инженерия", "zh": "工程", "rang": "#1e8449"},
     "fayl": {"uz": "Fayllar", "en": "Files", "ru": "Файлы", "zh": "文件", "rang": "#117a8b"},
     "tizim": {"uz": "Tizim va tarmoq", "en": "System and network", "ru": "Система и сеть", "zh": "系统与网络",

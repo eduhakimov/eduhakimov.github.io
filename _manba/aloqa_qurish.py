@@ -22,7 +22,7 @@ M = {
     "ok": ("Nusxalandi", "Copied", "Скопировано", "已复制"),
     "tg": ("Grafik dizayn darslari va materiallari", "Graphic design lessons and materials", "Уроки и материалы по графическому дизайну", "平面设计课程与资料"),
     "yt": ("Video darslar", "Video lessons", "Видеоуроки", "视频课程"),
-    "gh": ("Ochiq kodli darsliklar", "Open-source textbooks", "Учебники с открытым кодом", "开源教材"),
+    "gh": ("Darsliklar va loyihalar", "Textbooks and projects", "Учебники и проекты", "教材与项目"),
     "xh": ("Xato topdingizmi?", "Found a mistake?", "Нашли ошибку?", "发现错误？"),
     "xp": ("Xatda shu uchtasi bo'lsa, xatoni topish osonlashadi.", "These three details make a mistake easier to find.", "С этими тремя деталями ошибку легче найти.", "提供以下三项信息，更容易找到错误。"),
     "x1": ("Sahifa havolasi", "The page link", "Ссылка на страницу", "页面链接"),

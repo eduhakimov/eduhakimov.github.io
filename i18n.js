@@ -133,7 +133,7 @@
     '.i18n-g button{font:inherit;letter-spacing:.03em;margin:0;border:0;border-radius:0;background:transparent;color:var(--mut,var(--muted,inherit));padding:7px 10px;min-width:40px;min-height:30px;cursor:pointer;-webkit-appearance:none;appearance:none}' +
     '.i18n-g button+button{border-left:1px solid var(--line,rgba(127,127,127,.4))}' +
     '.i18n-g button:hover{color:var(--acc,var(--accent,inherit))}' +
-    '.i18n-g button[aria-pressed="true"]{background:var(--acc,var(--accent,#1f5fa8));color:var(--bg,#fff)}' +
+    '.i18n-g button[aria-pressed="true"]{background:var(--acct,var(--acc,var(--accent,#1f5fa8)));color:var(--accfg,var(--bg,#fff))}' +
     '.i18n-g button:focus-visible{outline:2px solid var(--acc,var(--accent,#1f5fa8));outline-offset:-3px}' +
     '@media print{.i18n-sw{display:none!important}}';
   var group = null;
@@ -166,7 +166,7 @@
       b.title = FULL[l];
       b.setAttribute('lang', HTML_LANG[l]);
       b.setAttribute('data-lang', l);
-      b.setAttribute('aria-label', FULL[l]);
+      b.setAttribute('aria-label', SHORT[l] + ' ' + FULL[l]);
       b.addEventListener('click', onClick);
       group.appendChild(b);
     }

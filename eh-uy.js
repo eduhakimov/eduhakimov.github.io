@@ -216,7 +216,7 @@
     if (!F[k.rf]) {
       css += v(s, "--f-body:Manrope,system-ui,sans-serif;--fb:Manrope,system-ui,sans-serif;--f-display:Unbounded,Manrope,system-ui,sans-serif");
       if (!document.getElementById("eh-f-bir")) {
-        var l = document.createElement("link"); l.id = "eh-f-bir"; l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700&display=swap"; document.head.appendChild(l);
+        var l = document.createElement("link"); l.id = "eh-f-bir"; l.rel = "stylesheet"; l.href = "https://eduhakimov.github.io/fonts/fonts.css"; document.head.appendChild(l);
       }
     }
     if (oila === "savod") {   // boshqa nomdagi o'zgaruvchilar va o'z fon qatlami (.atmo); modul ranglari o'rniga umumiy rang
@@ -265,7 +265,7 @@
       css += v("--onacc:" + (tun ? "#140a05" : "#ffffff"));
       if (!F[k.rf]) { css += v("--body:Manrope,system-ui,sans-serif;--disp:Unbounded,Manrope,system-ui,sans-serif"); }
     }
-    if (!F[k.rf] && !document.getElementById("eh-f-bir")) { var l = document.createElement("link"); l.id = "eh-f-bir"; l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700&display=swap"; document.head.appendChild(l); }
+    if (!F[k.rf] && !document.getElementById("eh-f-bir")) { var l = document.createElement("link"); l.id = "eh-f-bir"; l.rel = "stylesheet"; l.href = "https://eduhakimov.github.io/fonts/fonts.css"; document.head.appendChild(l); }
     return css;
   }
   // ilovalarda fon rangi body'ning o'zida qoladi, naqsh uning ustidagi qatlamga chiziladi
@@ -577,7 +577,7 @@
   var ID = ["eh-uy", "eh-kor", "eh-fasl", "eh-kp", "eh-fp", "eh-sso-ui", "eh-yig"];
   var st = document.createElement("style");
   st.textContent = "html.eh-yig-y #eh-uy,html.eh-yig-y #eh-kor,html.eh-yig-y #eh-fasl,html.eh-yig-y #eh-kp,html.eh-yig-y #eh-fp{visibility:hidden}" +
-    "#eh-yig{position:fixed;left:0;z-index:2147483000;width:22px;height:52px;padding:0;display:grid;place-items:center;border:1px solid rgba(255,255,255,.28);border-left:0;border-radius:0 14px 14px 0;background:rgba(20,22,26,.78);color:#fff;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.28)}" +
+    "#eh-yig{position:fixed;left:0;z-index:2147483000;width:26px;height:52px;padding:0;display:grid;place-items:center;border:1px solid rgba(255,255,255,.28);border-left:0;border-radius:0 14px 14px 0;background:rgba(20,22,26,.78);color:#fff;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.28)}" +
     "#eh-yig[hidden]{display:none}#eh-yig svg{width:14px;height:14px}#eh-yig:focus-visible{outline:2px solid #ff8a4c;outline-offset:2px}@media print{#eh-yig{display:none!important}}";
   document.head.appendChild(st);
   function joy() {
@@ -612,3 +612,9 @@
   if (document.body) { qur(); } else { document.addEventListener("DOMContentLoaded", qur); }
 })();
 ;(function(){var s=document.createElement('script');s.src='https://eduhakimov.github.io/himoya.js';document.head.appendChild(s);})(); /* kontent himoyasi */
+/* Internetsiz ochilish: xizmat ishchisi (sw.js) saytning har sahifasidan ro'yxatdan o'tadi, faqat bosh sahifadan emas */
+(function () {
+  if (location.hostname !== "eduhakimov.github.io" || !("serviceWorker" in navigator)) { return; }
+  function yoz() { navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(function () { }); }
+  if (document.readyState === "complete") { yoz(); } else { window.addEventListener("load", yoz); }
+})();

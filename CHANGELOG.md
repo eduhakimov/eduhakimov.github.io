@@ -1,5 +1,13 @@
 # O'zgarishlar tarixi
 
+## 2026-12-25
+- Tezlik: shriftlar Google'dan emas, saytning o'zidan yuklanadi (190 ga yaqin sahifa); fasl animatsiyasi sahifa ochilgandan keyin boshlanadi va telefonda yengil ishlaydi.
+- Lingvix Listening: test matni darajalarga bo'lindi (`lingvix-listening/daraja/`), sahifa 5,4 MB o'rniga 0,6 MB. Yangi skript: `_manba/listening_bolish.py`.
+- Galereya: kichik WebP rasmlar, kattalashtirish klaviatura bilan ham ishlaydi. O'yinlar: rasm faqat ekranga yaqinlashganda yuklanadi.
+- PWA: ochilgan sahifalar internetsiz ham ochiladi, internetsiz sahifa 4 tilda, yangi versiya eski keshda qolmaydi, ilova yorliqlari va belgisi.
+- Qulaylik: tugma va belgilar kontrasti, nuqtalar o'lchami, til tugmalari nomi, sarlavhalar tartibi.
+- Rasmiylik: darsliklar soni (31), aloqa, litsenziya va maxfiylik matnlari bir-biriga moslandi.
+
 ## 2026-12-24
 - Statistika: 1-dekabrdan beri sahifalar ochilishi kunlik grafikda (GoatCounter). Sahifa ostidagi hisoblagich bosh va yangi sahifalarda ham chiqadi.
 - O'qituvchi bo'limi: kalit bazaga o'zi yoziladi, muallif faqat o'qituvchi emailini qo'shadi.

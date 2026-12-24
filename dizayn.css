@@ -64,7 +64,7 @@ a{color:var(--acct)}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font:700 14px/1 var(--fb);text-decoration:none;transition:.25s;border:1px solid transparent}
 .btn svg{width:16px;height:16px;transition:transform .25s}
 .btn:hover svg{transform:translate(2px,-2px)}
-.btn-p{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;box-shadow:0 12px 30px -10px var(--acc)}
+.btn-p{background:linear-gradient(135deg,var(--acct),color-mix(in srgb,var(--acct) 84%,var(--acc2)));color:var(--accfg);box-shadow:0 12px 30px -10px var(--acc)}
 .btn-p:hover{transform:translateY(-2px);box-shadow:0 18px 40px -12px var(--acc)}
 .btn-g{border-color:var(--line2);color:var(--fg);background:var(--card)}
 .btn-g:hover{border-color:var(--acc);color:var(--acct)}
@@ -114,7 +114,7 @@ a{color:var(--acct)}
 .tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
 .tool{display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px 8px 16px;border:1px solid var(--line);border-radius:var(--r2);background:var(--card);font:600 12px/1.2 var(--fb);color:var(--mut);text-align:center;text-decoration:none;transition:.25s}
 .tool:hover{border-color:var(--b);color:var(--fg);transform:translateY(-3px);box-shadow:0 14px 30px -18px var(--b)}
-.tool em{margin-top:-6px;font:600 10px/1 var(--fb);font-style:normal;letter-spacing:.06em;color:#26A5E4;opacity:.85}
+.tool em{margin-top:-6px;font:600 10px/1 var(--fb);font-style:normal;letter-spacing:.06em;color:var(--mut)}
 .tool-kurs em{color:var(--b);opacity:1}.tool-kurs em::after{content:" →"}.tool-kurs{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--b) 45%,transparent)}
 .tool i{display:grid;place-items:center;width:46px;height:46px}.tool i svg{width:42px;height:42px;fill:var(--b)}
 
@@ -258,7 +258,7 @@ a{color:var(--acct)}
 .all-tg{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:12px;padding:14px 18px;border:1.5px dashed color-mix(in srgb,var(--acc) 45%,var(--line2));border-radius:var(--r2);background:color-mix(in srgb,var(--acc) 6%,transparent);color:var(--fg);font:700 14px/1 var(--fb);cursor:pointer;transition:.25s}
 .all-tg:hover{border-style:solid;border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
 .all-tg .ch{width:18px;height:18px;color:var(--acct);transition:transform .3s}.all-tg.ochiq .ch{transform:rotate(180deg)}
-.all-tg .cnt,.bn-all .cnt{display:inline-grid;place-items:center;min-width:26px;height:22px;padding:0 7px;border-radius:999px;background:var(--acc);color:#fff;font:800 11.5px/1 var(--fb)}
+.all-tg .cnt,.bn-all .cnt{display:inline-grid;place-items:center;min-width:26px;height:22px;padding:0 7px;border-radius:999px;background:var(--acct);color:var(--accfg);font:800 11.5px/1 var(--fb)}
 .bn-all .cnt{background:var(--acc2);color:#1a0b04}
 
 /* banner: "Barcha ilmiy ishlar" asosiy, ko'zga tashlanadigan; "Maqolani ochish" ikkinchi darajali */

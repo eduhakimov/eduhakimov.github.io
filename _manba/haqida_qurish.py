@@ -158,7 +158,7 @@ CSS = r"""<style>/*cv*/
 .tl:before,.tl i.fill{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--line2);border-radius:2px}
 .tl i.fill{bottom:auto;height:0;background:linear-gradient(var(--acc),var(--acc2));box-shadow:0 0 18px var(--acc)}
 .tl li{position:relative;display:grid;grid-template-columns:1fr 76px 1fr;align-items:center;min-height:190px}
-.tl .yr{font:800 clamp(56px,9vw,112px)/1 var(--fd);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px var(--line2);text-align:right;padding-right:26px;transition:-webkit-text-stroke-color .5s,color .5s;user-select:none}
+.tl .yr{font:800 clamp(56px,9vw,112px)/1 var(--fd);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--mut) 80%,transparent);text-align:right;padding-right:26px;transition:-webkit-text-stroke-color .5s,color .5s;user-select:none}
 .tl .nd{justify-self:center;display:grid;place-items:center;width:56px;height:56px;border-radius:18px;background:var(--card);border:1.5px solid var(--line2);color:var(--mut);position:relative;z-index:1;transition:all .45s}
 .tl .nd svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .tl .tx{padding:22px 0 22px 26px}
@@ -275,11 +275,11 @@ def build():
     tl = tl.replace('<span class="sr">', '<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">')
     ishlar, soni = haqida_ishlar.qur()
     st = "".join(f'<a href="{u}"><b{" id=tjYil" if x == "s.y" else ""}>{n}</b><span {k(x)}>{UZ[x]}</span></a>' for n, x, u in (
-        ("9+", "s.y", "#yol"), ("47", "s.p", "../ilmiy-ishlar/"), ("29", "s.d", "../#darsliklar"), ("24", "s.l", "#loyihalar"),
+        ("9+", "s.y", "#yol"), ("47", "s.p", "../ilmiy-ishlar/"), ("31", "s.d", "../#darsliklar"), ("24", "s.l", "#loyihalar"),
         (str(soni), "s.a", "#dasturlarim"), ("45", "s.c", "../yutuqlar/"), ("6", "s.g", "../ilmiy-ishlar/")))
     works = "".join(f'<a href="{u}"><b {k(x)}>{UZ[x]}</b>{"<em>" + n + "</em>" if n else ""}<span {k(x + "d")}>{UZ[x + "d"]}</span></a>' for x, u, n in (
         ("w1", "../ilmiy-ishlar/", "54"), ("w2", "../ishlar/", "64"), ("w3", "../yutuqlar/", "45"), ("w4", "../galereya/", ""),
-        ("w5", "../ishlar/logolar.html", ""), ("w6", "../#darsliklar", "29"), ("w7", "../qollanmalar/", ""), ("w8", "../xarita/", "")))
+        ("w5", "../ishlar/logolar.html", ""), ("w6", "../#darsliklar", "31"), ("w7", "../qollanmalar/", ""), ("w8", "../xarita/", "")))
     nav = '<nav class="tn">' + "".join(f'<a href="{u}" {k(x)}>{UZ[x]}</a>' for x, u in (
         ("w1", "../ilmiy-ishlar/"), ("n.proj", "#loyihalar"), ("n.apps", "#dasturlarim"), ("w3", "../yutuqlar/"), ("w4", "../galereya/"),
         ("n.con", "#aloqa"))) + "</nav>"
@@ -293,7 +293,7 @@ def build():
 <h1 {k("h1")}>{UZ["h1"]}</h1><p class="role" {k("role")}>{UZ["role"]}</p>
 <p class="loc">{pin}<span {k("loc")}>{UZ["loc"]}</span></p>
 <div class="act">{mail}{tg}<div class="soc2">{hero_soc}</div></div></div>
-<div class="pf"><img src="../photo.jpg" alt="Bahtiyorjon Hakimov" width="400" height="500"></div></section>
+<div class="pf"><img src="../photo-4x5.webp" alt="Bahtiyorjon Hakimov" width="480" height="600" fetchpriority="high"></div></section>
 <p class="intro" {k("intro")}>{UZ["intro"]}</p>
 <div class="stt">{st}</div>
 {ishlar}<section class="hb hbw" id="ishlarim"><h2 {k("h.num")}>{UZ["h.num"]}</h2><div class="wk">{works}</div></section>
