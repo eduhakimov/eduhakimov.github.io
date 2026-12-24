@@ -1,6 +1,7 @@
 /* Avtomatik yaratilgan: _manba/xarita_qurish.py. Qo'lda tahrirlamang. */
 (window.I18N_D=window.I18N_D||[]).push({
 "en": {
+"xr.bobur": "In Babur's footsteps: interactive journey",
 "xr.g.app": "Desktop apps",
 "xr.g.eng": "English",
 "xr.g.guide": "Guides",
@@ -87,6 +88,7 @@
 "xr.word": "Word course"
 },
 "ru": {
+"xr.bobur": "По следам Бабура: интерактивное путешествие",
 "xr.g.app": "Программы для компьютера",
 "xr.g.eng": "Английский язык",
 "xr.g.guide": "Руководства",
@@ -173,6 +175,7 @@
 "xr.word": "Курс Word"
 },
 "uz": {
+"xr.bobur": "Bobur izidan: interaktiv sayohat",
 "xr.g.app": "Kompyuter dasturlari",
 "xr.g.eng": "Ingliz tili",
 "xr.g.guide": "Qo'llanmalar",
@@ -259,6 +262,7 @@
 "xr.word": "Word darsligi"
 },
 "zh": {
+"xr.bobur": "追寻巴布尔的足迹：互动旅程",
 "xr.g.app": "桌面程序",
 "xr.g.eng": "英语",
 "xr.g.guide": "指南",

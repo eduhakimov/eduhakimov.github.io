@@ -34,6 +34,7 @@ M = {
  "g.app": ("Kompyuter dasturlari", "Desktop apps", "Программы для компьютера", "桌面程序"),
  "word": ("Word darsligi", "Word course", "Курс Word", "Word 教程"),
  "test": ("Test markazi", "Test centre", "Центр тестов", "测试中心"),
+ "bobur": ("Bobur izidan: interaktiv sayohat", "In Babur's footsteps: interactive journey", "По следам Бабура: интерактивное путешествие", "追寻巴布尔的足迹：互动旅程"),
  "typ": ("Tez yozish trenajyori", "Typing trainer", "Тренажёр набора", "打字练习"),
  "q.all": ("Barcha qo'llanmalar", "All guides", "Все руководства", "全部指南"),
  "q.g16": ("16 ta asosiy grammatika mavzusi", "16 key grammar topics", "16 основных тем грамматики", "16 个核心语法主题"),
@@ -103,7 +104,7 @@ def build():
     G = [
         ("g.uni", kartalar(idx, "darsliklar") + [x("/word/", "word")]),
         ("g.eng", ing + [x("/qollanmalar/grammatika-16-mavzu.html", "q.g16")]),
-        ("g.tool", [x("/tez-yozish/", "typ")] + kartalar(idx, "yozish")[1:] + [x("/testlar/", "test")]),
+        ("g.tool", [x("/tez-yozish/", "typ")] + kartalar(idx, "yozish")[1:] + [x("/testlar/", "test"), x("/bobur-izidan/", "bobur")]),
         ("g.guide", [x("/qollanmalar/ijtimoiy-faollik-indeksi.html", "q.ifi"), x("/qollanmalar/hemis-tizim-xatosi.html", "q.hemis"),
                      x("/qollanmalar/telegram-emoji-paketi.html", "q.emoji"), x("/qollanmalar/yulduz-logotipi.html", "q.star"),
                      x("/qollanmalar/", "q.all")]),
