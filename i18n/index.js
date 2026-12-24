@@ -94,6 +94,9 @@
 "idx.desc": "Free interactive courses: computer literacy, programming, graphics, artificial intelligence, English and touch typing, with experiments, tests and tasks. Author: Bahtiyorjon Hakimov, Andijan State University.",
 "idx.drs.less": "Collapse",
 "idx.drs.more": "Show all courses",
+"idx.e.hu.d": "Fill in the fields and see the A4 page next to them. Get a ready, editable Word file for an application, explanatory note, certificate, title page or essay.",
+"idx.e.hu.m": "Application · title page · essay · Word file",
+"idx.e.hu.n": "Document Maker",
 "idx.e.kz.d": "Page through our grammar book and 42-day vocabulary book, highlight the text, write notes and do the exercises on the page.",
 "idx.e.kz.m": "2 books · page turning · highlighting",
 "idx.e.kz.n": "Reading room",
@@ -148,7 +151,7 @@
 "idx.tn.guides": "Guides",
 "idx.tn.lib": "Reading room",
 "idx.tool.kurs": "Course",
-"idx.typ.sub": "A touch-typing trainer and a reading room for PDF books. Free, right in your browser."
+"idx.typ.sub": "A touch-typing trainer, a reading room for PDF books and a maker of ready Word documents. Free, right in your browser."
 },
 "ru": {
 "idx.c.ai": "Искусственный интеллект: использование современных AI-инструментов",
@@ -244,6 +247,9 @@
 "idx.desc": "Бесплатные интерактивные курсы: компьютерная грамотность, программирование, графика, искусственный интеллект, английский и быстрая печать. С опытами, тестами и заданиями. Автор: Бахтиёржон Хакимов, Андижанский государственный университет.",
 "idx.drs.less": "Свернуть",
 "idx.drs.more": "Показать все курсы",
+"idx.e.hu.d": "Заполните поля и сразу увидите лист А4. Скачайте готовый файл Word: заявление, объяснительная, справка, титульный лист или реферат.",
+"idx.e.hu.m": "Заявление · титул · реферат · файл Word",
+"idx.e.hu.n": "Мастер документов",
 "idx.e.kz.d": "Листайте нашу грамматику и словарь на 42 дня, выделяйте текст, пишите заметки и решайте упражнения прямо на странице.",
 "idx.e.kz.m": "2 книги · листание · пометки",
 "idx.e.kz.n": "Читальный зал",
@@ -298,7 +304,7 @@
 "idx.tn.guides": "Руководства",
 "idx.tn.lib": "Читальный зал",
 "idx.tool.kurs": "Курс",
-"idx.typ.sub": "Тренажёр быстрой печати и читальный зал для PDF-книг. Бесплатно, прямо в браузере."
+"idx.typ.sub": "Тренажёр быстрой печати, читальный зал для PDF-книг и мастер готовых документов Word. Бесплатно, прямо в браузере."
 },
 "uz": {
 "idx.c.ai": "Sun’iy intellekt: zamonaviy AI vositalaridan foydalanish",
@@ -394,6 +400,9 @@
 "idx.desc": "Bepul interaktiv darsliklar: kompyuter savodxonligi, dasturlash, grafika, sun'iy intellekt, ingliz tili va tez yozish. Tajriba, test va vazifalar bilan. Muallif: Bahtiyorjon Hakimov, Andijon davlat universiteti.",
 "idx.drs.less": "Yig'ish",
 "idx.drs.more": "Barcha darsliklarni ko'rsatish",
+"idx.e.hu.d": "Maydonlarni to'ldiring, yonida A4 varaq ko'rinadi. Ariza, tushuntirish xati, ma'lumotnoma, titul va referat qolipi tayyor Word faylda.",
+"idx.e.hu.m": "Ariza · titul · referat · Word fayl",
+"idx.e.hu.n": "Hujjat ustasi",
 "idx.e.kz.d": "Grammatika va 42 kunlik lug'at kitobini varaqlab o'qing, matnni belgilang, izoh yozing va mashqlarni bet ustida yeching.",
 "idx.e.kz.m": "2 ta kitob · varaqlash · belgilash",
 "idx.e.kz.n": "Kitob o'qish zali",
@@ -448,7 +457,7 @@
 "idx.tn.guides": "Qo'llanmalar",
 "idx.tn.lib": "O'qish zali",
 "idx.tool.kurs": "Darslik",
-"idx.typ.sub": "Klaviaturada tez yozish trenajyori va PDF kitoblar uchun o'qish zali. Bepul, brauzerda ishlaydi."
+"idx.typ.sub": "Klaviaturada tez yozish trenajyori, PDF kitoblar uchun o'qish zali va tayyor Word hujjatlari. Bepul, brauzerda ishlaydi."
 },
 "zh": {
 "idx.c.ai": "人工智能：现代 AI 工具的使用",
@@ -544,6 +553,9 @@
 "idx.desc": "免费互动课程：计算机基础、编程、图形设计、人工智能、英语和打字练习，配有实验、测试和作业。作者：安集延国立大学 Bahtiyorjon Hakimov。",
 "idx.drs.less": "收起",
 "idx.drs.more": "显示全部课程",
+"idx.e.hu.d": "填写内容即可看到 A4 页面，并下载可编辑的 Word 文件：申请书、情况说明、证明、封面和论文模板。",
+"idx.e.hu.m": "申请书 · 封面 · 论文 · Word 文件",
+"idx.e.hu.n": "文档助手",
 "idx.e.kz.d": "翻阅我们的语法书和42天词汇书，标注文字、写笔记，并直接在书页上做练习。",
 "idx.e.kz.m": "2 本书 · 翻页 · 标注",
 "idx.e.kz.n": "阅读室",
@@ -598,6 +610,6 @@
 "idx.tn.guides": "指南",
 "idx.tn.lib": "阅读室",
 "idx.tool.kurs": "课程",
-"idx.typ.sub": "打字练习器和 PDF 书籍阅读室。免费，在浏览器中使用。"
+"idx.typ.sub": "打字练习器、PDF 书籍阅读室和 Word 文档助手。免费，在浏览器中使用。"
 }
 });
