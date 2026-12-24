@@ -64,7 +64,8 @@
 .hu-ogoh{display:flex;gap:14px;margin:0 0 24px;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,#f5b80f 20%,var(--card)),var(--card));line-height:1.5}
 .hu-ogoh svg{flex:none;width:28px;height:28px;color:#f5b80f}
 .hu-soz p{margin:4px 0 16px;color:var(--mut)}
-.hu-soz-t{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-bottom:16px}
+.hu-soz-t{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-bottom:16px;align-items:end}
+.hu-soz-t div:has(select){grid-column:1/-1}
 .hu-maxfiy{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-top:22px;color:var(--mut);font-size:16px}
 .hu-maxfiy p{flex:1 1 260px;margin:0}
 

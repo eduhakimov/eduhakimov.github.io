@@ -37,6 +37,7 @@
   function olcham(o) {   /* foydalanuvchi o'zgartirgan qiymatlar xavfsiz chegarada */
     var r = {}, ch = { top: [0.5, 5], bottom: [0.5, 5], left: [1, 5], right: [0.5, 5], kegl: [10, 18], oraliq: [1, 2], xatboshi: [0, 3] };
     for (var k in SAHIFA) { var v = o && o[k] !== '' && o[k] != null ? +o[k] : NaN; r[k] = v >= ch[k][0] && v <= ch[k][1] ? v : SAHIFA[k]; }
+    r.raqam = o && o.raqam === 'center' ? 'center' : 'right';   /* sahifa raqami: odatda o'ngda (OAK 19-band) */
     return r;
   }
   /* bitta uslubning yakuniy o'lchamlari */
@@ -45,7 +46,7 @@
     return {
       nom: u.nom, asos: u.asos, oldin: u.oldin || 0, keyin: u.keyin || 0, oraliq: u.oraliq === 'asos' ? o.oraliq : 1,
       chap: u.chap ? Math.min(u.chap, w - 6) : 0, ong: u.ong || 0, osma: u.osma || 0, birinchi: u.birinchi === 'asos' ? o.xatboshi : 0,
-      tekis: u.tekis || 'left', qalin: !!u.qalin, kegl: o.kegl + (u.kegl || 0), keyingi: !!u.keyingi, birga: !!u.birga, bet: !!u.bet,
+      tekis: id === 'Footer' ? o.raqam : u.tekis || 'left', qalin: !!u.qalin, kegl: o.kegl + (u.kegl || 0), keyingi: !!u.keyingi, birga: !!u.birga, bet: !!u.bet,
       daraja: u.daraja, raqam: u.raqam, tab: (u.tab || []).map(function (t) { return [w + t[0], t[1], t[2] || 0]; })
     };
   }

@@ -88,8 +88,14 @@ with sync_playwright() as pw:
     ek = p.locator('.hu-ramka').count(); toc = p.locator('.hu-ramka').first.locator('.hu-toc span:last-child').all_inner_texts()
     with p.expect_download() as d: p.click('#ol')
     d.value.save_as(OUT / 'yuklangan' / f'chekka-12band-{ek}.docx'); p.click('#yop'); tek(ek == 17 and toc[-1] == '17', f'12 band: ekranda {ek} bet, oxirgi raqam {toc[-1]}')
+    ong = "(()=>{const r=document.querySelectorAll('.hu-ramka')[2],f=r.querySelector('.hu-oyoq'),g=document.createRange();g.selectNodeContents(f);const a=r.getBoundingClientRect(),b=g.getBoundingClientRect();return (b.left+b.width/2-a.left)/a.width})()"
+    tek(p.evaluate(ong) > .88, 'sahifa raqami odatda o\'ngda'); p.click('#soz summary'); p.select_option('#o-raqam', 'center'); orta = p.evaluate(ong)
+    tek(.51 < orta < .56, f"sahifa raqami matn o'rtasiga o'tdi {orta:.2f}"); p.locator('.hu-ramka').nth(2).scroll_into_view_if_needed(); p.screenshot(path=OUT / 'raqam.png')
+    with p.expect_download() as d: p.click('#ol')
+    d.value.save_as(OUT / 'yuklangan' / 'chekka-raqam-17.docx'); p.click('#yop'); p.reload(); p.wait_for_timeout(700)
+    tek(p.input_value('#o-raqam') == 'center', 'tanlov yangilanishda turadi'); p.click('#soz summary'); p.click('#sozq'); tek(p.input_value('#o-raqam') == 'right' and p.evaluate(ong) > .88, 'odatdagiga qaytdi'); p.click('#soz summary')
     p.click('.hu-tk .ol >> nth=5'); tek(p.locator('.hu-tk input').count() == 11 and p.locator('.hu-ramka').count() == 16, "band o'chirilganda bet kamayadi")
-    p.goto(ASOS + '#ariza'); p.wait_for_timeout(300); toldir(p, [x for x in ARIZA if x[0] not in ('fish',)])
+    p.goto(ASOS + '#ariza'); p.wait_for_timeout(300); tek(not p.locator('#o-raqam').count(), "arizada raqam sozlamasi yo'q"); toldir(p, [x for x in ARIZA if x[0] not in ('fish',)])
     p.locator('.hu-q[data-q=matn] summary').click(); p.fill('#m-matn', "Meni 3 kunga ozod qilishingizni so'rayman."); tek('ozod qilishingizni so\u2018rayman' in p.locator('.hu-oqim').inner_text(), "qo'lda yozilgan matn varaqda")
     p.click('.hu-q[data-q=matn] [data-qayt]'); tek('Oilaviy sharoitim tufayli' in p.input_value('#m-matn'), 'avtomatik yozuvga qaytdi')
     p.click('#soz summary'); toldir(p, [('fish', 'Aliyev Vali')]); [p.fill('#o-' + k, q) for k, q in (('left', '2.5'), ('kegl', '12'), ('oraliq', '1.15'), ('top', '99'))]

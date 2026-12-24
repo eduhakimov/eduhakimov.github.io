@@ -1,6 +1,6 @@
 # Hujjat ustasi: sxema va prinsiplar
 
-Holat: 2026-12-24, A-D bosqichlar qurildi va sinovdan o'tdi, E bosqichda foydalanuvchi tasdig'i kutilmoqda. Manzil: `/hujjat-ustasi/`.
+Holat: 2026-12-24, A-E bosqichlar tugadi, saytda ochiq. Haqiqiy telefonda sinov va arizani 2 daqiqada to'ldirish hali odam bilan tekshirilmagan. Manzil: `/hujjat-ustasi/`.
 
 **Bir gapda:** talaba hujjat turini tanlaydi, 4-10 ta maydonni to'ldiradi, yonida haqiqiy varaq ko'rinib turadi va tayyor, tahrirlanadigan Word faylni oladi.
 
@@ -89,10 +89,10 @@ Matn asosi: `_manba/word_hujjatlar.py` (`HUJJATLAR`, qismlar, `nega`, `asos`) va
 | Shrift | Times New Roman 14 | OAK 18-band, tavsiya |
 | Oraliq | ilmiy ishda 1,5; manzil blokida 1 | 1,5 OAK 18-band; qolgani amaliyot |
 | Xatboshi | 1,25 sm; dissertatsiyada 1,27 sm | 1,27 OAK; 1,25 amaliyot |
-| Sahifa raqami | pastki o'ng, titulda yo'q, keyingi bet 2 | OAK 19-band |
+| Sahifa raqami | pastki o'ng, titulda yo'q, keyingi bet 2; "Kafedram boshqacha so'raydi" bo'limida pastki o'rta ham tanlanadi | OAK 19-band; o'rta: amaliyot |
 | Titul joylashuvi | kafedra namunasi bo'yicha | rasmiy yagona o'lcham topilmagan |
 
-O'z DSt 1157:2008 matni ochilmagan: unga tayanib son yozilmaydi. Foydalanuvchi "Kafedram boshqacha so'raydi" bo'limida hoshiya, shrift o'lchami, oraliq va xatboshini o'zgartira oladi; qiymat profilda saqlanadi.
+O'z DSt 1157:2008 matni ochilmagan: unga tayanib son yozilmaydi. Foydalanuvchi "Kafedram boshqacha so'raydi" bo'limida hoshiya, shrift o'lchami, oraliq, xatboshi va sahifa raqami joyini o'zgartira oladi; qiymat profilda saqlanadi.
 
 ## 7. Til qoidalari (`til.js`)
 
@@ -178,6 +178,6 @@ Manba (faqat o'qildi): `D:\4. Loyihalar\2. Dasturlar\Yangi dasturiy loyihalar\` 
 
 - Mos keldi: hoshiya 3/1,5/2/2 sm, Times New Roman 14, ilmiy ishda oraliq 1,5, xatboshi 1,25 sm, qisqa ism va sana ko'rinishi.
 - Olindi: tushuntirish xatining yakuniy jumlasi (`make_templates.py`, `t_tushuntirish`), `keyin` maydonining namunasi sifatida.
-- Farq qoldi: sahifa raqami bizda pastki o'ngda (OAK 19-band), BMI formatlovchida pastda markazda (dastur andozasi, rasmiy manbasi ko'rsatilmagan).
+- Farq qoldi: sahifa raqami bizda pastki o'ngda (OAK 19-band), BMI formatlovchida pastda markazda (dastur andozasi, rasmiy manbasi ko'rsatilmagan). Foydalanuvchi ikkalasidan birini tanlaydi.
 - Farq qoldi: tutuq belgisi bizda U+2018 va U+2019, BMI formatlovchida U+02BB va U+02BC. Shu amal yoqilsa, u bizning faylni o'z belgisiga o'tkazadi, matn buzilmaydi.
 - Ataylab olinmadi: pasport, JSHSHIR, telefon, Excel, ishonchnoma, rezyume, obyektivka va boshqa shablonlar. Ular o'sha dasturning vazifasi.

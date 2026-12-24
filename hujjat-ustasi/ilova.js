@@ -260,12 +260,16 @@
       i.value = HU.olcham(profil.o)[s[0]];
       J.appendChild(el('div', {}, [el('label', { 'for': 'o-' + s[0], text: T(s[1]) }), i]));
     });
+    if (!natija.model.raqam) return;   /* faqat sahifa raqami bor hujjatda */
+    var t = el('select', { id: 'o-raqam', onchange: function () { profil.o.raqam = t.value; yoz(KP, profil); varaq(); } }, [el('option', { value: 'right', text: T("Pastda o'ngda") }), el('option', { value: 'center', text: T("Pastda o'rtada") })]);
+    t.value = HU.olcham(profil.o).raqam;
+    J.appendChild(el('div', {}, [el('label', { 'for': 'o-raqam', text: T("Sahifa raqami") }), t]));
   }
 
-  function hammasi() { turlar(); forma(); sozlar(); yangila(true); }
+  function hammasi() { turlar(); forma(); yangila(true); sozlar(); }
   function til() {   /* tarjima fayli faqat kerak bo'lganda yuklanadi */
     if (!window.I18N || window.I18N.lang() === 'uz' || til.yuk) return;
-    til.yuk = 1; document.head.appendChild(el('script', { src: '../i18n/hujjat-ustasi.js?v=1', onload: hammasi }));
+    til.yuk = 1; document.head.appendChild(el('script', { src: '../i18n/hujjat-ustasi.js?v=2', onload: hammasi }));
   }
 
   yukla(location.hash.slice(1)); hammasi(); til();
