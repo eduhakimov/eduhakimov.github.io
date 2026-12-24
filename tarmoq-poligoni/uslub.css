@@ -210,3 +210,10 @@
 }
 @media (max-width:480px){.tp-tr output{display:none}.tp-tr .tp-ab{flex:0 0 40px}.tp-pg{flex-wrap:wrap}.tp-pg select{flex:1 1 90px}.tp-pg button{flex:1 1 42%}.tp-seg.kich button{padding:0 7px}.tp-pg .tp-asos,.tp-pg .tp-tg{padding:0 12px}.tp-pr{grid-template-columns:28px minmax(0,1fr) 84px 60px;gap:6px}}
 @media (prefers-reduced-motion:reduce){.tp *,.ts .xal,.yz{animation-duration:.01ms!important;transition-duration:.01ms!important}.ts .xal{display:none}.yz{animation:none}}
+/* mavzu tanlanmagan, qurilmaning o'zi tungi rejimda: qobiq data-theme ni olib tashlaydi */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tp-b{--yer:#10160f;--yer2:#0a0f0b;--kon:rgba(186,214,140,.085);--kon2:rgba(186,214,140,.17);--sirt:#141a13;--sirt2:#1b2319;--chiz:rgba(206,226,184,.13);--chiz2:rgba(206,226,184,.26);
+  --bg:#0a0d09;--fg:#eef3e4;--mut:#a3ad94;--acc:#c5e552;--acc2:#4fcf9f;--acct:#cdea6b;--accfg:#12180a;--glow:rgba(160,205,70,.13);
+  --arp:#ffb84d;--icmp:#6cc4ff;--dhcp:#ff8fc9;--rip:#b9a2ff;--xato:#ff7a68;--jism:#36422f;--jism2:#242d20;--jism3:#171e15;--qir:#7f9366;--ekr1:#1f3324;--ekr2:#0c1510;--ekrch:#c5e552;--sim:#8b9d72;--port:#0b0f09}
+:root:not([data-theme="light"]) .tp-q .qb,:root:not([data-theme="light"]) .tp-qb .qb{--qir:#b4c896;--jism:#4a5a40;--jism2:#323e2c}
+:root:not([data-theme="light"]) .tp-xabar.xato{color:#1d0603}
+:root:not([data-theme="light"]) .port.yon-on circle{fill:var(--ekrch)}}

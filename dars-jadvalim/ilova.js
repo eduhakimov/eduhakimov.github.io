@@ -2,7 +2,8 @@
 (function () {
   'use strict';
   const { TURLAR, RANGLAR, qosh, farq, hk, dush, daq, soat, top, nusxa, yangiId, sanaladi } = DJ;
-  const KAL = 'eduhakimov.dars-jadvalim', KALG = KAL + '.google', T = (k, v) => I18N.t('dj.' + k, v), $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
+  /* '__' bilan boshlangan nomni sso.js bulutga ko'chirmaydi: jadval qurilmada qoladi */
+  const ESKI = 'eduhakimov.dars-jadvalim', KAL = '__dars-jadvalim', KALG = KAL + '.google', T = (k, v) => I18N.t('dj.' + k, v), $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), ilova = $('#dj'), oyna = $('#oyna'), sorov = $('#sorov');
   const tor768 = matchMedia('(max-width:760px)');
   let S = null, tarix = [], oldinga = [], D = null, nus = null, kir = null, saqlashXato = false, imp = null, gRej = null;
@@ -445,6 +446,7 @@
   ilova.addEventListener('touchend', e => { if (!sr || sud || Date.now() - (sudTugat.vaqt || 0) < 400) return; const t = e.changedTouches[0], x = t.clientX - sr[0]; if (Math.abs(x) > 70 && Math.abs(t.clientY - sr[1]) < 40 && Date.now() - sr[2] < 600) yurit(x < 0 ? 1 : -1); sr = null; }, { passive: true });
 
   /* ---------- ishga tushirish ---------- */
+  try { for (const q of ['', '.google']) { const x = localStorage.getItem(ESKI + q); if (x != null) { if (localStorage.getItem(KAL + q) == null) localStorage.setItem(KAL + q, x); localStorage.removeItem(ESKI + q); } } } catch (e) { /* yopiq xotira */ }
   try { const x = localStorage.getItem(KAL); if (x) S = DJ.tuzat(JSON.parse(x)); } catch (e) { /* buzuq yoki yopiq xotira */ }
   window.addEventListener('storage', e => { if (e.key === KAL && e.newValue) { try { const x = DJ.tuzat(JSON.parse(e.newValue)); if (x) { S = x; tarix = []; oldinga = []; if (!oyna.open) chiz(); } } catch (z) { /* boshqa oyna yozmoqda */ } } });
   oyna.addEventListener('close', () => { if (S) yur(); });
