@@ -371,7 +371,7 @@ a{color:var(--acct)}
 @media (max-width:760px){.hero.hu .sub{margin:15px auto 26px;font-size:16px}.hq{min-height:60px;padding:0 7px 0 18px;font-size:16px;border-radius:19px}.goals b{overflow-wrap:anywhere}.hq i{width:46px;height:46px;border-radius:13px}.stats.raqam{justify-content:flex-start;gap:8px 22px;margin-top:24px}.stats.raqam b{font-size:18px}}
 @media (max-width:460px){.goals a{padding:16px 14px}.goals b{font:800 clamp(13px,4vw,16px)/1.25 var(--fb);letter-spacing:-.02em}}
 /* Bosh sahifa: qatorlar to'liq to'lsin (4 ta karta 2x2, yolg'iz karta butun eniga, 12 dastur 6+6) */
-.kurslar.ing{grid-template-columns:repeat(2,1fr)}.kurslar.ing .kc{min-height:0}.kurslar.ing .kc:only-child{grid-column:1/-1}
+.kurslar.ing{grid-template-columns:repeat(2,1fr)}.kurslar.ing .kc{min-height:0}.kurslar.ing .kc:last-child:nth-child(odd){grid-column:1/-1}
 @media (min-width:761px){#dasturlar .tools{grid-template-columns:repeat(6,1fr)}}
 @media (max-width:760px){.kurslar.ing{grid-template-columns:1fr}}
 body>.foot{width:min(1040px,calc(100% - 40px));margin-inline:auto}
