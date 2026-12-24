@@ -420,15 +420,15 @@ for kod, sarlavha in BOLIMLAR:
           + '<div class="g">' + "".join(karta(i, L) for i in ISHLAR if i["bolim"] == kod) + "</div>\n")
 import dasturlar_qurish as DQ  # noqa: E402  desktop dasturlar bo'limi (ma'lumotlar: dasturlar.py)
 s += DQ.bolim(L, globals())
-OCH = '<a class="c" href="../"><span class="b o" data-i18n="badge.open">Ochiq</span>'
+OCH = '<a class="c" href="../ilmiy-ishlar/#%s"><span class="b o" data-i18n="badge.open">Ochiq</span>'
 s += (L.el("h2", "ish.h.sci", "Ilmiy ishlar", S("ish.h.sci")) + '<div class="g">'
-      + OCH + L.el("b", "ish.sci1.b", "47 ta ilmiy maqola va tezis", S("ish.sci1.b", p=47))
+      + OCH % "maqolalar" + L.el("b", "ish.sci1.b", "47 ta ilmiy maqola va tezis", S("ish.sci1.b", p=47))
       + L.el("p", "ish.sci1.p", "2024–2026 yillar: kompyuter grafikasi, After Effects animatsiyasi, UI/UX, SUMO GUI. Ko'pchiligi DOI bilan.", S("ish.sci1.p"))
       + '<span class="go" data-i18n="go.list">Ro\'yxat →</span></a>'
-      + OCH + L.el("b", "ish.sci2.b", "\"Kompyuter grafikasi\" o'quv qo'llanmasi", S("ish.sci2.b"))
+      + OCH % "qollanma" + L.el("b", "ish.sci2.b", "\"Kompyuter grafikasi\" o'quv qo'llanmasi", S("ish.sci2.b"))
       + L.el("p", "ish.sci2.p", "Djuraboyev M.K. bilan hammualliflikda, 2024, 162 bet, grif № 571-11.", S("ish.sci2.p"))
       + '<span class="go" data-i18n="go.more">Batafsil →</span></a>'
-      + OCH + L.el("b", "ish.sci3.b", "6 ta DGU/BGU guvohnomasi", S("ish.sci3.b"))
+      + OCH % "guvohnomalar" + L.el("b", "ish.sci3.b", "6 ta DGU/BGU guvohnomasi", S("ish.sci3.b"))
       + L.el("p", "ish.sci3.p", "Adliya vazirligida ro'yxatdan o'tgan dasturlar va ma'lumotlar bazalari: Smart traffic, Smart switch, davomat botlari.", S("ish.sci3.p"))
       + '<span class="go" data-i18n="go.list">Ro\'yxat →</span></a>'
       + '</div>\n')
@@ -458,7 +458,7 @@ for i in ISHLAR:
     s = bosh(L, "p.title", f'{i["nom"]} – Hakimov B.M.', {l: tt[l]["nom"] + " – Hakimov B.M." for l in TL},
              "p.desc", i["qisqa"], {l: tt[l]["qisqa"] for l in TL}, url,
              f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n')
-    s += ('<nav><a href="./" data-i18n="nav.works_back">← Barcha ishlar</a><a href="../" data-i18n="nav.sci_plain">Ilmiy ishlar</a>'
+    s += ('<nav><a href="./" data-i18n="nav.works_back">← Barcha ishlar</a><a href="../ilmiy-ishlar/" data-i18n="nav.sci_plain">Ilmiy ishlar</a>'
           '<a href="' + TG + '">Telegram</a></nav>\n')
     s += ('<span class="b y" data-i18n="badge.closedproj">Yopiq loyiha</span>'
           + L.el("h1", "p.nom", i["nom"], {l: tt[l]["nom"] for l in TL})

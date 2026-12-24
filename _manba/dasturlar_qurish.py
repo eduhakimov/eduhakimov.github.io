@@ -187,7 +187,7 @@ def sahifalar(OUT, g):
                          '<script type="application/ld+json">%s</script>\n<style>%s</style>\n'
                          % (json.dumps(ld, ensure_ascii=False), CSS))
         nav = '<nav><a href="./#dasturlar" data-i18n="nav.works_back">← Barcha ishlar</a>' \
-              '<a href="../" data-i18n="nav.sci_plain">Ilmiy ishlar</a>'
+              '<a href="../ilmiy-ishlar/" data-i18n="nav.sci_plain">Ilmiy ishlar</a>'
         if dl:
             nav += '<a href="%s">GitHub</a>' % e(repo)
         html += nav + '<a href="%s">Telegram</a></nav>\n' % g["TG"]
