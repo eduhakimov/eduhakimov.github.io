@@ -16,7 +16,9 @@ R = lambda p: io.open(os.path.join(ROOT, p), encoding="utf-8", newline="").read(
 W = lambda p, s: io.open(os.path.join(ROOT, p), "w", encoding="utf-8", newline="").write(s)
 
 KEEP = ("title desc alt eye h1 role c.b k.tools k.proj k.lang all s.p s.d s.l s.c "
-        "a1 a1d a2 a2d a3 a3d a4 a4d a5 a5d a6 a6d pr1 pr1d pr2 pr2d pr3 pr3d").split()
+        "a1 a1d a2 a2d a3 a3d a4 a4d a5 a5d a6 a6d pr1 pr1d pr2 pr2d pr3 pr3d "
+        # bosh sahifadan ko'chgan profillar va nashrlar (haqida_profillar.html, haqida_nashrlar.html)
+        "bn.art bn.open bn.st h.links h.papers k.links k.papers nav.adu nav.awards nav.works papers.sub2 pb.all").split()
 
 UZ = {
  "title": "Men haqimda – Bahtiyorjon Hakimov | Andijon davlat universiteti",
@@ -263,7 +265,7 @@ def build():
 <div class="bl two"><section><h2 {k("h.res")}>{UZ["h.res"]}</h2><ul class="res">{res}</ul></section>
 <section><h2 {k("k.tools")}>{UZ["k.tools"]}</h2><div class="tls">{"".join(tiles)}</div>
 <div class="pl"><h3 {k("k.proj")}>{UZ["k.proj"]}</h3>{pj}<a class="btn btn-g" href="../ishlar/" {k("all")}>{UZ["all"]}</a></div></section></div>
-<section class="ctc" id="aloqa"><div><h2 {k("c.h")}>{UZ["c.h"]}</h2><p {k("c.t")}>{UZ["c.t"]}</p></div><div class="act">{mail}{tg}</div></section>
+{R("_manba/haqida_nashrlar.html")}{R("_manba/haqida_profillar.html")}<section class="ctc" id="aloqa"><div><h2 {k("c.h")}>{UZ["c.h"]}</h2><p {k("c.t")}>{UZ["c.t"]}</p></div><div class="act">{mail}{tg}</div></section>
 <details class="oth"><summary {k("k.lang")}>{UZ["k.lang"]}</summary><div class="lng">{lang_ps}</div><p class="alt" {k("alt")}>{UZ["alt"]}</p></details>
 </main>
 '''

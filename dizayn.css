@@ -345,3 +345,22 @@ a{color:var(--acct)}
 }
 
 .teaser{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:22px 24px;border:1px solid var(--line);border-radius:var(--r2);background:var(--card)}.teaser p{margin:0;flex:1 1 320px;min-width:0;max-width:62ch;color:var(--mut);font-size:15px;line-height:1.6}
+
+/* Bosh sahifa boshi: foydalanuvchi uchun qidiruv va yo'nalishlar */
+.hu{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;padding:72px 0 44px}
+.hero.hu h1{margin:0 0 20px;font-size:clamp(32px,10.400cqi,68px);line-height:1.02;text-transform:none;text-wrap:balance;background:linear-gradient(100deg,var(--fg) 35%,var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.hu .sub{max-width:520px;font-size:17px}
+.hq{display:flex;align-items:center;gap:12px;width:100%;max-width:520px;min-height:58px;padding:0 20px;border:1px solid var(--line2);border-radius:18px;background:var(--card);color:var(--mut);font:500 16px/1.3 var(--fb);text-align:left;cursor:text;box-shadow:var(--shadow);transition:border-color .2s}
+.hq:hover,.hq:focus-visible{border-color:var(--acc)}
+.hq svg{flex:none;width:21px;height:21px;color:var(--acct)}
+.goals{border:1px solid var(--line);border-radius:26px;background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 13%,var(--card)),var(--card) 55%);box-shadow:var(--shadow);overflow:hidden}
+.goals a{display:grid;grid-template-columns:50px minmax(0,1fr) 20px;gap:16px;align-items:center;padding:19px 22px;color:var(--fg);text-decoration:none;transition:background .2s}
+.goals a+a{border-top:1px solid var(--line)}
+.goals a:hover,.goals a:focus-visible{background:color-mix(in srgb,var(--acc) 9%,transparent)}
+.goals i{display:grid;place-items:center;width:50px;height:50px;border-radius:15px;background:linear-gradient(140deg,var(--acc),var(--acc2));color:var(--accfg)}
+.goals i svg{width:25px;height:25px}
+.goals b{display:block;font:700 17px/1.3 var(--fb)}
+.goals small{display:block;margin-top:3px;color:var(--mut);font-size:14px;line-height:1.4}
+.goals .go{width:20px;height:20px;color:var(--mut)}
+@media (max-width:900px){.hu{grid-template-columns:minmax(0,1fr);gap:30px;padding:36px 0 32px}.hu .sub,.hq{max-width:none}}
+@media (max-width:760px){.goals a{padding:15px 16px;gap:14px}}

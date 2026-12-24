@@ -31,17 +31,17 @@ for k, (t, a, jr, href, doi, yil) in enumerate(slides):
     items.append(
         '<article class="bn-s%s" aria-roledescription="slide" aria-label="%d / %d">'
         '<div class="bn-yil">%s</div>'
-        '<div class="bn-m"><span class="bn-k"><span data-i18n="idx.bn.art">Ilmiy maqola</span> · %02d/%02d</span>'
+        '<div class="bn-m"><span class="bn-k"><span data-i18n="hq.bn.art">Ilmiy maqola</span> · %02d/%02d</span>'
         '<h3>%s</h3><p class="bn-a">%s</p><p class="bn-j">%s</p>'
-        '<div class="bn-f">%s<a class="btn bn-open" href="%s"><span data-i18n="idx.bn.open">Maqolani ochish</span>%s</a></div></div>'
+        '<div class="bn-f">%s<a class="btn bn-open" href="%s"><span data-i18n="hq.bn.open">Maqolani ochish</span>%s</a></div></div>'
         '</article>' % (" on" if k == 0 else "", k + 1, n, yil, k + 1, n, t, a, jr,
                          ('<span class="bn-doi">DOI: %s</span>' % doi) if doi else "", href, OQ))
 BANNER = ('<!--BANNER_BOSHI--><div class="bn" id="bn" aria-roledescription="carousel" tabindex="0">'
           '<div class="bn-t">' + "".join(items) + '</div>'
           '<button type="button" class="bn-o bn-l" aria-label="Oldingi">' + CH + '</button>'
           '<button type="button" class="bn-o bn-r" aria-label="Keyingi">' + CR + '</button>'
-          '<div class="bn-ft"><span class="bn-st" data-i18n="idx.bn.st">47 ta maqola va tezis · 1 ta o\'quv qo\'llanma · 6 ta guvohnoma</span>'
-          '<span class="bn-ln"><a class="bn-all" href="ilmiy-ishlar/"><span data-i18n="idx.pb.all">Barcha ilmiy ishlar</span><b class="cnt">54</b>' + OQ + '</a>'
+          '<div class="bn-ft"><span class="bn-st" data-i18n="hq.bn.st">47 ta maqola va tezis · 1 ta o\'quv qo\'llanma · 6 ta guvohnoma</span>'
+          '<span class="bn-ln"><a class="bn-all" href="../ilmiy-ishlar/"><span data-i18n="idx.pb.all">Barcha ilmiy ishlar</span><b class="cnt">54</b>' + OQ + '</a>'
           '<a class="bn-ic" href="https://orcid.org/0009-0001-7222-3508" title="ORCID" style="--b:#A6CE39">' + ik.svg("orcid") + '</a>'
           '<a class="bn-ic" href="https://scholar.google.com/citations?user=kTUbDqIAAAAJ" title="Google Scholar" style="--b:#4285F4">' + ik.svg("googlescholar") + '</a></span></div>'
           '<div class="bn-bar"><i></i></div></div>'
@@ -58,7 +58,7 @@ BANNER = ('<!--BANNER_BOSHI--><div class="bn" id="bn" aria-roledescription="caro
           'play()})();</script><!--BANNER_OXIRI-->')
 
 if __name__ == "__main__":
-    P = os.path.join(ROOT, "index.html")
+    P = os.path.join(ROOT, "_manba", "haqida_nashrlar.html")  # keyin: haqida_qurish.py, i18n_qurish.py
     s = io.open(P, encoding="utf-8").read()
     i = s.index('<section class="sec" id="nashrlar">'); j = s.index("</section>", i)
     sec = s[i:j]

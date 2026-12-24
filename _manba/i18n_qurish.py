@@ -84,6 +84,8 @@ def main():
         for key, vals in list(matn.items()) + list(attr.items()):
             if key in tarjima_uz.COMMON:
                 continue  # umumiy lug'atda bor
+            if key.startswith("oy."):
+                continue  # o'yinlar bo'limi: lug'ati oyinlar/ ichida
             assert key.startswith(pre), (fayl, key)
             assert len(set(vals)) == 1, ("bitta kalit - har xil matn", key)
             d["uz"][key] = vals[0]
