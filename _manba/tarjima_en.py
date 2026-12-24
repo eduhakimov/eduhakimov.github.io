@@ -33,6 +33,9 @@ COMMON = {
 
 # ---------------------------------------------------------------- index.html
 INDEX = {
+    "c.mat": "Data analytics and analysis",
+    "c.mat.m": "University course · 12 lectures · 18 practical classes",
+    "c.mat.d": "From a raw table to a well-founded decision, with visual simulators and in-browser Python and SQL.",
     "c.ntr": "Neural networks and deep learning",
     "c.ntr.m": "University course · 12 lectures · 18 lab works",
     "c.ntr.d": "From a single neuron to CNN, LSTM and the Transformer, with visual simulators and in-browser Python.",
