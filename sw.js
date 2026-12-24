@@ -36,7 +36,8 @@ self.addEventListener("activate", function (e) {
 
 function sahifa(e) {
   var k = kalit(e.request.url);
-  var tarmoq = fetch(e.request).then(function (r) {
+  // no-cache: brauzerning o'z keshi (GitHub 10 daqiqa beradi) chetlab o'tiladi, o'zgarmagan sahifaga 304 keladi
+  var tarmoq = fetch(e.request, { cache: "no-cache" }).then(function (r) {
     if (r.ok && r.type === "basic" && k.indexOf("/offline.html") < 0 && !r.redirected && /text\/html/.test(r.headers.get("content-type") || "")) {
       e.waitUntil(Promise.all([saqla(SAHIFA, k, r.clone(), SAHIFA_SONI), asosiyni().catch(function () { })]));
     }
