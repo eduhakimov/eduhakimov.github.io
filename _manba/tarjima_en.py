@@ -33,6 +33,9 @@ COMMON = {
 
 # ---------------------------------------------------------------- index.html
 INDEX = {
+    "c.ntr": "Neural networks and deep learning",
+    "c.ntr.m": "University course · 12 lectures · 18 lab works",
+    "c.ntr.d": "From a single neuron to CNN, LSTM and the Transformer, with visual simulators and in-browser Python.",
     "sn.k": "Another challenge", "sn.l": "Courses",
     "e.hu.n": "Document Maker",
     "e.hu.m": "Application · title page · essay · Word file",
