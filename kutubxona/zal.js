@@ -10,7 +10,7 @@ const tx = async (st, m, f) => { const d = await db; return new Promise((ok, no)
 const all = () => tx("kitob", "readonly", s => s.getAll()), putB = b => tx("kitob", "readwrite", s => s.put(b));
 /* --- javon --- */
 async function shelf() {
-  const L = (await all()).sort((a, b) => b.t - a.t), box = $("#kzShelf"); box.innerHTML = L.length ? "" : `<p class="kz-empty">${T("empty")}</p>`;
+  const L = (await all()).sort((a, b) => b.t - a.t), box = $("#kzShelf"); box.innerHTML = ""; $("#kzMy").hidden = !L.length;
   for (const b of L) {
     const e = el(`<div class="kz-b"><button class="op" type="button"><span class="cv"><img alt="" src="${b.cover}"></span><b>${esc(b.name)}</b><small>${b.page} / ${b.n} ${T("page")}${b.links.length ? " · " + b.links.length + " " + T("lesk") : ""}</small></button><button class="rm" type="button" aria-label="${esc(T("del") + ": " + b.name)}">×</button></div>`);
     $(".op", e).onclick = () => open(b.id);
@@ -18,7 +18,7 @@ async function shelf() {
     box.append(e);
   }
 }
-async function add(files) {
+async function add(files, kat) {
   const m = $("#kzMsg"); let last;
   for (const f of files) {
     if (!/pdf$/i.test(f.type) && !/\.pdf$/i.test(f.name)) { m.textContent = T("notpdf"); continue; }
@@ -29,7 +29,7 @@ async function add(files) {
         const d = await P.getDocument({ data: buf.slice(0) }).promise, pg = await d.getPage(1), v = pg.getViewport({ scale: 360 / pg.getViewport({ scale: 1 }).width }), c = document.createElement("canvas"); c.width = v.width; c.height = v.height;
         await pg.render({ canvasContext: c.getContext("2d"), viewport: v }).promise;
         await tx("fayl", "readwrite", s => s.put(new Blob([buf], { type: "application/pdf" }), id));
-        await putB({ id, name: f.name.replace(/\.pdf$/i, "").replace(/_+/g, " "), n: d.numPages, page: 1, t: Date.now(), cover: c.toDataURL("image/jpeg", .82), ink: {}, notes: [], marks: [], links: [] }); d.destroy();
+        await putB({ id, name: f.name.replace(/\.pdf$/i, "").replace(/_+/g, " "), n: d.numPages, page: 1, t: Date.now(), cover: c.toDataURL("image/jpeg", .82), ink: {}, notes: [], marks: [], links: [], kat }); d.destroy();
         if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
       }
       last = id; m.textContent = "";
@@ -37,12 +37,29 @@ async function add(files) {
   }
   await shelf(); if (last && files.length === 1) open(last);
 }
+/* --- kitoblar katalogi --- */
+const KAT = window.KZ_KAT, KI = { dwu: ["kitob", 0], ht1: ["kitob", 1], ht2: ["kitob", 2], ht3: ["kitob", 3], en1: ["mavzu", 0], en2: ["mavzu", 1], en3: ["mavzu", 2], en4: ["mavzu", 3] };
+const KR = { tm: /test ?master/, tyv: /test.your.voc/, nav: /navigate/ };
+const getBog = async () => bog = bog || await (await fetch("bog.json?v=1")).json();
+const mine = (b, id) => { if (b.kat) return b.kat === id; const nm = b.name.toLowerCase(), q = KI[id]; if (!q) return !!KR[id] && KR[id].test(nm); const x = bog && bog[q[0]][q[1]]; return !!x && (!x.n || x.n === b.n) && new RegExp(x.re).test(nm); };
+async function book(id) {
+  const [name, url] = KAT[id], q = KI[id]; let L = [], err = 0;
+  if (url) try { const g = await getBog(); L = q ? g[q[0]][q[1]].l : g.test.map(x => [x[0] + ". " + x[1], x[2]]); } catch (_) { err = 1; }
+  const own = (await all()).find(b => mine(b, id));
+  const m = el(`<dialog class="kz-bk" aria-label="${esc(name)}"><header><img src="muqova/${id}.webp?v=1" alt="" width="60" height="80"><h2>${esc(name)}</h2><button type="button" class="x" aria-label="${esc(T("close"))}">×</button></header><div class="ac">${url ? `<a class="kz-btn" href="${esc(url)}">${T("k_open")}</a>` : ""}<button type="button" class="kz-btn ${url ? "gh" : ""}" data-pdf>${T(own ? "k_pdf" : "k_add")}</button><input type="file" accept="application/pdf,.pdf" hidden></div>${err || !url ? `<p>${T(err ? "k_err" : "k_no")}</p>` : `<input class="q" type="text" enterkeyhint="search" placeholder="${esc(T("k_f"))}" aria-label="${esc(T("k_f"))}"><ol>${L.map(l => `<li><a href="${esc(l[1])}">${esc(l[0])}</a></li>`).join("")}</ol>`}</dialog>`);
+  const f = $("input[type=file]", m); m.onclose = () => m.remove(); $(".x", m).onclick = () => m.close(); m.onclick = v => { if (v.target === m) m.close(); };
+  $("[data-pdf]", m).onclick = () => { if (own) { m.close(); open(own.id); } else f.click(); };
+  f.onchange = () => { if (f.files.length) { const F = [...f.files]; m.close(); add(F, id === "ielts" ? undefined : id); } };
+  const s = $(".q", m); if (s) s.oninput = () => { const w = s.value.trim().toLowerCase(); m.querySelectorAll("li").forEach(x => x.hidden = !x.textContent.toLowerCase().includes(w)); };
+  document.body.append(m); m.showModal();
+}
+document.querySelectorAll("[data-kitob]").forEach(b => b.onclick = () => book(b.dataset.kitob));
 /* tanish kitobga raqamli darslarni o'zi ulaydi (bog.json) */
 let bog; const norm = s => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 async function match(b) {
-  try { bog = bog || await (await fetch("bog.json?v=1")).json(); } catch (_) { return; }
-  const nm = b.name.toLowerCase(), k = bog.kitob.find(x => x.n === b.n && new RegExp(x.re).test(nm)), m = /^\s*(\d{1,3})\s*[-.]\s*(.+)$/.exec(b.name), t = m && bog.test.find(x => x[0] === +m[1] && norm(x[1]).slice(0, 14) === norm(m[2]).slice(0, 14));
-  b.pick = (bog.mavzu.find(x => new RegExp(x.re).test(nm)) || {}).l || null;
+  try { await getBog(); } catch (_) { return; }
+  const nm = b.name.toLowerCase(), k = bog.kitob.find((x, i) => x.n === b.n && (b.kat ? KI[b.kat] && KI[b.kat][0] === "kitob" && KI[b.kat][1] === i : new RegExp(x.re).test(nm))), m = /^\s*(\d{1,3})\s*[-.]\s*(.+)$/.exec(b.name), t = m && bog.test.find(x => x[0] === +m[1] && norm(x[1]).slice(0, 14) === norm(m[2]).slice(0, 14));
+  b.pick = (bog.mavzu.find((x, i) => b.kat ? KI[b.kat] && KI[b.kat][0] === "mavzu" && KI[b.kat][1] === i : new RegExp(x.re).test(nm)) || {}).l || null;
   if (b.bog) return; if (k) b.links.push(...k.l.map(l => ({ s: l[0], u: l[1], a: l[2], b: l[3] }))); else if (t) b.links.push({ s: t[1], u: t[2], a: 1, b: b.n });
   if (k || t) { b.bog = 1; await putB(b); }
 }

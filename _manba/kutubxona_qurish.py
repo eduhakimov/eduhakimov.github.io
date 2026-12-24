@@ -20,7 +20,23 @@ S = {  # sahifa matnlari
  "f3": ("Raqamli darslar", "Digital lessons", "Цифровые уроки", "数字课程"),
  "f3d": ("Kitob sahifasiga saytdagi darsni ulang: u kitob yonida ochiladi.", "Link a lesson from this site to a page: it opens next to the book.", "Привяжите урок с сайта к странице: он откроется рядом с книгой.", "将本站课程关联到书页，课程会在书旁打开。"),
 }
+S.update({
+ "k.h": ("Kitoblar", "Books", "Книги", "书籍"),
+ "k.s": ("Kitobni tanlang: raqamli darslari shu yerda ochiladi, PDF nusxangiz bo'lsa, betlariga o'zi ulanadi.", "Choose a book: its digital lessons open here, and if you have the PDF, they link to its pages automatically.", "Выберите книгу: цифровые уроки открываются здесь, а если у вас есть PDF, они сами привяжутся к страницам.", "选择一本书：数字课程在此打开；如果您有 PDF，课程会自动关联到书页。"),
+ "my.h": ("Mening PDF kitoblarim", "My PDF books", "Мои PDF-книги", "我的 PDF 书籍"),
+ "k.l": ("ta dars", "lessons", "уроков", "课"),
+ "k.pdf": ("Faqat PDF nusxangiz bilan", "With your own PDF only", "Только с вашим PDF", "仅限您自己的 PDF"),
+})
+LR, GM = "https://eduhakimov.github.io/lingvix-reading/", "https://eduhakimov.github.io/grammatika-metro/"
+# id, nom, tom, asosiy havola, rang juftligi, darslar soni
+KAT = [["dwu", "Daily Warm-Ups Reading", "", LR, "#b8431b", "#f39a4a", 155], ["ielts", "Thematic IELTS Reading", "", LR, "#123f7a", "#3f8fe0", 200]]
+KAT += [["ht%d" % n, "Hot Topics", str(n), LR + "kitoblar/#ht%d/0" % n, c1, c2, k] for n, c1, c2, k in ((1, "#8d1f3c", "#ef6a6a", 16), (2, "#5b2a86", "#b77be0", 17), (3, "#0f5c55", "#3fbfa5", 16))]
+KAT += [["en%d" % n, "Enterprise Grammar", str(n), GM + "#enterprise/%d/0/0" % n, c1, c2, k] for n, c1, c2, k in ((1, "#21603a", "#6cc27a", 16), (2, "#7a5a0b", "#e2b13c", 16), (3, "#1f4e79", "#5bb4d8", 26), (4, "#6b2d5c", "#d679b4", 20))]
+KAT += [["tm", "Test Master", "", "", "#34363f", "#7b8194", 0], ["tyv", "Test Your Vocabulary", "1", "", "#3d3a33", "#94886f", 0], ["nav", "Navigate A1", "", "", "#2c4238", "#6f9683", 0]]
 T = {
+ "k_open": ("Raqamli kitobni ochish", "Open the digital book", "Открыть цифровую книгу", "打开数字版"), "k_pdf": ("PDF nusxamni ochish", "Open my PDF", "Открыть мой PDF", "打开我的 PDF"), "k_add": ("PDF nusxamni qo'shish", "Add my PDF", "Добавить мой PDF", "添加我的 PDF"),
+ "k_f": ("Darsni qidirish", "Find a lesson", "Найти урок", "查找课程"), "k_no": ("Bu kitobning raqamli darslari hali yo'q. PDF nusxangizni qo'shib, o'qish va belgilash mumkin.", "This book has no digital lessons yet. Add your PDF to read and mark it up.", "Цифровых уроков для этой книги пока нет. Добавьте свой PDF, чтобы читать и делать пометки.", "本书暂无数字课程。添加您的 PDF 即可阅读和标注。"),
+ "k_err": ("Darslar ro'yxati yuklanmadi. Internetni tekshirib, qayta oching.", "The lesson list did not load. Check your connection and reopen.", "Список уроков не загрузился. Проверьте интернет и откройте снова.", "课程列表加载失败，请检查网络后重试。"),
  "empty": ("Javon hozircha bo'sh. Birinchi kitobni qo'shing.", "The shelf is empty. Add your first book.", "Полка пока пуста. Добавьте первую книгу.", "书架是空的，请添加第一本书。"),
  "page": ("bet", "p.", "стр.", "页"), "del": ("O'chirish", "Delete", "Удалить", "删除"),
  "delq": ("Kitob va undagi belgilar shu qurilmadan o'chirilsinmi?", "Delete this book and its marks from this device?", "Удалить книгу и пометки с этого устройства?", "要从此设备删除该书及其标注吗？"),
@@ -66,21 +82,23 @@ d = lambda k, t="span", c="": f'<{t}{c} data-i18n="kz.{k}">{S[k][0]}</{t}>'
 i18n = {l: {"kz." + k: v[i] for k, v in S.items()} for i, l in enumerate(L)}
 TT = {l: {k: v[i] for k, v in T.items()} for i, l in enumerate(L)}
 js = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/")
+kat = "".join(f'<button class="kz-kb" type="button" data-kitob="{k}"><img src="muqova/{k}.webp?v=1" alt="" width="600" height="800" loading="lazy" decoding="async" style="background:{a}"><b>{n}{" " + v if v else ""}</b><small>' + (f'{c} <span data-i18n="kz.k.l">{S["k.l"][0]}</span>' if c else f'<span data-i18n="kz.k.pdf">{S["k.pdf"][0]}</span>') + "</small></button>" for k, n, v, u, a, b, c in KAT)
 h = f'''<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-i18n="kz.title">{S["title"][0]}</title>
 <meta name="description" data-i18n-attr="content:kz.desc" content="{e(S["desc"][0])}">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o'g'li"><link rel="canonical" href="{B}kutubxona/"><meta property="og:image" content="{B}logo/og-bosh.png">
-{pre}<link rel="stylesheet" href="zal.css?v=4"><link rel="icon" href="/favicon.ico" sizes="any">
+{pre}<link rel="stylesheet" href="zal.css?v=7"><link rel="icon" href="/favicon.ico" sizes="any">
 </head><body>
 {hd}
 <main class="wrap">
 <section class="kz-h">{d("h1", "h1")}{d("sub", "p")}</section>
 <section class="kz-drop" id="kzDrop"><div>{d("d.b", "b")}{d("d.s")}<span id="kzMsg" role="status"></span></div><button class="kz-btn" type="button" id="kzAdd" data-i18n="kz.d.a">{S["d.a"][0]}</button><input type="file" id="kzFile" accept="application/pdf,.pdf" multiple hidden></section>
-<section class="kz-shelf" id="kzShelf"></section>
+<section class="kz-my" id="kzMy" hidden>{d("my.h", "h2")}<div class="kz-shelf" id="kzShelf"></div></section>
+<section class="kz-k">{d("k.h", "h2")}{d("k.s", "p")}<div class="kz-shelf">{kat}</div></section>
 <section class="kz-f">{"".join("<div>" + d("f%d" % i, "b") + d("f%dd" % i, "p") + "</div>" for i in (1, 2, 3))}</section>
 </main>
-<script>(window.I18N_D=window.I18N_D||[]).push({js(i18n)});window.KZ_T={js(TT)};window.KZ_DARS={js(DARS)};</script>
-<script src="../i18n.js"></script><script src="../mavzu.js"></script><script type="module" src="zal.js?v=4"></script>
+<script>(window.I18N_D=window.I18N_D||[]).push({js(i18n)});window.KZ_T={js(TT)};window.KZ_DARS={js(DARS)};window.KZ_KAT={js({k[0]: [k[1] + (" " + k[2] if k[2] else ""), k[3]] for k in KAT})};</script>
+<script src="../i18n.js"></script><script src="../mavzu.js"></script><script type="module" src="zal.js?v=6"></script>
 </body></html>
 '''
 io.open(os.path.join(ROOT, "kutubxona", "index.html"), "w", encoding="utf-8", newline="\n").write(h)
