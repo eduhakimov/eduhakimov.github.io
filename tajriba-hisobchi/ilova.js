@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var TH = window.TH, A = TH.A, O = TH.O, CH = TH.CH, T = TH.t, D = document, $ = function (i) { return D.getElementById(i); };
-  var TUR = ['ikki', 'ikkijuft', 'juft', 'kop', 'sanoq'], KALIT = 'tajriba-hisobchi.v1', KORIN = 300, MAXG = 6;
+  var TUR = ['ikki', 'ikkijuft', 'juft', 'kop', 'sanoq'], KALIT = '__tajriba-hisobchi', KORIN = 300, MAXG = 6;
   var tinch = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   function x(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
@@ -24,7 +24,9 @@
 
   /* ---------- holat ---------- */
   var H = { tur: 'ikki', by: {}, tab: {}, alfa: 0.05, mavzu: '', oz: false }, orqa = null, R = null, xom = null;
+  /* Kalit "__" bilan boshlanadi: ../sso.js bunday kalitni bulutga ko'chirmaydi. Baholar faqat shu qurilmada qoladi, nomini o'zgartirmang. */
   try {
+    var esk = 'tajriba-hisobchi.v1', e1 = localStorage.getItem(esk); if (e1) { if (!localStorage.getItem(KALIT)) localStorage.setItem(KALIT, e1); localStorage.removeItem(esk); }
     var e0 = JSON.parse(localStorage.getItem(KALIT) || 'null');
     if (e0 && TUR.indexOf(e0.tur) >= 0 && e0.by) { H.tur = e0.tur; H.alfa = [0.05, 0.01, 0.001].indexOf(e0.alfa) >= 0 ? e0.alfa : 0.05; H.mavzu = String(e0.mavzu || ''); H.oz = !!e0.oz; H.tab = e0.tab || {}; TUR.forEach(function (t) { var b = e0.by[t]; if (b && Array.isArray(b.nom) && Array.isArray(b.ust) && b.ust.length === (t === 'ikkijuft' ? 4 : b.nom.length) && b.ust.every(Array.isArray) && (t !== 'sanoq' || Array.isArray(b.qator))) H.by[t] = Object.assign(toza(t), b); }); }
   } catch (e) { H.by = {}; }
