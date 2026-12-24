@@ -6,7 +6,7 @@
   --acc:#ff5b1f;--acc2:#ff8b3d;--acct:#c2410c;--accfg:#fff;--glow:rgba(255,91,31,.16);--grid:rgba(19,19,19,.045);
   --shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px -12px rgba(0,0,0,.12);
   --r:20px;--r2:14px;
-  --fd:"Unbounded","Manrope",system-ui,sans-serif;--fb:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;
+  --fd:"Unbounded","Unbounded zaxira","Manrope",system-ui,sans-serif;--fb:"Manrope","Manrope zaxira",system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;
   color-scheme:light;
 }
 :root[data-theme="dark"]{
