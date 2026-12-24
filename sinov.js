@@ -386,14 +386,18 @@
   try { i = (+localStorage.getItem(KEY) || 0) % S.length; (localStorage.getItem(YK) || '').split(',').forEach(function (x) { if (x) yutgan[x] = 1; }); } catch (e) { /* */ }
   var so = /[?&]sinov=(\w+)/.exec(location.search); if (so) S.forEach(function (x, k) { if (x[0] === so[1]) i = k; });
   function belgila() { yutgan[S[i][0]] = 1; try { localStorage.setItem(YK, Object.keys(yutgan).join()); } catch (e) { /* */ } qatorla(); }
-  function qatorla() { QB.forEach(function (b, k) { b.textContent = t(S[k][0] + '.n'); b.classList.toggle('y', !!yutgan[S[k][0]]); b.setAttribute('aria-current', k === i); }); }
-  if (qator) S.forEach(function (_, k) { var b = el('button'); b.type = 'button'; b.onclick = function () { i = k; kor(); if (window.innerWidth <= 900) sn.scrollIntoView({ block: 'nearest', behavior: sokin ? 'auto' : 'smooth' }); }; QB.push(b); qator.append(b); });
+  function nomi(k) { if (qator) qator.lastChild.textContent = t(S[k][0] + '.n'); }
+  function qatorla() { QB.forEach(function (b, k) { b.title = t(S[k][0] + '.n'); b.setAttribute('aria-label', b.title); b.classList.toggle('y', !!yutgan[S[k][0]]); b.setAttribute('aria-current', k === i); }); nomi(i); }
+  if (qator) {
+    S.forEach(function (_, k) { var b = el('button'); b.type = 'button'; b.onclick = function () { i = k; kor(); }; b.onpointerenter = b.onfocus = function () { nomi(k); }; b.onpointerleave = b.onblur = function () { nomi(i); }; QB.push(b); qator.append(b); });
+    qator.append(el('span'));
+  }
   function kor() {
     if (toz) { toz(); toz = null; } may.textContent = ''; ayt(''); sn.classList.remove('yut');
     var s = S[i]; sn.dataset.s = s[0];
     h.textContent = t(s[0] + '.h'); p.textContent = t(s[0] + '.p'); link.textContent = t(s[0] + '.l'); link.href = s[1]; btn.firstChild.textContent = t('yana');
     toz = s[2]() || null; qatorla();
-    if (qator) { qator.setAttribute('aria-label', t('royxat')); var b = QB[i]; qator.scrollLeft = b.offsetLeft - qator.offsetLeft - (qator.clientWidth - b.offsetWidth) / 2; }
+    if (qator) qator.setAttribute('aria-label', t('royxat'));
     try { localStorage.setItem(KEY, (i + 1) % S.length); } catch (e) { /* */ }
   }
   [h, p, link, btn.firstChild].forEach(function (e) { e.removeAttribute('data-i18n'); });
