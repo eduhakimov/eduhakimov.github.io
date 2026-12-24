@@ -335,8 +335,8 @@
   function korinish(qaytish) {   /* katalog yoki bitta hujjat */
     var h = location.hash.slice(1), hujjat = !!topil(h), oldin = ILOVA.getAttribute('data-kor');
     ILOVA.setAttribute('data-kor', hujjat ? 'hujjat' : 'katalog');
-    if (hujjat) { yukla(h); hammasi(); oyna('forma'); $('dasta').scrollTop = 0; if (oldin === 'katalog' || qaytish) scrollTo(0, 0); if (qaytish) $('hnom').focus({ preventScroll: true }); }
-    else if (oldin === 'hujjat') scrollTo(0, joyY);
+    if (hujjat) { yukla(h); hammasi(); oyna('forma'); $('dasta').scrollTop = 0; if (oldin === 'katalog' || qaytish) scrollTo({ top: 0, behavior: 'instant' }); if (qaytish) $('hnom').focus({ preventScroll: true }); }
+    else if (oldin === 'hujjat') scrollTo({ top: joyY, behavior: 'instant' });
   }
   function hammasi() { boshi(); forma(); yangila(true); sozlar(); }
   function til() {   /* tarjima fayli faqat kerak bo'lganda yuklanadi */

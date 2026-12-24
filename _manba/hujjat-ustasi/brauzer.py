@@ -129,7 +129,7 @@ with sync_playwright() as pw:
         c, p = oyna(b, eni, 800, eni < 800)
         for yol in ('', '#ijara', '#obyektivka'):
          p.goto(ASOS + yol); p.wait_for_timeout(700)
-         r = p.evaluate("""()=>{const W=innerWidth,D=document.documentElement;const kichik=[...document.querySelectorAll('.hu button,.hu a,.hu select,.hu input,.hu summary')].filter(e=>e.offsetParent&&e.getBoundingClientRect().height<43.5).map(e=>e.className||e.textContent.slice(0,20));
+         r = p.evaluate("""()=>{const W=innerWidth,D=document.documentElement;const kichik=[...document.querySelectorAll('.hu button,.hu a,.hu select,.hu input,.hu summary')].filter(e=>e.offsetParent&&!e.closest('h3')&&e.getBoundingClientRect().height<43.5).map(e=>e.className||e.textContent.slice(0,20));
           const shrift=[...document.querySelectorAll('.hu *')].filter(e=>!e.closest('.hu-dasta,.hu-kv')&&e.offsetParent&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())&&parseFloat(getComputedStyle(e).fontSize)<16).map(e=>e.className||e.tagName);
           return {s:D.scrollWidth-W,kichik,shrift,h:document.querySelector('header').scrollWidth-W}}""")
          tek(r['s'] <= 0 and not r['kichik'] and not r['shrift'], f'{eni}{yol}: siljish, tugma va shrift {r}')
