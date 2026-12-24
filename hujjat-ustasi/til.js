@@ -55,8 +55,27 @@
   function ismOldin(s) {
     s = toza(s);
     var w = s.split(' ');
-    return w.length < 2 || s.indexOf('.') >= 0 || /\s(o\u2018g\u2018li|qizi)$/i.test(s) ? s : w.slice(1).concat(w[0]).join(' ');
+    return w.length < 2 || /[."\u00ab]|\b(MCHJ|AJ|XK|QK|DUK|OK)\b/.test(s) || /\s(o\u2018g\u2018li|qizi)$/i.test(s) ? s : w.slice(1).concat(w[0]).join(' ');
   }
 
-  HU.til = { ismOldin: ismOldin, NB: NB, tutuq: tutuq, toza: toza, bosh: bosh, past: past, uchsiz: uchsiz, gap: gap, katta: katta, sana: sana, oraliq: oraliq, ga: ga, dan: dan, ning: ning, ajralmas: ajralmas, qisqa: qisqa };
+  function da(s) { s = uchsiz2(s); return s ? s + 'da' : ''; }
+  function ni(s) { s = uchsiz2(s); return s ? s + 'ni' : ''; }
+
+  /* pul: raqam va qavsda so'z bilan, tilxat va shartnomada shunday yoziladi */
+  var BIR = ['', 'bir', 'ikki', 'uch', "to\u2018rt", 'besh', 'olti', 'yetti', 'sakkiz', "to\u2018qqiz"], ON = ['', "o\u2018n", 'yigirma', "o\u2018ttiz", 'qirq', 'ellik', 'oltmish', 'yetmish', 'sakson', "to\u2018qson"];
+  function soz(n) {
+    var r = [];
+    [[1e12, 'trillion'], [1e9, 'milliard'], [1e6, 'million'], [1e3, 'ming'], [1, '']].forEach(function (x) {
+      var k = Math.floor(n / x[0]) % 1000; if (!k) return;
+      if (k >= 100) r.push(BIR[Math.floor(k / 100)], 'yuz');
+      r.push(ON[Math.floor(k / 10) % 10], BIR[k % 10], x[1]);
+    });
+    return r.filter(Boolean).join(' ') || 'nol';
+  }
+  function pul(s) {
+    var n = toza(s).replace(/so\u2018m$/i, '').replace(/[\s\u00a0.,]/g, '');
+    return /^\d{1,15}$/.test(n) ? n.replace(/^0+(?=\d)/, '').replace(/\B(?=(\d{3})+$)/g, NB) + ' (' + soz(+n) + ') so\u2018m' : toza(s);
+  }
+
+  HU.til = { da: da, ni: ni, soz: soz, pul: pul, ismOldin: ismOldin, NB: NB, tutuq: tutuq, toza: toza, bosh: bosh, past: past, uchsiz: uchsiz, gap: gap, katta: katta, sana: sana, oraliq: oraliq, ga: ga, dan: dan, ning: ning, ajralmas: ajralmas, qisqa: qisqa };
 })(typeof globalThis !== 'undefined' ? globalThis : window);

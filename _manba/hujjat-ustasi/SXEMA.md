@@ -200,3 +200,10 @@ Manba (faqat o'qildi): `D:\4. Loyihalar\2. Dasturlar\Yangi dasturiy loyihalar\` 
 - Farq: o'ng hoshiya bizda endi 2 sm (dissertatsiya), ularda 1,5 sm. Sahifa raqami BMI formatlovchidagidek pastda markazda.
 - Farq qoldi: tutuq belgisi bizda U+2018 va U+2019, BMI formatlovchida U+02BB va U+02BC. Shu amal yoqilsa, u bizning faylni o'z belgisiga o'tkazadi, matn buzilmaydi.
 - Ataylab olinmadi: pasport, JSHSHIR, telefon, Excel, ishonchnoma, rezyume, obyektivka va boshqa shablonlar. Ular o'sha dasturning vazifasi.
+
+## 16. Katalog va manbalar (2026-12-24)
+- `katalog.js`: 10 bo'lim, 84 kartochka. Yangi hujjat tegishli quruvchi bilan bitta yozuvda qo'shiladi: `xat` (ariza, xat), `sud`, `tilxat`, `notar`, `bitim` (shartnoma), `tashkilot`, `elon`. Keyin fayl oxiridagi `A` ro'yxatiga manbasi yoziladi: manbasiz hujjat sinovdan o'tmaydi.
+- `manba.js` qo'lda yozilmaydi. `manba-yasa.py <kesh>` lex.uz dagi amaldagi matnni oladi, har modda yoki band borligini, bekor bo'lmaganini va kalit so'zini tekshiradi, oxirgi tahrir sanasini yozadi. Yangi kesh papkasi bilan ishga tushirilsa, matni o'zgargan moddalar "DIQQAT" bo'lib chiqadi: izohi va tegishli hujjat qayta o'qiladi.
+- Qonunda yagona shakli topilmagan hujjat "Amaliyot" deb ochiq yoziladi (obyektivka, rezyume, titul va b.).
+- Kartochkadagi varaqcha rasm emas: `kichik()` haqiqiy varaqni ekranga yaqinlashganda chizadi.
+- Manzillar: `#ijara`, `#ariza/yotoqxona`; bo'sh yoki noma'lum bo'lsa, katalog.

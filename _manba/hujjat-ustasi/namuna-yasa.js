@@ -1,6 +1,6 @@
 // Har shablon, variant va chegaraviy holat uchun .docx yasaydi: node namuna-yasa.js <papka>
 const fs = require('fs'), path = require('path'), K = path.join(__dirname, '..', '..', 'hujjat-ustasi');
-for (const f of ['til', 'docx', 'shablonlar']) require(path.join(K, f + '.js'));
+for (const f of ['til', 'docx', 'shablonlar', 'manba', 'katalog']) require(path.join(K, f + '.js'));
 const out = process.argv[2]; fs.mkdirSync(out, { recursive: true });
 const UZUN = "Abdurahmonova-Mirzaxo'jayeva Sharofatxon Abdumalikjon qizi", YOMON = `A <b>&amp; "C" & D's 😀 \u0007 ]]>`;
 const royxat = [];
@@ -16,7 +16,7 @@ for (const sh of HU.SHABLON) for (const v of sh.variant) {
   for (const [nom, d] of Object.entries({ toliq, uzun, yomon })) {
     const r = HU.tayyorla(sh, v.id, d), f = `${sh.id}-${v.id}-${nom}.docx`;
     fs.writeFileSync(path.join(out, f), HU.docx(r.model));
-    royxat.push({ f, holat: nom, id: sh.id, xato: r.xato, sarlavha: r.model.blok.filter(b => b.nishon).length, titul: r.model.blok.some(b => b.titul), matn: r.model.blok.filter(b => b.matn).map(b => b.matn), bet: r.model.betlar || 1 });
+    royxat.push({ f, holat: nom, id: sh.id, xato: r.xato, sarlavha: r.model.blok.filter(b => b.nishon).length, titul: r.model.blok.some(b => b.titul), matn: r.model.blok.flatMap(b => b.qator ? b.qator.flat().flatMap(k => k.matn.split('\n')) : [b.matn]).filter(Boolean), bet: r.model.betlar || 0 });
   }
 }
 fs.writeFileSync(path.join(out, 'royxat.json'), JSON.stringify(royxat));

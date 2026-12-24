@@ -8,15 +8,74 @@
 .hu-bosh h1{margin:0;font:800 clamp(30px,4.4vw,46px)/1.05 var(--fd);letter-spacing:-.035em;background:linear-gradient(100deg,var(--fg) 35%,var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hu-bosh p{margin:0;color:var(--mut);font-size:18px}
 
-/* hujjat turi: kichik varaq tasviri bilan */
-.hu-tur{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:24px}
-.hu-tur a{display:flex;align-items:center;gap:13px;min-height:72px;padding:10px 14px;border-radius:16px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 70%,transparent);color:var(--mut);text-decoration:none;font-weight:700;line-height:1.25;transition:border-color .2s,background .2s,color .2s}
-.hu-tur svg{flex:none;width:34px;height:48px;border-radius:3px;background:#f7f4ee;opacity:.5;transition:opacity .2s,box-shadow .2s}
-.hu-tur svg path{stroke:#4a4640;stroke-width:1.6;fill:none}
-.hu-tur a:hover{color:var(--fg);border-color:var(--line2)}
-.hu-tur a[aria-current]{color:var(--fg);border-color:color-mix(in srgb,var(--acc) 60%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 20%,var(--card)),var(--card) 75%)}
-.hu-tur a[aria-current] svg,.hu-tur a:hover svg{opacity:1}
-.hu-tur a[aria-current] svg{box-shadow:0 4px 18px var(--glow)}
+.hu[data-kor=katalog] .hu-hujjat,.hu[data-kor=hujjat] .hu-katalog{display:none}
+.hu-yash{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+
+/* katalog */
+.hu-izla{margin-bottom:18px}
+.hu-izla label{display:block;margin-bottom:9px;font-weight:700}
+.hu-izla>div{position:relative}
+.hu-izla svg{position:absolute;left:20px;top:50%;width:24px;height:24px;margin-top:-12px;color:var(--acct);pointer-events:none}
+.hu .hu-izla input{min-height:62px;padding:0 20px 0 58px;border-radius:18px;font-size:19px;background:linear-gradient(120deg,color-mix(in srgb,var(--acc) 12%,var(--card2)),var(--card2) 55%)}
+.hu-kbol i{font-style:normal;font-weight:600;opacity:.65}
+.hu-kson{margin:18px 0 0;color:var(--mut)}
+.hu-kyoq{margin:16px 0 0;font-size:18px}
+.hu-kyoq a,.hu-port a{color:var(--acct);font-weight:700}
+.hu-kyoq a{display:inline-flex;align-items:center;min-height:44px}
+#kroy section{margin-top:30px}
+#kroy h2,.hu-port h2{margin:0 0 16px;font:800 26px/1.2 var(--fd);letter-spacing:-.02em}
+.hu-kt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.hu-ka{--k:.3;position:relative;display:flex;flex-direction:column;min-width:0;border-radius:20px;background:linear-gradient(170deg,color-mix(in srgb,var(--acc) 13%,var(--card)),var(--card) 60%);overflow:hidden;transition:box-shadow .2s}
+.hu-kv{height:214px;padding-top:18px;display:flex;justify-content:center;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent)}
+.hu-kv .hu-ramka{flex:none;transition:transform .25s}
+.hu-ka:hover{box-shadow:0 0 0 1.5px color-mix(in srgb,var(--acc) 65%,transparent)}
+.hu-ka:hover .hu-ramka{transform:translateY(-6px)}
+.hu-ki{display:flex;flex-direction:column;flex:1;padding:6px 18px 18px}
+.hu-ki h3{margin:0 0 6px;font:800 19px/1.25 var(--fb);letter-spacing:-.01em}
+.hu-ki h3 a{color:var(--fg);text-decoration:none}
+.hu-ki h3 a::after{content:"";position:absolute;inset:0;border-radius:20px}
+.hu-ki h3 a:focus-visible{outline:0}.hu-ki h3 a:focus-visible::after{outline:3px solid var(--acc2);outline-offset:-3px}
+.hu-ki p{margin:0;color:var(--mut);font-size:16px;line-height:1.45}
+.hu-ki .hu-ks{margin:10px 0 14px;color:var(--acct);font-weight:600}
+.hu-ki .hu-ikki{position:relative;margin-top:auto;width:100%}
+.hu-port{margin-top:44px;padding:24px 26px;border-radius:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--acc2) 12%,var(--card)),var(--card) 70%)}
+.hu-port h2{font-size:22px;margin-bottom:6px}.hu-port p{margin:0 0 8px;color:var(--mut)}
+.hu-port ul{display:flex;flex-wrap:wrap;gap:0 30px;margin:0;padding:0;list-style:none}
+.hu-port li{min-height:44px;display:flex;align-items:center;flex-wrap:wrap;gap:0 7px}
+.hu-port li a{display:inline-flex;align-items:center;min-height:44px}
+
+/* hujjat boshi va manbalar */
+.hu-yol{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:-10px 0 10px;color:var(--mut)}
+.hu-yol a{display:inline-flex;align-items:center;gap:7px;min-height:44px;color:var(--acct);font-weight:700;text-decoration:none}
+.hu-yol a:hover{text-decoration:underline;text-underline-offset:4px}
+.hu-yol svg{width:20px;height:20px}
+.hu-hb{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 28px;margin-bottom:22px}
+.hu-hb h1{margin:0 0 8px;font:800 clamp(28px,3.8vw,42px)/1.1 var(--fd);letter-spacing:-.03em;outline:0}
+.hu-hb p{margin:0;max-width:64ch;color:var(--mut);font-size:18px;line-height:1.5}
+.hu-hb .hu-ikki{flex:none}
+.hu-manba{margin-bottom:34px;padding:20px 24px 22px;border-radius:20px;background:linear-gradient(120deg,color-mix(in srgb,var(--acc) 15%,var(--card)),var(--card) 60%)}
+.hu-mh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 20px;margin-bottom:6px}
+.hu-mh h2{margin:0;font:800 20px/1.25 var(--fb)}
+.hu-mh p{margin:0;color:var(--mut);font-size:16px}
+.hu-manba ul{margin:0;padding:0;list-style:none}
+.hu-manba li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4px 28px;padding:13px 0}
+.hu-manba li+li{border-top:1px solid var(--line)}
+.hu-manba li:last-child{padding-bottom:0}
+.hu-mb b,.hu-mb small{display:block}
+.hu-mb b{line-height:1.35}
+.hu-mb small{color:var(--mut);font-size:16px;line-height:1.45}
+.hu-mq{display:inline-block;margin-bottom:3px;color:var(--mut);font-size:16px;font-weight:600}
+.rasmiy .hu-mq{color:#5fd39a}[data-theme=light] .rasmiy .hu-mq{color:#0d7a45}
+.amaliyot .hu-mq{color:#f0bd4f}[data-theme=light] .amaliyot .hu-mq{color:#8a5a00}
+.hu-mj p{margin:0;line-height:1.5}
+.hu-mj p+p{margin-top:2px}
+.hu-mj a{display:inline-flex;align-items:center;min-height:44px;margin:-9px 4px -9px 0;color:var(--acct);font-weight:700;text-underline-offset:4px}
+
+/* varaqdagi jadval */
+.hu-jad{width:100%;table-layout:fixed;border-collapse:collapse;border-spacing:0}
+.hu-jad tr{break-inside:avoid}
+.hu-jad td{padding:0 .15cm 0 0;vertical-align:top}
+.hu-jad.chiziq td{padding:0 .15cm;border:.5pt solid #161412}
 
 .hu-ish{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:36px;align-items:start}
 
@@ -118,13 +177,14 @@
 .hu-tayyor li+li{margin-top:6px}
 .hu-t{display:flex;justify-content:flex-end;gap:10px}
 
-@media (max-width:1100px){.hu-tur a{flex-direction:column;align-items:flex-start;gap:8px}}
+@media (max-width:1100px){.hu-kt{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:899px){
   .hu{padding:22px 20px 104px}
   .hu-bosh{margin-bottom:16px}
-  .hu-tur{display:flex;gap:8px;margin:0 -20px 20px;padding:2px 20px 6px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:20px}
-  .hu-tur a{flex:none;flex-direction:row;align-items:center;min-height:60px;padding:7px 16px 7px 9px;scroll-snap-align:start;white-space:nowrap}
-  .hu-tur svg{width:30px;height:42px}
+  .hu[data-kor=katalog]{padding-bottom:40px}
+  .hu-kt{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hu-kbol{flex-wrap:nowrap;margin:0 -20px;padding:2px 20px 6px;overflow-x:auto;scrollbar-width:none}
+  .hu-kbol button{flex:none}
   .hu-ish{display:block}
   .hu[data-oyna=forma] .hu-varaq,.hu[data-oyna=varaq] .hu-forma{display:none}
   .hu-varaq{position:static}
@@ -140,6 +200,16 @@
   .hu-amal .hu-asosiy{flex:1;min-width:0;padding:0 10px;font-size:16px;line-height:1.15}
   .hu-amal .hu-asosiy svg{display:none}
   .hu-qb h2{font-size:21px}
+}
+@media (max-width:640px){
+  .hu-kt{grid-template-columns:minmax(0,1fr);gap:14px}
+  .hu-ka{--k:.142;display:grid;grid-template-columns:128px minmax(0,1fr)}
+  .hu-kv{height:auto;padding:16px 0 16px 8px;-webkit-mask:none;mask:none}
+  .hu-ki{padding:14px 16px 16px 8px}
+  .hu-hb{flex-direction:column;align-items:stretch}
+  .hu-manba{margin:0 -8px 28px;padding:18px 16px}
+  .hu-manba li{grid-template-columns:minmax(0,1fr);gap:6px}
+  .hu-port{padding:20px}
 }
 @media (max-width:400px){.hu-seg button{padding:0 9px}}
 

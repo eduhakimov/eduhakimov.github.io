@@ -36,7 +36,7 @@ for r in R:
     doc = z.read("word/document.xml").decode("utf-8")
     for ab in re.findall(r"<w:p>.*?</w:p>", doc, re.S):
         t = "".join(re.findall(r"<w:t[ >][^<]*", ab))
-        bor("<w:t" in ab or "<w:tab/>" in ab, f, "bo'sh abzas")   # imzo chizig'i: faqat tab
+        bor("<w:t" in ab or "<w:tab/>" in ab or '"Oxiri"' in ab or '"Katak' in ab, f, "bo'sh abzas")   # imzo chizig'i: faqat tab
         bor('<w:pStyle w:val="' in ab, f, "uslubsiz abzas")
         ichki = re.sub(r"<w:sectPr>.*?</w:sectPr>", "", ab)
         bor(not re.search(r"<w:(jc|ind|spacing|sz|b)[ /]", ichki), f, "qo'lda berilgan format")
@@ -62,9 +62,9 @@ if "--word" in sys.argv:
                 d = w.Documents.Open(p, ConfirmConversions=False, ReadOnly=True, AddToRecentFiles=False, OpenAndRepair=False)
             except Exception as e:
                 bor(False, r["f"], "Word ochmadi: %s" % e); continue
-            n = d.ComputeStatistics(2)
+            n = d.ComputeStatistics(2); r["word"] = n
             bor(d.CompatibilityMode == 15, r["f"], "moslik %s" % d.CompatibilityMode)
-            bor(r["holat"] == "yomon" or n == r["bet"], r["f"], "bet %s, kutilgan %s" % (n, r["bet"]))
+            bor(r["holat"] == "yomon" or not r["bet"] or n == r["bet"], r["f"], "bet %s, kutilgan %s" % (n, r["bet"]))
             if d.TablesOfContents.Count:
                 olish = lambda: [q.Range.Text.strip().replace("\r", "") for q in d.TablesOfContents(1).Range.Paragraphs if q.Range.Text.strip()]
                 d.ActiveWindow.View.Type = 3   # o'qish ko'rinishida Word bet raqamini yozmaydi
@@ -74,4 +74,5 @@ if "--word" in sys.argv:
             print("  %-34s bet %s" % (r["f"], n)); d.Close(False)
     finally:
         w.Quit(False)
+json.dump({r["f"]: r.get("word") for r in R}, open(os.path.join(OUT, "betlar.json"), "w"))   # brauzer.py dagi bet soni bilan solishtirish uchun
 print("\n".join(xato) if xato else "HAMMASI TO'G'RI"); sys.exit(1 if xato else 0)

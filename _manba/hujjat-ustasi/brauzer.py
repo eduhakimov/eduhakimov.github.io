@@ -32,7 +32,7 @@ def toldir(p, L):
 with sync_playwright() as pw:
     b = pw.chromium.launch(channel='chrome')
     for eni, boyi, tel in ((1280, 860, False), (390, 844, True)):
-        c, p = oyna(b, eni, boyi, tel); p.goto(ASOS, wait_until='load'); p.wait_for_timeout(1200)
+        c, p = oyna(b, eni, boyi, tel); p.goto(ASOS + '#ariza', wait_until='load'); p.wait_for_timeout(1200)
         p.screenshot(path=OUT / f'{eni}-1-boshi.png')
         p.click('#ol'); tek(p.locator('#tayyor').evaluate('e=>!e.open'), f"{eni}: bo'sh forma bilan fayl bermaydi")
         tek(p.evaluate("document.activeElement.id") == 'm-lavozim', f'{eni}: birinchi xato maydonga olib boradi')
@@ -60,23 +60,36 @@ with sync_playwright() as pw:
         c.close()
     # hamma hujjat va variant: bo'sh va namuna bilan to'ldirilgan holat
     for eni, boyi, tel in ((1280, 860, False), (390, 844, True)):
-        c, p = oyna(b, eni, boyi, tel); p.goto(ASOS); p.wait_for_timeout(600)
+        c, p = oyna(b, eni, boyi, tel); p.goto(ASOS); p.wait_for_timeout(600); BET = {}
         for sh, V in p.evaluate("HU.SHABLON.map(s=>[s.id,s.variant.map(v=>v.id)])"):
             p.goto(ASOS + '#' + sh); p.wait_for_timeout(250)
             for i, v in enumerate(V):
-                p.locator('.hu-chip button').nth(i).click()
+                len(V) > 1 and p.locator('#qismlar .hu-chip button').nth(i).click()
                 p.evaluate("""([sh,v])=>{const S=HU.SHABLON.find(x=>x.id===sh);HU.maydonlar(S,v).filter(m=>!m.hosila).forEach(m=>{const n=HU.namuna(m,v);if(n==null)return;(Array.isArray(n)?n:[n]).forEach((x,j)=>{const e=document.getElementById('m-'+m.id+(j?'-'+j:''));e.value=x;e.dispatchEvent(new Event('input',{bubbles:true}))})})}""", [sh, v])
                 with p.expect_download() as d: p.click('#ol')
                 f = OUT / 'yuklangan' / f'{eni}-{sh}-{v}.docx'; d.value.save_as(f); p.click('#yop')
                 if tel: p.click('.hu-seg [data-oyna=varaq]')
-                n = p.locator('.hu-dasta .hu-ramka').count(); kut = 8 if sh == 'referat' else 1
-                tek(n == kut and f.stat().st_size > 5000, f'{eni} {sh}/{v}: yuklandi, {n} bet')
+                n = p.locator('.hu-dasta .hu-ramka').count(); BET[f'{sh}-{v}'] = n
+                L = p.locator('#manba li').count(); tek(L > 0 and p.locator('#manba').is_visible() if not tel else L > 0, f'{eni} {sh}/{v}: manba bloki, {L} ta')
+                tek((n == 8 if sh == 'referat' else n < 4) and f.stat().st_size > 5000, f'{eni} {sh}/{v}: yuklandi, {n} bet')
                 past = p.evaluate("[...document.querySelectorAll('.hu-dasta .hu-ramka')].every(r=>{const f=r.querySelector('.hu-oyoq');if(!f)return true;const R=r.getBoundingClientRect(),F=f.getBoundingClientRect();return (F.top-R.top)/R.height>.88&&(F.bottom-R.top)/R.height<.97})")
                 tek(past, f'{eni} {sh}/{v}: varaq pastidagi yozuv joyida')
-                if i in (0, 1): p.evaluate("scrollTo(0,document.getElementById('tur').offsetTop-80)"); p.wait_for_timeout(150); p.screenshot(path=OUT / f'h-{eni}-{sh}-{v}.png')
+                if i in (0, 1): p.evaluate("scrollTo(0,document.getElementById('forma').offsetTop-80)"); p.wait_for_timeout(150); p.screenshot(path=OUT / f'h-{eni}-{sh}-{v}.png')
                 if tel: p.click('.hu-seg [data-oyna=forma]')
             s = p.evaluate("document.documentElement.scrollWidth-innerWidth"); tek(s <= 0, f'{eni} {sh}: gorizontal siljish yo\'q')
-        k = [x for x in p.k if 'ERR_FAILED' not in x]; tek(not k, f'{eni}: hamma hujjatda konsol toza {k[:5]}'); c.close()
+        k = [x for x in p.k if 'ERR_FAILED' not in x]; tek(not k, f'{eni}: hamma hujjatda konsol toza {k[:5]}'); json.dump(BET, open(OUT / f'betlar-{eni}.json', 'w')); c.close()
+    # katalog
+    for eni, boyi, tel in ((1280, 860, False), (390, 844, True)):
+        c, p = oyna(b, eni, boyi, tel); p.goto(ASOS); p.wait_for_timeout(900); N = p.evaluate('HU.KATALOG.length'); bor = lambda: p.locator('.hu-ka:visible').count()
+        tek(bor() == N and p.locator('.hu-ka .hu-ks').evaluate_all('L=>L.every(e=>e.textContent.trim())'), f'{eni}: {N} kartochka, hammasida asosi bor')
+        for s, k in (("tilxat", 5), ("o\u2018g\u2018irlik", 1), ("o'g'irlik", 1), ("arenda", 1), ("zzz", 0)):
+            p.fill('#kizla', s); n = bor(); tek(n >= k and (k or not n), f'{eni}: "{s}" -> {n}')
+        tek(p.locator('#kyoq').is_visible(), f'{eni}: topilmaganda yo\'l ko\'rsatadi'); p.fill('#kizla', ''); p.locator('#kbol button').nth(4).click(); tek(0 < bor() < N, f'{eni}: bo\'lim suzgichi {bor()}'); p.locator('#kbol button').first.click()
+        k = p.locator('.hu-ka', has=p.locator('a[href="#ijara"]')); k.scroll_into_view_if_needed(); p.wait_for_timeout(400); y = p.evaluate('scrollY')
+        with p.expect_download() as d: k.locator('button').click()
+        d.value.save_as(OUT / f'{eni}-namuna.docx'); tek(d.value.suggested_filename.startswith('Namuna-Uy-ijarasi'), f'{eni}: namuna yuklandi {d.value.suggested_filename}')
+        k.locator('a').click(); p.wait_for_timeout(500); tek(p.locator('#hnom').inner_text() == 'Uy ijarasi shartnomasi' and p.evaluate('scrollY') == 0, f'{eni}: kartochka hujjatni ochdi')
+        p.go_back(); p.wait_for_timeout(500); tek(abs(p.evaluate('scrollY') - y) < 60, f'{eni}: orqaga qaytganda o\'sha joyda {y} {p.evaluate("scrollY")}'); c.close()
     # chekka holatlar: 12 band, kafedra o'lchami, qo'lda tuzatish, kattalashtirish, o'chirish
     c, p = oyna(b, 1280, 860); p.on('dialog', lambda d: d.accept()); p.goto(ASOS + '#referat'); p.wait_for_timeout(700)
     toldir(p, [('fan', 'Fizika'), ('mavzu', 'Yorug\'lik tezligi'), ('otm', 'Andijon davlat universiteti'), ('fakultet', 'Fizika'), ('kafedra', 'Umumiy fizika'), ('fish', 'Aliyev Vali'), ('kurs', '1'), ('guruh', '101'), ('ustoz', 'A.B.Karimov'), ('shahar', 'Andijon')])
@@ -113,11 +126,13 @@ with sync_playwright() as pw:
         k = [x for x in p.k if 'ERR_FAILED' not in x]; tek(not k, f'{til}: konsol toza {k[:3]}')
         p.goto(ASOS + '?lang=' + til + '#ariza'); p.wait_for_timeout(700); p.screenshot(path=OUT / f'til-{til}.png'); c.close()
     for eni in (360, 390, 768, 1024, 1280, 1460):
-        c, p = oyna(b, eni, 800, eni < 800); p.goto(ASOS); p.wait_for_timeout(700)
-        r = p.evaluate("""()=>{const W=innerWidth,D=document.documentElement;const kichik=[...document.querySelectorAll('.hu button,.hu a,.hu select,.hu input,.hu summary')].filter(e=>e.offsetParent&&e.getBoundingClientRect().height<43.5).map(e=>e.className||e.textContent.slice(0,20));
-          const shrift=[...document.querySelectorAll('.hu *')].filter(e=>!e.closest('.hu-dasta')&&e.offsetParent&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())&&parseFloat(getComputedStyle(e).fontSize)<16).map(e=>e.className||e.tagName);
+        c, p = oyna(b, eni, 800, eni < 800)
+        for yol in ('', '#ijara', '#obyektivka'):
+         p.goto(ASOS + yol); p.wait_for_timeout(700)
+         r = p.evaluate("""()=>{const W=innerWidth,D=document.documentElement;const kichik=[...document.querySelectorAll('.hu button,.hu a,.hu select,.hu input,.hu summary')].filter(e=>e.offsetParent&&e.getBoundingClientRect().height<43.5).map(e=>e.className||e.textContent.slice(0,20));
+          const shrift=[...document.querySelectorAll('.hu *')].filter(e=>!e.closest('.hu-dasta,.hu-kv')&&e.offsetParent&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())&&parseFloat(getComputedStyle(e).fontSize)<16).map(e=>e.className||e.tagName);
           return {s:D.scrollWidth-W,kichik,shrift,h:document.querySelector('header').scrollWidth-W}}""")
-        tek(r['s'] <= 0 and not r['kichik'] and not r['shrift'], f'{eni}: siljish, tugma va shrift {r}')
+         tek(r['s'] <= 0 and not r['kichik'] and not r['shrift'], f'{eni}{yol}: siljish, tugma va shrift {r}')
         p.screenshot(path=OUT / f'eni-{eni}.png'); c.close()
     b.close()
 srv.shutdown(); print('HAMMASI TO\'G\'RI' if not xato else f'{len(xato)} XATO: {xato}'); sys.exit(bool(xato))

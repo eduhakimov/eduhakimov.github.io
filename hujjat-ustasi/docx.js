@@ -13,6 +13,7 @@
      ilmiy: faqat ilmiy ish fayliga yoziladigan uslublar (jadval, rasm, formula: talaba Word'da o'zi qo'llaydi). */
   var USLUB = {
     Manzil:         { nom: 'Kimga', chap: 8.82, keyin: 2 },
+    Adresat:        { nom: 'Rasmiy xat: kimga', chap: 8.82, oldin: 18, keyin: 24 },
     Kimdan:         { nom: 'Kimdan', chap: 8.82, keyin: 2 },
     Tashkilot:      { nom: 'Tashkilot nomi', tekis: 'center', qalin: 1 },
     SanaRaqam:      { nom: 'Raqam va sana', oldin: 12, tab: [[0, 'right']] },
@@ -23,6 +24,16 @@
     ImzoIsm:        { nom: 'Imzo: uzun ism', tekis: 'right', keyingi: 1 },
     Sana:           { nom: 'Sana', oldin: 6, tekis: 'right' },
     Muhr:           { nom: "Muhr o'rni", oldin: 12 },
+    Osti:           { nom: 'Hujjat nomi osti', keyin: 12, tekis: 'center', keyingi: 1 },
+    BandNomi:       { nom: 'Shartnoma bandi', oldin: 10, keyin: 4, tekis: 'center', qalin: 1, keyingi: 1 },
+    Bitim:          { nom: 'Shartnoma matni', birinchi: 'asos', keyin: 3, tekis: 'both' },
+    BitimOxiri:     { nom: 'Shartnoma oxiri', birinchi: 'asos', keyin: 3, tekis: 'both', keyingi: 1 },
+    Guvoh:          { nom: 'Guvohlar', oldin: 24 },
+    Katak:          { nom: 'Katak', keyin: 2 },
+    KatakNomi:      { nom: 'Katak: nomi', keyin: 2, qalin: 1 },
+    Kichik:         { nom: 'Jadval matni', kegl: -3 },
+    KichikNomi:     { nom: 'Jadval boshi', kegl: -3, tekis: 'center', qalin: 1 },
+    Oxiri:          { nom: 'Jadval osti', kegl: -13 },
     TitulTashkilot: { nom: 'Titul: tashkilot', tekis: 'center', qalin: 1, keyin: 12 },
     TitulKafedra:   { nom: 'Titul: fakultet va kafedra', tekis: 'center', qalin: 1, keyin: 40 },
     TitulMuallif:   { nom: 'Titul: muallif', tekis: 'center', qalin: 1, keyin: 24 },
@@ -128,6 +139,16 @@
   }
   function abzas(uslub, ich, qosh) { return '<w:p><w:pPr><w:pStyle w:val="' + uslub + '"/>' + (qosh || '') + '</w:pPr>' + ich + '</w:p>'; }
 
+  /* jadval: eni - ustun ulushlari (jami 1), chegara - chiziqli yoki chiziqsiz. Undan keyin Word abzas talab qiladi */
+  function jadval(b, o) {
+    var en = tw(ENI - o.left - o.right), U = b.eni.map(function (e) { return Math.round(e * en); });
+    var ch = ['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(function (t) { return '<w:' + t + ' w:val="' + (b.chegara ? 'single" w:sz="4" w:space="0" w:color="000000"' : 'nil"') + '/>'; }).join('');
+    return '<w:tbl><w:tblPr><w:tblW w:w="' + en + '" w:type="dxa"/><w:tblInd w:w="0" w:type="dxa"/><w:tblBorders>' + ch + '</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="' + (b.chegara ? 85 : 0) + '" w:type="dxa"/><w:right w:w="85" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>' +
+      U.map(function (u) { return '<w:gridCol w:w="' + u + '"/>'; }).join('') + '</w:tblGrid>' + b.qator.map(function (q) {
+        return '<w:tr><w:trPr><w:cantSplit/></w:trPr>' + q.map(function (k, i) { return '<w:tc><w:tcPr><w:tcW w:w="' + U[i] + '" w:type="dxa"/></w:tcPr>' + k.matn.split('\n').map(function (m) { return abzas(k.uslub, run(m || '\u00a0')); }).join('') + '</w:tc>'; }).join('') + '</w:tr>';
+      }).join('') + '</w:tbl>' + abzas('Oxiri', '');
+  }
+
   /* Titulning shahar-yili alohida bo'lim (section) kolontitulida: mavzu uzaysa ham varaq pastida turadi */
   function yig(model, o) {
     var body = '', oyoq = [], n = 0, id = 1;
@@ -141,6 +162,7 @@
     }
     var B = model.blok, birinchi = betdan(model, o), bosh = B.filter(function (b) { return b.nishon; });
     B.forEach(function (b, i) {
+      if (b.tur === 'jadval') { body += jadval(b, o); return; }
       if (b.tur === 'mundarija') {
         /* tayyor mundarija: Word ochilganda so'rovsiz ko'rinadi, keyin "Update Field" bilan yangilanadi */
         bosh.forEach(function (h, j) {
