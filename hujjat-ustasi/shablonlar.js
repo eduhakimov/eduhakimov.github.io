@@ -127,7 +127,7 @@
           { id: 'daqiqa', nom: "Necha daqiqa", tur: 'matn', majburiy: 1, v: ['kechikish'], namuna: '30', yarim: 1, son: 1 },
           { id: 'fan', nom: "Fan nomi", tur: 'matn', majburiy: 1, v: ['qoldirish', 'kechikish'], namuna: "Iqtisodiyot nazariyasi" },
           { id: 'sabab', nom: "Sababi, to'liq gap bilan", tur: 'uzun', majburiy: 1, v: ['qoldirish', 'kechikish'], namuna: "Bunga yo'lda avtobusning buzilib qolgani sabab bo'ldi.", yordam: "Bo'lgan voqeani o'zingiz yozing." },
-          { id: 'keyin', nom: "Bundan keyin nima qilasiz", tur: 'uzun', v: ['qoldirish', 'kechikish'], namuna: "Bundan keyin darslarga o'z vaqtida kelaman." },
+          { id: 'keyin', nom: "Bundan keyin nima qilasiz", tur: 'uzun', v: ['qoldirish', 'kechikish'], namuna: "Kelgusida bunday holatga yo'l qo'ymaslikka harakat qilaman." },
           { id: 'erkin', nom: "Xat matni", tur: 'uzun', majburiy: 1, v: ['erkin'], namuna: "Men 7-dekabr kuni topshirishim kerak bo'lgan mustaqil ishni vaqtida topshira olmadim.", yordam: "Uch narsa: nima bo'ldi, sababi, bundan keyin nima qilasiz." },
           {
             id: 'matn', nom: "Varaqda shunday chiqadi", tur: 'uzun', v: ['qoldirish', 'kechikish'], hosila: function (d, v) {

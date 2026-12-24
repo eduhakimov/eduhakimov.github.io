@@ -166,3 +166,18 @@ Keyingi versiya (hozir qilinmaydi): bildirgi, tarjimayi hol, tavsifnoma, hisobot
 - `dizayn.css` da ham `.hu` klassi bor (bosh sahifa), shuning uchun `uslub.css` padding'ni to'liq beradi.
 
 Sinov: `sinov.py <papka> --word` (51 fayl, haqiqiy Word), `brauzer.py <papka>` (haqiqiy Chrome, yuklash, 6 kenglik, 4 til), `word-pdf.py`, `yonma.py`, `pdf-rasm.py` (ko'z bilan solishtirish).
+
+## 15. Muallifning mavjud dasturlari bilan solishtirish (2026-12-24)
+
+Manba (faqat o'qildi): `D:\4. Loyihalar\2. Dasturlar\Yangi dasturiy loyihalar\` dagi `Ariza va shablon to'ldirgich` (`README.md`, `tools/make_templates.py`, `fields.py`) va `BMI formatlovchi` (`README.md`, `bmi_formatlovchi/presets.py`, `formatter.py`), ikkalasi 1.0.2.
+
+| | Hujjat ustasi | Ariza va shablon to'ldirgich | BMI formatlovchi |
+|---|---|---|---|
+| Qayerda | brauzer, telefon, o'rnatishsiz | Windows | Windows |
+| Nima uchun | talaba bitta hujjatni noldan tayyorlaydi va sababini o'rganadi | shaxsiy va ish hujjatlari, o'z shabloni, Excel'dan ko'p nusxa | yozib bo'lingan ishni tekshirish va formatlash |
+
+- Mos keldi: hoshiya 3/1,5/2/2 sm, Times New Roman 14, ilmiy ishda oraliq 1,5, xatboshi 1,25 sm, qisqa ism va sana ko'rinishi.
+- Olindi: tushuntirish xatining yakuniy jumlasi (`make_templates.py`, `t_tushuntirish`), `keyin` maydonining namunasi sifatida.
+- Farq qoldi: sahifa raqami bizda pastki o'ngda (OAK 19-band), BMI formatlovchida pastda markazda (dastur andozasi, rasmiy manbasi ko'rsatilmagan).
+- Farq qoldi: tutuq belgisi bizda U+2018 va U+2019, BMI formatlovchida U+02BB va U+02BC. Shu amal yoqilsa, u bizning faylni o'z belgisiga o'tkazadi, matn buzilmaydi.
+- Ataylab olinmadi: pasport, JSHSHIR, telefon, Excel, ishonchnoma, rezyume, obyektivka va boshqa shablonlar. Ular o'sha dasturning vazifasi.
