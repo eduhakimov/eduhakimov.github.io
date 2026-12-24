@@ -347,26 +347,32 @@ a{color:var(--acct)}
 .teaser{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:22px 24px;border:1px solid var(--line);border-radius:var(--r2);background:var(--card)}.teaser p{margin:0;flex:1 1 320px;min-width:0;max-width:62ch;color:var(--mut);font-size:15px;line-height:1.6}
 
 /* Bosh sahifa boshi: foydalanuvchi uchun qidiruv va yo'nalishlar */
-.hu{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;padding:72px 0 44px}
-.hero.hu h1{margin:0 0 20px;font-size:clamp(32px,10.400cqi,68px);line-height:1.02;text-transform:none;text-wrap:balance;background:linear-gradient(100deg,var(--fg) 35%,var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
-.hu .sub{max-width:520px;font-size:17px}
-.hq{display:flex;align-items:center;gap:12px;width:100%;max-width:520px;min-height:58px;padding:0 20px;border:1px solid var(--line2);border-radius:18px;background:var(--card);color:var(--mut);font:500 16px/1.3 var(--fb);text-align:left;cursor:text;box-shadow:var(--shadow);transition:border-color .2s}
-.hq:hover,.hq:focus-visible{border-color:var(--acc)}
-.hq svg{flex:none;width:21px;height:21px;color:var(--acct)}
-.goals{border:1px solid var(--line);border-radius:26px;background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 13%,var(--card)),var(--card) 55%);box-shadow:var(--shadow);overflow:hidden}
-.goals a{display:grid;grid-template-columns:50px minmax(0,1fr) 20px;gap:16px;align-items:center;padding:19px 22px;color:var(--fg);text-decoration:none;transition:background .2s}
-.goals a+a{border-top:1px solid var(--line)}
-.goals a:hover,.goals a:focus-visible{background:color-mix(in srgb,var(--acc) 9%,transparent)}
-.goals i{display:grid;place-items:center;width:50px;height:50px;border-radius:15px;background:linear-gradient(140deg,var(--acc),var(--acc2));color:var(--accfg)}
-.goals i svg{width:25px;height:25px}
-.goals b{display:block;font:700 17px/1.3 var(--fb)}
-.goals small{display:block;margin-top:3px;color:var(--mut);font-size:14px;line-height:1.4}
-.goals .go{width:20px;height:20px;color:var(--mut)}
-@media (max-width:900px){.hu{grid-template-columns:minmax(0,1fr);gap:30px;padding:36px 0 32px}.hu .sub,.hq{max-width:none}}
-@media (max-width:760px){.goals a{padding:15px 16px;gap:14px}}
+.hero.hu{display:block;padding:76px 0 0;text-align:center}
+.hero.hu h1{margin:0;font-size:clamp(31px,5.5cqi,62px);line-height:1.08;letter-spacing:-.045em;text-transform:none;text-wrap:balance}
+.hero.hu .sub{max-width:34em;margin:20px auto 34px;font-size:17px;text-wrap:balance}
+.hq{display:flex;align-items:center;gap:14px;width:100%;max-width:680px;min-height:68px;margin:0 auto;padding:0 9px 0 24px;border:1px solid var(--line2);border-radius:22px;background:var(--card);color:var(--mut);font:500 17px/1.3 var(--fb);text-align:left;cursor:text;box-shadow:0 24px 60px -30px var(--acc);transition:border-color .2s,box-shadow .2s}
+.hq:hover,.hq:focus-visible{border-color:var(--acc);box-shadow:0 26px 64px -24px var(--acc)}
+.hq span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hq i{flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:15px;background:linear-gradient(140deg,var(--acc),var(--acc2));color:var(--accfg)}
+.hq svg{width:22px;height:22px}
+.goals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:52px;text-align:left}
+.goals a{display:flex;flex-direction:column;justify-content:space-between;gap:34px;min-height:176px;box-sizing:border-box;padding:22px;border:1px solid var(--line);border-radius:24px;background:var(--card);color:var(--fg);text-decoration:none;transition:border-color .2s,background .2s}
+.goals a:hover,.goals a:focus-visible{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 9%,var(--card))}
+.goals i{display:block;color:var(--acct)}
+.goals i svg{display:block;width:34px;height:34px;stroke-width:1.5}
+.goals b{display:block;font:700 18px/1.25 var(--fd);letter-spacing:-.03em;text-wrap:balance}
+.goals small{display:block;margin-top:7px;color:var(--mut);font-size:14px;line-height:1.45;text-wrap:pretty}
+.goals .go{display:none}
+.stats.raqam{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;margin-top:30px;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
+.stats.raqam div,.stats.raqam div:nth-child(n){display:flex;align-items:baseline;gap:8px;padding:0;border:0}
+.stats.raqam b{font-size:20px;letter-spacing:-.03em}
+.stats.raqam span{margin:0;font:500 14.5px/1.4 var(--fb);letter-spacing:0;text-transform:none}
+@media (max-width:900px){.hero.hu{padding-top:44px}.goals{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:34px}.goals a{min-height:150px;padding:17px;gap:22px;border-radius:20px}.goals b{font-size:15.5px}.goals small{font-size:13px}.goals i svg{width:29px;height:29px}}
+@media (max-width:760px){.hero.hu .sub{margin:15px auto 26px;font-size:16px}.hq{min-height:60px;padding:0 7px 0 18px;font-size:16px;border-radius:19px}.goals b{overflow-wrap:anywhere}.hq i{width:46px;height:46px;border-radius:13px}.stats.raqam{justify-content:flex-start;gap:8px 22px;margin-top:24px}.stats.raqam b{font-size:18px}}
+@media (max-width:460px){.goals a{padding:16px 14px}.goals b{font:800 clamp(13px,4vw,16px)/1.25 var(--fb);letter-spacing:-.02em}}
 /* Bosh sahifa: qatorlar to'liq to'lsin (4 ta karta 2x2, yolg'iz karta butun eniga, 12 dastur 6+6) */
 .kurslar.ing{grid-template-columns:repeat(2,1fr)}.kurslar.ing .kc{min-height:0}.kurslar.ing .kc:only-child{grid-column:1/-1}
 @media (min-width:761px){#dasturlar .tools{grid-template-columns:repeat(6,1fr)}}
 @media (max-width:760px){.kurslar.ing{grid-template-columns:1fr}}
 body>.foot{width:min(1040px,calc(100% - 40px));margin-inline:auto}
-@media (max-width:760px){.stats div:nth-child(3),.stats div:nth-child(5){border-left:1px solid var(--line)}}
+@media (max-width:760px){.stats:not(.raqam) div:nth-child(3),.stats:not(.raqam) div:nth-child(5){border-left:1px solid var(--line)}}
