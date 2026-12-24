@@ -1,5 +1,11 @@
 # O'zgarishlar tarixi
 
+## 2026-12-24
+- Foydalanish vaqti hisobi (faqat faol vaqt, emailsiz) va muallif uchun yopiq `/statistika/` sahifasi.
+- Yangi: `/maxfiylik/` sahifasi (4 til): nima yig'iladi, kim ko'radi, qanday o'chirib qo'yiladi.
+- 3 kundan ortiq faol qurilmalarga Google bilan kirish eslatmasi (4 til).
+- Yangi: `/boshqaruv/` sahifasi: muallif o'qituvchi huquqini beradi, o'qituvchi Listening bo'limiga havolasiz, Google bilan kiradi. Hisob menyusida rolga mos bo'limlar chiqadi.
+
 ## 2026-12-18
 - Sayt xaritasi: avtomatik generator (scripts/sitemap_qurish.py), sitemap-indeks va 33 ta kurs xaritasi ulandi (252 sahifa asosiy xaritada).
 - Yangi: 404.html, offline.html, manifest.webmanifest va sw.js (internet uzilganda "Internet yo'q" sahifasi).

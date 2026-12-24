@@ -560,6 +560,13 @@
   var s = document.createElement("script"); s.src = "https://eduhakimov.github.io/sso.js"; s.async = true; document.head.appendChild(s);
 })();
 
+/* foydalanish vaqti hisobi va kirish eslatmasi: kuzatuv.js (tushuntirish: /maxfiylik/) */
+(function () {
+  if (window.__ehKuz || window.__ehKuzYuk) { return; } window.__ehKuzYuk = 1;
+  try { if (window.top !== window.self) { return; } } catch (e) { return; }
+  var s = document.createElement("script"); s.src = "https://eduhakimov.github.io/kuzatuv.js"; s.async = true; document.head.appendChild(s);
+})();
+
 
 /* Tor ekranda suzuvchi tugmalar (kirish, bosh sahifa, ko'rinish, fasl) chetga yig'iladi: sahifa mazmuni ustiga tushmaydi.
    Faqat chetda kichik tutqich turadi; bosilsa tugmalar chiqadi, boshqa joy bosilsa yana yig'iladi.

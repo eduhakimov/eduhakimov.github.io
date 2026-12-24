@@ -12,6 +12,9 @@
      SSO.save(siteId, data)       ixtiyoriy JSON ma'lumotni users/{uid}/sites/{siteId}.data ga saqlaydi (kirmagan bo'lsa — qurilmada)
      SSO.load(siteId)             Promise: shu ma'lumot (bulutdan, bo'lmasa qurilmadan)
      SSO.sync()                   hozir sinxronlash
+     SSO.token()                  Promise: Firebase ID token yoki null (kuzatuv.js va /statistika/ uchun)
+     SSO.rol(yangi)               Promise: 'admin' (muallif), 'ustoz' (o'qituvchi) yoki '' (menyu uchun; haqiqiy ruxsat Firestore qoidasida)
+     SSO.baza(yol, govda, usul)   Promise: Firestore REST so'rovi shu foydalanuvchi nomidan (xatoda e.kod = HTTP holati)
 
    Ma'lumot saqlash: Firestore users/{uid}/sites/{siteId} = { ls:{kalit:{v,t}}, data, last:{u,n,t}, updated }.
    localStorage doim asosiy manba: kirmagan foydalanuvchi ham to'liq ishlaydi; kirgach bulut bilan BIRLASHTIRILADI
@@ -150,9 +153,10 @@
     if (started) return ready; started = true;
     loadFb().then(function (f) {
       f.auth.onAuthStateChanged(f.au, function (u) {
-        user = mkUser(u); active = !!u;
-        try { if (u) rawSet.call(LS, 'sso:hint', '1'); else LS.removeItem('sso:hint'); } catch (e) { }
+        user = mkUser(u); active = !!u; if (!u || rolUid !== u.uid) { rol = ''; rolP = null; }
+        try { if (u) rawSet.call(LS, 'sso:hint', '1'); else { LS.removeItem('sso:hint'); LS.removeItem('sso:rol'); } } catch (e) { }
         status = u ? 'sync' : 'off'; emit(); readyRes(user);
+        if (u) rolOl().then(function (r) { if (r) ui.render(); }, function () { });
         if (u) sync().catch(function (e) { status = 'err'; lastErr = String(e && e.code || e); emit(); });
       });
     }).catch(function (e) { status = 'err'; lastErr = String(e); emit(); readyRes(null); });
@@ -301,11 +305,39 @@
   }
   function signOut() { return loadFb().then(function (f) { return f.auth.signOut(f.au); }); }
 
+  /* ---------- rol: muallif va o'qituvchi ----------
+     Bu faqat menyuda nima ko'rinishini hal qiladi. Ruxsatni Firestore qoidasi tekshiradi: bu yerni aldagan odam ham ma'lumot ololmaydi. */
+  var MUALLIF = 'eduhakimov@gmail.com', DOCS = 'projects/' + CFG.projectId + '/databases/(default)/documents', API = 'https://firestore.googleapis.com/v1/';
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { try { var sinov = rawGet.call(LS, '__ehk:sinov'); if (sinov) API = sinov.split('projects/')[0]; } catch (e) { } }
+  var rol = '', rolP = null, rolUid = '';
+  function token() { return user ? loadFb().then(function (f) { return f.au.currentUser ? f.au.currentUser.getIdToken() : null; }) : Promise.resolve(null); }
+  function baza(yol, govda, usul) {
+    return token().then(function (tk) {
+      return fetch(API + DOCS + yol, { method: usul || (govda ? 'POST' : 'GET'), headers: tk ? { Authorization: 'Bearer ' + tk } : {}, body: govda ? JSON.stringify(govda) : undefined });
+    }).then(function (r) { if (!r.ok) { var e = new Error('http ' + r.status); e.kod = r.status; throw e; } return r.json(); });
+  }
+  function rolOl(yangi) {
+    if (!user) return Promise.resolve('');
+    var u = user.uid, em = (user.email || '').toLowerCase();
+    if (em === MUALLIF) { rol = 'admin'; rolUid = u; return Promise.resolve(rol); }
+    if (rolP && rolUid === u && !yangi) return rolP;
+    rolUid = u;
+    var k = null; try { k = JSON.parse(rawGet.call(LS, 'sso:rol') || 'null'); } catch (e) { }
+    if (!yangi && k && k.u === u && Date.now() - k.t < 43200000) { rol = k.r; return (rolP = Promise.resolve(rol)); }
+    rolP = (em ? baza(':batchGet', { documents: [DOCS + '/rollar/' + em] }) : Promise.resolve([])).then(function (a) {
+      var f = a[0] && a[0].found && a[0].found.fields, r = f && f.r && f.r.stringValue === 'ustoz' ? 'ustoz' : '';
+      if (user && user.uid === u) { rol = r; try { rawSet.call(LS, 'sso:rol', JSON.stringify({ u: u, r: r, t: Date.now() })); } catch (e) { } }
+      return r;
+    });
+    rolP.catch(function () { rolP = null; });
+    return rolP;
+  }
+
   /* ---------- matnlar (uz / ru / en) ---------- */
   var DICT = {
-    uz: { in: 'Kirish', out: 'Chiqish', ok: 'Saqlandi', sync: 'Sinxronlanmoqda…', err: 'Xato', off: 'Kirilmagan', upd: 'Bulutdagi progress yuklandi', refresh: 'Yangilash', resume: 'Davom ettiring', go: 'Ochish', my: 'Mening progressim', now: 'Hozir sinxronlash', none: 'Hali saqlangan progress yo\'q', hint: 'Google bilan bir marta kiring — barcha saytlarda progress saqlanadi', last: 'oxirgi' },
-    ru: { in: 'Войти', out: 'Выйти', ok: 'Сохранено', sync: 'Синхронизация…', err: 'Ошибка', off: 'Не выполнен вход', upd: 'Прогресс из облака загружен', refresh: 'Обновить', resume: 'Продолжить', go: 'Открыть', my: 'Мой прогресс', now: 'Синхронизировать', none: 'Прогресс ещё не сохранён', hint: 'Войдите через Google один раз — прогресс сохранится на всех сайтах', last: 'последний' },
-    en: { in: 'Sign in', out: 'Sign out', ok: 'Saved', sync: 'Syncing…', err: 'Error', off: 'Signed out', upd: 'Cloud progress loaded', refresh: 'Refresh', resume: 'Continue', go: 'Open', my: 'My progress', now: 'Sync now', none: 'No saved progress yet', hint: 'Sign in with Google once — your progress is saved across all sites', last: 'last' }
+    uz: { in: 'Kirish', out: 'Chiqish', ok: 'Saqlandi', sync: 'Sinxronlanmoqda…', err: 'Xato', off: 'Kirilmagan', upd: 'Bulutdagi progress yuklandi', refresh: 'Yangilash', resume: 'Davom ettiring', go: 'Ochish', my: 'Mening progressim', now: 'Hozir sinxronlash', none: 'Hali saqlangan progress yo\'q', hint: 'Google bilan bir marta kiring — barcha saytlarda progress saqlanadi', last: 'oxirgi', bsh: 'Boshqaruv', stat: 'Statistika', ust: "O'qituvchi bo'limi" },
+    ru: { in: 'Войти', out: 'Выйти', ok: 'Сохранено', sync: 'Синхронизация…', err: 'Ошибка', off: 'Не выполнен вход', upd: 'Прогресс из облака загружен', refresh: 'Обновить', resume: 'Продолжить', go: 'Открыть', my: 'Мой прогресс', now: 'Синхронизировать', none: 'Прогресс ещё не сохранён', hint: 'Войдите через Google один раз — прогресс сохранится на всех сайтах', last: 'последний', bsh: 'Управление', stat: 'Статистика', ust: 'Раздел учителя' },
+    en: { in: 'Sign in', out: 'Sign out', ok: 'Saved', sync: 'Syncing…', err: 'Error', off: 'Signed out', upd: 'Cloud progress loaded', refresh: 'Refresh', resume: 'Continue', go: 'Open', my: 'My progress', now: 'Sync now', none: 'No saved progress yet', hint: 'Sign in with Google once — your progress is saved across all sites', last: 'last', bsh: 'Admin panel', stat: 'Statistics', ust: 'Teacher section' }
   };
   var LANG = (function () { var p = location.pathname, h = (document.documentElement.lang || '').toLowerCase(); if (/\/ru\//.test(p) || h.indexOf('ru') === 0) return 'ru'; if (/\/(en|zh)\//.test(p) || h.indexOf('en') === 0 || h.indexOf('zh') === 0) return 'en'; return 'uz'; })();
   function T(k) { return (DICT[LANG] || DICT.uz)[k] || DICT.uz[k] || k; }
@@ -334,6 +366,7 @@
       '.ls{max-height:170px;overflow:auto;display:flex;flex-direction:column;gap:2px;margin-bottom:12px}' +
       '.ls a{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;color:var(--fg);text-decoration:none;font:600 12.5px/1.2 var(--fb);transition:.2s}.ls a:hover{background:var(--bg2);color:var(--acct)}.ls a i{font-style:normal;color:var(--mut);font-weight:500;font-size:11px;flex:none}' +
       '.em{color:var(--mut);font-size:12px;padding:4px 2px}' +
+      '.rl{margin-bottom:12px;border-radius:var(--r2);overflow:hidden;background:linear-gradient(120deg,color-mix(in srgb,var(--acc) 24%,var(--card2)),var(--card2) 80%)}.rl a{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 12px;color:var(--fg);text-decoration:none;font:700 14px/1.2 var(--fb)}.rl a+a{border-top:1px solid var(--line2)}.rl a:hover{color:var(--acct)}.rl a:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}.rl svg{width:16px;height:16px;color:var(--mut)}' +
       '.bt{display:flex;gap:8px}.b{flex:1;height:38px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--fg);font:700 13px/1 var(--fb);cursor:pointer;transition:.25s}.b:hover{border-color:var(--acc);color:var(--acct)}' +
       '.b.p{border-color:transparent;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;box-shadow:0 12px 30px -10px var(--acc)}.b.p:hover{color:#fff;transform:translateY(-1px);box-shadow:0 18px 40px -12px var(--acc)}' +
       '.hint{color:var(--mut);font-size:13px;margin-bottom:12px}' +
@@ -423,6 +456,7 @@
         }).join('') : '<div class="em">' + T('none') + '</div>';
         pop.innerHTML = '<div class="who">' + (user.photo ? '<img class="av" referrerpolicy="no-referrer" alt="" src="' + esc(user.photo) + '">' : '<span class="av"></span>') +
           '<div><b>' + esc(user.name) + '</b><span>' + esc(user.email) + '</span></div></div>' +
+          rolMenyu() +
           '<div class="st"><span class="dot ' + status + '"></span>' + stT + '</div>' +
           '<div class="hd">' + T('my') + '</div><div class="ls">' + list + '</div>' +
           '<div class="bt"><button class="b" data-a="out">' + T('out') + '</button></div>';
@@ -435,6 +469,10 @@
           else if (a === 'sync') { sync().catch(function (e) { status = 'err'; lastErr = String(e && e.code || e); render(); }); }
         });
       });
+    }
+    function rolMenyu() {
+      var l = rol === 'admin' ? [['/boshqaruv/', 'bsh'], ['/statistika/', 'stat'], ['/lingvix-listening/oqituvchi/', 'ust']] : rol === 'ustoz' ? [['/boshqaruv/', 'ust']] : [];
+      return l.length ? '<nav class="rl">' + l.map(function (x) { return '<a href="' + x[0] + '">' + esc(T(x[1])) + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>'; }).join('') + '</nav>' : '';
     }
     function toast(msg, btn, fn, ms) {
       if (!host) mount(); if (!toastEl) return;
@@ -451,6 +489,7 @@
     ready: ready,
     onAuth: function (fn) { subs.push(fn); return function () { subs = subs.filter(function (f) { return f !== fn; }); }; },
     signIn: signIn, signOut: signOut, save: save, load: load, sync: sync,
+    token: token, rol: rolOl, baza: baza,
     get status() { return status; }
   };
 

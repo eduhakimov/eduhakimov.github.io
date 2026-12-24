@@ -45,6 +45,8 @@ Fayllar: `oyinlar/oyinlar.js`, `oyinlar.css`, `index.html`; ma'lumot `data/steam
 ## 5. Boshqa muhim sahifalar
 - IFI to-do (`qollanmalar/ijtimoiy-faollik-indeksi.html`): grant reytingi qo'llanmasi, chap menyu (drawer), 4 til, suzuvchi audio pleyer (`audio/ifi-hujjat-bosqichlari.m4a`), aura fon. Hammasi bitta faylda (CSS/JS ichida).
 - Lingvix (Day N darslari): alohida repolar va `lingvix/`; yangi kun qo'shish tartibi uchun `CHANGELOG.md` va `lingvix-vocabulary/` tarixiga qarang.
+- Foydalanish statistikasi: `kuzatuv.js` (hamma saytga `eh-uy.js` orqali ulanadi) faol vaqtni sanaydi va "Google bilan kirish" eslatmasini chiqaradi; `/statistika/` natijani ko'rsatadi (faqat muallif); `/maxfiylik/` odamlarga tushuntiradi (4 til, `i18n/maxfiylik.js`). Bazasi: Firestore `faollik/{kun}_{qurilma}_{a|uid}`, email yozilmaydi. Ruxsat Firestore qoidasida: muallifdan boshqa hech kim o'qiy olmaydi, qoida Firebase konsolida turadi. Yig'iladigan ma'lumot o'zgarsa, `/maxfiylik/` matnini ham o'sha zahoti yangilang. 90 kundan eski yozuvlar `/statistika/` ochilganda o'chadi. Eslatma sozlamalari `kuzatuv.js` boshida: `KUNLAR`, `KEYIN`, `JIM`.
+- Rollar: `/boshqaruv/` sahifasida muallif o'qituvchi emailini qo'shadi yoki olib tashlaydi (Firestore `rollar/{email}`). Muallif emaili ikki joyda yozilgan: Firestore qoidasida (haqiqiy ruxsat) va `sso.js` dagi `MUALLIF` da (faqat menyu ko'rinishi). O'qituvchi bo'limi (`/lingvix-listening/oqituvchi/`) kalitni `sozlama/ustoz` dan oladi, eski maxfiy havola ham ishlaydi. Sahifa yangi kalit bilan qayta yasalsa, kalitni `/boshqaruv/` da ham yangilash kerak.
 
 ## 6. Git va nashr (Windows, PowerShell)
 Papka `safe.directory` bo'lmasligi mumkin; shaxsiy ma'lumotni har buyruqqa ber, global sozlamani o'zgartirma:

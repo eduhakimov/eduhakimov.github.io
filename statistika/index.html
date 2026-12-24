@@ -1,0 +1,64 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Statistika | Eduhakimov</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Saytdan foydalanish statistikasi (faqat muallif uchun).">
+<link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/dizayn.css">
+<script>try{var t=localStorage.getItem('eduhakimov.theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
+<style>
+[hidden]{display:none!important}
+.st{padding-top:36px;padding-bottom:48px}
+.bosh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px}
+.bosh h1{margin:0;font:800 clamp(28px,4.6vw,48px)/1.05 var(--fd);letter-spacing:-.035em}
+.bosh p{margin:10px 0 0;color:var(--mut);font-size:15px;min-height:1.6em}
+.seg{display:flex;gap:4px;padding:4px;border:1px solid var(--line2);border-radius:999px;background:var(--card)}
+.seg button{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:none;color:var(--mut);font:700 15px/1 var(--fb);cursor:pointer;white-space:nowrap}
+.seg button:hover{color:var(--fg)}.seg button[aria-pressed=true]{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#1a0c05}
+.asb{display:flex;gap:10px;align-items:center}
+.yan{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:1px solid var(--line2);background:var(--card);color:var(--fg);cursor:pointer}.yan svg{width:19px;height:19px}.yan:hover{border-color:var(--acc)}.yan.ay svg{animation:ay 1s linear infinite}@keyframes ay{to{transform:rotate(1turn)}}
+.kp{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;margin:30px 0 0;border:1px solid var(--line);border-radius:24px;background:linear-gradient(120deg,color-mix(in srgb,var(--acc) 15%,var(--card)),var(--card) 46%);overflow:hidden}
+.kp div{padding:24px 26px;min-width:0}.kp div+div{border-left:1px solid var(--line)}
+.kp dt{color:var(--mut);font-size:14.5px;font-weight:600}.kp dd{margin:8px 0 0;font:700 clamp(24px,2.9vw,34px)/1.1 var(--fb);letter-spacing:-.03em}.kp div:first-child dd{font-size:clamp(34px,4.6vw,54px)}.kp small{display:block;margin-top:8px;color:var(--mut);font:500 14px/1.4 var(--fb);letter-spacing:0}
+.ik{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;margin-top:44px}.ik.bir{grid-template-columns:minmax(0,1fr)}
+h2{margin:0 0 18px;font:700 20px/1.25 var(--fd);letter-spacing:-.02em}
+.us{position:relative;display:flex;align-items:flex-end;gap:2px;height:210px;margin:0;padding:0;list-style:none;border-bottom:1px solid var(--line2)}
+.us li{position:relative;flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;justify-content:center;outline-offset:-2px}
+.us i{display:block;width:100%;max-width:24px;border-radius:4px 4px 0 0;background:var(--acc);transition:opacity .15s}.us:hover i{opacity:.45}.us li:hover i,.us li:focus-visible i{opacity:1}
+.us b{position:absolute;left:50%;bottom:calc(var(--h) + 6px);transform:translateX(-50%);font:700 13px/1 var(--fb);white-space:nowrap}
+.kn{display:flex;gap:2px;margin-top:8px;color:var(--mut);font-size:13px}.kn span{flex:1;min-width:0;display:flex;justify-content:center;white-space:nowrap}.kn span:last-child{justify-content:flex-end}
+.tp{position:fixed;z-index:60;pointer-events:none;padding:9px 13px;border-radius:12px;background:var(--fg);color:var(--bg);font:600 13.5px/1.4 var(--fb);transform:translate(-50%,-100%);white-space:nowrap}
+.bl{list-style:none;margin:0;padding:0;display:grid;gap:14px}.bl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;font-size:15px}
+.bl a{color:var(--fg);font-weight:600;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bl a:hover{color:var(--acct);text-decoration:underline;text-underline-offset:4px}.bl span{color:var(--mut);font-variant-numeric:tabular-nums}
+.bl i{grid-column:1/-1;height:8px;border-radius:0 4px 4px 0;background:linear-gradient(90deg,var(--acc) 0 var(--w),var(--bg2) var(--w));border-radius:4px}
+.od{margin-top:52px}.fl{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.fl input,.fl select{min-height:48px;padding:0 16px;border:1px solid var(--line2);border-radius:14px;background:var(--card);color:var(--fg);font:600 16px/1.2 var(--fb)}.fl input{flex:1 1 220px;min-width:0}.fl input::placeholder{color:var(--mut);font-weight:500}
+.ry{border-top:1px solid var(--line)}.ry details{border-bottom:1px solid var(--line)}
+.ry summary{display:grid;grid-template-columns:44px minmax(0,1.6fr) minmax(0,1.2fr) 130px 120px 20px;gap:16px;align-items:center;padding:13px 4px;cursor:pointer;list-style:none;font-size:15px}.ry summary::-webkit-details-marker{display:none}.ry summary:hover{background:color-mix(in srgb,var(--acc) 6%,transparent)}
+.av{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#1a0c05;font:800 16px/1 var(--fb)}.av.an{background:var(--bg2);color:var(--mut);box-shadow:inset 0 0 0 1px var(--line2)}.av svg{width:20px;height:20px}
+.nm{min-width:0}.nm b{display:block;font-weight:700;overflow-wrap:anywhere}.nm small,.ry .ox{color:var(--mut);font-size:14px}.nm small{display:block}.ry .hz{color:#15803d;font-weight:700}:root[data-theme=dark] .ry .hz{color:#4ade80}
+.ry .tb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mut)}.ry .vq{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.ry .st1{width:16px;height:16px;color:var(--mut);transition:transform .2s}.ry [open] .st1{transform:rotate(180deg)}
+.tf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding:10px 4px 28px 64px}.tf h3{margin:0 0 12px;font:700 14.5px/1.3 var(--fb);color:var(--mut)}.tf p{margin:0 0 6px;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.jd{width:100%;border-collapse:collapse;font-size:15px}.jd td{padding:5px 0}.jd td:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--mut)}
+.yn{min-height:48px;margin-top:20px;padding:0 24px;border:1px solid var(--line2);border-radius:999px;background:var(--card);color:var(--fg);font:700 15px/1 var(--fb);cursor:pointer}.yn:hover{border-color:var(--acc)}
+.bosh2{color:var(--mut);padding:26px 4px;margin:0}
+.eshik{max-width:520px;padding:9vh 0 8vh}.eshik h1{margin:0;font:800 clamp(28px,5vw,44px)/1.1 var(--fd);letter-spacing:-.03em}.eshik p{margin:16px 0 26px;color:var(--mut);font-size:17px;line-height:1.6}.eshik button{min-height:52px;padding:0 26px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#1a0c05;font:800 16px/1 var(--fb);cursor:pointer}.eshik button[disabled]{opacity:.6}
+.top .tr{margin-left:auto}.top .uy{color:var(--mut);text-decoration:none;font-weight:600;font-size:15px;padding:12px 4px}.top .uy:hover{color:var(--fg)}
+.izo{margin:44px 0 0;max-width:70ch;color:var(--mut);font-size:14.5px;line-height:1.65}
+@media(max-width:900px){.ik{grid-template-columns:minmax(0,1fr)}.kp{grid-template-columns:1fr 1fr 1fr}.kp div:first-child{grid-column:1/-1}.kp div:nth-child(2){border-left:0}.kp div+div{border-top:1px solid var(--line)}
+.ry summary{grid-template-columns:44px minmax(0,1fr) auto 16px;gap:2px 12px}.ry .tb,.ry .ox{display:none}.nm .m{display:block}.tf{grid-template-columns:minmax(0,1fr);padding-left:4px}}
+@media(min-width:901px){.nm .m{display:none!important}}
+@media(max-width:560px){.st{padding-top:24px}.asb{width:100%}.seg{flex:1}.seg button{flex:1;padding:0 6px}.kp{grid-template-columns:1fr 1fr}.kp div{padding:18px}.kp div:nth-child(4){grid-column:1/-1;border-left:0}.us{height:170px}.fl select{flex:1 1 130px}}
+@media(prefers-reduced-motion:reduce){.yan.ay svg{animation-duration:3s}.ry .st1,.us i{transition:none}}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="any"></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><i>BH</i><span>Statistika</span></a><div class="tr"><a class="uy" href="/boshqaruv/">Boshqaruv</a><button class="tema" type="button" data-tema aria-label="Rejim"><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></div></header>
+<main class="wrap st">
+<section class="eshik" id="eshik"><h1 id="e-h">Tekshirilmoqda…</h1><p id="e-p">Kirish holati aniqlanmoqda.</p><button id="e-b" type="button" hidden></button></section>
+<div id="panel" hidden>
+<div class="bosh"><div><h1>Saytdan foydalanish</h1><p id="hol" role="status"></p></div>
+<div class="asb"><div class="seg" role="group" aria-label="Davr"><button type="button" data-k="1">Bugun</button><button type="button" data-k="7">7 kun</button><button type="button" data-k="30">30 kun</button></div><button class="yan" id="yan" type="button" aria-label="Yangilash" title="Yangilash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button></div></div>
+<dl class="kp" id="kp"></dl>
+<div class="ik" id="ik"><section id="grafik"><h2>Kunlar bo'yicha faol vaqt</h2><ol class="us" id="us"></ol><div class="kn" id="kn" aria-hidden="true"></div></section><section><h2>Eng ko'p ishlatilgan bo'limlar</h2><ul class="bl" id="bl"></ul></section></div>
+<section class="od"><h2>Foydalanuvchilar</h2><div class="fl"><input id="qi" type="search" placeholder="Ism yoki bo'lim" aria-label="Ism yoki bo'lim bo'yicha qidirish" autocomplete="off"><select id="tur" aria-label="Kimlar"><option value="">Hammasi</option><option value="u">Google bilan kirganlar</option><option value="a">Anonim qurilmalar</option></select><select id="tar" aria-label="Tartib"><option value="l">Oxirgi kirish bo'yicha</option><option value="s">Faol vaqt bo'yicha</option></select></div><div class="ry" id="ry"></div><button class="yn" id="yn" type="button" hidden>Yana ko'rsatish</button></section>
+<p class="izo">Faol vaqt: sahifa ko'rinib turgan va oxirgi 90 soniyada harakat bo'lgan payt. Ma'lumot taxminan 5 daqiqa kechikib keladi. Bir odam Google bilan kirmasdan ikki qurilmadan foydalansa, ikkita anonim qurilma bo'lib ko'rinadi. 90 kundan eski yozuvlar shu sahifa ochilganda o'chiriladi.</p>
+</div></main><div class="tp" id="tp" hidden></div>
+<script src="/mavzu.js"></script><script src="statistika.js"></script></body></html>

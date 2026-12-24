@@ -51,10 +51,35 @@ const hex=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let D, st={l:0,t:0,m:'key'}, ans={};
 
+/* Havolasiz kirish: roli bor o'qituvchi (yoki muallif) Google hisobi bilan kirsa, kalit bazadan olinadi.
+   Kalit qurilmada saqlanmaydi: rol olib tashlansa, keyingi ochilishda bo'lim yopiladi. */
+let sababi='';
+async function rolKalit(){
+  for(let i=0;!window.SSO&&i<60;i++) await new Promise(r=>setTimeout(r,250));
+  if(!window.SSO){sababi='net';return}
+  let h; try{h=localStorage.getItem('sso:hint')}catch(e){}
+  if(!SSO.user&&h) await Promise.race([SSO.ready,new Promise(r=>setTimeout(r,12000))]);
+  if(!SSO.user){sababi='kir';return}
+  try{
+    if(!await SSO.rol(true)){sababi='rol';return}
+    const a=await SSO.baza(':batchGet',{documents:['projects/tez-yozish/databases/(default)/documents/sozlama/ustoz']});
+    const f=a[0]&&a[0].found; if(!f){sababi='kalit';return}
+    return f.fields.k.stringValue;
+  }catch(e){sababi=e.kod===403?'rol':'net'}
+}
+function rad(){
+  const m=$('msg'), M={kir:"Bu bo'lim o'qituvchilar uchun. Sizga ruxsat berilgan Google hisobi bilan kiring.",rol:"Bu hisobga o'qituvchi huquqi berilmagan. Sayt muallifidan so'rang yoki boshqa hisob bilan kiring.",kalit:"Bo'lim kaliti hali bazaga qo'yilmagan. Muallif uni Boshqaruv sahifasida saqlaydi.",net:"Yuklab bo'lmadi. Internetni tekshirib, sahifani yangilang."};
+  m.textContent=M[sababi]||"Kalit mos kelmadi. To'liq havola orqali qayta kiring.";
+  if(sababi==='kir'||sababi==='rol'){
+    const b=document.createElement('button'); b.className='on'; b.style.cssText='display:block;margin-top:14px;min-height:44px'; b.textContent='Google bilan kirish';
+    b.onclick=()=>SSO.signIn().then(()=>location.reload(),()=>{}); m.append(b);
+  }
+}
 async function open_(){
   const m=location.hash.match(/k=([0-9a-f]{64})/);
   let k=m&&m[1];
   try{ if(k) localStorage.setItem('lxT',k); else k=localStorage.getItem('lxT'); }catch(e){}
+  if(!k) k=await rolKalit();
   if(!k) throw 0;
   const key=await crypto.subtle.importKey('raw',hex(k),'AES-CBC',false,['decrypt']);
   const bin=Uint8Array.from(atob(DATA),c=>c.charCodeAt(0));
@@ -195,7 +220,7 @@ document.addEventListener('input',e=>{if(e.target.dataset.a) ans[e.target.datase
 document.addEventListener('change',e=>{if(e.target.id==='sel'){st.t=+e.target.value;ans={};render()}});
 document.addEventListener('play',e=>document.querySelectorAll('audio').forEach(a=>a!==e.target&&a.pause()),true);
 open_().then(()=>{$('msg').hidden=true;$('app').hidden=false;render()})
-  .catch(()=>{$('msg').textContent="Bu sahifa faqat o'qituvchilar uchun. To'liq havola orqali kiring."});
+  .catch(rad);
 </script>
 <script src="/eh-uy.js" defer></script>
 </body>
