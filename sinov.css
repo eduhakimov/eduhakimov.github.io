@@ -67,8 +67,8 @@
 .ik button{display:grid;gap:9px;justify-items:center;padding:0;border:0;background:none;color:var(--mut);font:700 15px/1 var(--fb);cursor:pointer}
 .ik i{display:grid;place-items:center;width:100%;aspect-ratio:3/4;border-radius:15px;background:var(--y1);color:var(--mut);font:800 27px/1 var(--fd);font-style:normal;transition:background .2s,color .2s,transform .2s}
 .ik [aria-pressed=true] i{background:linear-gradient(180deg,var(--k2),var(--k1));color:var(--kf);transform:translateY(-6px)}
-.sh{display:flex;flex-wrap:nowrap;justify-content:center;gap:7px;width:100%}
-.sh i{flex:0 1 66px;display:grid;place-items:center;aspect-ratio:4/5;min-width:0;border-radius:14px;background:var(--y1);font:800 clamp(19px,2.3vw,31px)/1 var(--fd);font-style:normal;transition:background .3s,color .3s}
+.sh:not(:where(.sec>.sh)){display:flex;flex-wrap:nowrap;justify-content:center;gap:7px;width:100%}
+.sh:not(:where(.sec>.sh)) i{flex:0 1 66px;display:grid;place-items:center;aspect-ratio:4/5;min-width:0;border-radius:14px;background:var(--y1);font:800 clamp(19px,2.3vw,31px)/1 var(--fd);font-style:normal;transition:background .3s,color .3s}
 .sh.ok i{background:linear-gradient(180deg,var(--k2),var(--k1));color:var(--kf)}
 .oy.rg-s{gap:26px}.oy.rg-s label{width:100%;grid-template-columns:auto 1fr}.oy.rg-s input{--c:var(--acc)}.oy.rg-s input::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--y1),var(--acc))}.oy.rg-s input::-moz-range-track{background:linear-gradient(90deg,var(--y1),var(--acc))}
 .sn-t svg.yl{max-width:560px;height:auto;overflow:visible}

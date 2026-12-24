@@ -3,6 +3,7 @@
 "en": {
 "xr.bobur": "In Babur's footsteps: interactive journey",
 "xr.g.app": "Desktop apps",
+"xr.g.apps": "Interactive apps",
 "xr.g.eng": "English",
 "xr.g.guide": "Guides",
 "xr.g.me": "Author",
@@ -93,6 +94,7 @@
 "ru": {
 "xr.bobur": "По следам Бабура: интерактивное путешествие",
 "xr.g.app": "Программы для компьютера",
+"xr.g.apps": "Интерактивные приложения",
 "xr.g.eng": "Английский язык",
 "xr.g.guide": "Руководства",
 "xr.g.me": "Автор",
@@ -183,6 +185,7 @@
 "uz": {
 "xr.bobur": "Bobur izidan: interaktiv sayohat",
 "xr.g.app": "Kompyuter dasturlari",
+"xr.g.apps": "Interaktiv ilovalar",
 "xr.g.eng": "Ingliz tili",
 "xr.g.guide": "Qo'llanmalar",
 "xr.g.me": "Muallif",
@@ -273,6 +276,7 @@
 "zh": {
 "xr.bobur": "追寻巴布尔的足迹：互动旅程",
 "xr.g.app": "桌面程序",
+"xr.g.apps": "互动应用",
 "xr.g.eng": "英语",
 "xr.g.guide": "指南",
 "xr.g.me": "作者",
