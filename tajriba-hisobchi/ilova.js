@@ -130,7 +130,7 @@
 
   /* ---------- diagramma ---------- */
   var osh = '', oshK = '', kadr = 0;
-  function mavzu() { return D.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
+  function mavzu() { var t = D.documentElement.getAttribute('data-theme'); return t === 'light' || t === 'dark' ? t : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
   function tabK() { var a = CH.roy(H.tur), k = H.tab[H.tur]; return a.indexOf(k) >= 0 ? k : a[0]; }
   function tablar() { var k = tabK(); $('tab').innerHTML = CH.roy(H.tur).map(function (z) { return '<button type="button" role="tab" id="tab-' + z + '" aria-controls="ch" aria-selected="' + (z === k) + '" tabindex="' + (z === k ? 0 : -1) + '" data-k="' + z + '">' + x(T('ch.' + z)) + '</button>'; }).join(''); }
   $('tab').addEventListener('click', function (e) { var b = e.target.closest('[data-k]'); if (!b) return; H.tab[H.tur] = b.dataset.k; tablar(); diagramma(); saqla(); $('tab-' + b.dataset.k).focus({ preventScroll: true }); var t = $('tab'), z = $('tab-' + b.dataset.k); t.scrollTo({ left: z.offsetLeft - t.clientWidth / 2 + z.offsetWidth / 2, behavior: tinch.matches ? 'auto' : 'smooth' }); });
@@ -260,7 +260,9 @@
 
   function til() { TH.lang = window.I18N && I18N.lang ? I18N.lang() : 'uz'; }
   til(); if (window.I18N && I18N.on) I18N.on(function () { til(); osh = ''; hamma(); tekshiruv(); });
-  new MutationObserver(function () { osh = ''; if (R) diagramma(); }).observe(D.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  function qayta() { osh = ''; if (R) diagramma(); }
+  try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', qayta); } catch (e) { /* eski brauzer */ }
+  new MutationObserver(qayta).observe(D.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   var en = 0, rt = 0; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (innerWidth !== en) { en = innerWidth; osh = ''; diagramma(); chiziq(); } }, 120); });
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { chiziq(); });
   en = innerWidth; hamma(); tekshiruv();

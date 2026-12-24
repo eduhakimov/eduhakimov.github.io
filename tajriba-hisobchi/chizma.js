@@ -36,7 +36,7 @@
     var M = o.M, gr = r.gr, k = gr.length, u = 'c' + 0, koz = k === 2, w = o.w, tel = w < 520; o.h = o.h || (koz ? (tel ? 380 : 430) : Math.min(640, 70 + k * (tel ? 92 : 104)));
     var L = oraliq(gr, 0.14), l = 18, X = function (v) { return l + (v - L[0]) / (L[1] - L[0]) * (w - 2 * l); }, past = o.h - 44, tepa = koz ? 10 : 14, s = '', d = '', xs = [], i;
     for (i = 0; i <= 90; i++) xs.push(L[0] + (L[1] - L[0]) * i / 90);
-    var z = gr.map(function (g) { return g.length > 2 ? S.zichlik(g, xs) : null; }), mz = 0; z.forEach(function (q) { if (q) q.forEach(function (v) { if (v > mz) mz = v; }); });
+    var z = gr.map(function (g) { return g.length > 2 ? S.zichlik(g, xs) : null; }), mz = 0; z.forEach(function (q) { if (q) q.forEach(function (v) { if (v > mz) mz = v; }); }); if (!(mz > 0)) mz = 1;
     var qator = koz ? 0 : (past - tepa) / k, orta = koz ? (tepa + past) / 2 : 0, yarim = koz ? 19 : 0, bal = koz ? orta - yarim - tepa - 30 : qator - 34, mk = markaz(r);
     s += xoqi(o, L[0], L[1], X, tepa, past, (st.korsatkich || '') + (st.birlik ? (st.korsatkich ? ', ' : '') + st.birlik : ''));
     gr.forEach(function (g, i) {

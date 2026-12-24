@@ -1,6 +1,7 @@
 /* Tajriba hisobchi. Umumiy ranglar ../dizayn.css dan; --g1 tajriba, --g2 nazorat guruhi rangi (chizma.js bilan bir xil). */
 .th-b{--g1:#e8642a;--g2:#257de0;--g3:#00a888;--ok:#0a7d4b;--yom:#c62828;--og:#9a6200;--yuza:#fff;--och:color-mix(in srgb,var(--fg) 5%,transparent)}
 :root[data-theme="dark"] .th-b{--g1:#e76624;--g2:#338ced;--ok:#3ec98a;--yom:#ff7b72;--og:#f0b04a;--yuza:#0e1016}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .th-b{--g1:#e76624;--g2:#338ced;--ok:#3ec98a;--yom:#ff7b72;--og:#f0b04a;--yuza:#0e1016}}
 .th-b [hidden]{display:none!important}
 .th{padding-top:34px;padding-bottom:90px}
 .th h1,.th h2{font-family:var(--fd);letter-spacing:-.025em;margin:0;text-wrap:balance}
@@ -189,6 +190,7 @@
 @media (prefers-reduced-motion:reduce){.th *,.th *::after{transition:none!important;animation:none!important}}
 .th{--s0:var(--g1);--s1:var(--g2);--s2:#00a888;--s3:#c99000;--s4:#6a4ce2;--s5:#ee7fac}
 :root[data-theme="dark"] .th{--s3:#d28e05;--s4:#9887ef;--s5:#e24d8b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .th{--s3:#d28e05;--s4:#9887ef;--s5:#e24d8b}}
 .th-jad .om2::before{content:"";display:inline-block;width:8px;height:8px;border-radius:3px;background:var(--c);margin-right:6px}
 .th-jad.ikkijuft table{min-width:0}.th-jad.ikkijuft td input{min-width:56px;padding:0 8px}
 .th-jad .qn{display:flex;align-items:center}.th-jad .qn input{min-width:116px;font-size:15px;text-align:left;font-weight:700}
