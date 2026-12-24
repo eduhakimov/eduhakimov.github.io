@@ -184,6 +184,8 @@ Keyingi versiya (hozir qilinmaydi): bildirgi, tarjimayi hol, tavsifnoma, hisobot
 
 Sinov: `sinov.py <papka> --word` (51 fayl, haqiqiy Word), `brauzer.py <papka>` (haqiqiy Chrome, yuklash, 6 kenglik, 4 til), `word-pdf.py`, `yonma.py`, `pdf-rasm.py` (ko'z bilan solishtirish), `olcham-tekshir.py <papka> --manba` (sonlar), `varaq-pdf.py` va `solishtir.py` (Word bilan sahifadagi varaqni satrma-satr solishtiradi).
 
+Ma'lum farq: ikki tomonga tekislangan satrda Word so'z oralig'ini biroz siqib, yana bitta so'z sig'diradi, brauzer sig'dirmaydi. Shuning uchun `solishtir.py` ikki ma'lumotnomada satr farqini ko'rsatadi; fayl to'g'ri, faqat ekrandagi varaqda satr boshqacha bo'linadi.
+
 ## 15. Muallifning mavjud dasturlari bilan solishtirish (2026-12-24)
 
 Manba (faqat o'qildi): `D:\4. Loyihalar\2. Dasturlar\Yangi dasturiy loyihalar\` dagi `Ariza va shablon to'ldirgich` (`README.md`, `tools/make_templates.py`, `fields.py`) va `BMI formatlovchi` (`README.md`, `bmi_formatlovchi/presets.py`, `formatter.py`), ikkalasi 1.0.2.

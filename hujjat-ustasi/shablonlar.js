@@ -175,7 +175,7 @@
         maydon: [{ id: 'imzolavozim', nom: "Lavozimi", tur: 'matn', majburiy: 1, namuna: "Fakultet dekani" }, { id: 'imzoism', nom: "Ismi", tur: 'matn', majburiy: 1, namuna: "S. T. Qodirov" }] }
     ],
     tuz: function (d) {
-      return { blok: [b('Tashkilot', 'tashkilot', T.katta(d.otm) + '\n' + T.katta(fakultet(d.fakultet))), b('SanaRaqam', 'raqam', "\t-son\t" + T.sana(d.sana)), nomBlok("MA'LUMOTNOMA")]
+      return { blok: [b('Tashkilot', 'tashkilot', T.katta(d.otm) + '\n' + T.katta(fakultet(d.fakultet))), b('SanaRaqam', 'raqam', "_________-son\t" + T.sana(d.sana)), nomBlok("MA'LUMOTNOMA")]
         .concat(abzaslar('Matn', 'matn', T.gap(d.matn)), [b('Matn', 'maqsad', "Ma'lumotnoma " + T.ga(d.joy) + " taqdim etish uchun berildi.")], imzo(T.uchsiz(d.imzolavozim), T.ajralmas(d.imzoism)), [b('Muhr', 'imzo', "(muhr o'rni)")]) };
     }
   };

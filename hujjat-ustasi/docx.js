@@ -15,7 +15,7 @@
     Manzil:         { nom: 'Kimga', chap: 8.82, keyin: 2 },
     Kimdan:         { nom: 'Kimdan', chap: 8.82, keyin: 2 },
     Tashkilot:      { nom: 'Tashkilot nomi', tekis: 'center', qalin: 1 },
-    SanaRaqam:      { nom: 'Raqam va sana', oldin: 12, tab: [[2.2, 'left', 1], [0, 'right']] },
+    SanaRaqam:      { nom: 'Raqam va sana', oldin: 12, tab: [[0, 'right']] },
     Nom:            { nom: 'Hujjat nomi', oldin: 24, keyin: 12, tekis: 'center', qalin: 1, keyingi: 1 },
     Matn:           { nom: 'Asosiy matn', oraliq: 'asos', birinchi: 'asos', tekis: 'both' },
     Izoh:           { nom: 'Ilova satri', oraliq: 'asos', birinchi: 'asos', tekis: 'both' },
