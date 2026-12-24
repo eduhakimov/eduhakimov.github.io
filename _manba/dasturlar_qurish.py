@@ -76,6 +76,17 @@ UI = {
                "странице; его контрольная сумма SHA-256 указана на GitHub.",
                "安装程序从 GitHub 下载，无需管理员权限。它没有付费数字签名，因此 Windows 可能提示“未知发布者”。"
                "请仅通过本页链接获取文件，其 SHA-256 校验和已在 GitHub 上公布。"),
+    "dst.dl2": ("Dastur bitta fayldan iborat: GitHub’dan yuklab oling va oching, o‘rnatish shart emas. Faylda pullik "
+                "raqamli imzo yo‘q, shuning uchun Windows “noma’lum nashriyot” haqida ogohlantirishi mumkin. Uni faqat "
+                "shu sahifadagi havoladan oling; SHA-256 nazorat summasi GitHub sahifasida yozilgan.",
+                "The program is a single file: download it from GitHub and open it, no installation needed. It has no "
+                "paid digital signature, so Windows may warn about an unknown publisher. Get it only through the link "
+                "on this page; its SHA-256 checksum is published on GitHub.",
+                "Программа состоит из одного файла: скачайте его с GitHub и откройте, установка не нужна. Платной "
+                "цифровой подписи нет, поэтому Windows может предупредить о неизвестном издателе. Берите файл только "
+                "по ссылке на этой странице; контрольная сумма SHA-256 указана на GitHub.",
+                "本程序只有一个文件：从 GitHub 下载后直接打开，无需安装。它没有付费数字签名，因此 Windows 可能提示"
+                "“未知发布者”。请仅通过本页链接获取文件，其 SHA-256 校验和已在 GitHub 上公布。"),
     "dst.lic": ("Dastur bepul, lekin dastur kodi ochiq emas. Uni sotish, pullik to‘plamga qo‘shish yoki o‘z nomidan "
                 "tarqatish taqiqlanadi. Ulashmoqchi bo‘lsangiz, shu sahifa havolasini yuboring.",
                 "The program is free, but its source code is not open. Selling it, including it in a paid bundle or "
@@ -161,14 +172,15 @@ def sahifalar(OUT, g):
         dl = op or d.get("yuklash")
         L = g["Lugat"]()
         url = g["BASE"] + "d-%s.html" % s
-        repo = GH + s
+        repo = GH + d.get("repo", s)
+        fayl = repo + "/raw/main/" + d["fayl"] if d.get("fayl") else repo + "/releases/latest"
         ld = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": d["nom"]["uz"],
               "description": d["qisqa"]["uz"], "url": url, "operatingSystem": "Windows 10, Windows 11",
               "applicationCategory": "DesktopApplication", "softwareVersion": d["versiya"],
               "inLanguage": ["uz", "ru", "en"],
               "author": {"@type": "Person", "name": "Bahtiyorjon Hakimov", "url": "https://eduhakimov.github.io/"}}
         if dl:
-            ld["downloadUrl"] = repo + "/raw/main/OBSRobot-ornatgich.exe"
+            ld["downloadUrl"] = fayl
         html = g["bosh"](L, "p.title", d["nom"]["uz"] + " – Hakimov B.M.",
                          {l: d["nom"][l] + " – Hakimov B.M." for l in LANGS},
                          "p.desc", d["qisqa"]["uz"], {l: d["qisqa"][l] for l in LANGS}, url,
@@ -187,7 +199,7 @@ def sahifalar(OUT, g):
                  + L.el("p", "p.qisqa", d["qisqa"]["uz"], {l: d["qisqa"][l] for l in LANGS}, attrs=' class="sub"'))
         if dl:
             html += ('<div class="btns">'
-                     + _el(L, "a", "dst.btn.dl", ' class="btn p" href="%s/raw/main/OBSRobot-ornatgich.exe"' % e(repo))
+                     + _el(L, "a", "dst.btn.dl", ' class="btn p" href="%s"' % e(fayl))
                      + _el(L, "a", "dst.btn.gh", ' class="btn s" href="%s"' % e(repo)) + "</div>")
         html += _el(L, "p", "dst.req", ' class="t"') + "\n"
         html += (L.el("h2", "p.h.nima", "Bu nima", g["S"]("p.h.nima"))
@@ -217,7 +229,7 @@ def sahifalar(OUT, g):
                      + "<li>" + _el(L, "a", "dst.doc.u", ' href="%sUSLUBIY-KORSATMA.md"' % e(docs)) + "</li>"
                      + "</ul>" + _el(L, "p", "dst.docs.note", ' class="t"') + "\n")
         elif dl:
-            html += (_el(L, "h2", "dst.h.dl") + _el(L, "p", "dst.dl")
+            html += (_el(L, "h2", "dst.h.dl") + _el(L, "p", "dst.dl" if d.get("ornatgich", True) else "dst.dl2")
                      + _el(L, "div", "dst.lic", ' class="box"') + "\n")
         else:
             box_uz, box_tr = _ui("dst.box", tg=g["TG"])
