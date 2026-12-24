@@ -2194,7 +2194,7 @@ DASTURLAR = [
                "ru": "Специальная папка, за которой следит программа. Для каждого попавшего в неё элемента записываются время поступления, размер и исходное расположение.",
                "zh": "由程序监视的专用文件夹，放入其中的每一项都会记录放入时间、大小和原始位置。"}),
          ]),
-    dict(slug="printer-ulash", kat="tizim", ochiq=False, versiya="3.1.2",
+    dict(slug="printer-ulash", kat="tizim", ochiq=False, versiya="3.2.0",
          teg=["Python", "PySide6", "PowerShell", "pywin32", "cryptography"],
          rasmlar=["docs/screenshots/1.png", "docs/screenshots/2.png", "docs/screenshots/3.png",
                   "docs/screenshots/4.png"],
@@ -2390,10 +2390,51 @@ DASTURLAR = [
 
 
 # ---------------------------------------------------------------------------
-# Mualliflik guvohnomasi olingan dasturlar. Faqat shu ro'yxatdagilar saytda to'liq
-# (yuklab olish, GitHub, skrinshot, imkoniyatlar) ko'rsatiladi; qolganlari faqat tavsif.
-# Guvohnoma olingach slug'ni shu yerga yozing va reposini public qiling.
-GUVOHNOMALI = set()
+# Ochiq `dasturlar` reposida e'lon qilingan dasturlar (2026-12-24): yig'ilgan fayl yuklab olinadi, kodi yopiq,
+# hujjatlari saytda faqat o'qiladi (hujjatlar_qurish.py). Ro'yxatda yo'q dastur faqat tavsif bilan chiqadi.
+# slug: (yuklanadigan fayl, o'rnatgichmi)
+NASHR = {
+    "adabiyotlar-royxati": ("AdabiyotlarRoyxati.exe", False),
+    "avto-saralovchi": ("AvtoSaralovchi.exe", False),
+    "avtomatik-subtitr": ("AvtomatikSubtitr-ornatgich.exe", True),
+    "birlik-konvertori": ("BirlikKonvertori.exe", False),
+    "bmi-formatlovchi": ("BMIFormatlovchi.exe", False),
+    "bootable-usb": ("BootableUsbYordamchisi.exe", False),
+    "buyurtmalar-daftari": ("BuyurtmalarDaftari.exe", False),
+    "chizma-shtamp": ("ChizmaShtamp.exe", False),
+    "dars-jadvali": ("DarsJadvali.exe", False),
+    "diagnostika-hisoboti": ("DiagnostikaHisoboti.exe", False),
+    "discord-bot-panel": ("DiscordBotPanel.exe", False),
+    "disk-tahlilchisi": ("DiskTahlilchisi.exe", False),
+    "drayver-zaxira": ("DrayverZaxira.exe", False),
+    "fokus-rejimi": ("FokusRejimi.exe", False),
+    "hujjat-cheklisti": ("HujjatCheklisti.exe", False),
+    "ish-vaqti": ("IshVaqti.exe", False),
+    "kunlik-zaxira": ("KunlikZaxira.exe", False),
+    "lotin-kirill": ("LotinKirill.exe", False),
+    "ochirish-menejeri": ("OchirishMenejeri.exe", False),
+    "ommaviy-nom": ("OmmaviyNom.exe", False),
+    "ovozli-yordamchi": ("OvozliYordamchi-ornatgich.exe", True),
+    "pdf-asboblari": ("PdfAsboblari.exe", False),
+    "prezentatsiya-shablonchisi": ("PrezentatsiyaShablonchisi.exe", False),
+    "printer-ulash": ("PrinterUlash.exe", False),
+    "proyekt-papkasi": ("ProyektPapkasi.exe", False),
+    "qurilish-kalkulyatori": ("QurilishKalkulyatori.exe", False),
+    "rington-yasovchi": ("RingtonYasovchi-ornatgich.exe", True),
+    "servis-jurnali": ("ServisJurnali.exe", False),
+    "shablon-toldirgich": ("ShablonToldirgich.exe", False),
+    "shrift-korgazmasi": ("ShriftKorgazmasi.exe", False),
+    "skan-arxivi": ("SkanArxivi-ornatgich.exe", True),
+    "soz-kartochkalari": ("SozKartochkalari.exe", False),
+    "takroriy-fayllar": ("TakroriyFayllar.exe", False),
+    "tarmoq-skaneri": ("TarmoqSkaneri.exe", False),
+    "video-konvertor": ("FFmpegQobigi-ornatgich.exe", True),
+    "xarajatlar-hisobchisi": ("XarajatlarHisobchisi.exe", False),
+    "xona-maydoni": ("XonaMaydoni.exe", False),
+    "yangi-kompyuter": ("YangiKompyuter.exe", False),
+}
+# O'rnatish paytida nutqni aniqlash modelini internetdan oladiganlar
+MODELLI = {"avtomatik-subtitr", "ovozli-yordamchi"}
 
 import re as _re
 _TEX = _re.compile(r"Python|PySide|PyQt|pikepdf|pypdfium|PDFium|Pillow|FFmpeg|ffmpeg|SQLite|Qt\b|\.NET|C#|"
@@ -2417,4 +2458,11 @@ def _tavsif(d):
     return t
 
 
-DASTURLAR = [d if d["slug"] in GUVOHNOMALI or d.get("yuklash") else _tavsif(d) for d in DASTURLAR]
+def _nashr(d):
+    fayl, orn = NASHR[d["slug"]]
+    return dict(d, ochiq=False, yuklash=True, repo="dasturlar", repo_papka=d["slug"], fayl=d["slug"] + "/" + fayl,
+                ornatgich=orn, model=d["slug"] in MODELLI, hujjat=True,
+                rasmlar=[_re.sub(r"_", "-", r.rsplit(".", 1)[0]) + ".webp" for r in d.get("rasmlar", [])])
+
+
+DASTURLAR = [_nashr(d) if d["slug"] in NASHR else d if d.get("yuklash") else _tavsif(d) for d in DASTURLAR]

@@ -6,13 +6,14 @@ Ma'lumotlar: dasturlar.py (DASTURLAR, KATEGORIYA). ishlar_qurish.py dan chaqiril
     s += DQ.bolim(L, globals())          # ro'yxat sahifasiga bo'lim
     DQ.sahifalar(OUT, globals())         # har bir dastur sahifasi
 
-ochiq=True: yuklab olish tugmasi, GitHub va hujjatlar havolalari bor.
-yuklash=True (ochiq=False bilan): kodi yopiq, lekin o'rnatgichini GitHub Releases'dan yuklab olish mumkin.
+yuklash=True: kodi yopiq, yig'ilgan dasturini ochiq repodan (repo, fayl) yuklab olish mumkin.
+hujjat=True: ilmiy maqola, qo'llanma va uslubiy ko'rsatma saytda o'qiladi (hujjatlar_qurish.py).
 ochiq=False: faqat tavsif va lavhalar (skrinshotlar); hamkorlik uchun Telegram.
 """
 import json
 import os
 
+import hujjatlar_qurish as HQ
 from dasturlar import DASTURLAR, KATEGORIYA
 
 GH = "https://github.com/eduhakimov/"
@@ -51,10 +52,17 @@ UI = {
     "dst.doc.m": ("Ilmiy maqola", "Research article", "Научная статья", "学术论文"),
     "dst.doc.q": ("Foydalanish qo‘llanmasi", "User guide", "Руководство пользователя", "用户手册"),
     "dst.doc.u": ("Uslubiy ko‘rsatma", "Teaching guidelines", "Методические указания", "教学指导"),
-    "dst.docs.note": ("Hujjatlar o‘zbek tilida. Word nusxalari dastur arxivida va GitHub sahifasida.",
-                      "The documents are in Uzbek. Word versions are included in the program archive and on GitHub.",
-                      "Документы на узбекском языке. Версии в формате Word входят в архив программы и есть на GitHub.",
-                      "文档为乌兹别克语，Word 版本包含在软件压缩包中，并可在 GitHub 获取。"),
+    "dst.docs.note": ("Hujjatlar o‘zbek tilida, saytning o‘zida o‘qiladi.",
+                      "The documents are in Uzbek and are read right here on the site.",
+                      "Документы на узбекском языке, читаются прямо на сайте.",
+                      "文档为乌兹别克语，可直接在本站阅读。"),
+    "dst.model": ("O‘rnatish paytida nutqni aniqlash modeli internetdan yuklanadi, shuning uchun faqat shu bosqichda "
+                  "internet kerak. Keyin dastur to‘liq oflayn ishlaydi.",
+                  "The speech recognition model is downloaded during installation, so an internet connection is needed "
+                  "for that step only. After that the program works fully offline.",
+                  "Модель распознавания речи загружается во время установки, поэтому интернет нужен только на этом шаге. "
+                  "Затем программа работает полностью офлайн.",
+                  "语音识别模型会在安装过程中从网络下载，因此仅此步骤需要联网，之后软件可完全离线运行。"),
     "dst.h.rasm": ("Dastur oynasidan lavhalar", "Screenshots", "Снимки окна программы", "软件界面截图"),
     "dst.copy": ("© 2026 Bahtiyorjon Hakimov. Barcha huquqlar himoyalangan.",
                  "© 2026 Bahtiyorjon Hakimov. All rights reserved.",
@@ -87,13 +95,17 @@ UI = {
                 "по ссылке на этой странице; контрольная сумма SHA-256 указана на GitHub.",
                 "本程序只有一个文件：从 GitHub 下载后直接打开，无需安装。它没有付费数字签名，因此 Windows 可能提示"
                 "“未知发布者”。请仅通过本页链接获取文件，其 SHA-256 校验和已在 GitHub 上公布。"),
-    "dst.lic": ("Dastur bepul, lekin dastur kodi ochiq emas. Uni sotish, pullik to‘plamga qo‘shish yoki o‘z nomidan "
-                "tarqatish taqiqlanadi. Ulashmoqchi bo‘lsangiz, shu sahifa havolasini yuboring.",
-                "The program is free, but its source code is not open. Selling it, including it in a paid bundle or "
-                "distributing it under your own name is prohibited. To share it, send the link to this page.",
-                "Программа бесплатна, но её исходный код закрыт. Продавать её, включать в платные наборы или "
-                "распространять от своего имени запрещено. Чтобы поделиться, отправьте ссылку на эту страницу.",
-                "本程序免费，但源代码不公开。禁止出售、加入付费合集或以自己的名义传播。如需分享，请发送本页链接。"),
+    "dst.lic": ("Dastur faqat shaxsiy foydalanish uchun bepul. Uni sotish, tijorat maqsadida ishlatish, o‘zgartirish, "
+                "kodini tiklash yoki o‘z nomidan tarqatish taqiqlanadi. Dastur kodi ochiq emas. Ulashmoqchi bo‘lsangiz, "
+                "shu sahifa havolasini yuboring.",
+                "The program is free for personal use only. Selling it, using it commercially, modifying it, "
+                "reverse engineering it or distributing it under your own name is prohibited. The source code is not open. "
+                "To share it, send the link to this page.",
+                "Программа бесплатна только для личного использования. Продажа, коммерческое использование, изменение, "
+                "восстановление исходного кода и распространение от своего имени запрещены. Исходный код закрыт. "
+                "Чтобы поделиться, отправьте ссылку на эту страницу.",
+                "本程序仅供个人免费使用。禁止出售、商业使用、修改、反向工程或以自己的名义传播。源代码不公开。"
+                "如需分享，请发送本页链接。"),
     "dst.box": ("Bu dastur hozircha tavsif sifatida taqdim etilgan: yuklab olish havolasi va hujjatlari ochiq e’lon "
                 "qilinmagan. Foydalanish, namoyish yoki hamkorlik uchun <a href=\"{tg}\">Telegram</a> orqali bog‘laning.",
                 "This program is presented as a description for now: the download link and documentation are not "
@@ -105,16 +117,20 @@ UI = {
 }
 
 CSS = (".b.d{color:#fff;border-color:transparent}"
-       ".bs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}"
-       ".bs>span:not(.b){font:600 11px system-ui,sans-serif;letter-spacing:.03em;padding:3px 9px;border-radius:999px;"
+       ".bs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}nav+.bs{margin:18px 0 16px}"
+       ".bs>span:not(.b){font:600 11.5px/1.3 var(--fb);padding:3px 9px;border-radius:999px;"
        "border:1px solid var(--line);color:var(--mut)}"
        ".btns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}"
-       ".btn{display:inline-block;padding:9px 16px;border-radius:8px;font:600 14px system-ui,sans-serif;"
+       ".btn{display:inline-block;padding:14px 24px;border-radius:999px;font:700 15px/1.2 var(--fb);"
        "text-decoration:none;border:1px solid var(--acc)}"
        ".btn.p{background:var(--acc);color:var(--bg)}.btn.s{color:var(--acc);background:var(--card)}"
        ".shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}"
        ".shots img{width:100%;border:1px solid var(--line);border-radius:8px;background:var(--card)}"
-       ".cv{font:12px system-ui,sans-serif;color:var(--mut);margin-top:-4px}")
+       ".hjk{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:0 0 12px}"
+       ".hjk a{padding:20px 22px;border:1px solid var(--line);border-radius:18px;color:var(--fg);text-decoration:none;"
+       "font:700 16px/1.35 var(--fd);background:radial-gradient(120% 140% at 0 0,color-mix(in srgb,var(--acc) 20%,transparent),transparent 65%),var(--card)}"
+       ".hjk a:hover{border-color:var(--acc)}"
+       ".cv{font:500 12.5px/1.4 var(--fb);color:var(--mut);margin-top:-4px}")
 
 
 def _ui(key, **kw):
@@ -173,6 +189,7 @@ def sahifalar(OUT, g):
         L = g["Lugat"]()
         url = g["BASE"] + "d-%s.html" % s
         repo = GH + d.get("repo", s)
+        sah = repo + "/tree/main/" + d["repo_papka"] if d.get("repo_papka") else repo
         fayl = repo + "/raw/main/" + d["fayl"] if d.get("fayl") else repo + "/releases/latest"
         ld = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": d["nom"]["uz"],
               "description": d["qisqa"]["uz"], "url": url, "operatingSystem": "Windows 10, Windows 11",
@@ -189,7 +206,7 @@ def sahifalar(OUT, g):
         nav = '<nav><a href="./#dasturlar" data-i18n="nav.works_back">← Barcha ishlar</a>' \
               '<a href="../ilmiy-ishlar/" data-i18n="nav.sci_plain">Ilmiy ishlar</a>'
         if dl:
-            nav += '<a href="%s">GitHub</a>' % e(repo)
+            nav += '<a href="%s">GitHub</a>' % e(sah)
         html += nav + '<a href="%s">Telegram</a></nav>\n' % g["TG"]
         ver_uz, ver_tr = _ui("dst.ver", v=d["versiya"])
         html += ('<div class="bs">' + _kat_badge(L, d) + _open_badge(L, d)
@@ -200,7 +217,7 @@ def sahifalar(OUT, g):
         if dl:
             html += ('<div class="btns">'
                      + _el(L, "a", "dst.btn.dl", ' class="btn p" href="%s"' % e(fayl))
-                     + _el(L, "a", "dst.btn.gh", ' class="btn s" href="%s"' % e(repo)) + "</div>")
+                     + _el(L, "a", "dst.btn.gh", ' class="btn s" href="%s"' % e(sah)) + "</div>")
         html += _el(L, "p", "dst.req", ' class="t"') + "\n"
         html += (L.el("h2", "p.h.nima", "Bu nima", g["S"]("p.h.nima"))
                  + L.el("p", "p.nima", d["nima"]["uz"], {l: d["nima"][l] for l in LANGS}) + "\n")
@@ -221,15 +238,13 @@ def sahifalar(OUT, g):
                      + "".join('<a href="%s"><img loading="lazy" src="%s" alt="%s"></a>'
                                % (e(_rasm(s, r, op)), e(_rasm(s, r, op)), e(d["nom"]["uz"]))
                                for r in d["rasmlar"]) + "</div>\n")
-        if op:
-            docs = GH + s + "/blob/main/docs/materiallar/"
-            html += (_el(L, "h2", "dst.h.docs") + "<ul>"
-                     + "<li>" + _el(L, "a", "dst.doc.m", ' href="%sILMIY-MAQOLA.md"' % e(docs)) + "</li>"
-                     + "<li>" + _el(L, "a", "dst.doc.q", ' href="%sFOYDALANISH-QOLLANMASI.md"' % e(docs)) + "</li>"
-                     + "<li>" + _el(L, "a", "dst.doc.u", ' href="%sUSLUBIY-KORSATMA.md"' % e(docs)) + "</li>"
-                     + "</ul>" + _el(L, "p", "dst.docs.note", ' class="t"') + "\n")
-        elif dl:
+        if d.get("hujjat"):
+            html += (_el(L, "h2", "dst.h.docs") + '<div class="hjk">'
+                     + "".join(_el(L, "a", k2, ' href="hujjat/%s-%s.html"' % (e(s), q2)) for _, q2, k2 in HQ.TUR)
+                     + "</div>" + _el(L, "p", "dst.docs.note", ' class="t"') + "\n")
+        if dl:
             html += (_el(L, "h2", "dst.h.dl") + _el(L, "p", "dst.dl" if d.get("ornatgich", True) else "dst.dl2")
+                     + (_el(L, "p", "dst.model") if d.get("model") else "")
                      + _el(L, "div", "dst.lic", ' class="box"') + "\n")
         else:
             box_uz, box_tr = _ui("dst.box", tg=g["TG"])
@@ -240,4 +255,4 @@ def sahifalar(OUT, g):
         with open(os.path.join(OUT, "d-%s.html" % s), "w", encoding="utf-8") as f:
             f.write(html)
         urls.append(url)
-    return urls
+    return urls + HQ.sahifalar(OUT, g, DASTURLAR, UI)

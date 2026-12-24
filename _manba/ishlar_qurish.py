@@ -278,7 +278,7 @@ SERTIFIKATLAR = ["Fundamentals of Graphic Design", "Foundations of User Experien
 CSS = """:root{--ok:#1e7a46;--lk:#b45309}
 :root[data-theme="dark"]{--ok:#6fcf97;--lk:#f0b35c}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ok:#6fcf97;--lk:#f0b35c}}
-.w{max-width:1040px;margin:0 auto;padding:44px 20px 64px}
+.w{max-width:1180px;margin:0 auto;padding:44px 20px 64px}
 h1{margin:0 0 10px;font:800 clamp(30px,4.6vw,52px)/1.02 var(--fd);letter-spacing:-.03em}
 .sub{color:var(--mut);margin:0 0 22px;font-size:15.5px;line-height:1.6;max-width:760px}
 nav a{display:inline-block;margin:0 8px 8px 0;padding:8px 15px;border:1px solid var(--line2);border-radius:999px;color:var(--fg);text-decoration:none;font:600 13.5px/1.2 var(--fb);background:var(--card);transition:.2s}
@@ -299,7 +299,8 @@ img{max-width:100%}footer{margin-top:48px;padding-top:22px;border-top:1px solid 
 TEMA_HEAD = ("<script>try{var t=localStorage.getItem('eduhakimov.theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);var r=localStorage.getItem('eduhakimov.rang');if(r)document.documentElement.setAttribute('data-rang',r)}catch(e){}</script>\n"
              '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
              '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap">'
-             '<link rel="stylesheet" href="../dizayn.css">\n')
+             '<link rel="stylesheet" href="../dizayn.css">'
+             '<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="/logo/icon-192.png"><link rel="apple-touch-icon" href="/logo/apple-touch-icon.png">\n')
 TOP = ('<header class="top"><div class="wrap"><a class="logo" href="../"><i>BH</i><span>Bahtiyorjon Hakimov</span></a>'
        '<div class="tr"><div data-i18n-sw></div><button class="tema" type="button" data-tema aria-label="Qorong\'i rejim">'
        '<svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
@@ -366,7 +367,8 @@ def bosh(L, tkey, title, ttr, dkey, desc, dtr, url, extra=""):
 
 def foot(L):
     import v2_ikonlar  # aloqa belgilari (pochta, Telegram, Discord, YouTube, ORCID ...)
-    return (v2_ikonlar.SOC.replace('<div class="soc">', '<div class="soc" style="margin-top:48px">', 1) +
+    soc = re.sub(r'\s*<a [^>]*aria-label="Pinterest".*?</a>', "", v2_ikonlar.SOC, flags=re.S)  # Pinterest saytda ko'rsatilmaydi
+    return (soc.replace('<div class="soc">', '<div class="soc" style="margin-top:48px">', 1) +
             f'<footer data-i18n="foot.rights">© 2026 {e(MUALLIF)}. Barcha huquqlar himoyalangan.</footer>\n</div>\n'
             + L.script() + '</body></html>\n')
 
