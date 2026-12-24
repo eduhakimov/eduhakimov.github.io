@@ -4,6 +4,17 @@
   "use strict";
   if (window.__ehUy) { return; } window.__ehUy = 1;
   try { if (window.top !== window.self) { return; } } catch (e) { return; }
+  /* Umumiy kenglik: hamma saytda mazmun eni 1140px (1180 va ikki yondan 20). Kurslarning o'z CSS idagi o'lchamini bosib o'tadi.
+     Alohida ilova uchun selektor kerak bo'lsa, shu ro'yxatga qo'shing. To'liq ekranli sahnalar (bobur-izidan, naqsh-ustasi) kirmaydi. */
+  (function () {
+    var K = { savodxonlik: ".w,.topbar,.ix,.shell,.lnavs,.foot", "tez-yozish": ".top .in,main,.credit", "grammatika-metro": ".top>.wrap,main>.wrap,footer .wrap", word: ".w,footer.pg",
+      "lingvix-vocabulary": "#app", "lingvix-listening": "#app", testlar: ".wrap", qollanmalar: "main:not(.wrap),.w,footer.pg", "bobur-izidan": "", "naqsh-ustasi": "", "kompyuter-ustasi-3d": "", "servis-laboratoriya": "", oyinlar: "" };
+    var d = location.pathname.split("/")[1] || "", q = d in K ? K[d] : ".layout,.wrap:not(.wrap .wrap):not(header .wrap),body>.ix,main.ix";
+    if (!q) { return; }
+    var st = document.createElement("style"); st.id = "eh-kenglik";
+    st.textContent = "@media (min-width:1000px){" + q.split(",").map(function (x) { return "html body " + x; }).join(",") + "{max-width:1180px!important;padding-left:20px!important;padding-right:20px!important;box-sizing:border-box!important}" + (d === "lingvix-vocabulary" ? "#app .tnav-item{padding-left:8px;padding-right:8px}" : "") + "}";
+    (document.head || document.documentElement).appendChild(st);
+  })();
   var H = location.hostname, P = location.pathname.replace(/index\.html$/, "");
   var UY = "https://eduhakimov.github.io/";
   var ASOSIY = H === "eduhakimov.github.io" && (P === "/" || P === "");

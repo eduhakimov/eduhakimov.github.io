@@ -11,7 +11,7 @@ va ijtimoiy ikonlar index.html dan olinadi.
 import io, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import xarita_qurish  # 40 ta dastur ro'yxati
+import haqida_ishlar  # loyiha va dasturlar bo'limlari
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -29,7 +29,7 @@ UZ = {
  "role": "Grafik dizayner, o'qituvchi, kichik tadqiqotchi, fotograf va montaj ustasi",
  "title": "Hakimov Bahtiyorjon Muzaffar o'g'li | Muallif haqida",
  "desc": "Hakimov Bahtiyorjon Muzaffar o'g'li: grafik dizayner, o'qituvchi, kichik tadqiqotchi, fotograf va montaj ustasi. Ilmiy ishlar, loyihalar, dasturlar va sertifikatlar.",
- "c.b": "Telegram'da yozish", "k.tools": "Ishlaydigan dasturlarim", "k.proj": "Platformalarim", "k.lang": "Boshqa tillarda",
+ "c.b": "Telegram'da yozish", "k.tools": "Ishlaydigan dasturlarim", "k.lang": "Boshqa tillarda",
  "s.p": "ilmiy maqola va tezis", "s.d": "interaktiv darslik", "s.l": "loyiha", "s.c": "xalqaro sertifikat",
  "a1": "Kompyuter grafikasi", "a1d": "Illustrator, Photoshop, After Effects va Premiere Pro bo'yicha dars va qo'llanmalar.",
  "a2": "2D animatsiyani avtomatlashtirish", "a2d": "After Effects'da personaj animatsiyasi: ifodalar, skriptlar, teskari kinematika.",
@@ -49,16 +49,7 @@ UZ = {
  "t5": "Auditoriyaga qaytish", "t5d": "Avgustda Andijon davlat universitetiga o'qituvchi bo'lib keldi. Sentabrdan Sun'iy intellekt va raqamli texnologiyalar fakultetida kompyuter grafikasidan dars beradi.",
  "t6": "Bugun", "t6d": "«Kompyuter tizimlari va ularning dasturiy ta'minoti» magistranti. After Effects'da 2D personaj animatsiyasini avtomatlashtirishni tadqiq qiladi, Lingvix va Tez yozish platformalarini rivojlantiradi.",
  "h.num": "Ishlarim",
- "pf.lvx": "Kompyuter savodxonligi", "pf.lvxd": "72 ta dars, noldan boshlab",
- "pf.uni": "Universitet fanlari", "pf.unid": "Ma'ruza, laboratoriya va testlar",
- "pf.voc": "Lingvix Vocabulary", "pf.vocd": "42 kunlik lug'at kursi",
- "pf.lis": "Lingvix Listening", "pf.lisd": "266 ta tinglash testi",
- "pf.met": "Grammatika Metro", "pf.metd": "Grammatika bekatma-bekat",
- "pf.typ": "Tez yozish", "pf.typd": "Lotin, yangi alifbo va kirill",
- "pf.doc": "Hujjat ustasi", "pf.docd": "Ariza va referat tayyor Word faylda",
- "pf.lib": "Kitob o'qish zali", "pf.libd": "Varaqlab o'qing va belgilang",
  "s.y": "yillik tajriba, 2017-yildan", "s.a": "kompyuter dasturi", "s.g": "guvohnoma",
- "h.apps": "Yaratgan dasturlarim", "apps.p": "Windows uchun yozgan 40 ta dasturim. Nomini bossangiz, imkoniyatlari va ko'rinishi ochiladi.",
  "pr.x": "Universitetda grafik dizayn, mobilografiya, video montaj va axborot xizmati yo'nalishlarida amaliy ishlar ham qilgan.",
  "w1": "Ilmiy ishlar", "w1d": "Maqola, tezis, o'quv qo'llanma va guvohnomalar",
  "w2": "Loyihalar va dasturlar", "w2d": "24 ta loyiha va 40 ta kompyuter dasturi",
@@ -68,7 +59,7 @@ UZ = {
  "w6": "Interaktiv darsliklar", "w6d": "Universitet fanlari va kompyuter savodxonligi",
  "w7": "Qo'llanmalar", "w7d": "HEMIS, IFI, grammatika va Illustrator",
  "w8": "Barcha sahifalar", "w8d": "Butun sayt bitta ro'yxatda, qidiruv bilan",
- "n.prof": "Profillar", "n.proj": "Loyihalar", "n.con": "Aloqa",
+ "n.proj": "Loyihalar", "n.apps": "Dasturlar", "n.con": "Aloqa",
  "h.res": "Ilmiy yo'nalishlar",
  "c.h": "Birga ishlaymizmi?",
  "c.t": "Interaktiv darslik, animatsiya yoki dizayn loyihasi bo'yicha yozing.",
@@ -82,16 +73,7 @@ T = {
  "role": ("Graphic designer, teacher, junior researcher, photographer and video editor", "Графический дизайнер, преподаватель, младший исследователь, фотограф и видеомонтажёр", "平面设计师、教师、初级研究者、摄影师和视频剪辑师"),
  "title": ("Hakimov Bahtiyorjon Muzaffar ugli | About the author", "Хакимов Бахтиёржон Музаффар угли | Об авторе", "Hakimov Bahtiyorjon Muzaffar o'g'li | 关于作者"),
  "desc": ("Hakimov Bahtiyorjon Muzaffar ugli: graphic designer, teacher, junior researcher, photographer and video editor. Research, projects, apps and certificates.", "Хакимов Бахтиёржон Музаффар угли: графический дизайнер, преподаватель, младший исследователь, фотограф и видеомонтажёр. Научные работы, проекты, программы и сертификаты.", "Hakimov Bahtiyorjon Muzaffar o'g'li：平面设计师、教师、初级研究者、摄影师和视频剪辑师。论文、项目、程序与证书。"),
- "k.proj": ("My platforms", "Мои платформы", "我的平台"),
  "intro": ("Started in design and ended up in the classroom. Teaches computer graphics at Andijan State University and builds free learning platforms in Uzbek.", "Начал с дизайна и пришёл в аудиторию. Преподаёт компьютерную графику в Андижанском государственном университете и создаёт бесплатные учебные платформы на узбекском языке.", "从设计起步，走上讲台。在安集延国立大学讲授计算机图形学，并用乌兹别克语创建免费的学习平台。"),
- "pf.lvx": ("Computer literacy", "Компьютерная грамотность", "计算机基础"), "pf.lvxd": ("72 lessons from scratch", "72 урока с нуля", "72 节零基础课程"),
- "pf.uni": ("University subjects", "Университетские предметы", "大学课程"), "pf.unid": ("Lectures, labs and tests", "Лекции, лабораторные и тесты", "讲座、实验与测试"),
- "pf.voc": ("Lingvix Vocabulary", "Lingvix Vocabulary", "Lingvix Vocabulary"), "pf.vocd": ("A 42-day vocabulary course", "42-дневный курс лексики", "42 天词汇课程"),
- "pf.lis": ("Lingvix Listening", "Lingvix Listening", "Lingvix Listening"), "pf.lisd": ("266 listening tests", "266 тестов на аудирование", "266 套听力测试"),
- "pf.met": ("Grammatika Metro", "Grammatika Metro", "Grammatika Metro"), "pf.metd": ("Grammar, station by station", "Грамматика по станциям", "一站一站学语法"),
- "pf.typ": ("Typing trainer", "Тренажёр набора", "打字练习"), "pf.typd": ("Latin, new alphabet and Cyrillic", "Латиница, новый алфавит, кириллица", "拉丁、新字母与西里尔"),
- "pf.doc": ("Document maker", "Мастер документов", "文档助手"), "pf.docd": ("Applications and essays as Word files", "Заявления и рефераты в Word", "申请书与论文生成 Word 文件"),
- "pf.lib": ("Reading room", "Читальный зал", "阅览室"), "pf.libd": ("Turn pages and highlight", "Листайте и выделяйте", "翻页阅读并标注"),
  "h.path": ("Career path", "Профессиональный путь", "职业历程"),
  "now": ("Now", "Сейчас", "现在"),
  "t1": ("First steps", "Первые шаги", "起步"),
@@ -121,7 +103,6 @@ T = {
  "h.num": ("My work", "Мои работы", "我的作品"),
  "s.y": ("years of experience, since 2017", "лет опыта, с 2017 года", "年经验，始于 2017 年"), "s.a": ("desktop apps", "программ для компьютера", "个桌面程序"), "s.g": ("registration certificates", "свидетельств о регистрации", "项登记证书"),
  "k.tools": ("Software I use", "Программы, с которыми работаю", "我使用的软件"),
- "h.apps": ("Apps I built", "Созданные мной программы", "我开发的程序"), "apps.p": ("40 apps I wrote for Windows. Select a name to see its features and screenshots.", "40 программ для Windows. Нажмите на название, чтобы увидеть возможности и снимки экрана.", "我为 Windows 编写的 40 个程序。点击名称可查看功能和截图。"),
  "pr.x": ("At the university he has also done practical work in graphic design, mobile photography, video editing and the information service.", "В университете также занимался практической работой по графическому дизайну, мобилографии, видеомонтажу и в информационной службе.", "在大学期间还从事过平面设计、手机摄影、视频剪辑和信息服务方面的实践工作。"),
  "w1": ("Research", "Научные работы", "科研成果"), "w1d": ("Papers, abstracts, a textbook and certificates of registration", "Статьи, тезисы, учебное пособие и свидетельства", "论文、摘要、教材和登记证书"),
  "w2": ("Projects and apps", "Проекты и программы", "项目与程序"), "w2d": ("24 projects and 40 desktop apps", "24 проекта и 40 программ для компьютера", "24 个项目和 40 个桌面程序"),
@@ -131,7 +112,7 @@ T = {
  "w6": ("Interactive courses", "Интерактивные курсы", "互动课程"), "w6d": ("University subjects and computer literacy", "Университетские предметы и компьютерная грамотность", "大学课程与计算机基础"),
  "w7": ("Guides", "Руководства", "指南"), "w7d": ("HEMIS, IFI, grammar and Illustrator", "HEMIS, IFI, грамматика и Illustrator", "HEMIS、IFI、语法和 Illustrator"),
  "w8": ("All pages", "Все страницы", "全部页面"), "w8d": ("The whole site in one searchable list", "Весь сайт одним списком с поиском", "整个网站的可搜索列表"),
- "n.prof": ("Profiles", "Профили", "主页"), "n.proj": ("Projects", "Проекты", "项目"), "n.con": ("Contact", "Контакты", "联系"),
+ "n.proj": ("Projects", "Проекты", "项目"), "n.apps": ("Apps", "Программы", "程序"), "n.con": ("Contact", "Контакты", "联系"),
  "h.res": ("Research areas", "Научные направления", "研究方向"),
  "c.h": ("Shall we work together?", "Поработаем вместе?", "一起合作吗？"),
  "c.t": ("Write to me about an interactive textbook, animation or design project.",
@@ -151,7 +132,7 @@ TL = [("2017", "t1", "pen"), ("2021", "t2", "cap"), ("2024", "t3", "book"),
       ("2025", "t4", "case"), ("2026", "t5", "board"), (None, "t6", "spark")]
 
 CSS = r"""<style>/*cv*/
-.cv{max-width:1080px;margin:0 auto;padding:40px 20px 80px;overflow-x:clip}
+.cv{max-width:1180px;margin:0 auto;padding:40px 20px 80px;overflow-x:clip}
 .cv h2{margin:0 0 8px;font:800 clamp(24px,3.4vw,34px)/1.1 var(--fd);letter-spacing:-.03em}
 .cv p{margin:0}
 .hr0{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;padding:20px 0 44px}
@@ -197,16 +178,10 @@ CSS = r"""<style>/*cv*/
 .hb{margin-top:28px;padding:40px;border-radius:30px;position:relative;overflow:hidden}
 .hbp{margin-top:52px;background:linear-gradient(120deg,var(--acct),color-mix(in srgb,var(--acct) 78%,var(--acc)));color:var(--accfg);box-shadow:0 30px 70px -34px var(--acc)}
 .hbp h2,.hbw h2{font-size:clamp(28px,4.2vw,46px)}
-.pfs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
-.pfs a{display:flex;flex-direction:column;justify-content:space-between;gap:26px;min-height:132px;box-sizing:border-box;padding:18px;border-radius:18px;background:color-mix(in srgb,var(--accfg) 11%,transparent);color:inherit;text-decoration:none;transition:background .2s,color .2s}
-.pfs b{font:700 17px/1.25 var(--fd);letter-spacing:-.025em;overflow-wrap:anywhere}.pfs span{font:600 14px/1.4 var(--fb)}
-.pfs a:hover,.pfs a:focus-visible{background:var(--accfg);color:var(--acct)}
 .hbw{background:radial-gradient(110% 130% at 0 0,color-mix(in srgb,var(--acc) 22%,transparent),transparent 58%),var(--card);border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line))}
 .stt{display:grid;grid-template-columns:repeat(7,1fr);gap:0 22px;margin-top:40px}
 .stt a{color:var(--fg);text-decoration:none}.stt b{display:block;font:800 clamp(30px,3.6vw,42px)/1 var(--fd);letter-spacing:-.04em;transition:color .2s}
 .stt span{display:block;margin-top:9px;color:var(--mut);font-size:13.5px;line-height:1.4;text-wrap:balance}.stt a:hover b{color:var(--acct)}
-.aps{list-style:none;margin:20px 0 0;padding:0;columns:3;column-gap:32px}.aps li{break-inside:avoid}
-.aps a{display:block;padding:8px 0;color:var(--fg);font:500 15px/1.4 var(--fb);text-decoration:none}.aps a:hover{color:var(--acct);text-decoration:underline;text-underline-offset:4px}
 .cv section[id]{scroll-margin-top:80px}a.tlx{text-decoration:none;color:inherit;transition:border-color .2s}a.tlx:hover{border-color:var(--acc)}
 .wk{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;margin-top:22px}
 .wk a{display:grid;grid-template-columns:1fr auto;gap:5px 16px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line);color:var(--fg);text-decoration:none}
@@ -244,7 +219,7 @@ CSS = r"""<style>/*cv*/
  .tl .yr,.tl li:nth-child(odd) .yr{order:0;text-align:left;padding:0 0 0 18px;font-size:44px}
  .tl li.cur .yr{font-size:34px}
  .tl .tx,.tl li:nth-child(odd) .tx{order:0;grid-column:2;padding:8px 0 0 18px;justify-self:start}
- .hb{padding:26px 20px;border-radius:24px}.hbp{margin-top:40px}.pfs{grid-template-columns:1fr 1fr;gap:9px}.pfs a{padding:14px;min-height:126px;gap:16px}.pfs b{font-size:14.5px}.pfs span{font-size:13px}.stt{grid-template-columns:repeat(2,1fr);gap:24px 18px}.aps{columns:1}.aps a{padding:10px 0}.wk{grid-template-columns:1fr}.wk a{padding:17px 0}.two{grid-template-columns:1fr;gap:56px}
+ .hb{padding:26px 20px;border-radius:24px}.hbp{margin-top:40px}.stt{grid-template-columns:repeat(2,1fr);gap:24px 18px}.wk{grid-template-columns:1fr}.wk a{padding:17px 0}.two{grid-template-columns:1fr;gap:56px}
  .ctc{padding:28px 22px}.oth .lng{grid-template-columns:1fr}
  .intro{font-size:16px;line-height:1.75}.path{padding-top:52px}.tl{margin-top:30px}.tl .tx p{text-align:left;hyphens:manual}
 }
@@ -298,20 +273,18 @@ def build():
                f'<div class="tx"><b>{"<span class=\"sr\">" + y + ": </span>" if y else ""}<span {k(key)}>{UZ[key]}</span></b>'
                f'<p {k(key + "d")}>{UZ[key + "d"]}</p></div></li>')
     tl = tl.replace('<span class="sr">', '<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">')
+    ishlar, soni = haqida_ishlar.qur()
     st = "".join(f'<a href="{u}"><b{" id=tjYil" if x == "s.y" else ""}>{n}</b><span {k(x)}>{UZ[x]}</span></a>' for n, x, u in (
-        ("9+", "s.y", "#yol"), ("47", "s.p", "../ilmiy-ishlar/"), ("29", "s.d", "../#darsliklar"), ("24", "s.l", "../ishlar/"),
-        ("40", "s.a", "#dasturlarim"), ("45", "s.c", "../yutuqlar/"), ("6", "s.g", "../ilmiy-ishlar/")))
-    apps = "".join(xarita_qurish.loyihalar()[1]).replace('href="/ishlar/', 'href="../ishlar/')
+        ("9+", "s.y", "#yol"), ("47", "s.p", "../ilmiy-ishlar/"), ("29", "s.d", "../#darsliklar"), ("24", "s.l", "#loyihalar"),
+        (str(soni), "s.a", "#dasturlarim"), ("45", "s.c", "../yutuqlar/"), ("6", "s.g", "../ilmiy-ishlar/")))
     works = "".join(f'<a href="{u}"><b {k(x)}>{UZ[x]}</b>{"<em>" + n + "</em>" if n else ""}<span {k(x + "d")}>{UZ[x + "d"]}</span></a>' for x, u, n in (
         ("w1", "../ilmiy-ishlar/", "54"), ("w2", "../ishlar/", "64"), ("w3", "../yutuqlar/", "45"), ("w4", "../galereya/", ""),
         ("w5", "../ishlar/logolar.html", ""), ("w6", "../#darsliklar", "29"), ("w7", "../qollanmalar/", ""), ("w8", "../xarita/", "")))
     nav = '<nav class="tn">' + "".join(f'<a href="{u}" {k(x)}>{UZ[x]}</a>' for x, u in (
-        ("w1", "../ilmiy-ishlar/"), ("n.proj", "../ishlar/"), ("w3", "../yutuqlar/"), ("w4", "../galereya/"),
-        ("n.prof", "#profillar"), ("n.con", "#aloqa"))) + "</nav>"
+        ("w1", "../ilmiy-ishlar/"), ("n.proj", "#loyihalar"), ("n.apps", "#dasturlarim"), ("w3", "../yutuqlar/"), ("w4", "../galereya/"),
+        ("n.con", "#aloqa"))) + "</nav>"
     hd = re.sub(r'<nav class="tn">.*?</nav>', "", hd, flags=re.S).replace('<div class="tr">', nav + '<div class="tr">', 1).replace("<span>Bahtiyorjon Hakimov</span>", "<span>Eduhakimov</span>")
     res = "".join(f'<li><b {k("a%d" % i)}>{UZ["a%d" % i]}</b><span {k("a%dd" % i)}>{UZ["a%dd" % i]}</span></li>' for i in range(1, 7))
-    pj = "".join(f'<a href="{u}"><b {k("pf." + x)}>{UZ["pf." + x]}</b><span {k("pf." + x + "d")}>{UZ["pf." + x + "d"]}</span></a>' for x, u in (
-        ("lvx", "../savodxonlik/"), ("uni", "../#darsliklar"), ("voc", "../lingvix-vocabulary/"), ("lis", "../lingvix-listening/"), ("met", "../grammatika-metro/"), ("typ", "../tez-yozish/"), ("doc", "../hujjat-ustasi/"), ("lib", "../kutubxona/")))
     mail = f'<a class="btn btn-p" href="mailto:eduhakimov@gmail.com" {k("b.mail")}>{UZ["b.mail"]}</a>'
     tg = f'<a class="btn btn-g" href="https://t.me/GrafikDizayn_Hakimov" {k("c.b")}>{UZ["c.b"]}</a>'
 
@@ -323,9 +296,8 @@ def build():
 <div class="pf"><img src="../photo.jpg" alt="Bahtiyorjon Hakimov" width="400" height="500"></div></section>
 <p class="intro" {k("intro")}>{UZ["intro"]}</p>
 <div class="stt">{st}</div>
-<section class="hb hbp" id="platformalar"><h2 {k("k.proj")}>{UZ["k.proj"]}</h2><div class="pfs">{pj}</div></section>
-<section class="hb hbw" id="ishlarim"><h2 {k("h.num")}>{UZ["h.num"]}</h2><div class="wk">{works}</div></section>
-{R("_manba/haqida_nashrlar.html")}{R("_manba/haqida_profillar.html")}<section class="bl" id="dasturlarim"><h2 {k("h.apps")}>{UZ["h.apps"]}</h2><p class="ac" {k("apps.p")}>{UZ["apps.p"]}</p><ul class="aps">{apps}</ul></section>
+{ishlar}<section class="hb hbw" id="ishlarim"><h2 {k("h.num")}>{UZ["h.num"]}</h2><div class="wk">{works}</div></section>
+{R("_manba/haqida_nashrlar.html")}{R("_manba/haqida_profillar.html")}
 <section class="path" id="yol"><h2 {k("h.path")}>{UZ["h.path"]}</h2><ol class="tl"><i class="fill" aria-hidden="true"></i>{tl}</ol><p class="ac" {k("pr.x")}>{UZ["pr.x"]}</p></section>
 <div class="bl two"><section><h2 {k("h.res")}>{UZ["h.res"]}</h2><ul class="res">{res}</ul></section>
 <section><h2 {k("k.tools")}>{UZ["k.tools"]}</h2><div class="tls">{"".join(tiles)}</div></section></div>
@@ -337,15 +309,16 @@ def build():
     head = (head.replace("Lecturer, researcher, web developer and designer", "Graphic designer, lecturer, junior researcher, photographer and video editor")
             .replace("researcher, web developer, designer and author", "graphic designer, junior researcher, photographer, video editor and author")
             .replace('"Web development", ', "").replace('{"@type": "Occupation", "name": "Web developer"}', '{"@type": "Occupation", "name": "Photographer and video editor"}'))
-    head = head.replace("</head>", CSS + "</head>")
+    head = head.replace("</head>", CSS.replace("</style>", haqida_ishlar.CSS + "</style>") + "</head>")
     head = re.sub(r"<title[^>]*>.*?</title>", lambda m: f'<title {k("title")}>{UZ["title"]}</title>', head, flags=re.S)
     foot = foot.replace("</body>", JS + "</body>") if "</body>" in foot else foot + JS
     if "oyinlar/oyinlar.js" not in foot:  # Steam kutubxonasi (haqida_oyinlar.html)
         oy = '<link rel="stylesheet" href="/oyinlar/oyinlar.css?v=11"><script src="/oyinlar/oyinlar.js?v=10"></script>\n'
         foot = foot.replace("</body>", oy + "</body>") if "</body>" in foot else foot + oy
     out = head + hd + body + foot
-    if "i18n/xarita.js" not in out:  # dastur nomlarining tarjimasi
-        out = out.replace('<script src="../i18n/haqida.js"', '<script src="../i18n/xarita.js"></script><script src="../i18n/haqida.js"', 1)
+    out = out.replace('<script src="../i18n/xarita.js"></script>', "")
+    if "i18n/muallif.js" not in out:  # loyiha va dasturlar tarjimasi
+        out = out.replace('<script src="../i18n/haqida.js"', '<script src="../i18n/muallif.js"></script><script src="../i18n/haqida.js"', 1)
     W("haqida/index.html", out)
 
     for l, i in (("en", 0), ("ru", 1), ("zh", 2)):

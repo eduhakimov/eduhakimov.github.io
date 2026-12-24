@@ -1,17 +1,17 @@
 /* eduhakimov.github.io — kontent himoyasi (hamma saytlarga shu bitta fayl ulanadi).
    Yopiq: nusxalash, o'ng tugma, sudrab olish, sahifani saqlash va chop etish, dars PDF va media fayllarini yuklash, nusxa tugmalari.
    Ochiq: o'qish, matnni belgilash, yozish, o'zi yozgan matnni nusxalash, "Natijani nusxalash", amaliy ish fayllari.
-   Skrinshot tugmalari bosilganda sahifa yopiladi. Brauzer tashqi dastur yoki telefon skrinshotini to'liq to'xtata olmaydi. */
+   Skrinshot cheklanmaydi (muallif qarori, 2026-12-24). */
 (function () {
   'use strict';
   if (window.EH_HIMOYA || document.querySelector('script[src*="office.js"]')) return;
   window.EH_HIMOYA = 1;
-  var D = document, R = D.documentElement, last = null, lastT = 0, meta = false, tt;
+  var D = document, R = D.documentElement, last = null, lastT = 0, tt;
   var T = {
-    uz: ['Nusxalash yopiq. Shu saytning o\'zida o\'qing va belgilang.', 'Sahifa yopildi', 'Skrinshot va ekran yozuvi cheklangan. Davom etish uchun bosing.'],
-    en: ['Copying is off. Read and mark up right here on the site.', 'Page hidden', 'Screenshots and screen recording are restricted. Click to continue.'],
-    ru: ['Копирование отключено. Читайте и делайте пометки прямо на сайте.', 'Страница скрыта', 'Скриншоты и запись экрана ограничены. Нажмите, чтобы продолжить.'],
-    zh: ['已禁止复制。请直接在本站阅读和标注。', '页面已隐藏', '本站限制截图和录屏。点击继续。']
+    uz: ['Nusxalash yopiq. Shu saytning o\'zida o\'qing va belgilang.'],
+    en: ['Copying is off. Read and mark up right here on the site.'],
+    ru: ['Копирование отключено. Читайте и делайте пометки прямо на сайте.'],
+    zh: ['已禁止复制。请直接在本站阅读和标注。']
   };
   function t(i) { return (T[(R.lang || 'uz').slice(0, 2)] || T.uz)[i]; }
   function yoz(e) { /* foydalanuvchi o'zi yozayotgan joymi */
@@ -27,14 +27,8 @@
   }
   var st = D.createElement('style');
   st.textContent = '#eh-hx{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:2147483646;max-width:min(92vw,440px);padding:13px 20px;border-radius:14px;background:linear-gradient(135deg,#23252e,#14151b);color:#fff;font:600 15px/1.4 Manrope,system-ui,sans-serif;text-align:center;box-shadow:0 18px 40px -12px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.1)}' +
-    '#eh-yp{position:fixed;inset:0;z-index:2147483647;width:100vw;height:100vh;max-width:none;max-height:none;margin:0;border:0;display:none;place-content:center;gap:10px;padding:24px;background:radial-gradient(circle at 50% 35%,#2b1a12,#0c0d12 60%);color:#fff;font:500 16px/1.5 Manrope,system-ui,sans-serif;text-align:center;cursor:pointer}#eh-yp[open]{display:grid}#eh-yp b{font-size:26px;font-weight:800}#eh-yp span{color:#b9bcc8;max-width:36ch}' +
     'img,video,canvas{-webkit-touch-callout:none}a.ks-pdf,.eh-yoq{display:none!important}@media print{html:not(.eh-chop) body{display:none!important}}';
   (D.head || R).appendChild(st);
-  function yop() {
-    if (!D.body) return; var y = D.getElementById('eh-yp');
-    if (!y) { y = D.createElement('dialog'); y.id = 'eh-yp'; y.innerHTML = '<b></b><span></span>'; y.addEventListener('click', function () { y.close(); }); D.body.appendChild(y); }
-    y.firstChild.textContent = t(1); y.lastChild.textContent = t(2); if (!y.open) { try { y.showModal(); } catch (e) { y.setAttribute('open', ''); } }
-  }
   /* nusxalash */
   ['copy', 'cut'].forEach(function (n) { window.addEventListener(n, function (e) { if (yoz(e.target) || natija()) return; e.preventDefault(); if (String(window.getSelection() || '')) xabar(); }, true); });
   window.addEventListener('dragstart', function (e) { var g = e.target; if (yoz(g) || (g.closest && g.closest('[draggable="true"]'))) return; e.preventDefault(); }, true);
@@ -47,19 +41,11 @@
     C.writeText = function (s) { if (natija() || yoz(D.activeElement) || /^[^\s@]+@[^\s@]+$/.test(s)) return w(s); xabar(); return Promise.reject(new Error('nusxalash yopiq')); };
     C.write = function () { xabar(); return Promise.reject(new Error('nusxalash yopiq')); };
   } catch (e) { /* eski brauzer */ }
-  /* klavishlar: saqlash, chop etish, manba, skrinshot. Sahifadagi mashqlar tugmani baribir ko'radi. */
+  /* klavishlar: saqlash, chop etish, manba. Sahifadagi mashqlar tugmani baribir ko'radi. */
   window.addEventListener('keydown', function (e) {
     var k = (e.key || '').toLowerCase(), c = e.ctrlKey || e.metaKey;
-    if (k === 'meta' || k === 'os') meta = true;
-    if ((e.metaKey || meta) && (k === 'shift' || k === 'alt' || (e.shiftKey && /^[s345]$/.test(k)))) yop();
     if (k === 'f12' || (c && !e.altKey && /^[spu]$/.test(k)) || (c && e.shiftKey && /^[ijc]$/.test(k))) e.preventDefault();
   }, true);
-  window.addEventListener('keyup', function (e) {
-    var k = (e.key || '').toLowerCase();
-    if (k === 'printscreen') { yop(); if (w) w(' ').catch(function () {}); }
-    if (k === 'meta' || k === 'os') setTimeout(function () { meta = false; }, 400);
-  }, true);
-  window.addEventListener('blur', function () { if (meta) yop(); meta = false; });
   /* chop etish: faqat sahifaning o'z tugmasi orqali */
   var pr = window.print; window.print = function () { R.classList.add('eh-chop'); try { pr.call(window); } finally { setTimeout(function () { R.classList.remove('eh-chop'); }, 1000); } };
   /* yuklab olish havolalari va nusxa tugmalari */
