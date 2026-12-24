@@ -22,6 +22,8 @@ KURS = {
     "oyd": '<path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="M6 10.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-5.5M22 8v6"/>',
     "mashinali-oqitish": '<circle cx="12" cy="12" r="2.5"/><circle cx="4.5" cy="5" r="1.8"/><circle cx="19.5" cy="5" r="1.8"/><circle cx="4.5" cy="19" r="1.8"/><circle cx="19.5" cy="19" r="1.8"/><path d="m6 6.4 4.2 4M18 6.4l-4.2 4M6 17.6l4.2-4M18 17.6l-4.2-4"/>',
     "malumotlar-analitikasi": '<path d="M3 3v18h18"/><path d="M7.5 17v-4M12 17V9M16.5 17v-6"/><circle cx="7.5" cy="9.5" r="1.3"/><circle cx="12" cy="5.5" r="1.3"/><circle cx="16.5" cy="7.5" r="1.3"/>',
+    "mobil-ilovalar": '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3M10 7.5 8.8 9.5l1.2 2M14 7.5l1.2 2-1.2 2"/>',
+    "interfeys-dizayni": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8.5h18M8.5 8.5V20"/><path d="m12.5 12 5 2-2.2.8-.8 2.2z"/>',
     "neyron-tarmoqlar": '<circle cx="4.5" cy="7" r="2"/><circle cx="4.5" cy="17" r="2"/><circle cx="12" cy="4.5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19.5" r="2"/><circle cx="19.5" cy="12" r="2"/><path d="m6.4 6.4 3.7-1.2M6.2 8.1l4.2 2.8M6.2 15.9l4.2-2.8M6.4 17.6l3.7 1.2M14 12h3.5M13.6 5.9l4.5 4.7M13.6 18.1l4.5-4.7"/>',
     "biznes-jarayonlari": '<rect x="3" y="4" width="6" height="5" rx="1"/><rect x="15" y="4" width="6" height="5" rx="1"/><rect x="9" y="15" width="6" height="5" rx="1"/><path d="M9 6.5h6M6 9v3.5h6V15M18 9v3.5h-6"/>',
     "innovatsiya-loyiha": '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/>',

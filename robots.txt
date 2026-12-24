@@ -26,6 +26,8 @@ Sitemap: https://eduhakimov.github.io/malumotlar-analitikasi/sitemap.xml
 Sitemap: https://eduhakimov.github.io/malumotlar-bazasi/sitemap.xml
 Sitemap: https://eduhakimov.github.io/mashinali-oqitish/sitemap.xml
 Sitemap: https://eduhakimov.github.io/mikrokontroller/sitemap.xml
+Sitemap: https://eduhakimov.github.io/mobil-ilovalar/sitemap.xml
+Sitemap: https://eduhakimov.github.io/interfeys-dizayni/sitemap.xml
 Sitemap: https://eduhakimov.github.io/neyron-tarmoqlar/sitemap.xml
 Sitemap: https://eduhakimov.github.io/operatsion-tizimlar/sitemap.xml
 Sitemap: https://eduhakimov.github.io/oyd/sitemap.xml
