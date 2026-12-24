@@ -12,7 +12,7 @@ const all = () => tx("kitob", "readonly", s => s.getAll()), putB = b => tx("kito
 async function shelf() {
   const L = (await all()).sort((a, b) => b.t - a.t), box = $("#kzShelf"); box.innerHTML = L.length ? "" : `<p class="kz-empty">${T("empty")}</p>`;
   for (const b of L) {
-    const e = el(`<div class="kz-b"><button class="op" type="button"><span class="cv"><img alt="" src="${b.cover}"></span><b>${esc(b.name)}</b><small>${b.page} / ${b.n} ${T("page")}</small></button><button class="rm" type="button" aria-label="${esc(T("del") + ": " + b.name)}">×</button></div>`);
+    const e = el(`<div class="kz-b"><button class="op" type="button"><span class="cv"><img alt="" src="${b.cover}"></span><b>${esc(b.name)}</b><small>${b.page} / ${b.n} ${T("page")}${b.links.length ? " · " + b.links.length + " " + T("lesk") : ""}</small></button><button class="rm" type="button" aria-label="${esc(T("del") + ": " + b.name)}">×</button></div>`);
     $(".op", e).onclick = () => open(b.id);
     $(".rm", e).onclick = async () => { if (confirm(T("delq") + "\n" + b.name)) { await tx("kitob", "readwrite", s => s.delete(b.id)); await tx("fayl", "readwrite", s => s.delete(b.id)); shelf(); } };
     box.append(e);
@@ -37,6 +37,15 @@ async function add(files) {
   }
   await shelf(); if (last && files.length === 1) open(last);
 }
+/* tanish kitobga raqamli darslarni o'zi ulaydi (bog.json) */
+let bog; const norm = s => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+async function match(b) {
+  try { bog = bog || await (await fetch("bog.json?v=1")).json(); } catch (_) { return; }
+  const nm = b.name.toLowerCase(), k = bog.kitob.find(x => x.n === b.n && new RegExp(x.re).test(nm)), m = /^\s*(\d{1,3})\s*[-.]\s*(.+)$/.exec(b.name), t = m && bog.test.find(x => x[0] === +m[1] && norm(x[1]).slice(0, 14) === norm(m[2]).slice(0, 14));
+  b.pick = (bog.mavzu.find(x => new RegExp(x.re).test(nm)) || {}).l || null;
+  if (b.bog) return; if (k) b.links.push(...k.l.map(l => ({ s: l[0], u: l[1], a: l[2], b: l[3] }))); else if (t) b.links.push({ s: t[1], u: t[2], a: 1, b: b.n });
+  if (k || t) { b.bog = 1; await putB(b); }
+}
 /* --- o'quvchi oynasi --- */
 const I = { back: "M15 5l-7 7 7 7", prev: "M15 5l-7 7 7 7", next: "M9 5l7 7-7 7", sel: "M5 3l6 17 2.500-6.500L20 11z", pen: "M4 20l1-5L16 4l4 4L9 19z", hi: "M4 21h16M7 16l-1-4L15 3l5 5-9 9z", line: "M5 19L19 5", box: "M4 6h16v12H4z", er: "M8 20h12M4 14L14 4l6 6-9 9H8z", note: "M5 4h14v11l-5 5H5zM14 20v-5h5", laser: "M12 9v6M9 12h6M12 2v3M12 19v3M2 12h3M19 12h3", spot: "M12 7a5 5 0 100 10 5 5 0 000-10zM12 1v2M12 21v2M1 12h2M21 12h2", cur: "M4 4h16M6 4v9h12V4M12 13v7", undo: "M8 5L4 9l4 4M4 9h10a6 6 0 010 12h-3", trash: "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13", zin: "M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5M8 11h6M11 8v6", zout: "M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5M8 11h6", fit: "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5", two: "M12 5v15M3 5h18v15H3z", moon: "M20 14A8 8 0 0110 4a8 8 0 1010 10z", mark: "M7 3h10v18l-5-4-5 4z", side: "M3 5h18v14H3zM15 5v14", full: "M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5", time: "M12 6a8 8 0 100 16 8 8 0 000-16zM12 10v4l3 2M9 2h6" };
 const ib = (a, k, x = "") => `<button class="kz-i ${x}" type="button" data-a="${a}" title="${esc(T(k))}" aria-label="${esc(T(k))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${I[a] || I[k]}"/></svg></button>`;
@@ -46,7 +55,7 @@ const TOOLS = ["sel", "pen", "hi", "line", "box", "er", "note", "laser"];
 const save = () => { clearTimeout(saveT); saveT = setTimeout(() => B && putB(B), 350); };
 async function open(id) {
   const L = await all(); B = L.find(x => x.id === id); const f = await tx("fayl", "readonly", s => s.get(id)); if (!B || !f) return;
-  B.t = Date.now(); doc = await P.getDocument({ data: await f.arrayBuffer(), cMapUrl: "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/cmaps/", cMapPacked: true, standardFontDataUrl: "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/standard_fonts/" }).promise;
+  B.t = Date.now(); await match(B); doc = await P.getDocument({ data: await f.arrayBuffer(), cMapUrl: "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/cmaps/", cMapPacked: true, standardFontDataUrl: "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/standard_fonts/" }).promise;
   st = { t: "sel", c: "#e5342b", w: 3, two: innerWidth > 1100 && innerWidth > innerHeight * 1.3, z: 0, bg: 0, q: "", undo: [] };
   R && R.remove(); R = el(`<div class="kz" role="dialog" aria-modal="true" aria-label="${esc(B.name)}" data-t="sel">
 <div class="kz-top">${ib("back", "back")}<span class="nm">${esc(B.name)}</span><span class="kz-tm" hidden></span>${ib("time", "time", "big")}${ib("two", "two", "big")}${ib("moon", "moon")}${ib("mark", "mark")}${ib("side", "side")}${ib("full", "full")}</div>
@@ -152,7 +161,7 @@ async function side() {
     B.marks.forEach(p => bd.append(row(p + " " + T("page"), T("mark"), () => go(p), () => { B.marks = B.marks.filter(z => z !== p); save(); ui(); side(); }))); B.notes.slice().sort((a, b) => a.p - b.p).forEach(n => bd.append(row(n.s, n.p + " " + T("page"), () => go(n.p), () => { B.notes = B.notes.filter(z => z !== n); save(); draw(); side(); })));
     if (!B.marks.length && !B.notes.length) bd.append(el(`<p>${T("nomy")}</p>`));
   } else {
-    bd.append(el(`<p>${T("lesp")}</p>`)); const f = el(`<form><select aria-label="${T("les")}"><option value="">${T("lesc")}</option>${window.KZ_DARS.map(d => `<option value="${esc(d[1])}">${esc(d[0])}</option>`).join("")}</select><input name="n" placeholder="${T("lesn")}" required><input name="u" type="url" placeholder="https://" required><div class="two"><input name="a" type="number" min="1" max="${doc.numPages}" value="${B.page}" aria-label="${T("from")}"><input name="b" type="number" min="1" max="${doc.numPages}" value="${B.page}" aria-label="${T("to")}"></div><button class="kz-btn">${T("attach")}</button></form>`);
+    bd.append(el(`<p>${T("lesp")}</p>`)); const f = el(`<form><select aria-label="${T("les")}"><option value="">${T("lesc")}</option>${(B.pick || []).concat(window.KZ_DARS).map(d => `<option value="${esc(d[1])}">${esc(d[0])}</option>`).join("")}</select><input name="n" placeholder="${T("lesn")}" required><input name="u" type="url" placeholder="https://" required><div class="two"><input name="a" type="number" min="1" max="${doc.numPages}" value="${B.page}" aria-label="${T("from")}"><input name="b" type="number" min="1" max="${doc.numPages}" value="${B.page}" aria-label="${T("to")}"></div><button class="kz-btn">${T("attach")}</button></form>`);
     $("select", f).onchange = v => { const o = v.target.selectedOptions[0]; if (o.value) { f.u.value = o.value; f.n.value = o.textContent; } }; f.onsubmit = v => { v.preventDefault(); if (!/^https?:\/\//.test(f.u.value)) return; const a = +f.a.value || 1, b = +f.b.value || a; B.links.push({ s: f.n.value, u: f.u.value, a: Math.min(a, b), b: Math.max(a, b) }); save(); lessons(); side(); }; bd.append(f);
     B.links.slice().sort((x, y) => x.a - y.a).forEach(l => bd.append(row(l.s, l.a + (l.b > l.a ? "-" + l.b : "") + " " + T("page"), () => { go(l.a); lesson(l); }, () => { B.links = B.links.filter(z => z !== l); save(); lessons(); side(); })));
   }

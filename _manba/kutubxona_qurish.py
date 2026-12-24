@@ -46,7 +46,7 @@ T = {
  "exp": ("Faylga olish", "Export", "Экспорт", "导出"), "imp": ("Fayldan ochish", "Import", "Импорт", "导入"), "impq": ("Hozirgi belgilar fayldagisi bilan almashtirilsinmi?", "Replace the current marks with those from the file?", "Заменить текущие пометки пометками из файла?", "用文件中的标注替换当前标注吗？"),
  "nomy": ("Hali xatcho'p yoki izoh yo'q.", "No bookmarks or notes yet.", "Пока нет закладок и заметок.", "还没有书签或笔记。"),
  "lesp": ("Kitob betlariga raqamli darsni ulang. Tugmasi shu betlarda chiqadi va dars kitob yonida ochiladi.", "Link a digital lesson to pages. Its button appears on those pages and opens the lesson beside the book.", "Привяжите цифровой урок к страницам. Кнопка появится на них и откроет урок рядом с книгой.", "将数字课程关联到页面，按钮会显示在这些页面上，并在书旁打开课程。"),
- "les": ("Dars", "Lesson", "Урок", "课程"), "lesc": ("Saytdagi darsni tanlang", "Choose a lesson from the site", "Выберите урок с сайта", "选择本站课程"), "lesn": ("Dars nomi", "Lesson name", "Название урока", "课程名称"), "from": ("Boshlanish beti", "From page", "С страницы", "起始页"), "to": ("Tugash beti", "To page", "По страницу", "结束页"), "attach": ("Betlarga ulash", "Link to pages", "Привязать", "关联到页面"),
+ "lesk": ("dars", "lessons", "уроков", "课"), "les": ("Dars", "Lesson", "Урок", "课程"), "lesc": ("Saytdagi darsni tanlang", "Choose a lesson from the site", "Выберите урок с сайта", "选择本站课程"), "lesn": ("Dars nomi", "Lesson name", "Название урока", "课程名称"), "from": ("Boshlanish beti", "From page", "С страницы", "起始页"), "to": ("Tugash beti", "To page", "По страницу", "结束页"), "attach": ("Betlarga ulash", "Link to pages", "Привязать", "关联到页面"),
 }
 T.pop("full2"); T["full"] = T["full"]
 FS = ("To'liq ekran (F)", "Full screen (F)", "Полный экран (F)", "全屏 (F)")
@@ -79,7 +79,7 @@ h = f'''<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="v
 <section class="kz-f">{"".join("<div>" + d("f%d" % i, "b") + d("f%dd" % i, "p") + "</div>" for i in (1, 2, 3))}</section>
 </main>
 <script>(window.I18N_D=window.I18N_D||[]).push({js(i18n)});window.KZ_T={js(TT)};window.KZ_DARS={js(DARS)};</script>
-<script src="../i18n.js"></script><script src="../mavzu.js"></script><script type="module" src="zal.js?v=2"></script>
+<script src="../i18n.js"></script><script src="../mavzu.js"></script><script type="module" src="zal.js?v=3"></script>
 </body></html>
 '''
 io.open(os.path.join(ROOT, "kutubxona", "index.html"), "w", encoding="utf-8", newline="\n").write(h)
