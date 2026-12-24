@@ -25,15 +25,10 @@ S.update({
  "my.h": ("Mening PDF kitoblarim", "My PDF books", "Мои PDF-книги", "我的 PDF 书籍"),
  "k.l": ("ta dars", "lessons", "уроков", "课"),
 })
-LR, GM = "https://eduhakimov.github.io/lingvix-reading/", "https://eduhakimov.github.io/grammatika-metro/"
-# id, nom, tom, asosiy havola, rang juftligi, darslar soni
-KAT = [["dwu", "Daily Warm-Ups Reading", "", LR, "#b8431b", "#f39a4a", 155], ["ielts", "Thematic IELTS Reading", "", LR, "#123f7a", "#3f8fe0", 200]]
-KAT += [["ht%d" % n, "Hot Topics", str(n), LR + "kitoblar/#ht%d/0" % n, c1, c2, k] for n, c1, c2, k in ((1, "#8d1f3c", "#ef6a6a", 16), (2, "#5b2a86", "#b77be0", 17), (3, "#0f5c55", "#3fbfa5", 16))]
-KAT += [["en%d" % n, "Enterprise Grammar", str(n), GM + "#enterprise/%d/0/0" % n, c1, c2, k] for n, c1, c2, k in ((1, "#21603a", "#6cc27a", 16), (2, "#7a5a0b", "#e2b13c", 16), (3, "#1f4e79", "#5bb4d8", 26), (4, "#6b2d5c", "#d679b4", 20))]
-TM = json.load(io.open(os.path.join(ROOT, "..", "grammatika-metro", "testmaster.json"), encoding="utf-8"))["tests"]
-bp = os.path.join(ROOT, "kutubxona", "bog.json"); bog = json.load(io.open(bp, encoding="utf-8")); bog["tm"] = [[t["t"], GM + "#testmaster/%d" % i] for i, t in enumerate(TM)]
-io.open(bp, "w", encoding="utf-8", newline="\n").write(json.dumps(bog, ensure_ascii=False, separators=(",", ":")))
-KAT += [["tm", "Test Master", "", GM + "#testmaster", "#34363f", "", len(TM)]]
+# faqat o'zimizning kitoblar (boshqalar yozma ruxsat kelgach qo'shiladi): id, nom (4 tilda), rang, darslar soni
+KAT = [["gm", ("Ingliz tili grammatikasi", "English Grammar", "Грамматика английского языка", "英语语法"), "#1c2350", 43],
+       ["lx", ("Ingliz tili lug'ati: 42 kun", "English Vocabulary: 42 days", "Английская лексика: 42 дня", "英语词汇：42天"), "#5b1f63", 42]]
+S.update({"n." + k: n for k, n, a, c in KAT})
 T = {
  
  "empty": ("Javon hozircha bo'sh. Birinchi kitobni qo'shing.", "The shelf is empty. Add your first book.", "Полка пока пуста. Добавьте первую книгу.", "书架是空的，请添加第一本书。"),
@@ -69,7 +64,7 @@ FS = ("To'liq ekran (F)", "Full screen (F)", "Полный экран (F)", "全
 T["quota"] = T["full"]; T["full"] = FS
 B = "https://eduhakimov.github.io/"
 idx = io.open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
-DARS = [["Lingvix Vocabulary", B + "lingvix-vocabulary/"], ["Lingvix Listening", B + "lingvix-listening/"], ["Lingvix Reading", B + "lingvix-reading/"], ["Grammatika Metro", B + "grammatika-metro/"], ["Tez yozish", B + "tez-yozish/"], ["Word", B + "word/"]]
+DARS = [["Lingvix Vocabulary", B + "lingvix-vocabulary/"], ["Lingvix Listening", B + "lingvix-listening/"], ["Grammatika Metro", B + "grammatika-metro/"], ["Tez yozish", B + "tez-yozish/"], ["Word", B + "word/"]]
 sec = idx[idx.index('id="darsliklar"'):]; sec = sec[:sec.index("</section>")]
 for u, n in re.findall(r'<a class="kc[^"]*"[^>]*href="([^"]+)".*?<b[^>]*>([^<]+)</b>', sec, re.S):
     DARS.append([n.replace("&#x27;", "'"), u if u.startswith("http") else B + u.lstrip("/")])
@@ -81,7 +76,7 @@ d = lambda k, t="span", c="": f'<{t}{c} data-i18n="kz.{k}">{S[k][0]}</{t}>'
 i18n = {l: {"kz." + k: v[i] for k, v in S.items()} for i, l in enumerate(L)}
 TT = {l: {k: v[i] for k, v in T.items()} for i, l in enumerate(L)}
 js = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/")
-kart = lambda K: "".join(f'<a class="kz-kb" href="kitob/#{k}"><img src="muqova/{k}.webp?v=1" alt="" width="600" height="800" loading="lazy" decoding="async" style="background:{a}"><b>{n}{" " + v if v else ""}</b><small>{c} <span data-i18n="kz.k.l">{S["k.l"][0]}</span></small></a>' for k, n, v, u, a, b, c in K)
+kart = lambda K: "".join(f'<a class="kz-kb" href="kitob/#{k}"><img src="muqova/{k}.webp?v=2" alt="" width="600" height="800" loading="lazy" decoding="async" style="background:{a}"><b data-i18n="kz.n.{k}">{e(n[0])}</b><small>{c} <span data-i18n="kz.k.l">{S["k.l"][0]}</span></small></a>' for k, n, a, c in K)
 kat = f'<div class="kz-shelf">{kart(KAT)}</div>'
 h = f'''<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-i18n="kz.title">{S["title"][0]}</title>
@@ -97,7 +92,7 @@ h = f'''<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="v
 <section class="kz-my" id="kzMy" hidden>{d("my.h", "h2")}<div class="kz-shelf" id="kzShelf"></div></section>
 <section class="kz-f">{"".join("<div>" + d("f%d" % i, "b") + d("f%dd" % i, "p") + "</div>" for i in (1, 2, 3))}</section>
 </main>
-<script>(window.I18N_D=window.I18N_D||[]).push({js(i18n)});window.KZ_T={js(TT)};window.KZ_DARS={js(DARS)};window.KZ_KAT={js({k[0]: [k[1] + (" " + k[2] if k[2] else ""), k[3]] for k in KAT})};</script>
+<script>(window.I18N_D=window.I18N_D||[]).push({js(i18n)});window.KZ_T={js(TT)};window.KZ_DARS={js(DARS)};window.KZ_KAT={js({k[0]: [k[1][0], "kitob/#" + k[0]] for k in KAT})};</script>
 <script src="../i18n.js"></script><script src="../mavzu.js"></script><script type="module" src="zal.js?v=8"></script>
 </body></html>
 '''
