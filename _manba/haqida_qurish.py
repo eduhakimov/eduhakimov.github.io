@@ -8,14 +8,17 @@ O'zbekcha matn UZ lug'atida, en/ru/zh tarjimalari T lug'atida. KEEP dagi kalitla
 tarjimalari _manba/tarjima_*.py dagi HAQIDA lug'atidan saqlab qolinadi. Dastur logotiplari
 va ijtimoiy ikonlar index.html dan olinadi.
 """
-import io, json, os, re
+import io, json, os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import xarita_qurish  # 40 ta dastur ro'yxati
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 R = lambda p: io.open(os.path.join(ROOT, p), encoding="utf-8", newline="").read()
 W = lambda p, s: io.open(os.path.join(ROOT, p), "w", encoding="utf-8", newline="").write(s)
 
-KEEP = ("title desc alt eye h1 role c.b k.tools k.proj k.lang all s.p s.d s.l s.c "
+KEEP = ("title desc alt eye h1 role c.b k.proj k.lang all s.p s.d s.l s.c "
         "a1 a1d a2 a2d a3 a3d a4 a4d a5 a5d a6 a6d pr1 pr1d pr2 pr2d pr3 pr3d "
         # bosh sahifadan ko'chgan profillar va nashrlar (haqida_profillar.html, haqida_nashrlar.html)
         "bn.art bn.open bn.st h.links h.papers k.links k.papers nav.adu nav.awards nav.works papers.sub2 pb.all").split()
@@ -25,7 +28,7 @@ UZ = {
  "alt": "Nashrlarda ismning boshqa yozilishlari: Hakimov / Xakimov / Khakimov Baxtiyor (Bahtiyor, Bakhtiyor) Muzaffar o'g'li; Hakimov B.M.",
  "eye": "Hamkorlikka ochiq", "h1": "Bahtiyorjon Hakimov",
  "role": "Kompyuter grafikasi o'qituvchisi, tadqiqotchi, veb-dasturchi va dizayner",
- "c.b": "Telegram'da yozish", "k.tools": "Dasturlar", "k.proj": "Platformalar", "k.lang": "Boshqa tillarda", "all": "Barcha ishlar",
+ "c.b": "Telegram'da yozish", "k.tools": "Ishlaydigan dasturlarim", "k.proj": "Platformalar", "k.lang": "Boshqa tillarda", "all": "Barcha ishlar",
  "s.p": "ilmiy maqola va tezis", "s.d": "interaktiv darslik", "s.l": "loyiha", "s.c": "xalqaro sertifikat",
  "a1": "Kompyuter grafikasi", "a1d": "Illustrator, Photoshop, After Effects va Premiere Pro bo'yicha dars va qo'llanmalar.",
  "a2": "2D animatsiyani avtomatlashtirish", "a2d": "After Effects'da personaj animatsiyasi: ifodalar, skriptlar, teskari kinematika.",
@@ -39,17 +42,28 @@ UZ = {
  # yangi
  "loc": "Andijon, O'zbekiston",
  "b.mail": "Xat yozish",
- "intro": "<b>Bahtiyorjon Hakimov</b> (Hakimov Bahtiyorjon Muzaffar o'g'li) dizayndan boshlab, auditoriyagacha yetib kelgan: bugun u Andijon davlat universitetida kompyuter grafikasidan dars beradi, ilmiy tadqiqot olib boradi va o'zbek tilida bepul o'quv platformalari yaratadi. Quyida shu yo'lning asosiy bekatlari.",
- "h.path": "Yo'l", "now": "Hozir",
+ "intro": "<b>Bahtiyorjon Hakimov</b> (Hakimov Bahtiyorjon Muzaffar o'g'li) dizayndan boshlab, auditoriyagacha yetib kelgan: bugun u Andijon davlat universitetida kompyuter grafikasidan dars beradi, ilmiy tadqiqot olib boradi va o'zbek tilida bepul o'quv platformalari yaratadi.",
+ "h.path": "Faoliyat yo'li", "now": "Hozir",
  "t1": "Birinchi qadamlar", "t1d": "Grafik dizayn bilan shug'ullana boshladi. Bu qiziqish avval kasbga, keyin esa o'qituvchilikka aylandi.",
  "t2": "Universitet", "t2d": "Andijon davlat universitetining «Kompyuter injiniringi (AT-Servis)» yo'nalishiga o'qishga kirdi. Dizayn tajribasiga dasturlash va muhandislik bilimi qo'shildi.",
  "t3": "Kitob va stipendiya", "t3d": "«Kompyuter grafikasi» o'quv qo'llanmasining hammuallifi bo'ldi. 2024/2025-o'quv yilida Beruniy nomidagi davlat stipendiyasiga sazovor bo'ldi.",
  "t4": "Diplom va birinchi rasmiy ish", "t4d": "Bakalavrni tamomladi. Iyun oyidan «Business-House» MChJ xorijiy korxonasida kadrlar bo'limi mudiri bo'lib ishladi.",
  "t5": "Auditoriyaga qaytish", "t5d": "Avgustda Andijon davlat universitetiga o'qituvchi bo'lib keldi. Sentabrdan Sun'iy intellekt va raqamli texnologiyalar fakultetida kompyuter grafikasidan dars beradi.",
  "t6": "Bugun", "t6d": "«Kompyuter tizimlari va ularning dasturiy ta'minoti» magistranti. After Effects'da 2D personaj animatsiyasini avtomatlashtirishni tadqiq qiladi, Lingvix va Tez yozish platformalarini rivojlantiradi.",
- "h.num": "Yo'l davomida to'plangani",
+ "h.num": "Ishlarim",
+ "s.y": "yillik tajriba, 2017-yildan", "s.a": "kompyuter dasturi", "s.g": "guvohnoma",
+ "h.apps": "Yaratgan dasturlarim", "apps.p": "Windows uchun yozgan 40 ta dasturim. Nomini bossangiz, imkoniyatlari va ko'rinishi ochiladi.",
+ "pr.x": "Universitetda grafik dizayn, mobilografiya, video montaj va axborot xizmati yo'nalishlarida amaliy ishlar ham qilgan.",
+ "w1": "Ilmiy ishlar", "w1d": "Maqola, tezis, o'quv qo'llanma va guvohnomalar",
+ "w2": "Loyihalar va dasturlar", "w2d": "24 ta loyiha va 40 ta kompyuter dasturi",
+ "w3": "Yutuqlar", "w3d": "45 ta xalqaro sertifikat, stipendiya va tanlovlar",
+ "w4": "Galereya", "w4d": "Poster, banner va boshqa grafik dizayn ishlari",
+ "w5": "Logo va emblemalar", "w5d": "Tashkilot va loyihalar uchun yaratilgan belgilar",
+ "w6": "Interaktiv darsliklar", "w6d": "Universitet fanlari va kompyuter savodxonligi",
+ "w7": "Qo'llanmalar", "w7d": "HEMIS, IFI, grammatika va Illustrator",
+ "w8": "Barcha sahifalar", "w8d": "Butun sayt bitta ro'yxatda, qidiruv bilan",
+ "n.prof": "Profillar", "n.proj": "Loyihalar", "n.con": "Aloqa",
  "h.res": "Ilmiy yo'nalishlar",
- "ac": "Shuningdek, dasturiy mahsulot va ma'lumotlar bazalari uchun 6 ta guvohnoma.",
  "c.h": "Birga ishlaymizmi?",
  "c.t": "Interaktiv darslik, animatsiya yoki dizayn loyihasi bo'yicha yozing.",
 }
@@ -58,10 +72,10 @@ UZ = {
 T = {
  "loc": ("Andijan, Uzbekistan", "Андижан, Узбекистан", "乌兹别克斯坦安集延"),
  "b.mail": ("Send an email", "Написать письмо", "发送邮件"),
- "intro": ("<b>Bahtiyorjon Hakimov</b> (Hakimov Bahtiyorjon Muzaffar o'g'li) started in design and ended up in the classroom: today he teaches computer graphics at Andijan State University, does research and builds free learning platforms in Uzbek. Below are the main stops along the way.",
-           "<b>Бахтиёржон Хакимов</b> (Хакимов Бахтиёржон Музаффар угли) начал с дизайна и пришёл в аудиторию: сегодня он преподаёт компьютерную графику в Андижанском государственном университете, ведёт научные исследования и создаёт бесплатные учебные платформы на узбекском языке. Ниже — главные остановки этого пути.",
-           "<b>Bahtiyorjon Hakimov</b>（哈基莫夫·巴赫蒂约尔容）从设计起步，最终走上讲台：如今他在安集延国立大学讲授计算机图形学，从事科研，并用乌兹别克语创建免费的学习平台。以下是这条路上的主要站点。"),
- "h.path": ("The path", "Путь", "历程"),
+ "intro": ("<b>Bahtiyorjon Hakimov</b> (Hakimov Bahtiyorjon Muzaffar o'g'li) started in design and ended up in the classroom: today he teaches computer graphics at Andijan State University, does research and builds free learning platforms in Uzbek.",
+           "<b>Бахтиёржон Хакимов</b> (Хакимов Бахтиёржон Музаффар угли) начал с дизайна и пришёл в аудиторию: сегодня он преподаёт компьютерную графику в Андижанском государственном университете, ведёт научные исследования и создаёт бесплатные учебные платформы на узбекском языке.",
+           "<b>Bahtiyorjon Hakimov</b>（哈基莫夫·巴赫蒂约尔容）从设计起步，最终走上讲台：如今他在安集延国立大学讲授计算机图形学，从事科研，并用乌兹别克语创建免费的学习平台。"),
+ "h.path": ("Career path", "Профессиональный путь", "职业历程"),
  "now": ("Now", "Сейчас", "现在"),
  "t1": ("First steps", "Первые шаги", "起步"),
  "t1d": ("Took up graphic design. The interest first became a profession and later turned into teaching.",
@@ -87,11 +101,21 @@ T = {
  "t6d": ("Master's student in Computer Systems and Their Software. Researches the automation of 2D character animation in After Effects and develops the Lingvix and Tez yozish platforms.",
          "Магистрант направления «Компьютерные системы и их программное обеспечение». Исследует автоматизацию 2D-анимации персонажей в After Effects, развивает платформы Lingvix и Tez yozish.",
          "“计算机系统及其软件”专业硕士研究生。研究 After Effects 中二维角色动画的自动化，并持续开发 Lingvix 和 Tez yozish 平台。"),
- "h.num": ("Gathered along the way", "Собрано по пути", "一路积累"),
+ "h.num": ("My work", "Мои работы", "我的作品"),
+ "s.y": ("years of experience, since 2017", "лет опыта, с 2017 года", "年经验，始于 2017 年"), "s.a": ("desktop apps", "программ для компьютера", "个桌面程序"), "s.g": ("registration certificates", "свидетельств о регистрации", "项登记证书"),
+ "k.tools": ("Software I use", "Программы, с которыми работаю", "我使用的软件"),
+ "h.apps": ("Apps I built", "Созданные мной программы", "我开发的程序"), "apps.p": ("40 apps I wrote for Windows. Select a name to see its features and screenshots.", "40 программ для Windows. Нажмите на название, чтобы увидеть возможности и снимки экрана.", "我为 Windows 编写的 40 个程序。点击名称可查看功能和截图。"),
+ "pr.x": ("At the university he has also done practical work in graphic design, mobile photography, video editing and the information service.", "В университете также занимался практической работой по графическому дизайну, мобилографии, видеомонтажу и в информационной службе.", "在大学期间还从事过平面设计、手机摄影、视频剪辑和信息服务方面的实践工作。"),
+ "w1": ("Research", "Научные работы", "科研成果"), "w1d": ("Papers, abstracts, a textbook and certificates of registration", "Статьи, тезисы, учебное пособие и свидетельства", "论文、摘要、教材和登记证书"),
+ "w2": ("Projects and apps", "Проекты и программы", "项目与程序"), "w2d": ("24 projects and 40 desktop apps", "24 проекта и 40 программ для компьютера", "24 个项目和 40 个桌面程序"),
+ "w3": ("Achievements", "Достижения", "成就"), "w3d": ("45 international certificates, a scholarship and contests", "45 международных сертификатов, стипендия и конкурсы", "45 份国际证书、奖学金和竞赛"),
+ "w4": ("Gallery", "Галерея", "作品集"), "w4d": ("Posters, banners and other graphic design work", "Постеры, баннеры и другие работы по графическому дизайну", "海报、横幅及其他平面设计作品"),
+ "w5": ("Logos and emblems", "Логотипы и эмблемы", "标志与徽章"), "w5d": ("Marks created for organisations and projects", "Знаки для организаций и проектов", "为机构和项目设计的标识"),
+ "w6": ("Interactive courses", "Интерактивные курсы", "互动课程"), "w6d": ("University subjects and computer literacy", "Университетские предметы и компьютерная грамотность", "大学课程与计算机基础"),
+ "w7": ("Guides", "Руководства", "指南"), "w7d": ("HEMIS, IFI, grammar and Illustrator", "HEMIS, IFI, грамматика и Illustrator", "HEMIS、IFI、语法和 Illustrator"),
+ "w8": ("All pages", "Все страницы", "全部页面"), "w8d": ("The whole site in one searchable list", "Весь сайт одним списком с поиском", "整个网站的可搜索列表"),
+ "n.prof": ("Profiles", "Профили", "主页"), "n.proj": ("Projects", "Проекты", "项目"), "n.con": ("Contact", "Контакты", "联系"),
  "h.res": ("Research areas", "Научные направления", "研究方向"),
- "ac": ("Also 6 registration certificates for software and databases.",
-        "А также 6 свидетельств о регистрации программ и баз данных.",
-        "另有 6 项软件和数据库登记证书。"),
  "c.h": ("Shall we work together?", "Поработаем вместе?", "一起合作吗？"),
  "c.t": ("Write to me about an interactive textbook, animation or design project.",
          "Напишите по поводу интерактивного учебника, анимации или дизайн-проекта.",
@@ -153,12 +177,18 @@ CSS = r"""<style>/*cv*/
 @keyframes pl{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 55%,transparent)}100%{box-shadow:0 0 0 22px transparent}}
 /* natijalar */
 .bl{padding:64px 0 0}
-.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
-.nums a{position:relative;display:block;padding:24px 22px 22px;border:1px solid var(--line);border-radius:22px;background:var(--card);text-decoration:none;overflow:hidden;transition:border-color .2s,transform .2s}
-.nums a:before{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--acc) 30%,transparent),transparent)}
-.nums a:hover{border-color:var(--acc);transform:translateY(-3px)}
-.nums b{display:block;font:800 clamp(38px,5vw,54px)/1 var(--fd);letter-spacing:-.04em;background:linear-gradient(135deg,var(--fg) 30%,var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.nums span{display:block;margin-top:10px;color:var(--mut);font-size:13.5px;line-height:1.4}
+.stt{display:grid;grid-template-columns:repeat(7,1fr);gap:0 22px;margin-top:40px}
+.stt a{color:var(--fg);text-decoration:none}.stt b{display:block;font:800 clamp(30px,3.6vw,42px)/1 var(--fd);letter-spacing:-.04em;transition:color .2s}
+.stt span{display:block;margin-top:9px;color:var(--mut);font-size:13.5px;line-height:1.4;text-wrap:balance}.stt a:hover b{color:var(--acct)}
+.aps{list-style:none;margin:20px 0 0;padding:0;columns:3;column-gap:32px}.aps li{break-inside:avoid}
+.aps a{display:block;padding:8px 0;color:var(--fg);font:500 15px/1.4 var(--fb);text-decoration:none}.aps a:hover{color:var(--acct);text-decoration:underline;text-underline-offset:4px}
+.cv section[id]{scroll-margin-top:80px}a.tlx{text-decoration:none;color:inherit;transition:border-color .2s}a.tlx:hover{border-color:var(--acc)}
+.wk{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;margin-top:22px}
+.wk a{display:grid;grid-template-columns:1fr auto;gap:5px 16px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line);color:var(--fg);text-decoration:none}
+.wk b{font:700 20px/1.2 var(--fd);letter-spacing:-.025em;transition:color .2s}
+.wk em{font:700 20px/1 var(--fd);font-style:normal;color:var(--acct)}
+.wk span{grid-column:1/3;color:var(--mut);font-size:14.5px;line-height:1.5}
+.wk a:hover b{color:var(--acct)}
 .ac{margin-top:16px;color:var(--mut);font-size:14.5px}
 .two{display:grid;grid-template-columns:1.15fr .85fr;gap:56px}
 .res{list-style:none;margin:24px 0 0;padding:0}
@@ -195,14 +225,14 @@ CSS = r"""<style>/*cv*/
  .tl .yr,.tl li:nth-child(odd) .yr{order:0;text-align:left;padding:0 0 0 18px;font-size:44px}
  .tl li.cur .yr{font-size:34px}
  .tl .tx,.tl li:nth-child(odd) .tx{order:0;grid-column:2;padding:8px 0 0 18px;justify-self:start}
- .nums{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr;gap:56px}
+ .stt{grid-template-columns:repeat(2,1fr);gap:24px 18px}.aps{columns:1}.aps a{padding:10px 0}.wk{grid-template-columns:1fr}.wk a{padding:17px 0}.two{grid-template-columns:1fr;gap:56px}
  .ctc{padding:28px 22px}.oth .lng{grid-template-columns:1fr}
  .intro{font-size:16px;line-height:1.75}.path{padding-top:52px}.tl{margin-top:30px}.tl .tx p{text-align:left;hyphens:manual}
 }
 @media(prefers-reduced-motion:reduce){.tl li.cur.lit .nd{animation:none}.tl .nd,.tl .yr{transition:none}}
 </style>"""
 
-JS = """<script>(function(){var tl=document.querySelector('.tl');if(!tl)return;var f=tl.querySelector('.fill'),li=[].slice.call(tl.querySelectorAll('li'));
+JS = """<script>(function(){var y=document.getElementById('tjYil');if(y)y.textContent=(new Date().getFullYear()-2017)+'+';var tl=document.querySelector('.tl');if(!tl)return;var f=tl.querySelector('.fill'),li=[].slice.call(tl.querySelectorAll('li'));
 function u(){var r=tl.getBoundingClientRect(),m=innerHeight*.62,h=Math.max(0,Math.min(r.height,m-r.top));f.style.height=h+'px';
 li.forEach(function(e){var n=e.querySelector('.nd').getBoundingClientRect();e.classList.toggle('lit',n.top+n.height/2<m)})}
 addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()})();</script>
@@ -219,7 +249,7 @@ def build():
     head = re.sub(r"<style>/\*cv\*/.*?</style>", "", head, flags=re.S)
     hd = old[old.index('<header class="top">'):old.index("<main")]
     foot = old[old.index('<footer class="foot">'):]
-    foot = re.sub(r"<script>\(function\(\)\{var tl=.*?</script>\n?", "", foot, flags=re.S)
+    foot = re.sub(r"<script>\(function\(\)\{var (?:tl|y)=.*?</script>\n?", "", foot, flags=re.S)
     lang_ps = io.open(os.path.join(HERE, "haqida_tillar.html"), encoding="utf-8").read()
 
     idx = R("index.html")
@@ -229,7 +259,12 @@ def build():
     for it in re.findall(r'<(?:a|div) class="tool.*?</(?:a|div)>', t, re.S):
         svg = re.search(r"<svg.*?</svg>", it, re.S).group(0)
         name = re.search(r"</i>([^<]+)", it).group(1).strip()
-        tiles.append(f'<div class="tlx"><i>{svg}</i><span>{name}</span></div>')
+        u = re.match(r'<a[^>]*href="([^"]+)"', it)
+        if u:
+            u = u.group(1) if u.group(1).startswith("http") else "../" + u.group(1)
+            tiles.append(f'<a class="tlx" href="{u}"><i>{svg}</i><span>{name}</span></a>')
+        else:
+            tiles.append(f'<div class="tlx"><i>{svg}</i><span>{name}</span></div>')
     f = idx[idx.index('<footer class="foot">'):]
     soc = {m.group(2): m.group(0) for m in re.finditer(
         r'<a href="([^"]+)" aria-label="([^"]+)" style="--b:([^"]+)">(<svg.*?</svg>)</a>', f, re.S)}
@@ -245,8 +280,17 @@ def build():
                f'<div class="tx"><b>{"<span class=\"sr\">" + y + ": </span>" if y else ""}<span {k(key)}>{UZ[key]}</span></b>'
                f'<p {k(key + "d")}>{UZ[key + "d"]}</p></div></li>')
     tl = tl.replace('<span class="sr">', '<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">')
-    nums = "".join(f'<a href="{u}"><b>{n}</b><span {k(x)}>{UZ[x]}</span></a>' for n, x, u in (
-        ("47", "s.p", "../ilmiy-ishlar/"), ("29", "s.d", "../#darsliklar"), ("24", "s.l", "../ishlar/"), ("45", "s.c", "../yutuqlar/")))
+    st = "".join(f'<a href="{u}"><b{" id=tjYil" if x == "s.y" else ""}>{n}</b><span {k(x)}>{UZ[x]}</span></a>' for n, x, u in (
+        ("9+", "s.y", "#yol"), ("47", "s.p", "../ilmiy-ishlar/"), ("29", "s.d", "../#darsliklar"), ("24", "s.l", "../ishlar/"),
+        ("40", "s.a", "#dasturlarim"), ("45", "s.c", "../yutuqlar/"), ("6", "s.g", "../ilmiy-ishlar/")))
+    apps = "".join(xarita_qurish.loyihalar()[1]).replace('href="/ishlar/', 'href="../ishlar/')
+    works = "".join(f'<a href="{u}"><b {k(x)}>{UZ[x]}</b>{"<em>" + n + "</em>" if n else ""}<span {k(x + "d")}>{UZ[x + "d"]}</span></a>' for x, u, n in (
+        ("w1", "../ilmiy-ishlar/", "54"), ("w2", "../ishlar/", "64"), ("w3", "../yutuqlar/", "45"), ("w4", "../galereya/", ""),
+        ("w5", "../ishlar/logolar.html", ""), ("w6", "../#darsliklar", "29"), ("w7", "../qollanmalar/", ""), ("w8", "../xarita/", "")))
+    nav = '<nav class="tn">' + "".join(f'<a href="{u}" {k(x)}>{UZ[x]}</a>' for x, u in (
+        ("w1", "../ilmiy-ishlar/"), ("n.proj", "../ishlar/"), ("w3", "../yutuqlar/"), ("w4", "../galereya/"),
+        ("n.prof", "#profillar"), ("n.con", "#aloqa"))) + "</nav>"
+    hd = re.sub(r'<nav class="tn">.*?</nav>', "", hd, flags=re.S).replace('<div class="tr">', nav + '<div class="tr">', 1).replace("<span>Bahtiyorjon Hakimov</span>", "<span>Eduhakimov</span>")
     res = "".join(f'<li><b {k("a%d" % i)}>{UZ["a%d" % i]}</b><span {k("a%dd" % i)}>{UZ["a%dd" % i]}</span></li>' for i in range(1, 7))
     pj = "".join(f'<a class="p" href="{u}"><b {k(x)}>{UZ[x]}</b><span {k(x + "d")}>{UZ[x + "d"]}</span>{arrow}</a>'
                  for x, u in (("pr1", "../savodxonlik/"), ("pr2", "../lingvix-vocabulary/"), ("pr3", "../tez-yozish/")))
@@ -260,12 +304,14 @@ def build():
 <div class="act">{mail}{tg}<div class="soc2">{hero_soc}</div></div></div>
 <div class="pf"><img src="../photo.jpg" alt="Bahtiyorjon Hakimov" width="400" height="500"></div></section>
 <p class="intro" {k("intro")}>{UZ["intro"]}</p>
-<section class="path"><h2 {k("h.path")}>{UZ["h.path"]}</h2><ol class="tl"><i class="fill" aria-hidden="true"></i>{tl}</ol></section>
-<section class="bl" style="padding-top:20px"><h2 {k("h.num")}>{UZ["h.num"]}</h2><div class="nums">{nums}</div><p class="ac" {k("ac")}>{UZ["ac"]}</p></section>
+<div class="stt">{st}</div>
+<section class="bl" id="ishlarim"><h2 {k("h.num")}>{UZ["h.num"]}</h2><div class="wk">{works}</div></section>
+{R("_manba/haqida_nashrlar.html")}{R("_manba/haqida_profillar.html")}<section class="bl" id="dasturlarim"><h2 {k("h.apps")}>{UZ["h.apps"]}</h2><p class="ac" {k("apps.p")}>{UZ["apps.p"]}</p><ul class="aps">{apps}</ul></section>
+<section class="path" id="yol"><h2 {k("h.path")}>{UZ["h.path"]}</h2><ol class="tl"><i class="fill" aria-hidden="true"></i>{tl}</ol><p class="ac" {k("pr.x")}>{UZ["pr.x"]}</p></section>
 <div class="bl two"><section><h2 {k("h.res")}>{UZ["h.res"]}</h2><ul class="res">{res}</ul></section>
 <section><h2 {k("k.tools")}>{UZ["k.tools"]}</h2><div class="tls">{"".join(tiles)}</div>
 <div class="pl"><h3 {k("k.proj")}>{UZ["k.proj"]}</h3>{pj}<a class="btn btn-g" href="../ishlar/" {k("all")}>{UZ["all"]}</a></div></section></div>
-{R("_manba/haqida_nashrlar.html")}{R("_manba/haqida_profillar.html")}{R("_manba/haqida_oyinlar.html")}<section class="ctc" id="aloqa"><div><h2 {k("c.h")}>{UZ["c.h"]}</h2><p {k("c.t")}>{UZ["c.t"]}</p></div><div class="act">{mail}{tg}</div></section>
+{R("_manba/haqida_oyinlar.html")}<section class="ctc" id="aloqa"><div><h2 {k("c.h")}>{UZ["c.h"]}</h2><p {k("c.t")}>{UZ["c.t"]}</p></div><div class="act">{mail}{tg}</div></section>
 <details class="oth"><summary {k("k.lang")}>{UZ["k.lang"]}</summary><div class="lng">{lang_ps}</div><p class="alt" {k("alt")}>{UZ["alt"]}</p></details>
 </main>
 '''
@@ -275,7 +321,10 @@ def build():
     if "oyinlar/oyinlar.js" not in foot:  # Steam kutubxonasi (haqida_oyinlar.html)
         oy = '<link rel="stylesheet" href="/oyinlar/oyinlar.css?v=11"><script src="/oyinlar/oyinlar.js?v=10"></script>\n'
         foot = foot.replace("</body>", oy + "</body>") if "</body>" in foot else foot + oy
-    W("haqida/index.html", head + hd + body + foot)
+    out = head + hd + body + foot
+    if "i18n/xarita.js" not in out:  # dastur nomlarining tarjimasi
+        out = out.replace('<script src="../i18n/haqida.js"', '<script src="../i18n/xarita.js"></script><script src="../i18n/haqida.js"', 1)
+    W("haqida/index.html", out)
 
     for l, i in (("en", 0), ("ru", 1), ("zh", 2)):
         pth = f"_manba/tarjima_{l}.py"

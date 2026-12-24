@@ -12,6 +12,10 @@
     ru: ["© 2026 Bahtiyorjon Hakimov. Материалы принадлежат автору: коммерческое использование и получение дохода от них запрещены. При использовании в других местах обязательно указывайте автора и источник (eduhakimov.github.io).", "Условия использования"],
     zh: ["© 2026 Bahtiyorjon Hakimov。本站资料归作者所有：禁止商业使用及以此牟利。如在其他地方使用，必须注明作者和来源（eduhakimov.github.io）。", "使用条款"]
   };
+  /* Har sahifa oxiridagi umumiy yo'llar: qaysi sahifada bo'lsa ham kerakli bo'limga bir bosishda o'tiladi */
+  var YOL = [["/", "Bosh sahifa", "Home", "Главная", "首页"], ["/#darsliklar", "Darsliklar", "Courses", "Курсы", "课程"],
+    ["/#ingliz", "Ingliz tili", "English", "Английский", "英语"], ["/qollanmalar/", "Qo'llanmalar", "Guides", "Руководства", "指南"],
+    ["/haqida/", "Muallif", "Author", "Автор", "作者"], ["/xarita/", "Barcha sahifalar", "All pages", "Все страницы", "全部页面"]];
   function til() {
     var l = (document.documentElement.getAttribute("lang") || "").slice(0, 2).toLowerCase();
     if (!T[l]) { try { l = localStorage.getItem("eduhakimov.lang") || ""; } catch (e) { } }
@@ -37,11 +41,17 @@
     var p = document.createElement("span"), a = document.createElement("a");
     a.href = HUQUQ; a.style.cssText = "color:inherit;text-decoration:underline;margin-left:6px;white-space:nowrap";
     a.rel = "license";
-    d.appendChild(p); d.appendChild(a);
-    function yoz() { var t = T[til()]; p.textContent = t[0]; a.textContent = t[1]; }
+    var n = document.createElement("nav"); n.id = "eh-yol";
+    n.style.cssText = "display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px;margin:0 0 10px";
+    var ha = YOL.map(function (y) {
+      var e = document.createElement("a"); e.href = "https://eduhakimov.github.io" + y[0];
+      e.style.cssText = "color:inherit;text-decoration:none;font-weight:600;font-size:13.5px;padding:10px 9px"; n.appendChild(e); return e;
+    });
+    d.appendChild(n); d.appendChild(p); d.appendChild(a);
+    function yoz() { var t = T[til()]; p.textContent = t[0]; a.textContent = t[1]; var j = { uz: 1, en: 2, ru: 3, zh: 4 }[til()]; ha.forEach(function (e, i) { e.textContent = YOL[i][j]; }); }
     yoz();
     new MutationObserver(yoz).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
-    var st = document.createElement("style"); st.textContent = "@media print{#eh-huquq{opacity:1;padding-bottom:8px}}"; document.head.appendChild(st);
+    var st = document.createElement("style"); st.textContent = "#eh-yol a:hover,#eh-yol a:focus-visible{text-decoration:underline!important;text-underline-offset:4px}@media print{#eh-yol{display:none!important}#eh-huquq{opacity:1;padding-bottom:8px}}"; document.head.appendChild(st);
     document.body.appendChild(d);
   }
   bosh();

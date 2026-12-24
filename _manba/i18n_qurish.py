@@ -86,6 +86,8 @@ def main():
                 continue  # umumiy lug'atda bor
             if key.startswith("oy."):
                 continue  # o'yinlar bo'limi: lug'ati oyinlar/ ichida
+            if key.startswith("xr."):  # nomlari i18n/xarita.js da (xarita_qurish.py)
+                continue
             assert key.startswith(pre), (fayl, key)
             assert len(set(vals)) == 1, ("bitta kalit - har xil matn", key)
             d["uz"][key] = vals[0]
