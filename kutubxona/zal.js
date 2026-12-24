@@ -56,11 +56,11 @@ const save = () => { clearTimeout(saveT); saveT = setTimeout(() => B && putB(B),
 async function open(id) {
   const L = await all(); B = L.find(x => x.id === id); const f = await tx("fayl", "readonly", s => s.get(id)); if (!B || !f) return;
   B.t = Date.now(); await match(B); doc = await P.getDocument({ data: await f.arrayBuffer(), cMapUrl: "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/cmaps/", cMapPacked: true, standardFontDataUrl: "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/standard_fonts/" }).promise;
-  st = { t: "sel", c: "#e5342b", w: 3, two: innerWidth > 1100 && innerWidth > innerHeight * 1.3, z: 0, bg: 0, q: "", undo: [] };
+  st = { t: "sel", c: "#e5342b", w: 3, two: B.two == null ? innerWidth > 1100 && innerWidth > innerHeight * 1.3 : B.two, z: 0, fit: innerWidth < 760 ? "width" : "page", bg: 0, q: "", undo: [] };
   R && R.remove(); R = el(`<div class="kz" role="dialog" aria-modal="true" aria-label="${esc(B.name)}" data-t="sel">
-<div class="kz-top">${ib("back", "back")}<span class="nm">${esc(B.name)}</span><span class="kz-tm" hidden></span>${ib("time", "time", "big")}${ib("two", "two", "big")}${ib("moon", "moon")}${ib("mark", "mark")}${ib("side", "side")}${ib("full", "full")}</div>
+<div class="kz-top">${ib("back", "back")}<span class="nm">${esc(B.name)}</span><span class="kz-tm" hidden></span>${ib("time", "time", "big")}<span class="kz-seg" role="group" aria-label="${esc(T("view"))}"><button type="button" data-a="v1" title="${esc(T("v1"))} (1)">${T("v1")}</button><button type="button" data-a="v2" title="${esc(T("v2"))} (2)">${T("v2")}</button></span>${ib("moon", "moon")}${ib("mark", "mark")}${ib("side", "side")}${ib("full", "full")}</div>
 <div class="kz-st" tabindex="0"><div class="kz-in"></div></div><aside class="kz-sd" hidden><div class="kz-tb" role="tablist">${["th", "toc", "find", "my", "les"].map(k => `<button type="button" role="tab" data-tab="${k}">${T("t_" + k)}</button>`).join("")}</div><div class="kz-bd"></div></aside><section class="kz-fr" hidden><div><b></b><a class="kz-i" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">↗</a><button class="kz-i" type="button" data-a="frx" aria-label="${T("close")}">×</button></div><iframe title="${T("t_les")}" allow="fullscreen; autoplay"></iframe></section>
-<div class="kz-bar">${ib("prev", "prev")}<span class="kz-pg"><input inputmode="numeric" aria-label="${T("page")}"> / ${doc.numPages}</span>${ib("next", "next")}<span class="kz-sep"></span>${TOOLS.map(k => ib(k, k)).join("")}<span class="kz-sep"></span>${COL.map(c => `<button class="kz-c" type="button" style="--c:${c}" data-c="${c}" aria-label="${T("color")} ${c}"></button>`).join("")}<input class="kz-w" type="range" min="1" max="12" value="3" aria-label="${T("width")}"><span class="kz-sep"></span>${ib("undo", "undo")}${ib("trash", "trash")}<span class="kz-sep"></span>${ib("spot", "spot")}${ib("cur", "cur")}<span class="kz-sep"></span>${ib("zout", "zout")}${ib("fit", "fit")}${ib("zin", "zin")}</div></div>`);
+<div class="kz-bar">${ib("prev", "prev")}<span class="kz-pg"><input inputmode="numeric" aria-label="${T("page")}"> / ${doc.numPages}</span>${ib("next", "next")}<span class="kz-sep"></span>${TOOLS.map(k => ib(k, k)).join("")}<span class="kz-sep"></span>${COL.map(c => `<button class="kz-c" type="button" style="--c:${c}" data-c="${c}" aria-label="${T("color")} ${c}"></button>`).join("")}<input class="kz-w" type="range" min="1" max="12" value="3" aria-label="${T("width")}"><span class="kz-sep"></span>${ib("undo", "undo")}${ib("trash", "trash")}<span class="kz-sep"></span>${ib("spot", "spot")}${ib("cur", "cur")}<span class="kz-sep"></span>${ib("zout", "zout")}<select class="kz-z" aria-label="${esc(T("zoom"))}"><option value="cur" hidden></option><option value="page">${T("zpage")}</option><option value="width">${T("zwidth")}</option>${[50, 75, 100, 125, 150, 200, 300, 400].map(z => `<option value="${z}">${z}%</option>`).join("")}</select>${ib("zin", "zin")}</div></div>`);
   document.body.append(R); document.documentElement.style.overflow = "hidden"; document.documentElement.classList.add("kz-on"); bind(); ui(); await draw(); $(".kz-st", R).focus();
 }
 function close() { if (document.fullscreenElement) document.exitFullscreen(); clearInterval(timer); putB(B).then(shelf); doc.destroy(); R.remove(); R = null; document.documentElement.style.overflow = ""; document.documentElement.classList.remove("kz-on"); }
@@ -69,7 +69,7 @@ function go(p) { p = Math.max(1, Math.min(doc.numPages, p | 0)); B.page = p; sav
 const step = d => { const p = pages(); go(d > 0 ? p[p.length - 1] + 1 > doc.numPages ? p[0] : p[p.length - 1] + 1 : st.two && p[0] > 2 ? p[0] - 2 : p[0] - 1); };
 async function draw() {
   const my = ++busy, S = $(".kz-st", R), ps = pages(), g = await Promise.all(ps.map(n => doc.getPage(n))); if (my !== busy || !R) return;
-  const b = g.map(p => p.getViewport({ scale: 1 })), W = S.clientWidth - 32 - (ps.length - 1) * 4, H = S.clientHeight - 32, tw = b.reduce((a, v) => a + v.width, 0), mh = Math.max(...b.map(v => v.height)), fit = innerWidth < 760 ? W / tw : Math.min(W / tw, H / mh), k = st.k = st.z ? st.z : fit, fr = document.createDocumentFragment(), jobs = [];
+  const b = g.map(p => p.getViewport({ scale: 1 })), W = S.clientWidth - 32 - (ps.length - 1) * 4, H = S.clientHeight - 32, tw = b.reduce((a, v) => a + v.width, 0), mh = Math.max(...b.map(v => v.height)), fit = st.fit === "width" ? W / tw : Math.min(W / tw, H / mh), k = st.k = st.z ? st.z : fit, fr = document.createDocumentFragment(), jobs = [];
   g.forEach((p, i) => {
     const v = p.getViewport({ scale: k }), dpr = Math.min(devicePixelRatio || 1, 2, 5000 / Math.max(v.width, v.height)), e = el(`<div class="kz-p" data-p="${ps[i]}" style="width:${v.width}px;height:${v.height}px"><canvas class="pdf"></canvas><div class="kz-tl"></div><canvas class="ink"></canvas></div>`), c = $(".pdf", e), n = $(".ink", e);
     c.width = n.width = v.width * dpr | 0; c.height = n.height = v.height * dpr | 0; fr.append(e);
@@ -117,13 +117,15 @@ function bind() {
     const b = v.target.closest("button"); if (!b) return; if (b.dataset.c) { st.c = b.dataset.c; if (!["pen", "hi", "line", "box"].includes(st.t)) tool("pen"); return ui(); } if (b.dataset.tab) { tab = b.dataset.tab; return side(); } const a = b.dataset.a; if (a) act(a);
   });
   $(".kz-w", R).oninput = v => { st.w = +v.target.value; };
+  $(".kz-z", R).onchange = v => { const x = v.target.value; if (x === "page" || x === "width") { st.z = 0; st.fit = x; } else st.z = +x / 100 * 96 / 72; draw(); v.target.blur(); };
+  S.addEventListener("dblclick", v => { if (st.t !== "sel" || v.target.closest(".kz-tl span,.kz-n")) return; if (st.z) { st.z = 0; draw(); } else zoom(2); });
   const pi = $(".kz-pg input", R); pi.onchange = () => { const n = parseInt(pi.value); n ? go(n) : draw(); pi.blur(); };
 }
 function tool(t) { st.t = t; R.dataset.t = t; $(".kz-ls", R)?.remove(); if (t === "laser") R.append(el('<i class="kz-ls"></i>')); ui(); }
 function zoom(f) { st.z = Math.max(.3, Math.min(6, (st.z || st.k) * f)); draw(); }
 function act(a) {
   if (TOOLS.includes(a)) return tool(a); const S = $(".kz-st", R);
-  if (a === "back") close(); else if (a === "prev") step(-1); else if (a === "next") step(1); else if (a === "zin") zoom(1.2); else if (a === "zout") zoom(1 / 1.2); else if (a === "fit") { st.z = 0; draw(); } else if (a === "two") { st.two = !st.two; st.z = 0; draw(); }
+  if (a === "back") close(); else if (a === "prev") step(-1); else if (a === "next") step(1); else if (a === "zin") zoom(1.2); else if (a === "zout") zoom(1 / 1.2); else if (a === "fit") { st.z = 0; st.fit = "page"; draw(); } else if (a === "v1" || a === "v2") { st.two = B.two = a === "v2"; st.z = 0; save(); draw(); }
   else if (a === "moon") { st.bg = (st.bg + 1) % 3; R.style.setProperty("--pf", ["none", "sepia(.45) brightness(.94)", "invert(.9) hue-rotate(180deg)"][st.bg]); R.style.setProperty("--ib", st.bg === 2 ? "normal" : "multiply"); }
   else if (a === "mark") { const p = B.page, i = B.marks.indexOf(p); i < 0 ? B.marks.push(p) : B.marks.splice(i, 1); B.marks.sort((x, y) => x - y); save(); if (tab === "my") side(); }
   else if (a === "side") { const s = $(".kz-sd", R); s.hidden = !s.hidden; if (!s.hidden) side(); draw(); }
@@ -137,9 +139,10 @@ function act(a) {
   if (R) ui();
 }
 function ui() {
-  const on = { [st.t]: 1, two: st.two, moon: st.bg > 0, mark: B.marks.includes(B.page), side: !$(".kz-sd", R).hidden, spot: st.spot, cur: !!$(".kz-cur", R), time: !$(".kz-tm", R).hidden };
-  R.querySelectorAll("[data-a]").forEach(b => { if (b.dataset.a in on || TOOLS.includes(b.dataset.a) || ["spot", "cur", "mark", "side", "two", "moon", "time"].includes(b.dataset.a)) b.setAttribute("aria-pressed", !!on[b.dataset.a]); });
+  const on = { [st.t]: 1, v1: !st.two, v2: st.two, moon: st.bg > 0, mark: B.marks.includes(B.page), side: !$(".kz-sd", R).hidden, spot: st.spot, cur: !!$(".kz-cur", R), time: !$(".kz-tm", R).hidden };
+  R.querySelectorAll("[data-a]").forEach(b => { if (b.dataset.a in on || TOOLS.includes(b.dataset.a) || ["spot", "cur", "mark", "side", "v1", "v2", "moon", "time"].includes(b.dataset.a)) b.setAttribute("aria-pressed", !!on[b.dataset.a]); });
   R.querySelectorAll(".kz-c").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === st.c)); const p = pages(); $("[data-a=prev]", R).disabled = p[0] === 1; $("[data-a=next]", R).disabled = p[p.length - 1] === doc.numPages; $("[data-a=undo]", R).disabled = !st.undo.length;
+  const zs = $(".kz-z", R); if (st.k) { zs.options[0].textContent = Math.round(st.k * 72 / 96 * 100) + "%"; zs.value = st.z ? "cur" : st.fit; }
 }
 /* --- yon panel --- */
 const row = (t, s, f, x) => { const r = el(`<div class="kz-li"><button class="g" type="button">${esc(t)}${s ? `<small>${esc(s)}</small>` : ""}</button>${x ? `<button class="x" type="button" aria-label="${T("del")}">×</button>` : ""}</div>`); $(".g", r).onclick = f; if (x) $(".x", r).onclick = x; return r; };
@@ -170,7 +173,7 @@ function lessons() { $(".kz-go", R)?.remove(); if (!$(".kz-fr", R).hidden) retur
 function lesson(l) { const f = $(".kz-fr", R); $(".kz-sd", R).hidden = true; f.hidden = false; $("b", f).textContent = l.s; $("a", f).href = l.u; $("iframe", f).src = l.u; draw(); ui(); }
 addEventListener("keydown", v => {
   if (!R || /^(INPUT|TEXTAREA|SELECT)$/.test(v.target.tagName) || $("dialog", R)) return; const k = v.key;
-  if (["ArrowRight", "PageDown", " "].includes(k)) step(1); else if (["ArrowLeft", "PageUp"].includes(k)) step(-1); else if (k === "Home") go(1); else if (k === "End") go(doc.numPages); else if (k === "+" || k === "=") zoom(1.2); else if (k === "-") zoom(1 / 1.2); else if (k === "0") act("fit"); else if ((v.ctrlKey || v.metaKey) && k.toLowerCase() === "z") act("undo"); else if (v.ctrlKey || v.metaKey || v.altKey) return; else if (k === "Escape") { if (document.fullscreenElement) return; tool("sel"); } else { const m = { v: "sel", p: "pen", h: "hi", l: "line", r: "box", e: "er", n: "note", z: "laser", s: "spot", c: "cur", f: "full", b: "mark" }[k.toLowerCase()]; if (!m) return; act(m); } v.preventDefault(); v.stopPropagation();
+  if (["ArrowRight", "PageDown", " "].includes(k)) step(1); else if (["ArrowLeft", "PageUp"].includes(k)) step(-1); else if (k === "Home") go(1); else if (k === "End") go(doc.numPages); else if (k === "+" || k === "=") zoom(1.2); else if (k === "-") zoom(1 / 1.2); else if (k === "0") act("fit"); else if (k === "1") act("v1"); else if (k === "2") act("v2"); else if (k === "9") { st.z = 0; st.fit = "width"; draw(); } else if ((v.ctrlKey || v.metaKey) && k.toLowerCase() === "z") act("undo"); else if (v.ctrlKey || v.metaKey || v.altKey) return; else if (k === "Escape") { if (document.fullscreenElement) return; tool("sel"); } else { const m = { v: "sel", p: "pen", h: "hi", l: "line", r: "box", e: "er", n: "note", z: "laser", s: "spot", c: "cur", f: "full", b: "mark" }[k.toLowerCase()]; if (!m) return; act(m); } v.preventDefault(); v.stopPropagation();
 }, true);
 let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (R) { $(".kz-cur", R)?.remove(); if (st.spot) act("spot"); draw(); } }, 160); });
 const dz = $("#kzDrop"), fi = $("#kzFile"); $("#kzAdd").onclick = () => fi.click(); fi.onchange = () => { add([...fi.files]); fi.value = ""; };

@@ -32,3 +32,7 @@
 .kz-tm{font:700 18px/1 var(--fb);font-variant-numeric:tabular-nums;padding:0 10px}.kz-tm.end{color:#ff6b5e}
 @media (max-width:900px){.kz-sd,.kz-fr{position:fixed;z-index:6;inset:61px 0 0 auto;width:min(360px,100%)}.kz-fr{width:100%}.kz-bar{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.kz-bar>*{flex:none}.kz-top .big{display:none}}
 .kz-on body>*:not(.kz):not(main):not(header):not(script){display:none!important}
+.kz-seg{display:inline-flex;flex:none;padding:3px;border-radius:13px;background:#0e0e11;border:1px solid #303038}.kz-seg button{min-height:38px;padding:0 13px;border:0;border-radius:10px;background:none;font-weight:700;white-space:nowrap;cursor:pointer}.kz-seg button[aria-pressed=true]{background:linear-gradient(130deg,#ff6a2b,#ff9a4d);color:#140a05}
+.kz-z{height:44px;min-width:104px;padding:0 10px;border:1px solid #3a3a43;border-radius:13px;background:#0e0e11;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer}.kz-z option{background:#17171c;color:#f3f1ed}
+@media (max-width:900px){.kz-seg button{padding:0 9px;font-size:13px}.kz-top .nm{font-size:13px}}
+@media (max-width:480px){.kz-top{gap:2px;padding:8px 6px}.kz-top .nm{visibility:hidden;padding:0}.kz-top .kz-i{min-width:42px;padding:0 6px}}

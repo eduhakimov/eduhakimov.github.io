@@ -36,6 +36,7 @@ T = {
  "laser": ("Lazer ko'rsatkich (Z)", "Laser pointer (Z)", "Лазерная указка (Z)", "激光笔 (Z)"), "spot": ("Yoritgich (S)", "Spotlight (S)", "Подсветка (S)", "聚光灯 (S)"), "cur": ("Parda: javobni yopish (C)", "Curtain: hide answers (C)", "Шторка: скрыть ответы (C)", "幕布：遮挡答案 (C)"),
  "undo": ("Bekor qilish (Ctrl+Z)", "Undo (Ctrl+Z)", "Отменить (Ctrl+Z)", "撤销 (Ctrl+Z)"), "trash": ("Shu betni tozalash", "Clear this page", "Очистить страницу", "清除本页"),
  "zin": ("Kattalashtirish", "Zoom in", "Увеличить", "放大"), "zout": ("Kichraytirish", "Zoom out", "Уменьшить", "缩小"), "fit": ("Ekranga moslash (0)", "Fit to screen (0)", "По размеру экрана (0)", "适应屏幕 (0)"),
+ "view": ("Ko'rinish", "View", "Вид", "视图"), "v1": ("1 bet", "1 page", "1 стр.", "单页"), "v2": ("2 bet", "2 pages", "2 стр.", "双页"), "zoom": ("Masshtab", "Zoom", "Масштаб", "缩放"), "zpage": ("Butun bet", "Whole page", "Вся страница", "整页"), "zwidth": ("Eniga", "Fit width", "По ширине", "适应宽度"),
  "two": ("Ikki betli ko'rinish", "Two-page view", "Две страницы", "双页视图"), "moon": ("Qog'oz rangi", "Paper colour", "Цвет бумаги", "纸张颜色"), "mark": ("Xatcho'p (B)", "Bookmark (B)", "Закладка (B)", "书签 (B)"),
  "side": ("Yon panel", "Side panel", "Боковая панель", "侧边栏"), "full2": ("", "", "", ""), "time": ("Taymer", "Timer", "Таймер", "计时器"), "mins": ("Necha daqiqa?", "How many minutes?", "Сколько минут?", "多少分钟？"),
  "color": ("Rang", "Colour", "Цвет", "颜色"), "width": ("Qalinlik", "Thickness", "Толщина", "粗细"), "save": ("Saqlash", "Save", "Сохранить", "保存"), "notep": ("Izoh yozing", "Write a note", "Напишите заметку", "写笔记"),
@@ -69,7 +70,7 @@ h = f'''<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="v
 <title data-i18n="kz.title">{S["title"][0]}</title>
 <meta name="description" data-i18n-attr="content:kz.desc" content="{e(S["desc"][0])}">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o'g'li"><link rel="canonical" href="{B}kutubxona/"><meta property="og:image" content="{B}logo/og-bosh.png">
-{pre}<link rel="stylesheet" href="zal.css?v=2"><link rel="icon" href="/favicon.ico" sizes="any">
+{pre}<link rel="stylesheet" href="zal.css?v=4"><link rel="icon" href="/favicon.ico" sizes="any">
 </head><body>
 {hd}
 <main class="wrap">
@@ -79,7 +80,7 @@ h = f'''<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="v
 <section class="kz-f">{"".join("<div>" + d("f%d" % i, "b") + d("f%dd" % i, "p") + "</div>" for i in (1, 2, 3))}</section>
 </main>
 <script>(window.I18N_D=window.I18N_D||[]).push({js(i18n)});window.KZ_T={js(TT)};window.KZ_DARS={js(DARS)};</script>
-<script src="../i18n.js"></script><script src="../mavzu.js"></script><script type="module" src="zal.js?v=3"></script>
+<script src="../i18n.js"></script><script src="../mavzu.js"></script><script type="module" src="zal.js?v=4"></script>
 </body></html>
 '''
 io.open(os.path.join(ROOT, "kutubxona", "index.html"), "w", encoding="utf-8", newline="\n").write(h)
