@@ -7,6 +7,7 @@ Ma'lumotlar: dasturlar.py (DASTURLAR, KATEGORIYA). ishlar_qurish.py dan chaqiril
     DQ.sahifalar(OUT, globals())         # har bir dastur sahifasi
 
 ochiq=True: yuklab olish tugmasi, GitHub va hujjatlar havolalari bor.
+yuklash=True (ochiq=False bilan): kodi yopiq, lekin o'rnatgichini GitHub Releases'dan yuklab olish mumkin.
 ochiq=False: faqat tavsif va lavhalar (skrinshotlar); hamkorlik uchun Telegram.
 """
 import json
@@ -28,18 +29,17 @@ LANGS = ("en", "ru", "zh")
 # Interfeys yozuvlari (uz, en, ru, zh)
 UI = {
     "dst.h2": ("Desktop dasturlar", "Desktop software", "Настольные программы", "桌面软件"),
-    "dst.sub": ("Windows 10 va 11 uchun {n} ta dastur. Hammasi internetsiz ishlaydi, o‘zbek, rus va ingliz tillarida, "
-                "yorug‘ va qorong‘i mavzuda. Har bir dastur uchun ilmiy maqola, foydalanish qo‘llanmasi va uslubiy "
-                "ko‘rsatma tayyorlangan. {o} tasini yuklab olish mumkin, {y} tasining tavsifi va oynalaridan lavhalar "
+    "dst.sub": ("Windows 10 va 11 uchun {n} ta dastur. Hammasi internetsiz, o‘zbek, rus va ingliz tillarida ishlaydi. "
+                "Aksariyati uchun ilmiy maqola, foydalanish qo‘llanmasi va uslubiy ko‘rsatma tayyorlangan. {o} tasini yuklab olish mumkin, {y} tasining tavsifi "
                 "berilgan.",
-                "{n} applications for Windows 10 and 11. All of them work offline, in Uzbek, Russian and English, with "
-                "light and dark themes. Each comes with a research article, a user guide and teaching guidelines. "
-                "{o} can be downloaded; for {y} a description and screenshots are given.",
+                "{n} applications for Windows 10 and 11. All of them work offline, in Uzbek, Russian and English. "
+                "Most come with a research article, a user guide and teaching guidelines. "
+                "{o} can be downloaded; for {y} a description is given.",
                 "{n} программ для Windows 10 и 11. Все работают без интернета, на узбекском, русском и английском "
-                "языках, в светлой и тёмной теме. Для каждой подготовлены научная статья, руководство пользователя и "
-                "методические указания. {o} можно скачать, для {y} приведены описание и снимки экрана.",
-                "适用于 Windows 10 和 11 的 {n} 款软件。全部可离线运行，支持乌兹别克语、俄语和英语界面以及浅色和深色主题。"
-                "每款软件均配有学术论文、用户手册和教学指导。其中 {o} 款可下载，{y} 款提供介绍和界面截图。"),
+                "языках. Для большинства подготовлены научная статья, руководство пользователя и "
+                "методические указания. {o} можно скачать, для {y} приведено описание.",
+                "适用于 Windows 10 和 11 的 {n} 款软件。全部可离线运行，支持乌兹别克语、俄语和英语界面。"
+                "大多数软件配有学术论文、用户手册和教学指导。其中 {o} 款可下载，{y} 款提供介绍。"),
     "dst.ver": ("Versiya {v}", "Version {v}", "Версия {v}", "版本 {v}"),
     "dst.req": ("Windows 10 (1809+) yoki 11 · internet talab qilinmaydi · o‘zbek, rus, ingliz tillari",
                 "Windows 10 (1809+) or 11 · no internet required · Uzbek, Russian, English",
@@ -64,6 +64,25 @@ UI = {
     "dst.h.kerak": ("Nima uchun kerak", "Why it is needed", "Зачем это нужно", "用途"),
     "dst.b.open": ("Yuklab olish mumkin", "Available for download", "Можно скачать", "可下载"),
     "dst.b.desc": ("Tavsif", "Description only", "Описание", "仅介绍"),
+    "dst.h.dl": ("O‘rnatish va foydalanish shartlari", "Installation and terms", "Установка и условия", "安装与使用条款"),
+    "dst.dl": ("O‘rnatgich GitHub’dan yuklanadi, administrator huquqi kerak emas. O‘rnatgichda pullik raqamli imzo yo‘q, "
+               "shuning uchun Windows “noma’lum nashriyot” haqida ogohlantirishi mumkin. Faylni faqat shu sahifadagi "
+               "havoladan oling; uning SHA-256 nazorat summasi GitHub sahifasida yozilgan.",
+               "The installer is downloaded from GitHub and needs no administrator rights. It has no paid digital "
+               "signature, so Windows may warn about an unknown publisher. Get the file only through the link on this "
+               "page; its SHA-256 checksum is published on GitHub.",
+               "Установщик скачивается с GitHub, права администратора не нужны. Платной цифровой подписи у него нет, "
+               "поэтому Windows может предупредить о неизвестном издателе. Берите файл только по ссылке на этой "
+               "странице; его контрольная сумма SHA-256 указана на GitHub.",
+               "安装程序从 GitHub 下载，无需管理员权限。它没有付费数字签名，因此 Windows 可能提示“未知发布者”。"
+               "请仅通过本页链接获取文件，其 SHA-256 校验和已在 GitHub 上公布。"),
+    "dst.lic": ("Dastur bepul, lekin dastur kodi ochiq emas. Uni sotish, pullik to‘plamga qo‘shish yoki o‘z nomidan "
+                "tarqatish taqiqlanadi. Ulashmoqchi bo‘lsangiz, shu sahifa havolasini yuboring.",
+                "The program is free, but its source code is not open. Selling it, including it in a paid bundle or "
+                "distributing it under your own name is prohibited. To share it, send the link to this page.",
+                "Программа бесплатна, но её исходный код закрыт. Продавать её, включать в платные наборы или "
+                "распространять от своего имени запрещено. Чтобы поделиться, отправьте ссылку на эту страницу.",
+                "本程序免费，但源代码不公开。禁止出售、加入付费合集或以自己的名义传播。如需分享，请发送本页链接。"),
     "dst.box": ("Bu dastur hozircha tavsif sifatida taqdim etilgan: yuklab olish havolasi va hujjatlari ochiq e’lon "
                 "qilinmagan. Foydalanish, namoyish yoki hamkorlik uchun <a href=\"{tg}\">Telegram</a> orqali bog‘laning.",
                 "This program is presented as a description for now: the download link and documentation are not "
@@ -104,14 +123,14 @@ def _kat_badge(L, d):
 
 
 def _open_badge(L, d):
-    op = d.get("ochiq", True)
+    op = d.get("ochiq", True) or d.get("yuklash")
     return _el(L, "span", "dst.b.open" if op else "dst.b.desc", ' class="b %s"' % ("o" if op else "y"))
 
 
 def bolim(L, g):
     """Ro'yxat sahifasiga qo'shiladigan HTML."""
     n = len(DASTURLAR)
-    o = sum(1 for d in DASTURLAR if d.get("ochiq", True))
+    o = sum(1 for d in DASTURLAR if d.get("ochiq", True) or d.get("yuklash"))
     h2_uz, h2_tr = _ui("dst.h2")
     sub_uz, sub_tr = _ui("dst.sub", n=n, o=o, y=n - o)
     out = [L.el("h2", "dst.h2", h2_uz, h2_tr, attrs=' id="dasturlar"'),
@@ -139,6 +158,7 @@ def sahifalar(OUT, g):
     for d in DASTURLAR:
         s = d["slug"]
         op = d.get("ochiq", True)
+        dl = op or d.get("yuklash")
         L = g["Lugat"]()
         url = g["BASE"] + "d-%s.html" % s
         repo = GH + s
@@ -147,8 +167,8 @@ def sahifalar(OUT, g):
               "applicationCategory": "DesktopApplication", "softwareVersion": d["versiya"],
               "inLanguage": ["uz", "ru", "en"],
               "author": {"@type": "Person", "name": "Bahtiyorjon Hakimov", "url": "https://eduhakimov.github.io/"}}
-        if op:
-            ld["downloadUrl"] = repo + "/releases/latest"
+        if dl:
+            ld["downloadUrl"] = repo + "/raw/main/OBSRobot-ornatgich.exe"
         html = g["bosh"](L, "p.title", d["nom"]["uz"] + " – Hakimov B.M.",
                          {l: d["nom"][l] + " – Hakimov B.M." for l in LANGS},
                          "p.desc", d["qisqa"]["uz"], {l: d["qisqa"][l] for l in LANGS}, url,
@@ -156,7 +176,7 @@ def sahifalar(OUT, g):
                          % (json.dumps(ld, ensure_ascii=False), CSS))
         nav = '<nav><a href="./#dasturlar" data-i18n="nav.works_back">← Barcha ishlar</a>' \
               '<a href="../" data-i18n="nav.sci_plain">Ilmiy ishlar</a>'
-        if op:
+        if dl:
             nav += '<a href="%s">GitHub</a>' % e(repo)
         html += nav + '<a href="%s">Telegram</a></nav>\n' % g["TG"]
         ver_uz, ver_tr = _ui("dst.ver", v=d["versiya"])
@@ -165,9 +185,9 @@ def sahifalar(OUT, g):
                  + "</div>")
         html += (L.el("h1", "p.nom", d["nom"]["uz"], {l: d["nom"][l] for l in LANGS})
                  + L.el("p", "p.qisqa", d["qisqa"]["uz"], {l: d["qisqa"][l] for l in LANGS}, attrs=' class="sub"'))
-        if op:
+        if dl:
             html += ('<div class="btns">'
-                     + _el(L, "a", "dst.btn.dl", ' class="btn p" href="%s/releases/latest"' % e(repo))
+                     + _el(L, "a", "dst.btn.dl", ' class="btn p" href="%s/raw/main/OBSRobot-ornatgich.exe"' % e(repo))
                      + _el(L, "a", "dst.btn.gh", ' class="btn s" href="%s"' % e(repo)) + "</div>")
         html += _el(L, "p", "dst.req", ' class="t"') + "\n"
         html += (L.el("h2", "p.h.nima", "Bu nima", g["S"]("p.h.nima"))
@@ -196,6 +216,9 @@ def sahifalar(OUT, g):
                      + "<li>" + _el(L, "a", "dst.doc.q", ' href="%sFOYDALANISH-QOLLANMASI.md"' % e(docs)) + "</li>"
                      + "<li>" + _el(L, "a", "dst.doc.u", ' href="%sUSLUBIY-KORSATMA.md"' % e(docs)) + "</li>"
                      + "</ul>" + _el(L, "p", "dst.docs.note", ' class="t"') + "\n")
+        elif dl:
+            html += (_el(L, "h2", "dst.h.dl") + _el(L, "p", "dst.dl")
+                     + _el(L, "div", "dst.lic", ' class="box"') + "\n")
         else:
             box_uz, box_tr = _ui("dst.box", tg=g["TG"])
             html += L.el("div", "dst.box", box_uz, box_tr, attrs=' class="box"', raw=True) + "\n"
