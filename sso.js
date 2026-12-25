@@ -155,6 +155,7 @@
       f.auth.onAuthStateChanged(f.au, function (u) {
         user = mkUser(u); active = !!u; if (!u || rolUid !== u.uid) { rol = ''; rolP = null; }
         try { if (u) rawSet.call(LS, 'sso:hint', '1'); else { LS.removeItem('sso:hint'); LS.removeItem('sso:rol'); } } catch (e) { }
+        if (!u || (u.email || '').toLowerCase() !== MUALLIF) try { indexedDB.deleteDatabase('eduhakimov-quti'); } catch (e) { }   // muallifning yopiq to'plami boshqa hisobda qolmasin (kutubxona/quti.js)
         status = u ? 'sync' : 'off'; emit(); readyRes(user);
         if (u) rolOl().then(function (r) { if (r) ui.render(); }, function () { });
         if (u) sync().catch(function (e) { status = 'err'; lastErr = String(e && e.code || e); emit(); });

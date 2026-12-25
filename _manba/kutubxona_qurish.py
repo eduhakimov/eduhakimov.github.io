@@ -93,7 +93,7 @@ h = f'''<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="v
 <section class="kz-f">{"".join("<div>" + d("f%d" % i, "b") + d("f%dd" % i, "p") + "</div>" for i in (1, 2, 3))}</section>
 </main>
 <script>(window.I18N_D=window.I18N_D||[]).push({js(i18n)});window.KZ_T={js(TT)};window.KZ_DARS={js(DARS)};window.KZ_KAT={js({k[0]: [k[1][0], "kitob/#" + k[0]] for k in KAT})};</script>
-<script src="../i18n.js"></script><script src="../mavzu.js"></script><script type="module" src="zal.js?v=8"></script>
+<script src="../i18n.js"></script><script src="../mavzu.js"></script><script type="module" src="zal.js?v=8"></script><script src="quti.js?v=1"></script>
 </body></html>
 '''
 io.open(os.path.join(ROOT, "kutubxona", "index.html"), "w", encoding="utf-8", newline="\n").write(h)
