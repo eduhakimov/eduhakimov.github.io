@@ -112,21 +112,30 @@
     b.disabled = true; SSO.baza('/sozlama/adu', { fields: { k: { stringValue: k }, t: { integerValue: String(Date.now()) } } }, 'PATCH').then(function () { $('dc').value = ''; xabar('dy', 'Kod saqlandi.', 'ok'); return kodHolat(); }).catch(function (e) { xabar('dy', xato(e), 'xa'); }).then(function () { b.disabled = false; });
   };
   $('di').onchange = function () {
-    var f = this.files[0], i = this; yuk = []; $('db').hidden = true; if (!f) return;
+    var f = this.files[0], i = this; yuk = []; $('db').hidden = $('do').hidden = true; if (!f) return;
     f.text().then(function (s) {
       var j = null; try { j = JSON.parse(s); } catch (e) { }
       var l = j && j.tur === 'dars-jadvali-ustoz' && Array.isArray(j.yozuvlar) ? j.yozuvlar : [];
-      if (!l.length || !l.every(function (x) { return /^[a-z0-9-]{3,80}$/.test(x.id) && ['n', 'f', 's', 'd', 'e'].every(function (k) { return typeof x[k] === 'string'; }); })) { xabar('dz', 'Bu fayl mos emas. yuklash_ICHKI.json faylini tanlang.', 'xa'); return; }
-      yuk = l; xabar('dz', l.length + " ta yozuv: " + l.slice(0, 5).map(function (x) { return x.n + (x.e ? ' (' + x.e + ')' : ' (email belgilanmagan)'); }).join(', ') + (l.length > 5 ? ' va boshqalar' : '')); $('db').textContent = 'Serverga yuklash: ' + l.length + ' ta'; $('db').hidden = false;
+      if (!l.length || !l.every(function (x) { return /^[a-z0-9-]{3,80}$/.test(x.id) && ['n', 'f', 's', 'd', 'e'].every(function (k) { return typeof x[k] === 'string'; }); })) { xabar('dz', 'Bu fayl mos emas. yuklash_HAMMASI_ICHKI.json faylini tanlang.', 'xa'); return; }
+      yuk = l; xabar('dz', l.length + " ta yozuv: " + l.slice(0, 5).map(function (x) { return x.n + (x.e ? ' (' + x.e + ')' : ' (email belgilanmagan)'); }).join(', ') + (l.length > 5 ? ' va boshqalar' : '')); $('db').textContent = 'Serverga yuklash: ' + l.length + ' ta'; $('do').textContent = "Serverdan o'chirish: " + l.length + ' ta'; $('db').hidden = $('do').hidden = false;
     }).then(function () { i.value = ''; });
   };
-  $('db').onclick = function () {
-    var b = this, l = yuk.slice(), n = 0; b.disabled = true;
+  function bolib(b, yoz, matni, oxiri) {   // 50 tadan bitta amalda: yarim yozilgan yozuv qolmaydi
+    var l = yuk.slice(), n = 0; $('db').disabled = $('do').disabled = true;
     (function keyingi() {
       if (n >= l.length) return Promise.resolve();
-      var x = l[n], q = {}; ['n', 'f', 's', 'd', 'e'].forEach(function (k) { q[k] = { stringValue: x[k] }; }); q.t = { integerValue: String(Date.now()) };
-      return SSO.baza('/ustozdars/' + x.id, { fields: q }, 'PATCH').then(function () { n++; if (l.length > 1) xabar('dz', 'Yuklanmoqda: ' + n + ' / ' + l.length); return keyingi(); });
-    })().then(function () { yuk = []; b.hidden = true; xabar('dz', n + ' ta yozuv yuklandi.', 'ok'); }, function (e) { xabar('dz', n + ' tasi yuklandi. ' + xato(e), 'xa'); }).then(function () { b.disabled = false; });
+      var q = l.slice(n, n + 50);
+      return SSO.baza(':commit', { writes: q.map(yoz) }).then(function () { n += q.length; if (l.length > 1) xabar('dz', matni + ': ' + n + ' / ' + l.length); return keyingi(); });
+    })().then(function () { yuk = []; $('db').hidden = $('do').hidden = true; xabar('dz', n + ' ta yozuv ' + oxiri + '.', 'ok'); }, function (e) { xabar('dz', n + ' tasi ' + oxiri + '. ' + xato(e) + " Tugmani qayta bosing, davom etadi.", 'xa'); }).then(function () { $('db').disabled = $('do').disabled = false; });
+  }
+  $('db').onclick = function () {
+    bolib(this, function (x) { var q = {}; ['n', 'f', 's', 'd', 'e'].forEach(function (k) { q[k] = { stringValue: x[k] }; }); q.t = { integerValue: String(Date.now()) }; return { update: { name: DOCS + '/ustozdars/' + x.id, fields: q } }; }, 'Yuklanmoqda', 'yuklandi');
+  };
+  $('do').onclick = function () {
+    var b = this, asl = "Serverdan o'chirish: " + yuk.length + ' ta';
+    if (!b.classList.contains('ha')) { b.classList.add('ha'); b.textContent = "Ha, " + yuk.length + " tasi o'chirilsin"; b.t = setTimeout(function () { b.classList.remove('ha'); b.textContent = asl; }, 5000); return; }
+    clearTimeout(b.t); b.classList.remove('ha'); b.textContent = asl;
+    bolib(b, function (x) { return { 'delete': DOCS + '/ustozdars/' + x.id }; }, "O'chirilmoqda", "serverdan o'chirildi");
   };
   function djOch() {   // qoida hali konsolga qo'yilmagan bo'lsa bo'lim ko'rinmaydi
     return kodHolat().then(function () { $('dj').hidden = $('dk').hidden = false; return boglar(); }).catch(function (e) { if (e.kod !== 403) { $('dj').hidden = false; xabar('dx', xato(e), 'xa'); } });
