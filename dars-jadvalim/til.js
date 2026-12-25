@@ -167,6 +167,35 @@ otm.gyoq ¦ Bunday guruh topilmadi. Uni ro'yxatga qo'lda yozib qo'shing. ¦ Та
 otm.gmanba ¦ Guruhlar ro'yxati {s} holatiga. ¦ Список групп по состоянию на {s}. ¦ Group list as of {s}. ¦ 班级列表截至{s}。
 otm.kishi ¦ {n} talaba ¦ студентов: {n} ¦ {n} students ¦ {n}名学生
 otm.gurP ¦ Yana guruh qo'shish: vergul bilan yozing ¦ Другие группы через запятую ¦ Other groups, separated by commas ¦ 其他班级，用逗号分隔
+u.kod ¦ Universitet kodi ¦ Код университета ¦ University code ¦ 大学代码
+u.kodI ¦ HEMIS loginingizning birinchi 3 ta raqami. ¦ Первые 3 цифры вашего логина HEMIS. ¦ The first 3 digits of your HEMIS login. ¦ HEMIS 登录名的前 3 位数字。
+u.kodB ¦ Kodni yozing. ¦ Введите код. ¦ Enter the code. ¦ 请输入代码。
+u.kodX ¦ Kod to'g'ri kelmadi. HEMIS loginingizni qarab, qayta yozing. ¦ Код не подошёл. Проверьте логин HEMIS и введите ещё раз. ¦ That code did not match. Check your HEMIS login and try again. ¦ 代码不正确。请核对 HEMIS 登录名后重试。
+u.och ¦ Ochish ¦ Открыть ¦ Open ¦ 打开
+u.ochildi ¦ Universitet bazasi ochildi ¦ База университета открыта ¦ University data is open ¦ 大学数据已打开
+u.dars ¦ Mening darslarim ¦ Мои занятия ¦ My classes ¦ 我的课程
+u.yuk ¦ Tekshirilmoqda ¦ Проверяем ¦ Checking ¦ 正在检查
+u.kir ¦ Google bilan kirish ¦ Войти через Google ¦ Sign in with Google ¦ 使用 Google 登录
+u.kirI ¦ Darslaringizni faqat o'zingiz ko'rishingiz uchun Google hisobingiz bilan kiring. ¦ Войдите через Google, чтобы ваши занятия видели только вы. ¦ Sign in with Google so that only you can see your classes. ¦ 请使用 Google 登录，确保只有您能看到自己的课程。
+u.kirX ¦ Kirib bo'lmadi. Qayta urinib ko'ring. ¦ Войти не удалось. Попробуйте ещё раз. ¦ Could not sign in. Please try again. ¦ 登录失败，请重试。
+u.tarmoq ¦ Server javob bermadi. Internetni tekshirib, qayta urinib ko'ring. ¦ Сервер не ответил. Проверьте интернет и попробуйте ещё раз. ¦ The server did not respond. Check your connection and try again. ¦ 服务器无响应。请检查网络后重试。
+u.bekor ¦ Bu hisobga ruxsat yo'q yoki bekor qilingan. Savol bo'lsa, yozing: eduhakimov@gmail.com ¦ У этого аккаунта нет доступа или он отозван. Вопросы: eduhakimov@gmail.com ¦ This account has no access, or it was revoked. Questions: eduhakimov@gmail.com ¦ 此账号没有权限或权限已被撤销。如有疑问请联系：eduhakimov@gmail.com
+u.bogI ¦ Hisobingizni HEMIS'dagi o'z nomingizga bog'lang. ¦ Привяжите аккаунт к своему имени в HEMIS. ¦ Link this account to your own name in HEMIS. ¦ 请将账号与您在 HEMIS 中的姓名绑定。
+u.nom ¦ Familiya va bosh harflar, HEMIS'dagidek ¦ Фамилия и инициалы, как в HEMIS ¦ Surname and initials, as in HEMIS ¦ 姓氏和首字母（与 HEMIS 一致）
+u.bir ¦ Faqat o'z nomingizni yozing. Bog'lanish bir marta qilinadi, keyin uni faqat sayt muallifi bekor qila oladi. ¦ Пишите только своё имя. Привязка делается один раз, отменить её может только автор сайта. ¦ Enter only your own name. Linking is done once, and only the site author can undo it. ¦ 请只填写本人姓名。绑定仅限一次，只有网站作者可以撤销。
+u.top ¦ Bog'lash ¦ Привязать ¦ Link ¦ 绑定
+u.nomB ¦ Familiya va bosh harflarni yozing, masalan: VALIYEV A. B. ¦ Введите фамилию и инициалы, например: VALIYEV A. B. ¦ Enter surname and initials, for example: VALIYEV A. B. ¦ 请输入姓氏和首字母，例如：VALIYEV A. B.
+u.bogX ¦ Bog'lab bo'lmadi: bu nom bazada yo'q, boshqa hisobga bog'langan yoki kod almashgan. Yozing: eduhakimov@gmail.com ¦ Привязать не удалось: имени нет в базе, оно занято или код сменился. Напишите: eduhakimov@gmail.com ¦ Could not link: the name is not in the database, is already taken, or the code has changed. Write to eduhakimov@gmail.com ¦ 无法绑定：数据库中没有该姓名、已被其他账号绑定或代码已更换。请联系：eduhakimov@gmail.com
+u.nusxa ¦ HEMIS'dan olingan nusxa: {s}. Butun semestr emas, shuning uchun har bir darsni va qaysi haftada bo'lishini tekshiring. ¦ Копия из HEMIS: {s}. Это не весь семестр, проверьте каждое занятие и недели. ¦ Copied from HEMIS: {s}. This is not the whole semester, so check each class and its weeks. ¦ HEMIS 副本：{s}。并非整个学期，请核对每节课及其周次。
+u.faqat ¦ nusxada: {s} haftasi ¦ в копии: неделя с {s} ¦ in the copy: week of {s} ¦ 副本中：{s} 所在周
+u.tak ¦ Takrorlanishi ¦ Повтор ¦ Repeats ¦ 重复
+u.har ¦ Har hafta ¦ Каждую неделю ¦ Every week ¦ 每周
+u.toq ¦ Toq hafta ¦ Нечётная неделя ¦ Odd weeks ¦ 单周
+u.juft ¦ Juft hafta ¦ Чётная неделя ¦ Even weeks ¦ 双周
+u.bosh ¦ Bu haftalarda sizga dars topilmadi. ¦ На этих неделях занятий не найдено. ¦ No classes found for these weeks. ¦ 这几周没有找到课程。
+u.belgila ¦ Darslarni belgilang ¦ Отметьте занятия ¦ Tick the classes ¦ 请勾选课程
+u.qosh ¦ Jadvalga qo'shish: {n} ta dars ¦ Добавить в расписание: {n} ¦ Add to schedule: {n} ¦ 添加到课表：{n} 节
+u.qoshildi ¦ {n} ta dars jadvalga qo'shildi ¦ Добавлено занятий: {n} ¦ Classes added: {n} ¦ 已添加 {n} 节课
 otm.xoch ¦ Xonalarni bino bo'yicha tanlash ¦ Выбрать аудитории по корпусам ¦ Pick rooms by building ¦ 按楼选择教室
 otm.xqid ¦ Xona yoki bino nomi ¦ Аудитория или корпус ¦ Room or building ¦ 教室或楼名
 otm.xsoni ¦ {n} ta xona ¦ аудиторий: {n} ¦ {n} rooms ¦ {n}间教室

@@ -16,6 +16,7 @@ konsol = []
 def och(b, port, w=1440, h=900, mavzu='dark', til='uz', soat='2026-12-24T10:35:20+05:00', mobil=False, sw='allow'):
     c = b.new_context(viewport={'width': w, 'height': h}, has_touch=mobil, is_mobile=mobil, device_scale_factor=2 if mobil else 1, timezone_id='Asia/Tashkent', accept_downloads=True, service_workers=sw)
     c.add_init_script(f"if(!localStorage.getItem('eduhakimov.theme')){{localStorage.setItem('eduhakimov.theme','{mavzu}');localStorage.setItem('eduhakimov.lang','{til}')}}")
+    c.add_init_script("localStorage.setItem('__dj-adu','sinov')")   # kod bosqichi alohida sinaladi: _yangi-loyihalar/dars-jadvalim/himoya
     # saytning umumiy kirish eslatmasi tugmalarni to'sib, sinovni tasodifiy to'xtatadi
     c.add_init_script("addEventListener('DOMContentLoaded',()=>{const e=document.createElement('style');e.textContent='#eh-eslat{display:none!important}';document.head.append(e)})")
     pg = c.new_page(); pg.set_default_timeout(5000); pg.clock.install(time=datetime.datetime.fromisoformat(soat))
