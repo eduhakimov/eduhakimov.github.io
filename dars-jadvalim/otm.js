@@ -37,6 +37,9 @@
     A.bino.forEach((b, i) => { if (!q.length && i !== bi) return; b[2].forEach((x, j) => { const m = soda(x[0] + ' ' + b[0]); if (q.every(z => m.includes(z))) l.push({ k: i + ':' + j, nom: x[0], tur: x[1], sigim: x[2], bino: b[0] }); }); });
     return l;
   }
-  G.DJ_OTM = { xonalar, yukla, oquvYil, shakllar, yonlar, kurslar, reja, fanlar, moslash };
+  // adu.uz, 2026-12-25: smenalar 8:30 va 13:00 da boshlanadi, para 80 daqiqa. Tanaffus va paralar soni u yerda yozilmagan: taxminiy
+  const SMENA = [{ bosh: '08:30', dav: 80, tan: [10, 10], son: 3 }, { bosh: '13:00', dav: 80, tan: [10, 10], son: 3 }];
+  const smenami = a => SMENA.findIndex(s => s.bosh === a.bosh && s.dav === a.dav && s.son === a.son);
+  G.DJ_OTM = { SMENA, smenami, xonalar, yukla, oquvYil, shakllar, yonlar, kurslar, reja, fanlar, moslash };
   if (typeof module !== 'undefined' && module.exports) module.exports = G.DJ_OTM;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

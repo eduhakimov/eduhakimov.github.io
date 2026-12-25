@@ -154,6 +154,11 @@ otm.belgila ¦ Fanlarni belgilang ¦ Отметьте предметы ¦ Tick t
 otm.yuk ¦ O'quv rejalar yuklanmoqda ¦ Учебные планы загружаются ¦ Loading curricula ¦ 正在加载教学计划
 otm.xato ¦ O'quv rejalar yuklanmadi. Internetni tekshirib, qayta urinib ko'ring. ¦ Учебные планы не загрузились. Проверьте интернет и попробуйте снова. ¦ The curricula did not load. Check your connection and try again. ¦ 教学计划加载失败，请检查网络后重试。
 otm.qayta ¦ Qayta urinish ¦ Повторить ¦ Try again ¦ 重试
+otm.sm1 ¦ 1-smena ¦ 1-я смена ¦ Shift 1 ¦ 第一班次
+otm.sm2 ¦ 2-smena ¦ 2-я смена ¦ Shift 2 ¦ 第二班次
+otm.smT ¦ Jadvalda ikki smena tayyor turadi: 8:30 va 13:00, para 80 daqiqa. ¦ В расписании будут готовы две смены: 8:30 и 13:00, пара 80 минут. ¦ Two shifts will be ready: 8:30 and 13:00, 80-minute classes. ¦ 课表将预设两个班次：8:30 和 13:00，每节 80 分钟。
+otm.smQ ¦ 1- va 2-smena vaqtlarini qo'shish ¦ Добавить время 1-й и 2-й смены ¦ Add shift 1 and 2 times ¦ 添加两个班次的时间
+otm.smI ¦ Boshlanishi va para uzunligi adu.uz dan olingan. Tanaffuslar va paralar soni taxminiy, tekshirib to'g'rilang. ¦ Начало и длительность пары взяты с adu.uz. Перерывы и число пар примерные, проверьте и исправьте. ¦ Start time and class length are from adu.uz. Breaks and the number of classes are estimates, please check them. ¦ 开始时间和每节时长来自 adu.uz；课间和节数为估计值，请核对修改。
 otm.xoch ¦ Xonalarni bino bo'yicha tanlash ¦ Выбрать аудитории по корпусам ¦ Pick rooms by building ¦ 按楼选择教室
 otm.xqid ¦ Xona yoki bino nomi ¦ Аудитория или корпус ¦ Room or building ¦ 教室或楼名
 otm.xsoni ¦ {n} ta xona ¦ аудиторий: {n} ¦ {n} rooms ¦ {n}间教室

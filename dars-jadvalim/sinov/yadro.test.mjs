@@ -122,3 +122,6 @@ test("xonalar: bino bo'yicha va qidiruv, tashqi joylar oxirida", () => {
   for (const b of A.bino) { eq(new Set(b[2].map(x => x[0].toLowerCase())).size, b[2].length); assert(b[2].every(x => x[0] && 'malsb'.includes(x[1]) && x[2] >= 0)); }
   assert(!JSON.stringify(A).match(/professor|dotsent|assistent/i));
 });
+test("ADU smenalari: vaqtlar ustma-ust tushmaydi", () => {
+  const O = rq('../otm.js'), v = O.SMENA.map(a => DJ.qongiroq({ ...a, qol: {} }).map(p => DJ.soat(p.b) + '-' + DJ.soat(p.t))); deq(v, [['08:30-09:50', '10:00-11:20', '11:30-12:50'], ['13:00-14:20', '14:30-15:50', '16:00-17:20']]); eq(O.smenami(DJ.ANDOZA), -1); eq(O.smenami(O.SMENA[1]), 1);
+});
