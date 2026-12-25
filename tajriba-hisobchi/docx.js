@@ -110,5 +110,5 @@
     var b = joy, u = 0; mund.forEach(function (m) { qism.push(m[0], m[1]); u += m[0].length + m[1].length; }); qism.push(new Uint8Array([80, 75, 5, 6].concat(le(0, 2, 0, 2, fs.length, 2, fs.length, 2, u, 4, b, 4, 0, 2))));
     var J = 0; qism.forEach(function (q) { J += q.length; }); var o = new Uint8Array(J); J = 0; qism.forEach(function (q) { o.set(q, J); J += q.length; }); return o;
   }
-  TH.D = { yasa: yasa };
+  TH.D = { yasa: yasa, zip: zip, uslublar: uslublar, p: p, r: r, x: x, rasm: rasm, BOSH: BOSH, NS: NS, NR: NR };
 })(typeof window !== 'undefined' ? window : globalThis);

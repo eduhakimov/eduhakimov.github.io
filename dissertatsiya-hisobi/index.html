@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dissertatsiya hisobi | Eduhakimov</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<script>try{var t=localStorage.getItem('eduhakimov.theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);var r=localStorage.getItem('eduhakimov.rang');if(r)document.documentElement.setAttribute('data-rang',r)}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../dizayn.css"><link rel="stylesheet" href="../tajriba-hisobchi/uslub.css?v=4"><link rel="stylesheet" href="uslub.css?v=1">
+</head>
+<body class="th-b">
+<header class="top"><div class="wrap"><a class="logo" href="/"><i>BH</i><span>Eduhakimov</span></a><div class="tr"><a class="uy" href="/boshqaruv/">Boshqaruv</a><button class="tema" type="button" data-tema aria-label="Rejim"><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></div></header>
+
+<main class="wrap th dh">
+<section class="eshik" id="eshik"><h1 id="e-h">Tekshirilmoqda…</h1><p id="e-p">Kirish holati aniqlanmoqda.</p><button class="th-asos" id="e-b" type="button" hidden></button></section>
+
+<div id="panel" hidden>
+  <div class="dh-bosh"><h1>Dissertatsiya hisobi</h1>
+    <div class="dh-amal"><button type="button" class="th-k" id="namq">Namunani ko'rish</button><button type="button" class="th-k" id="qayt" disabled>Qaytarish</button><button type="button" class="th-k" id="toza">Tozalash</button><button type="button" class="th-k" id="och">Nusxani ochish</button><button type="button" class="th-k th-k1" id="saq">Nusxa saqlash</button><input type="file" id="ochI" accept=".json" hidden></div></div>
+  <p class="th-hol" id="hol" role="status"></p>
+  <div class="th-nam" id="nam" hidden><b>NAMUNA</b><p>Sonlar o'ylab topilgan, dasturni o'rganish uchun. Word faylga chiqmaydi.</p><button type="button" id="ozim">O'z ma'lumotimga qaytish</button></div>
+
+  <section class="dh-ish" aria-label="Ish haqida">
+    <label class="k2"><span>Mavzu</span><input id="f-mavzu" autocomplete="off" maxlength="300"></label>
+    <label class="k2"><span>Metodika nomi</span><input id="f-metodika" autocomplete="off" maxlength="300"></label>
+    <label><span>Bo'lim raqami</span><input id="f-bolim" autocomplete="off" maxlength="12" inputmode="decimal"></label>
+    <label><span>Kimlar qatnashdi</span><input id="f-kim" autocomplete="off" maxlength="30" list="kimlar"><datalist id="kimlar"><option value="talaba"><option value="o'quvchi"><option value="o'qituvchi"><option value="tinglovchi"></datalist></label>
+  </section>
+
+  <section class="dh-daf" aria-label="Jadvallar">
+    <div class="dh-tepa"><div class="th-seg" id="usul" role="radiogroup" aria-label="Kiritish usuli"><button type="button" role="radio" data-v="jadval">Tayyor jadvallar</button><button type="button" role="radio" data-v="xom">Baholardan yig'ish</button></div>
+      <div class="dh-exc" id="exc"><button type="button" class="th-k" id="xl">Excel fayldan olish</button><input type="file" id="xlI" accept=".xlsx,.csv,.tsv,.txt" hidden></div></div>
+    <div class="dh-xom" id="xom" hidden>
+      <div class="dh-xk"><p>Har qatorda bitta odam. Kerakli ustunlar: <b>Muassasa</b>, <b>Turi</b> (Tajriba yoki Nazorat) va har mezon uchun ikkitadan: <b>Kognitiv avvali</b>, <b>Kognitiv so'ngi</b>. Yo'nalish, Kurs va Guruh ustunlari ixtiyoriy. Ism kerak emas.</p><button type="button" class="th-k" id="sarl">Sarlavhalarni nusxalash</button></div>
+      <textarea id="f-xom" rows="9" spellcheck="false" wrap="off" aria-label="Baholar jadvali" placeholder="Excel'dan sarlavhasi bilan nusxalab, shu yerga qo'ying (Ctrl+V)"></textarea>
+      <div class="dh-che"><label><span>Yuqori daraja, kamida</span><input id="f-yu" inputmode="decimal" maxlength="8" autocomplete="off"></label><label><span>O'rta daraja, kamida</span><input id="f-or" inputmode="decimal" maxlength="8" autocomplete="off"></label><p id="xomh" role="status"></p></div>
+    </div>
+    <div class="th-tab" id="tab" role="tablist" aria-label="Jadvallar"></div>
+    <div class="dh-jad" id="jad" tabindex="-1"></div>
+    <div class="dh-tag"><div id="tag"></div><p id="tagi"></p></div>
+  </section>
+
+  <section class="dh-tek" aria-labelledby="tkh"><h2 id="tkh">Tekshiruv</h2><ul id="tek" aria-live="polite"></ul></section>
+
+  <section class="dh-nat" aria-label="Natija">
+    <div class="dh-gr"><div class="th-tab" id="gtab" role="tablist" aria-label="Diagrammalar"></div><div class="th-ch" id="ch"></div><div class="th-gi"><p>Diagrammani olish</p><div><button type="button" class="th-k" data-ol="png">PNG</button><button type="button" class="th-k" data-ol="svg">SVG</button></div></div></div>
+    <div class="dh-son" id="son"></div>
+  </section>
+
+  <section class="th-xu" aria-labelledby="xh">
+    <div class="th-xb"><h2 id="xh">Bo'lim matni</h2><p>Jadvallar, formulalar va xulosa yuqoridagi sonlardan yig'iladi. Ishga qo'yishdan oldin o'qib, o'z tajribangizga moslang.</p>
+      <button type="button" class="th-asos" id="word"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>Word faylni olish</span></button><p class="th-hol" id="whol" role="status"></p>
+      <h3 class="dh-xh">Xulosa</h3><div id="xul"></div></div>
+    <article class="th-varaq dh-varaq" id="varaq" lang="uz" data-n="NAMUNA"></article>
+  </section>
+
+  <section class="dh-reja" aria-labelledby="rjh">
+    <div><h2 id="rjh">Tajribadan oldin: nechta odam kerak?</h2><p>Yangi tajribani rejalash uchun. Farq va tarqoqlikni oldingi tadqiqot yoki kichik sinovdan oling.</p>
+      <div class="dh-rf"><label><span>Kutilayotgan farq, ball</span><input id="r-f" inputmode="decimal" autocomplete="off" maxlength="6" value="0,3"></label><label><span>Tarqoqlik S, ball</span><input id="r-s" inputmode="decimal" autocomplete="off" maxlength="6" value="0,75"></label><label><span>Farqni topish ehtimoli, %</span><input id="r-q" inputmode="decimal" autocomplete="off" maxlength="5" value="80"></label><label><span>Tajribadan chiqib ketadiganlar, %</span><input id="r-y" inputmode="decimal" autocomplete="off" maxlength="5" value="10"></label></div></div>
+    <div class="dh-rn" id="rn" role="status"></div>
+  </section>
+  <p class="th-iz th-qulf dh-qulf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg><span>Ma'lumot faqat shu brauzerda turadi, bulutga ko'chmaydi. Boshqa qurilmaga o'tkazish uchun «Nusxa saqlash» tugmasidan foydalaning.</span></p>
+</div>
+</main>
+
+<dialog class="dh-dl" id="dl" aria-labelledby="dlh"><div class="dh-dt"><h2 id="dlh">Excel fayldan olish</h2><div><button type="button" class="th-k" id="dlb">Boshqa fayl</button> <button type="button" class="th-k" id="dly">Yopish</button></div></div><p id="dli"></p><div class="th-tab" id="dlt" role="tablist"></div><div class="dh-dj" id="dlj"></div><div class="dh-dp"><p id="dls" role="status"></p><button type="button" class="th-asos" id="dlq" disabled>Jadvalga qo'yish</button></div></dialog>
+
+<script src="/mavzu.js"></script>
+<script src="../tajriba-hisobchi/yadro.js?v=4"></script><script src="../tajriba-hisobchi/tahlil.js?v=4"></script><script src="../tajriba-hisobchi/formula.js?v=5"></script><script src="../tajriba-hisobchi/oqi.js?v=5"></script><script src="../tajriba-hisobchi/docx.js?v=5"></script>
+<script src="hisob.js?v=1"></script><script src="matn.js?v=1"></script><script src="rasm.js?v=1"></script><script src="word.js?v=1"></script><script src="ilova.js?v=1"></script>
+</body>
+</html>

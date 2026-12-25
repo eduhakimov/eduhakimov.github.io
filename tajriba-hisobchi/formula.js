@@ -2,7 +2,7 @@
 (function (G) {
   'use strict';
   var TH = G.TH = G.TH || {};
-  var BEL = { sum: '\u2211', cdot: '\u00b7', le: '\u2264', ge: '\u2265', ne: '\u2260', approx: '\u2248', pm: '\u00b1', alpha: '\u03b1', chi: '\u03c7', eta: '\u03b7', omega: '\u03c9', epsilon: '\u03b5', sigma: '\u03c3', mu: '\u03bc', times: '\u00d7', dots: '\u2026', quad: '\u2003', Delta: '\u0394' };
+  var BEL = { sum: '\u2211', cdot: '\u00b7', le: '\u2264', ge: '\u2265', ne: '\u2260', approx: '\u2248', pm: '\u00b1', alpha: '\u03b1', chi: '\u03c7', eta: '\u03b7', omega: '\u03c9', epsilon: '\u03b5', sigma: '\u03c3', mu: '\u03bc', times: '\u00d7', dots: '\u2026', quad: '\u2003', Delta: '\u0394', gamma: '\u03b3' };
   function ajrat(s) { /* tokenlar */
     var r = [], m, re = /\\text\{([^}]*)\}|\\([a-zA-Z]+)|(\d+(?:[.,]\d+)?)|([{}^_])|(\s+)|([^\s])/g;
     while ((m = re.exec(s))) {
@@ -20,8 +20,9 @@
         if (x.v === 'frac') return { t: 'frac', a: guruh(), b: guruh() };
         if (x.v === 'sqrt') return { t: 'sqrt', a: guruh() };
         if (x.v === 'bar') return { t: 'bar', a: guruh() };
+        if (x.v === 'qavs') return { t: 'qavs', a: guruh() };
         if (/^(ln|min|max|exp)$/.test(x.v)) return { t: 'matn', v: x.v };
-        var b = BEL[x.v] || x.v; return { t: /^(alpha|chi|eta|omega|epsilon|sigma|mu|Delta)$/.test(x.v) ? 'harf' : 'amal', v: b };
+        var b = BEL[x.v] || x.v; return { t: /^(alpha|chi|eta|omega|epsilon|sigma|mu|Delta|gamma)$/.test(x.v) ? 'harf' : 'amal', v: b };
       }
       return x;
     }
@@ -42,6 +43,7 @@
     switch (n.t) {
       case 'q': return mm(n.v);
       case 'frac': return '<mfrac>' + mm(n.a) + mm(n.b) + '</mfrac>';
+      case 'qavs': return '<mrow><mo stretchy="true">(</mo>' + mm(n.a) + '<mo stretchy="true">)</mo></mrow>';
       case 'sqrt': return '<msqrt>' + mm(n.a) + '</msqrt>';
       case 'bar': return '<mover accent="true">' + mm(n.a) + '<mo stretchy="false">\u00af</mo></mover>';
       case 'ind': var a = m1(n.a); return n.sb && n.sp ? '<msubsup>' + a + mm(n.sb) + mm(n.sp) + '</msubsup>' : n.sb ? '<msub>' + a + mm(n.sb) + '</msub>' : '<msup>' + a + mm(n.sp) + '</msup>';
@@ -58,6 +60,7 @@
     switch (n.t) {
       case 'q': return om(n.v);
       case 'frac': return '<m:f><m:num>' + om(n.a) + '</m:num><m:den>' + om(n.b) + '</m:den></m:f>';
+      case 'qavs': return '<m:d><m:e>' + om(n.a) + '</m:e></m:d>';
       case 'sqrt': return '<m:rad><m:radPr><m:degHide m:val="1"/></m:radPr><m:deg/><m:e>' + om(n.a) + '</m:e></m:rad>';
       case 'bar': return '<m:acc><m:accPr><m:chr m:val="\u0305"/></m:accPr><m:e>' + om(n.a) + '</m:e></m:acc>';
       case 'ind': var e = '<m:e>' + o1(n.a) + '</m:e>', sb = n.sb && '<m:sub>' + om(n.sb) + '</m:sub>', sp = n.sp && '<m:sup>' + om(n.sp) + '</m:sup>';
