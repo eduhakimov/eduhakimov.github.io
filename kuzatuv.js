@@ -161,7 +161,7 @@
       (a && (/^(INPUT|TEXTAREA|SELECT|IFRAME)$/.test(a.tagName) || a.isContentEditable));
   }
   function urin(n) { if (!kerak()) return; if (!window.SSO || !SSO.signIn || band()) { if (n < 6) setTimeout(function () { urin(n + 1); }, 20000); return; } korsat(); }
-  if (!FAQAT) yuklangach(function () { urin(0); }, 6000);
+  if (!FAQAT) yuklangach(function () { urin(0); }, 1500);
   function yop(keyin) {
     if (keyin) { var o = oqi(), i = o.xv === XABAR ? o.zn || 0 : 0; o.xv = XABAR; o.z = Date.now() + KEYIN[Math.min(i, KEYIN.length - 1)] * 86400000; o.zn = i + 1; yoz(o); }
     if (karta) { karta.remove(); karta = null; }
