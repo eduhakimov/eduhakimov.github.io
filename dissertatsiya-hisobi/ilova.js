@@ -16,7 +16,7 @@
     var y = H.yangi(); if (!o || typeof o !== 'object') return null; if (!Array.isArray(o.obj) || !Array.isArray(o.mez)) return null;
     function m(v, n) { return String(v === null || v === undefined || typeof v === 'object' ? '' : v).slice(0, n); } function k(a, n) { a = Array.isArray(a) ? a : []; var r = []; for (var i = 0; i < n; i++) r.push(m(a[i], 120)); return r; }
     ['mavzu', 'metodika', 'bolim', 'kim', 'yu', 'or'].forEach(function (z) { if (o[z] !== undefined) y[z] = m(o[z], 300); }); y.xom = m(o.xom, 2e6); y.usul = o.usul === 'xom' ? 'xom' : 'jadval'; y.namuna = o.namuna === true;
-    y.obj = o.obj.slice(0, MAKS.obj).map(function (r) { return { q: k(r && r.q, 7), k: k(r && r.k, 12) }; }); y.mez = o.mez.slice(0, MAKS.mez).map(function (r) { return { nom: m(r && r.nom, 120), k: k(r && r.k, 12) }; });
+    y.obj = o.obj.slice(0, MAKS.obj).map(function (r) { return { q: k(r && r.q, 9), k: k(r && r.k, 12) }; }); y.mez = o.mez.slice(0, MAKS.mez).map(function (r) { return { nom: m(r && r.nom, 120), k: k(r && r.k, 12) }; });
     if (!y.obj.length) y.obj.push(H.qatorObj()); if (!y.mez.length) y.mez.push(H.qatorMez()); return y;
   }
   function saqla() { if (HA.namuna) return; try { localStorage.setItem(KALIT, JSON.stringify(HA)); } catch (e) { hol("Brauzer ma'lumotni saqlay olmadi. «Nusxa saqlash» tugmasidan foydalaning."); } }
@@ -28,7 +28,7 @@
   /* o'ylab topilgan namuna, hech kimning tajribasi emas */
   function namuna() {
     var s = function (a) { return a.map(String); }, y = H.yangi(); y.namuna = true; y.mavzu = 'Namuna mavzu'; y.metodika = 'Namuna metodikasi';
-    y.obj = [[['1-muassasa', 'M1', "1-yo'nalish", '2', '2', '30', '30'], [6, 12, 11, 13, 13, 5, 7, 8, 11, 12, 12, 10]], [['2-muassasa', 'M2', "2-yo'nalish", '2', '1', '16', '15'], [6, 13, 12, 13, 14, 6, 6, 8, 12, 12, 12, 10]], [['', '', "2-yo'nalish", '3', '1', '16', '15'], null], [['3-muassasa', 'M3', "3-yo'nalish", '3', '2', '28', '28'], [6, 11, 11, 12, 11, 5, 6, 7, 10, 11, 12, 10]]].map(function (r) { return { q: r[0], k: r[1] ? s(r[1]) : H.bosh12() }; });
+    y.obj = [[['1-muassasa', 'M1', "1-yo'nalish", '2-kurs', '', '15', '', '201-guruh', ''], [6, 12, 11, 13, 13, 5, 7, 8, 11, 12, 12, 10]], [['', '', '', '', '', '', '15', '202-guruh', ''], null], [['', '', '', '3-kurs', '', '15', '', '301-guruh', ''], null], [['', '', '', '', '', '', '15', '302-guruh', ''], null], [['2-muassasa', 'M2', "2-yo'nalish", '2-kurs', '', '16', '15', '', '31'], [6, 13, 12, 13, 14, 6, 6, 8, 12, 12, 12, 10]], [['', '', '', '3-kurs', '', '16', '15', '', '31'], null], [['3-muassasa', 'M3', "3-yo'nalish", '3-kurs', '', '28', '28', '', '56'], [6, 11, 11, 12, 11, 5, 6, 7, 10, 11, 12, 10]]].map(function (r) { return { q: r[0], k: r[1] ? s(r[1]) : H.bosh12() }; });
     y.mez = [['Motivatsion', [20, 38, 35, 38, 35, 14, 20, 24, 33, 35, 35, 29]], ['Kognitiv', [18, 36, 33, 37, 39, 17, 19, 23, 32, 34, 37, 31]], ['Faoliyatli', [16, 34, 34, 39, 40, 17, 18, 22, 34, 36, 36, 30]]].map(function (r) { return { nom: r[0], k: s(r[1]) }; }); return y;
   }
 
@@ -36,27 +36,47 @@
   var TB = [['obj', 1, 'Obyektlar'], ['mez', 2, 'Mezonlar'], ['kes', 3, 'Muassasalar']];
   function bl() { return H.kes(HA.bolim) || '3.2'; }
   function tablar() { $('tab').innerHTML = TB.map(function (t) { return '<button type="button" role="tab" id="t-' + t[0] + '" aria-controls="jad" aria-selected="' + (t[0] === tab) + '" tabindex="' + (t[0] === tab ? 0 : -1) + '" data-k="' + t[0] + '"><b>' + x(bl() + '.' + t[1]) + '</b>' + t[2] + '</button>'; }).join(''); }
-  function kir(j, i, c, v, nom) { return '<input data-j="' + j + '" data-i="' + i + '" data-c="' + c + '" value="' + x(v) + '" aria-label="' + x(nom) + '" autocomplete="off" spellcheck="false" maxlength="120"' + (j === 'obj' && c < 4 || c < 0 ? '' : ' inputmode="numeric"') + '>'; }
+  function kir(j, i, c, v, nom) { return '<input data-j="' + j + '" data-i="' + i + '" data-c="' + c + '" value="' + x(v) + '" aria-label="' + x(nom) + '" autocomplete="off" spellcheck="false" maxlength="120"' + (j === 'obj' && (c < 4 || c === 7) || c < 0 ? '' : ' inputmode="numeric"') + '>'; }
   var GN = ['Tajriba guruhi', 'Nazorat guruhi'], DN = ['yuqori', "o'rta", 'quyi'], BN = ["tajriba avvali", "tajriba so'ngi"];
   function bosh12(sar, och) { return '<thead><tr><th class="n1" rowspan="3">' + sar + '</th><th class="g" colspan="6"><i style="--c:var(--g1)"></i>Tajriba guruhi</th><th class="g s1" colspan="6"><i style="--c:var(--g2)"></i>Nazorat guruhi</th>' + (och ? '<th rowspan="3"></th>' : '') + '</tr><tr>' + [0, 1].map(function (g) { return DN.map(function (d, i) { return '<th colspan="2"' + (g && !i ? ' class="s1"' : '') + '>' + H.bir(d) + '</th>'; }).join(''); }).join('') + '</tr><tr>' + [0, 1, 2, 3, 4, 5].map(function (i) { return '<th' + (i === 3 ? ' class="s1"' : '') + ' title="Tajriba avvali">avval</th><th title="Tajriba so\'ngi">so\'ng</th>'; }).join('') + '</tr></thead>'; }
   function k12(j, i, k, nom, oqi) { return k.map(function (v, c) { var cl = (c % 2 ? c < 6 ? 'sg' : 'sn' : '') + (c === 6 ? ' s1' : ''); return oqi ? '<td class="o ' + cl + '">' + x(v) + '</td>' : '<td class="' + cl + '">' + kir(j, i, c, v, nom + ', ' + GN[c > 5 ? 1 : 0] + ', ' + DN[(c % 6) >> 1] + ', ' + BN[c % 2]) + '</td>'; }).join(''); }
   function och(j, i) { return '<td><button type="button" class="och" data-och="' + j + '" data-i="' + i + '" aria-label="' + (i + 1) + '-qatorni o\'chirish">×</button></td>'; }
-  function daftar() {
+  /* obyektlar jadvali: ko'rinish tartibi ma'lumotdagi tartibdan farq qiladi */
+  var yangiM = -1; /* hali bo'sh turgan yangi muassasa qatori */
+  var OT = [0, 1, 2, 3, 7, 4, 8, 5, 6], ON = ['Muassasa', 'Qisqartma', "Yo'nalish", 'Kurs', 'Guruhlar soni', 'Tajriba', 'Nazorat', 'Guruh', 'Talabalar soni'];
+  function obyektlar(ob, xm) {
+    var ox = {}, tb = function (i) { return H.bosh(ob[i].q) && H.bosh(ob[i].k); }; R.M.forEach(function (m, a) { var o = (a + 1 < R.M.length ? R.M[a + 1].i : ob.length) - 1; if (yangiM > m.i && yangiM <= o && tb(yangiM)) o = yangiM - 1; ox[o] = m.i; });
+    return '<table class="ob"><thead><tr>' + OT.map(function (c) { return '<th class="' + (c ? c === 5 || c === 6 ? 'g' : '' : 'n1') + '">' + (c === 5 || c === 6 ? '<i style="--c:var(--g' + (c - 4) + ')"></i>' : '') + ON[c] + '</th>'; }).join('') + (xm ? '' : '<th></th>') + '</tr></thead><tbody>' + ob.map(function (r, i) {
+      return '<tr>' + OT.map(function (c) { var cl = !c ? 'n1 m' : c < 4 || c === 7 ? 'm' : c === 5 ? 'sg' : c === 6 ? 'sn' : ''; return xm ? '<td class="' + (c ? 'o ' : '') + cl + '">' + (c ? x(r.q[c]) : '<span>' + x(r.q[c]) + '</span>') + '</td>' : '<td class="' + cl + '">' + kir('obj', i, c, r.q[c], (i + 1) + '-qator, ' + ON[c]) + '</td>'; }).join('') + (xm ? '' : och('obj', i)) + '</tr>' + (ox[i] === undefined ? '' : '<tr class="jm" data-jm="' + ox[i] + '"><td class="n1" colspan="5">Jami</td><td></td><td></td><td></td><td></td>' + (xm ? '' : '<td></td>') + '</tr>');
+    }).join('') + '</tbody><tfoot><tr id="jam"></tr></tfoot></table>';
+  }
+  /* yozilmagan katakda xira yozuv: yuqoridan olingan nom yoki dastur hisoblagan son (qiymat emas) */
+  function golatlar(J) {
+    var P = {}; function qo(i, c, a) { P[i + '.' + c] = a === null || a === undefined || a !== a ? '' : String(a); }
+    R.M.forEach(function (m) { var yo = ''; m.qt.forEach(function (b, bi) { yo = b.yon || yo; b.qa.forEach(function (z, k) { if (z.i !== m.i) qo(z.i, 0, m.qis); if (bi || k) { if (yo) qo(z.i, 2, yo); } if (k) qo(z.i, 3, b.kurs); var u = b.umum && !k, n = u ? b.n : z.n; qo(z.i, 4, u ? b.g : z.g); qo(z.i, 5, n[0]); qo(z.i, 6, n[1]); qo(z.i, 8, H.bor(n[0]) && H.bor(n[1]) ? n[0] + n[1] : null); }); }); });
+    [].forEach.call(J.querySelectorAll('input[data-j="obj"]'), function (t) { t.placeholder = P[t.dataset.i + '.' + t.dataset.c] || ''; });
+  }
+  function tuzilma() { return JSON.stringify(R.M.map(function (m) { return [m.i, m.qt.map(function (b) { return b.qa.length; })]; })); }
+  function daftar() { /* jadval qayta chizilganda yozilayotgan katak va kursor joyida qoladi */
+    var f = D.activeElement, e = f && f.dataset && f.dataset.j ? [f.dataset.j, f.dataset.i, f.dataset.c, f.selectionStart, f.selectionEnd] : null; daftar0();
+    if (e) { var t = $('jad').querySelector('input[data-j="' + e[0] + '"][data-i="' + e[1] + '"][data-c="' + e[2] + '"]'); if (t) { t.focus({ preventScroll: true }); t.setSelectionRange(e[3], e[4]); } }
+  }
+  function daftar0() {
     var xm = HA.usul === 'xom', s = '', J = $('jad'), sl = J.scrollLeft; tablar(); $('xom').hidden = !xm; $('exc').hidden = false; $('xl').textContent = xm ? 'Faylni ochish' : 'Excel fayldan olish'; [].forEach.call($('usul').children, function (b) { var t = b.dataset.v === HA.usul; b.setAttribute('aria-checked', t); b.tabIndex = t ? 0 : -1; });
     var ob = xm ? R.xom.obj : HA.obj, mz = xm ? R.xom.mez : HA.mez;
     if (xm && !ob.length) s = '<p class="bosh">Baholar kiritilgach, jadvallarni dastur yig\'adi.</p>';
-    else if (tab === 'obj') { var B = ['Muassasa', 'Qisqartma', "Yo'nalish", 'Kurs', 'Guruhlar soni', 'Tajriba', 'Nazorat']; s = '<table><thead><tr>' + B.map(function (b, i) { return '<th' + (i ? i > 4 ? ' class="g"' : '' : ' class="n1"') + '>' + (i > 4 ? '<i style="--c:var(--g' + (i - 4) + ')"></i>' : '') + b + '</th>'; }).join('') + '<th>Jami</th>' + (xm ? '' : '<th></th>') + '</tr></thead><tbody>' + ob.map(function (r, i) { return '<tr>' + r.q.map(function (v, c) { var cl = c ? c < 4 ? 'm' : c === 5 ? 'sg' : c === 6 ? 'sn' : '' : 'n1 m'; return xm ? '<td class="' + (c ? 'o ' : '') + cl + '">' + (c ? x(v) : '<span>' + x(v) + '</span>') + '</td>' : '<td class="' + cl + '">' + kir('obj', i, c, v, (i + 1) + '-qator, ' + B[c]) + '</td>'; }).join('') + '<td class="o" data-y="' + i + '"></td>' + (xm ? '' : och('obj', i)) + '</tr>'; }).join('') + '</tbody><tfoot><tr id="jam"></tr></tfoot></table>'; }
+    else if (tab === 'obj') s = obyektlar(ob, xm);
     else if (tab === 'mez') s = '<table>' + bosh12('Mezon', !xm) + '<tbody>' + mz.map(function (r, i) { return '<tr><td class="n1 m">' + (xm ? '<span>' + x(r.nom) + '</span>' : kir('mez', i, -1, r.nom, (i + 1) + '-mezon nomi')) + '</td>' + k12('mez', i, r.k, r.nom || (i + 1) + '-mezon', xm) + (xm ? '' : och('mez', i)) + '</tr>'; }).join('') + '</tbody><tfoot><tr id="jam"></tr></tfoot></table>';
     else s = R.M.length ? '<table>' + bosh12('Muassasa') + '<tbody>' + R.M.map(function (m) { return '<tr><td class="n1"><span>' + x(m.qis || (m.i + 1) + '-qator') + '</span></td>' + k12('kes', m.i, (xm ? R.xom.obj : HA.obj)[m.i].k, m.qis || (m.i + 1) + '-qator', xm) + '</tr>'; }).join('') + '</tbody><tfoot><tr id="jam"></tr></tfoot></table>' : '<p class="bosh">Avval muassasalarni ' + x(bl()) + '.1-jadvalga yozing.</p>';
     J.innerHTML = s; J.scrollLeft = sl;
-    $('tag').innerHTML = xm || tab === 'kes' ? '' : '<button type="button" class="th-k" id="qosh">' + (tab === 'obj' ? "Qator qo'shish" : "Mezon qo'shish") + '</button>'; $('tag').hidden = !$('tag').innerHTML;
-    $('tagi').textContent = tq(xm ? "Jadvallarni dastur baholardan o'zi yig'di." : tab === 'obj' ? "Bir muassasada bir necha yo'nalish yoki kurs bo'lsa, keyingi qatorda muassasa nomini bo'sh qoldiring. Yo'nalish ham bo'sh bo'lsa, oldingisi hisoblanadi." : tab === 'mez' ? "Har mezonda uch daraja yig'indisi guruhdagi odamlar soniga teng bo'lishi kerak. Excel'dan nusxalab qo'yish mumkin (Ctrl+V)." : "Bu jadval jami mezonlar o'rtachasiga teng bo'lishi kerak. Keyingi hisob shu jamidan chiqadi."); belgila();
+    $('tag').innerHTML = xm || tab === 'kes' ? '' : tab === 'mez' ? '<button type="button" class="th-k" data-q="mez">Mezon qo\'shish</button>' : [['muas', 'Muassasa'], ['kurs', 'Kurs'], ['gur', 'Guruh']].map(function (z) { return '<button type="button" class="th-k" data-q="' + z[0] + '">' + z[1] + ' qo\'shish</button>'; }).join(''); $('tag').hidden = !$('tag').innerHTML;
+    $('tagi').textContent = tq(xm ? "Jadvallarni dastur baholardan o'zi yig'di." : tab === 'obj' ? "Sonni guruhlar bo'yicha yoki kursga umumiy yozing. Kurs va guruh turgan qatoringizdagi muassasaga qo'shiladi." : tab === 'mez' ? "Har mezonda uch daraja yig'indisi guruhdagi odamlar soniga teng bo'lishi kerak. Excel'dan nusxalab qo'yish mumkin (Ctrl+V)." : "Bu jadval jami mezonlar o'rtachasiga teng bo'lishi kerak. Keyingi hisob shu jamidan chiqadi."); belgila();
   }
   /* faqat jami qator va xato belgilari: yozish paytida jadval qayta chizilmaydi */
   function belgila() {
     var J = $('jad'), q = $('jam'); function y(v) { return H.bor(v) ? A.butun(v) : '—'; }
-    if (q) q.innerHTML = tab === 'obj' ? '<td class="n1">Jami</td><td></td><td></td><td></td><td>' + y(R.gur) + '</td><td>' + y(R.n[0]) + '</td><td>' + y(R.n[1]) + '</td><td>' + y(H.bor(R.n[0]) && H.bor(R.n[1]) ? R.n[0] + R.n[1] : null) + '</td>' + (HA.usul === 'xom' ? '' : '<td></td>') : '<td class="n1">' + (tab === 'mez' ? HA.usul === 'xom' ? 'Umumiy daraja' : "O'rtacha" : 'Jami') + '</td>' + (tab === 'mez' ? HA.usul === 'xom' && R.xom.umum || R.O : R.J).map(function (v, i) { return '<td' + (i === 6 ? ' class="s1"' : '') + '>' + y(v) + '</td>'; }).join('') + (tab === 'mez' && HA.usul !== 'xom' ? '<td></td>' : '');
-    [].forEach.call(J.querySelectorAll('[data-y]'), function (t) { var r = (HA.usul === 'xom' ? R.xom.obj : HA.obj)[+t.dataset.y], a = H.sanoq(r.q[5]), b = H.sanoq(r.q[6]); t.textContent = H.bor(a) && H.bor(b) ? a + b : ''; });
+    if (q) q.innerHTML = tab === 'obj' ? '<td class="n1">Umumiy jami</td><td colspan="4"></td>' + [R.gur, R.jam, R.n[0], R.n[1]].map(function (a) { return '<td>' + y(a) + '</td>'; }).join('') + (HA.usul === 'xom' ? '' : '<td></td>') : '<td class="n1">' + (tab === 'mez' ? HA.usul === 'xom' ? 'Umumiy daraja' : "O'rtacha" : 'Jami') + '</td>' + (tab === 'mez' ? HA.usul === 'xom' && R.xom.umum || R.O : R.J).map(function (v, i) { return '<td' + (i === 6 ? ' class="s1"' : '') + '>' + y(v) + '</td>'; }).join('') + (tab === 'mez' && HA.usul !== 'xom' ? '<td></td>' : '');
+    if (tab === 'obj') { [].forEach.call(J.querySelectorAll('[data-jm]'), function (t) { var m = R.M.filter(function (z) { return z.i === +t.dataset.jm; })[0]; if (m) [m.g, m.j, m.n[0], m.n[1]].forEach(function (a, c) { t.children[c + 1].textContent = y(a); }); }); if (HA.usul !== 'xom') golatlar(J); }
     [].forEach.call(J.querySelectorAll('td.x'), function (t) { t.classList.remove('x'); });
     R.tek.forEach(function (t) { if (t.tur === 'xato' && t.joy) { var e = kat(t.joy); if (e) e.parentNode.classList.add('x'); } });
   }
@@ -65,8 +85,8 @@
   function qoy(j, i, c, v) { v = String(v).slice(0, 120); if (j === 'obj') HA.obj[i].q[c] = v; else if (j === 'mez') { if (c < 0) HA.mez[i].nom = v; else HA.mez[i].k[c] = v; } else HA.obj[i].k[c] = v; }
   /* matritsani (Excel'dan) jadvalga joylash. Chapdan o'ngga, bosilgan katakdan boshlab. */
   function joyla(m, j, i, c) {
-    iz(); var n = 0, tash = 0, ch = j === 'obj' ? 7 : 12, sat = j === 'kes' ? R.M.map(function (z) { return z.i; }) : null, i0 = sat ? sat.indexOf(i) : i;
-    m.forEach(function (q, a) { var i1 = i0 + a; if (sat) { if (i1 >= sat.length) { tash++; return; } i1 = sat[i1]; } else { var L = HA[j]; while (L.length <= i1 && L.length < MAKS[j]) L.push(j === 'obj' ? H.qatorObj() : H.qatorMez()); if (i1 >= L.length) { tash++; return; } } q.forEach(function (v, b) { var c1 = c + b; if (c1 >= ch) return; v = String(v === null || v === undefined ? '' : v).trim(); if (/^[+-]?\d+[.,]\d+(e[+-]?\d+)?$/i.test(v)) { var s = A.katak(v); if (Math.abs(s - Math.round(s)) < 1e-9) v = String(Math.round(s)); } qoy(j, i1, c1, v); n++; }); });
+    iz(); var n = 0, tash = 0, ch = j === 'obj' ? 9 : 12, ob = j === 'obj', c0 = ob ? OT.indexOf(c) : c, sat = j === 'kes' ? R.M.map(function (z) { return z.i; }) : null, i0 = sat ? sat.indexOf(i) : i;
+    m.forEach(function (q, a) { var i1 = i0 + a; if (sat) { if (i1 >= sat.length) { tash++; return; } i1 = sat[i1]; } else { var L = HA[j]; while (L.length <= i1 && L.length < MAKS[j]) L.push(j === 'obj' ? H.qatorObj() : H.qatorMez()); if (i1 >= L.length) { tash++; return; } } q.forEach(function (v, b) { var c1 = c0 + b; if (c1 >= ch) return; if (ob) c1 = OT[c1]; v = String(v === null || v === undefined ? '' : v).trim(); if (/^[+-]?\d+[.,]\d+(e[+-]?\d+)?$/i.test(v)) { var s = A.katak(v); if (Math.abs(s - Math.round(s)) < 1e-9) v = String(Math.round(s)); } qoy(j, i1, c1, v); n++; }); });
     hamma(); hol(n + " ta katak qo'yildi." + (tash ? ' ' + tash + ' ta qator sig\'madi: avval muassasalarni kiriting.' : ''));
   }
   $('jad').addEventListener('input', function (e) { var t = e.target; if (!t.dataset.j) return; qoy(t.dataset.j, +t.dataset.i, +t.dataset.c, t.value); kechik(); });
@@ -81,10 +101,19 @@
   });
   $('jad').addEventListener('click', function (e) {
     var b = e.target.closest('[data-och]'); if (!b) return; var j = b.dataset.och, i = +b.dataset.i, L = HA[j]; iz();
-    if (j === 'obj') { var r = L[i], k = L[i + 1]; if ((r.q[0] || r.q[1]) && k && !k.q[0] && !k.q[1]) { k.q[0] = r.q[0]; k.q[1] = r.q[1]; k.k = r.k; } }
+    if (j === 'obj') { var r = L[i], k = L[i + 1]; if ((r.q[0] || r.q[1]) && k && !k.q[0] && !k.q[1]) { k.q[0] = r.q[0]; k.q[1] = r.q[1]; k.k = r.k; } if (k && !k.q[2] && !k.q[3] && k.q[7]) { k.q[2] = r.q[2]; k.q[3] = r.q[3]; } else if (k && !k.q[2] && k.q[0] === r.q[0]) k.q[2] = r.q[2]; }
     L.splice(i, 1); if (!L.length) L.push(j === 'obj' ? H.qatorObj() : H.qatorMez()); hamma(); hol("Qator o'chirildi. «Qaytarish» tugmasi bilan tiklash mumkin.");
   });
-  $('tag').addEventListener('click', function (e) { if (e.target.id !== 'qosh') return; var L = HA[tab]; if (L.length >= MAKS[tab]) return hol('Bundan ortiq qator qo\'shib bo\'lmaydi.'); iz(); L.push(tab === 'obj' ? H.qatorObj() : H.qatorMez()); hamma(); var e2 = $('jad').querySelector('tbody tr:last-child input'); if (e2) e2.focus(); });
+  $('tag').addEventListener('click', function (e) {
+    var k = e.target.dataset.q; if (!k) return; var L = HA[tab]; if (L.length >= MAKS[tab]) return hol("Bundan ortiq qator qo'shib bo'lmaydi."); iz();
+    if (k === 'mez') { L.push(H.qatorMez()); hamma(); return katga('mez', L.length - 1, -1); }
+    /* kurs va guruh oxirgi bosilgan katakdagi muassasaga (kursga) qo'shiladi */
+    var o = oxirgi && oxirgi[0] === 'obj' && oxirgi[1] < L.length ? oxirgi[1] : L.length - 1, M = R.M.filter(function (m) { return m.i <= o; }).pop(), n = L.length, c = 0;
+    if (k !== 'muas' && M) { var B = M.qt.filter(function (b) { return b.i <= o; }).pop() || M.qt[0], son = function (b) { return b.qa[b.qa.length - 1].i; }; n = (k === 'kurs' ? son(M.qt[M.qt.length - 1]) : son(B)) + 1; c = k === 'kurs' ? 3 : 7;
+      if (k === 'gur' && !B.gr.length && !B.umum && !L[B.i].q.slice(4).some(function (z) { return String(z).trim(); })) { hol('Guruh nomini shu qatorga yozing, keyingisini yana «Guruh qo\'shish» bilan oching.'); orqa.pop(); return katga('obj', B.i, 7); } }
+    L.splice(n, 0, H.qatorObj()); yangiM = c ? yangiM >= n ? yangiM + 1 : yangiM : n; hamma(); katga('obj', n, c);
+  });
+  function katga(j, i, c) { var t = $('jad').querySelector('input[data-j="' + j + '"][data-i="' + i + '"][data-c="' + c + '"]'); if (t) t.focus(); }
   function tabga(k) { tab = k; daftar(); $('jad').scrollLeft = 0; $('jad').scrollTop = 0; }
   $('tab').addEventListener('click', function (e) { var b = e.target.closest('[data-k]'); if (b) { tabga(b.dataset.k); $('t-' + tab).focus({ preventScroll: true }); } });
   function strelka(el) { el.addEventListener('keydown', function (e) { var d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; var a = [].slice.call(el.children), i = (a.indexOf(e.target) + d + a.length) % a.length; e.preventDefault(); a[i].click(); el.children[i].focus({ preventScroll: true }); }); }
@@ -107,7 +136,7 @@
   };
   function harf(i) { var s = ''; i++; while (i) { s = String.fromCharCode(65 + (i - 1) % 26) + s; i = Math.floor((i - 1) / 26); } return s; }
   function nishon() { var o = oxirgi && oxirgi[0] === tab ? oxirgi : null; if (tab === 'kes') return R.M.length ? o && R.M.some(function (m) { return m.i === o[1]; }) ? o : ['kes', R.M[0].i, 0] : null; return o && o[1] < HA[tab].length ? o : [tab, 0, tab === 'mez' ? -1 : 0]; }
-  function nishonNomi(n) { var t = TB.filter(function (z) { return z[0] === n[0]; })[0], c = n[2]; return bl() + '.' + t[1] + '-jadval, ' + (n[0] === 'kes' ? R.M.filter(function (m) { return m.i === n[1]; })[0].qis : (n[1] + 1) + '-qator') + ', ' + (n[0] === 'obj' ? ['muassasa', 'qisqartma', "yo'nalish", 'kurs', 'guruhlar soni', 'tajriba', 'nazorat'][c] : c < 0 ? 'mezon nomi' : GN[c > 5 ? 1 : 0].toLowerCase() + ' ' + DN[(c % 6) >> 1] + ' ' + (c % 2 ? "so'ngi" : 'avvali')) + ' katagidan'; }
+  function nishonNomi(n) { var t = TB.filter(function (z) { return z[0] === n[0]; })[0], c = n[2]; return bl() + '.' + t[1] + '-jadval, ' + (n[0] === 'kes' ? R.M.filter(function (m) { return m.i === n[1]; })[0].qis : (n[1] + 1) + '-qator') + ', ' + (n[0] === 'obj' ? ON[c].toLowerCase() : c < 0 ? 'mezon nomi' : GN[c > 5 ? 1 : 0].toLowerCase() + ' ' + DN[(c % 6) >> 1] + ' ' + (c % 2 ? "so'ngi" : 'avvali')) + ' katagidan'; }
   function varaq() {
     $('dlt').innerHTML = XV.map(function (v, i) { return '<button type="button" role="tab" aria-selected="' + (i === xv) + '" data-i="' + i + '">' + x(v.nom || i + 1) + '</button>'; }).join('');
     var q = XV[xv].q.slice(0, 400), K = Math.min(60, Math.max.apply(null, q.map(function (r) { return r.length; }).concat([1]))), n = nishon();
@@ -126,7 +155,7 @@
   function tekshiruv() {
     var T = R.tek.slice(); if (R.xom && R.xom.xato) T.unshift({ tur: 'info', m: tq(XX[R.xom.xato]) }); else if (!R.M.length && !R.Q.length) T = [{ tur: 'info', m: "Muassasalar va sonlarni kiriting. Jamilar shu yerda tekshirib boriladi." }];
     var ko = T.length > 14 ? T.length - 13 : 0; $('tek').innerHTML = T.slice(0, ko ? 13 : 14).map(function (t, i) { var b = t.joy && t.joy.length > 1 && HA.usul !== 'xom'; return '<li class="' + t.tur + '"><' + (b ? 'button type="button" data-i="' + i + '"' : 'div') + '>' + svg(t.tur) + '<span>' + x(t.m) + '</span></' + (b ? 'button' : 'div') + '></li>'; }).join('') + (ko ? '<li class="info"><div>' + svg('info') + '<span>Yana ' + ko + ' ta. Avval yuqoridagilarni tuzating.</span></div></li>' : '');
-    $('tek').onclick = function (e) { var b = e.target.closest('[data-i]'); if (!b) return; var j = T[+b.dataset.i].joy; tabga(j[0]); var k = kat(j); if (k) { k.focus(); k.scrollIntoView({ block: 'center', inline: 'center' }); } };
+    $('tek').onclick = function (e) { var b = e.target.closest('[data-i]'); if (!b) return; borish(T[+b.dataset.i].joy); };
     var h = $('xomh'); h.className = !R.xom || R.xom.xato ? R.xom && R.xom.xato !== 'bosh' ? 'x' : '' : 'ok'; h.textContent = R.xom ? tq(R.xom.xato ? R.xom.xato === 'bosh' ? '' : XX[R.xom.xato] : R.xom.olindi + ' / ' + R.xom.jami + ' qator olindi, ' + R.xom.mez.length + ' ta mezon: ' + R.xom.mez.map(function (m) { return m.nom; }).join(', ') + '.') : '';
   }
 
@@ -140,14 +169,16 @@
   }
   $('gtab').addEventListener('click', function (e) { var b = e.target.closest('[data-k]'); if (!b) return; gt = b.dataset.k; diagramma(); $('gtab').querySelector('[aria-selected=true]').focus({ preventScroll: true }); });
   function sonlar() {
-    var a = R.bosq[0], b = R.bosq[1]; if (!a && !b) { $('son').innerHTML = '<p class="bosh">' + tq("Muassasalar jadvali to'lgach, natija shu yerda chiqadi.") + '</p>'; return; }
+    var a = R.bosq[0], b = R.bosq[1]; if (!a && !b) { $('son').innerHTML = '<p class="bosh">' + tq("Mezonlar jadvali to'lgach, natija shu yerda chiqadi.") + '</p>'; return; }
     function q(n, f, cl) { return '<tr' + (cl ? ' class="b"' : '') + '><th scope="row">' + n + '</th>' + [a, b].map(function (z) { return '<td>' + (z ? f(z) : '—') + '</td>'; }).join('') + '</tr>'; }
     function qr(h, p) { return '<small' + (h ? ' class="ha"' : '') + '>' + (h ? 'ahamiyatli' : 'ahamiyatli emas') + ', p ' + x(A.pson(p, .05)) + '</small>'; }
     $('son').innerHTML = '<table><thead><tr><th></th><th scope="col">avval</th><th scope="col">' + tq("so'ng") + '</th></tr></thead><tbody>' +
       q('Styudent T', function (z) { return z.T === null ? '—' : N(z.T, 3) + qr(z.ta, z.pt); }, 1) + q('Pirson χ²', function (z) { return z.q === null ? '—' : N(z.q, 3) + qr(z.qa, z.pq); }, 1) +
       q('Kritik t, r', function (z) { return N(z.tk, 3) + '; ' + z.r; }) + q('Tajriba, X', function (z) { return N(z.x.X, 3) + ' <i>(' + N(z.x.f, 1) + '%)</i>'; }) + q('Nazorat, Y', function (z) { return N(z.y.X, 3) + ' <i>(' + N(z.y.f, 1) + '%)</i>'; }) + q('Variatsiya Cx, Cy', function (z) { return N(z.x.C, 2) + '; ' + N(z.y.C, 2) + '%'; }) + q('Samaradorlik', function (z) { return N(z.sam, 3); }) + q('Bilish darajasi', function (z) { return N(z.bil, 3); }) + '</tbody></table>';
   }
+  function borish(j) { tabga(j[0]); var k = kat(j); if (k) { k.focus(); k.scrollIntoView({ block: 'center', inline: 'center' }); } }
   function hujjat() {
+    var km = $('kam'); km.hidden = !R.kam; if (R.kam) { km.innerHTML = '<div><b>' + tq("Hozircha jadvallar chiqdi. Formulalar, hisob qadamlari va xulosa uchun yana son kerak.") + '</b><p>' + x(tq(R.kam.m)) + '</p></div>' + (R.kam.joy && R.kam.joy.length > 1 ? '<button type="button" class="th-k">' + tq("O'sha joyga o'tish") + '</button>' : ''); var kb = km.querySelector('button'); if (kb) kb.onclick = function () { borish(R.kam.joy); }; }
     var v = $('varaq'), bl = TH.B(R); v.className = 'th-varaq dh-varaq' + (HA.namuna ? ' nm' : ''); v.innerHTML = TH.W.html(bl, function (k) { return TH.R(k, R, { w: 640, mavzu: 'qogoz' }).svg; });
     var xl = H.xulosa(R).map(tq); $('xul').innerHTML = xl.length ? xl.map(function (s) { return '<p>' + x(s) + '</p>'; }).join('') : '<p style="color:var(--mut)">' + tq("Tajriba so'ngi sonlari to'liq kiritilgach chiqadi.") + '</p>';
     $('word').disabled = HA.namuna || !R.tayyor; hol(HA.namuna ? 'Namuna Word faylga chiqmaydi.' : R.xato ? 'Avval tekshiruvdagi xatolarni tuzating: ' + R.xato + ' ta.' : !R.tayyor ? "Buning uchun respondentlar soni va tajriba so'ngi sonlari to'liq bo'lishi kerak." : '', 'whol');
@@ -175,7 +206,7 @@
   ['f', 's', 'q', 'y'].forEach(function (k) { $('r-' + k).addEventListener('input', reja); });
 
   /* ---------- yangilash ---------- */
-  var kt = 0, kd = false; function kechik(d) { kd = kd || !!d; clearTimeout(kt); kt = setTimeout(function () { var m = R.M.length; R = H.hisobla(HA); if (kd || tab === 'kes' && m !== R.M.length) daftar(); else belgila(); kd = false; qolgan(); saqla(); }, 120); }
+  var kt = 0, kd = false; function kechik(d) { kd = kd || !!d; clearTimeout(kt); kt = setTimeout(function () { var m = tuzilma(); R = H.hisobla(HA); if (kd || tab !== 'mez' && m !== tuzilma()) daftar(); else belgila(); kd = false; qolgan(); saqla(); }, 120); }
   function qolgan() { tekshiruv(); diagramma(); sonlar(); hujjat(); $('nam').hidden = !HA.namuna; $('namq').hidden = HA.namuna; }
   function hamma() { clearTimeout(kt); R = H.hisobla(HA); daftar(); qolgan(); saqla(); }
   function maydon() { ['mavzu', 'metodika', 'bolim', 'kim', 'xom', 'yu', 'or'].forEach(function (k) { $('f-' + k).value = HA[k]; }); }
