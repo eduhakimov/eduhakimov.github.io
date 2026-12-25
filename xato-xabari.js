@@ -18,10 +18,10 @@
   var TEST = /^\/(testlar|test-master|lingvix-listening|lingvix-reading)(\/|$)/;
 
   var T = {
-    uz: { b: 'Matnda xato yoki tushunarsiz joy bormi?', k: 'Uni belgilab, Ctrl+Enter bosing', m: "Uni belgilang va chiqqan tugmani bosing", y: 'yoki shu yerga yozing', t: 'Xato haqida xabar', h: 'Xato haqida xabar berish', s: 'Belgilangan joy', i: "Qanday bo'lishi kerak? (ixtiyoriy)", i2: 'Xato qayerda va nimada?', g: 'Yuborish', w: 'Yuborilmoqda…', c: 'Bekor qilish', x: 'Yopish', p: 'Muallifga shu matn, izohingiz va sahifa manzili boradi. Ismingiz yuborilmaydi.', ok: 'Rahmat! Xabaringiz muallifga yetib bordi.', bosh: "Xatoni bir-ikki so'z bilan yozing.", net: "Yuborilmadi. Internetni tekshirib, qayta urinib ko'ring.", em: "Xabar to'g'ridan to'g'ri bormadi. Uni pochta orqali yuborsangiz bo'ladi, matni tayyor.", gm: 'Gmail orqali', po: 'Pochta ilovasida', kop: "Bugun ko'p xabar yubordingiz, rahmat. Ertaga davom ettirsangiz bo'ladi.", mav: 'Saytdagi xato', ya: 'ta yangi xato xabari', oc: "Ko'rish" },
-    en: { b: 'Spotted a mistake or an unclear translation?', k: 'Select it and press Ctrl+Enter', m: 'Select it and tap the button that appears', y: 'or write here', t: 'Report a mistake', h: 'Report a mistake', s: 'Selected text', i: 'How should it read? (optional)', i2: 'Where is the mistake, and what is wrong?', g: 'Send', w: 'Sending…', c: 'Cancel', x: 'Close', p: 'The author receives this text, your comment and the page address. Your name is not sent.', ok: 'Thank you! Your report has reached the author.', bosh: 'Please describe the mistake in a word or two.', net: 'Not sent. Check your internet connection and try again.', em: 'The report could not be sent directly. You can send it by email; the text is ready.', gm: 'Use Gmail', po: 'Use mail app', kop: 'You have sent many reports today, thank you. You can continue tomorrow.', mav: 'Mistake on the site', ya: 'new mistake reports', oc: 'View' },
-    ru: { b: 'Заметили ошибку или неясный перевод?', k: 'Выделите текст и нажмите Ctrl+Enter', m: 'Выделите текст и нажмите появившуюся кнопку', y: 'или напишите здесь', t: 'Сообщить об ошибке', h: 'Сообщить об ошибке', s: 'Выделенный текст', i: 'Как должно быть? (необязательно)', i2: 'Где ошибка и в чём она?', g: 'Отправить', w: 'Отправляется…', c: 'Отмена', x: 'Закрыть', p: 'Автор получит этот текст, ваш комментарий и адрес страницы. Ваше имя не отправляется.', ok: 'Спасибо! Сообщение дошло до автора.', bosh: 'Опишите ошибку хотя бы парой слов.', net: 'Не отправлено. Проверьте интернет и попробуйте ещё раз.', em: 'Отправить напрямую не удалось. Можно отправить по почте, текст уже готов.', gm: 'Через Gmail', po: 'В почтовой программе', kop: 'Сегодня вы отправили много сообщений, спасибо. Продолжить можно завтра.', mav: 'Ошибка на сайте', ya: 'новых сообщений об ошибках', oc: 'Открыть' },
-    zh: { b: '发现错误或翻译不清楚的地方？', k: '选中文字并按 Ctrl+Enter', m: '选中文字，然后点按出现的按钮', y: '或在此填写', t: '报告错误', h: '报告错误', s: '选中的文字', i: '应该怎么写？（可选）', i2: '错误在哪里？是什么问题？', g: '发送', w: '正在发送…', c: '取消', x: '关闭', p: '作者会收到这段文字、您的说明和页面地址，不会收到您的姓名。', ok: '谢谢！您的反馈已送达作者。', bosh: '请简单说明错误。', net: '未能发送。请检查网络后重试。', em: '无法直接发送。您可以用电子邮件发送，内容已准备好。', gm: '用 Gmail 发送', po: '用邮件应用发送', kop: '您今天已发送很多反馈，谢谢。明天可以继续。', mav: '网站错误', ya: '条新的错误反馈', oc: '查看' }
+    uz: { oh: "Xato aytilgan so'z", oi: "To'g'risi qanday aytiladi? (ixtiyoriy)", b: 'Matnda xato yoki tushunarsiz joy bormi?', k: 'Uni belgilab, Ctrl+Enter bosing', m: "Uni belgilang va chiqqan tugmani bosing", y: 'yoki shu yerga yozing', t: 'Xato haqida xabar', h: 'Xato haqida xabar berish', s: 'Belgilangan joy', i: "Qanday bo'lishi kerak? (ixtiyoriy)", i2: 'Xato qayerda va nimada?', g: 'Yuborish', w: 'Yuborilmoqda…', c: 'Bekor qilish', x: 'Yopish', p: 'Muallifga shu matn, izohingiz va sahifa manzili boradi. Ismingiz yuborilmaydi.', ok: 'Rahmat! Xabaringiz muallifga yetib bordi.', bosh: "Xatoni bir-ikki so'z bilan yozing.", net: "Yuborilmadi. Internetni tekshirib, qayta urinib ko'ring.", em: "Xabar to'g'ridan to'g'ri bormadi. Uni pochta orqali yuborsangiz bo'ladi, matni tayyor.", gm: 'Gmail orqali', po: 'Pochta ilovasida', kop: "Bugun ko'p xabar yubordingiz, rahmat. Ertaga davom ettirsangiz bo'ladi.", mav: 'Saytdagi xato', ya: 'ta yangi xato xabari', oc: "Ko'rish" },
+    en: { oh: "Mispronounced word", oi: "How should it be pronounced? (optional)", b: 'Spotted a mistake or an unclear translation?', k: 'Select it and press Ctrl+Enter', m: 'Select it and tap the button that appears', y: 'or write here', t: 'Report a mistake', h: 'Report a mistake', s: 'Selected text', i: 'How should it read? (optional)', i2: 'Where is the mistake, and what is wrong?', g: 'Send', w: 'Sending…', c: 'Cancel', x: 'Close', p: 'The author receives this text, your comment and the page address. Your name is not sent.', ok: 'Thank you! Your report has reached the author.', bosh: 'Please describe the mistake in a word or two.', net: 'Not sent. Check your internet connection and try again.', em: 'The report could not be sent directly. You can send it by email; the text is ready.', gm: 'Use Gmail', po: 'Use mail app', kop: 'You have sent many reports today, thank you. You can continue tomorrow.', mav: 'Mistake on the site', ya: 'new mistake reports', oc: 'View' },
+    ru: { oh: "Неверно произнесённое слово", oi: "Как правильно произносится? (необязательно)", b: 'Заметили ошибку или неясный перевод?', k: 'Выделите текст и нажмите Ctrl+Enter', m: 'Выделите текст и нажмите появившуюся кнопку', y: 'или напишите здесь', t: 'Сообщить об ошибке', h: 'Сообщить об ошибке', s: 'Выделенный текст', i: 'Как должно быть? (необязательно)', i2: 'Где ошибка и в чём она?', g: 'Отправить', w: 'Отправляется…', c: 'Отмена', x: 'Закрыть', p: 'Автор получит этот текст, ваш комментарий и адрес страницы. Ваше имя не отправляется.', ok: 'Спасибо! Сообщение дошло до автора.', bosh: 'Опишите ошибку хотя бы парой слов.', net: 'Не отправлено. Проверьте интернет и попробуйте ещё раз.', em: 'Отправить напрямую не удалось. Можно отправить по почте, текст уже готов.', gm: 'Через Gmail', po: 'В почтовой программе', kop: 'Сегодня вы отправили много сообщений, спасибо. Продолжить можно завтра.', mav: 'Ошибка на сайте', ya: 'новых сообщений об ошибках', oc: 'Открыть' },
+    zh: { oh: "读错的词", oi: "正确读音是什么？（可选）", b: '发现错误或翻译不清楚的地方？', k: '选中文字并按 Ctrl+Enter', m: '选中文字，然后点按出现的按钮', y: '或在此填写', t: '报告错误', h: '报告错误', s: '选中的文字', i: '应该怎么写？（可选）', i2: '错误在哪里？是什么问题？', g: '发送', w: '正在发送…', c: '取消', x: '关闭', p: '作者会收到这段文字、您的说明和页面地址，不会收到您的姓名。', ok: '谢谢！您的反馈已送达作者。', bosh: '请简单说明错误。', net: '未能发送。请检查网络后重试。', em: '无法直接发送。您可以用电子邮件发送，内容已准备好。', gm: '用 Gmail 发送', po: '用邮件应用发送', kop: '您今天已发送很多反馈，谢谢。明天可以继续。', mav: '网站错误', ya: '条新的错误反馈', oc: '查看' }
   };
   function ol(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function til() { var l = (R.lang || '').slice(0, 2).toLowerCase(); if (!T[l]) l = ol('eduhakimov.lang'); return T[l] ? l : 'uz'; }
@@ -82,11 +82,11 @@
     if (ochiq) return; hapYop();
     var l = L(), h = el('div'), oldingi = D.activeElement, r, d; h.id = 'eh-xato'; if (!dark()) h.className = 'yo'; r = h.attachShadow({ mode: 'open' });
     r.appendChild(el('style', '', USLUB)); d = el('dialog'); d.setAttribute('aria-labelledby', 'h'); r.appendChild(d);
-    var sar = el('h2', '', l.h); sar.id = 'h'; d.appendChild(sar);
+    var sar = el('h2', '', tn && tn.v ? l.oh : l.h); sar.id = 'h'; d.appendChild(sar);
     var x = el('button', 'x'); x.type = 'button'; x.setAttribute('aria-label', l.x); x.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'; d.appendChild(x);
     var f = el('form'); f.noValidate = true; d.appendChild(f);
     if (tn) { var q = el('div', 'q'); q.setAttribute('role', 'group'); q.setAttribute('aria-label', l.s); q.appendChild(D.createTextNode(tn.a)); q.appendChild(el('mark', '', tn.m)); q.appendChild(D.createTextNode(tn.z)); f.appendChild(q); }
-    var lb = el('label', '', tn ? l.i : l.i2), ta = el('textarea'); lb.htmlFor = 'i'; ta.id = 'i'; ta.maxLength = 500; f.appendChild(lb); f.appendChild(ta);
+    var lb = el('label', '', tn && tn.v ? l.oi : tn ? l.i : l.i2), ta = el('textarea'); lb.htmlFor = 'i'; ta.id = 'i'; ta.maxLength = 500; f.appendChild(lb); f.appendChild(ta);
     f.appendChild(el('p', 'p', l.p));
     var s = el('p', 's'); s.setAttribute('role', 'status'); d.appendChild(s);
     var t = el('div', 't'), g = el('button', 'g', l.g), c = el('button', '', l.c); g.type = c.type = 'button'; t.appendChild(g); t.appendChild(c); d.appendChild(t);
@@ -97,14 +97,15 @@
     x.onclick = c.onclick = yop;
     function ket() {
       if (g.disabled) return;
-      var iz = kes(ta.value.trim(), 500), o = holat();
+      var iz = kes((tn && tn.v ? '[Ovoz ' + tn.v + '] ' : '') + ta.value.trim(), 500), o = holat(), ozi = window.SSO && SSO.user && SSO.user.email === MUALLIF;
       if (!tn && iz.length < 3) { yoz(l.bosh, 'xa'); ta.focus(); return; }
-      if (o.n >= KUNIGA) { yoz(l.kop, 'xa'); return; }
+      if (o.n >= KUNIGA && !ozi) {   // muallif darslarini tekshirayotganda cheklanmaydi
+        yoz(l.kop, 'xa'); return; }
       var v = { p: PATH.slice(0, 200), n: kes(toza(D.title), 160), m: tn ? tn.m : '', a: tn ? kes(tn.a + tn.m + tn.z, 500) : '', i: iz, l: til() };
       g.disabled = true; g.textContent = l.w; yoz('');
       yubor(v).then(function () {
         o.n++; try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { }
-        f.hidden = true; g.remove(); c.textContent = l.x; yoz(l.ok, 'ok'); c.focus();
+        f.hidden = true; g.remove(); c.textContent = l.x; yoz(l.ok, 'ok'); c.focus(); if (tn && tn.ok) tn.ok();
       }, function (e) {
         g.disabled = false; g.textContent = l.g;
         if (!e.kod && !MAHALLIY) { yoz(l.net, 'xa'); return; }
@@ -121,6 +122,8 @@
     if (d.showModal) d.showModal(); else d.setAttribute('open', '');
     ta.focus({ preventScroll: true });
   }
+
+  window.EHXato = oyna;   // ovoz-dars.js: xato aytilgan so'z {m, a, z, v: vaqt, ok: yuborilgach}
 
   /* ---------- Ctrl+Enter (Mac: Cmd+Enter). Kod muharrirlari o'z Ctrl+Enter'ini saqlab qoladi ---------- */
   window.addEventListener('keydown', function (e) {
