@@ -137,3 +137,18 @@
   });
 })();
 ;(function(){var s=document.createElement('script');s.src='/himoya.js';document.head.appendChild(s);})(); /* kontent himoyasi */
+
+/* Rasm havolalari: bosilganda rasm alohida sahifada emas, shu yerdagi ko'rgichda ochiladi (rasm-korgich.js, birinchi bosishda yuklanadi). */
+(function () {
+  'use strict';
+  var yuk = null, MOS = /\.(webp|png|jpe?g)$/i;
+  function ol() {
+    return yuk || (yuk = new Promise(function (ha, yoq) { var s = document.createElement('script'); s.src = '/rasm-korgich.js'; s.onload = ha; s.onerror = function () { yuk = null; yoq(); }; document.head.appendChild(s); }));
+  }
+  function top(e) { var a = e.target && e.target.closest ? e.target.closest('a[href]') : null; return a && !a.hasAttribute('download') && a.origin === location.origin && MOS.test(a.pathname) ? a : null; }
+  document.addEventListener('pointerover', function (e) { if (!yuk && top(e)) ol().catch(function () {}); }, { passive: true });
+  document.addEventListener('click', function (e) {
+    var a = top(e); if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || !window.HTMLDialogElement) return;
+    e.preventDefault(); ol().then(function () { window.EH_KORGICH(a); }).catch(function () { location.href = a.href; });
+  });
+})();

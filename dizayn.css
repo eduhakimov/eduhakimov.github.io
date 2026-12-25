@@ -376,3 +376,4 @@ a{color:var(--acct)}
 @media (max-width:760px){.kurslar.ing{grid-template-columns:1fr}}
 body>.foot{width:min(1040px,calc(100% - 40px));margin-inline:auto}
 @media (max-width:760px){.stats:not(.raqam) div:nth-child(3),.stats:not(.raqam) div:nth-child(5){border-left:1px solid var(--line)}}
+.shots a{cursor:zoom-in}
