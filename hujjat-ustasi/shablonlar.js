@@ -306,6 +306,7 @@
     M.forEach(function (m) {
       if (m.hosila) return;
       var x = raw[m.id];
+      if (m.tur === 'rasm') { d[m.id] = /^data:image\/jpeg;base64,/.test(x) ? x : ''; return; }
       if (x == null) x = m.bugun ? bugun() : m.boshlangich;
       if (m.tur === 'takror') { x = (Array.isArray(x) ? x : []).map(T.uchsiz); d[m.id] = x.filter(Boolean); if (!d[m.id].length && m.majburiy) { xato[m.id] = 1; d[m.id] = m.namuna.map(T.toza); yoq[m.id] = d[m.id]; } return; }
       if (bosh(x)) { if (m.majburiy) { xato[m.id] = 1; d[m.id] = T.toza(namuna(m, v) || ''); yoq[m.id] = d[m.id]; } else d[m.id] = ''; }

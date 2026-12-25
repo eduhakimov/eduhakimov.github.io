@@ -51,6 +51,7 @@
     ObIsh:          { nom: "Ma'lumotnoma: mehnat faoliyati", keyin: 6, tekis: 'both' },
     ObPasport:      { nom: "Ma'lumotnoma: pasport va telefon", oldin: 28, qalin: 1, tab: [[6.35, 'left']] },
     CvRasm:         { nom: 'CV: rasm', font: 'Calibri', ong: 1.1, keyin: 12, tekis: 'center', rang: 'D7E1EA', quti: '5B6B78' },
+    CvSurat:        { nom: 'CV: 3x4 rasm', font: 'Calibri', keyin: 12 },
     CvYonNom:       { nom: 'CV: yon sarlavha', font: 'Calibri', kegl: 1.5, oldin: 12, keyin: 4, qalin: 1, rang: 'FFFFFF', keyingi: 1 },
     CvYon:          { nom: 'CV: yon matn', font: 'Calibri', kegl: -0.5, keyin: 3, rang: 'D7E1EA', yorug: 1 },
     CvIsm:          { nom: 'CV: ism', font: 'Calibri', kegl: 14.5, keyin: 2, qalin: 1, rang: '1B2A41' },
@@ -197,6 +198,13 @@
 
   /* jadval: eni - ustun ulushlari (jami 1), chegara - chiziqli yoki chiziqsiz, fon - bosh qator rangi. Undan keyin Word abzas talab qiladi.
      katak: { uslub, matn } yoki { satr: [{ uslub, matn, boshi }] } ; bitta katakli qator butun enini egallaydi */
+  /* surat: { surat: 'data:image/jpeg;base64,...', en, bo } sm. Fayl ichiga word/media ga tushadi */
+  var media = [];
+  function suratXml(m) {
+    var n = media.push(m.surat), c = Math.round(m.en * 360000), b = Math.round(m.bo * 360000), A = 'http://schemas.openxmlformats.org/drawingml/2006/', o = '<a:ext cx="' + c + '" cy="' + b + '"/>';
+    return '<w:r><w:drawing><wp:inline xmlns:wp="' + A + 'wordprocessingDrawing" distT="0" distB="0" distL="0" distR="0"><wp:extent cx="' + c + '" cy="' + b + '"/><wp:docPr id="' + n + '" name="Rasm ' + n + '" descr="3x4 rasm"/><a:graphic xmlns:a="' + A + 'main"><a:graphicData uri="' + A + 'picture"><pic:pic xmlns:pic="' + A + 'picture"><pic:nvPicPr><pic:cNvPr id="' + n + '" name="rasm' + n + '.jpg"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="m' + n + '"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/>' + o + '</a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>';
+  }
+  function baytlar(u) { var s = atob(u.slice(u.indexOf(',') + 1)), b = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b; }
   function satrlar(k) { return k.satr || k.matn.split('\n').map(function (m) { return { uslub: k.uslub, matn: m }; }); }
   function jadval(b, o) {
     var en = tw(o.eni - o.left - o.right), U = b.eni.map(function (e) { return Math.round(e * en); });
@@ -206,14 +214,14 @@
         var keng = q.length === 1 && U.length > 1, rang = b.fon && (!n || keng);
         return '<w:tr><w:trPr>' + (b.boy > 20 ? '' : '<w:cantSplit/>') + (b.boy ? '<w:trHeight w:val="' + tw(b.boy - (q[0].chet ? q[0].chet[0] : 0)) + '" w:hRule="atLeast"/>' : '') + (b.chegara && !n ? '<w:tblHeader/>' : '') + '</w:trPr>' + q.map(function (k, i) {
           return '<w:tc><w:tcPr><w:tcW w:w="' + (keng ? en : U[i]) + '" w:type="dxa"/>' + (keng ? '<w:gridSpan w:val="' + U.length + '"/>' : '') + (k.rasm ? '<w:tcBorders>' + ['top', 'left', 'bottom', 'right'].map(function (t) { return '<w:' + t + ' w:val="single" w:sz="4" w:space="0" w:color="A6A6A6"/>'; }).join('') + '</w:tcBorders>' : '') + (rang || k.fon ? '<w:shd w:val="clear" w:color="auto" w:fill="' + (k.fon || b.fon) + '"/>' : '') + (k.chet ? '<w:tcMar>' + [['top', 0], ['left', 3], ['right', 1]].map(function (t) { return '<w:' + t[0] + ' w:w="' + tw(k.chet[t[1]]) + '" w:type="dxa"/>'; }).join('') + '</w:tcMar>' : '') + (b.chegara || k.rasm ? '<w:vAlign w:val="center"/>' : '') + '</w:tcPr>' +
-            satrlar(k).map(function (m) { return abzas(m.uslub, (m.boshi ? run(m.boshi + ' ', '<w:rStyle w:val="Strong"/>') : '') + run(m.matn || (m.boshi ? '' : '\u00a0'), null, USLUB[m.uslub].yorug)); }).join('') + '</w:tc>';
+            satrlar(k).map(function (m) { return abzas(m.uslub, m.surat ? suratXml(m) : (m.boshi ? run(m.boshi + ' ', '<w:rStyle w:val="Strong"/>') : '') + run(m.matn || (m.boshi ? '' : '\u00a0'), null, USLUB[m.uslub].yorug)); }).join('') + '</w:tc>';
         }).join('') + '</w:tr>';
       }).join('') + '</w:tbl>' + abzas('Oxiri', '');
   }
 
   /* Titulning shahar-yili alohida bo'lim (section) kolontitulida: mavzu uzaysa ham varaq pastida turadi */
   function yig(model, o) {
-    sanoq = 0; var body = '', oyoq = [], n = 0, id = 1;
+    sanoq = 0; media = []; var body = '', oyoq = [], n = 0, id = 1;
     var tana = function (pastki) {
       return '<w:pgSz ' + (o.eni > o.boyi ? 'w:w="16839" w:h="11907" w:orient="landscape"' : 'w:w="11907" w:h="16839"') + '/><w:pgMar w:top="' + tw(o.top) + '" w:right="' + tw(o.right) + '" w:bottom="' + tw(o.bottom) + '" w:left="' + tw(o.left) + '" w:header="720" w:footer="' + (pastki ? tw(o.bottom) : 720) + '" w:gutter="0"/>';
     };
@@ -269,7 +277,7 @@
     var T = new TextEncoder(), L = [], C = [], off = 0, N = Object.keys(f);
     function le(a) { var o = []; a.forEach(function (p) { for (var i = 0; i < p[1]; i++) o.push((p[0] / Math.pow(256, i)) & 255); }); return Uint8Array.from(o); }
     N.forEach(function (n) {
-      var nb = T.encode(n), d = T.encode(f[n]), h = [[20, 2], [0x800, 2], [0, 2], [0, 2], [0x5c21, 2], [crc(d), 4], [d.length, 4], [d.length, 4], [nb.length, 2], [0, 2]];
+      var nb = T.encode(n), d = f[n] instanceof Uint8Array ? f[n] : T.encode(f[n]), h = [[20, 2], [0x800, 2], [0, 2], [0, 2], [0x5c21, 2], [crc(d), 4], [d.length, 4], [d.length, 4], [nb.length, 2], [0, 2]];
       L.push(le([[0x04034b50, 4]].concat(h)), nb, d);
       C.push(le([[0x02014b50, 4], [20, 2]].concat(h, [[0, 2], [0, 2], [0, 2], [0, 4], [off, 4]])), nb);
       off += 30 + nb.length + d.length;
@@ -290,8 +298,9 @@
     qism('numbering.xml', 'numbering', raqamlash(o), 'n1', 'numbering');
     qism('settings.xml', 'settings', D + '<w:settings ' + W + '><w:zoom w:percent="100"/><w:defaultTabStop w:val="709"/><w:characterSpacingControl w:val="doNotCompress"/><w:compat><w:doNotExpandShiftReturn/><w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/><w:compatSetting w:name="overrideTableStyleFontSizeAndJustification" w:uri="http://schemas.microsoft.com/office/word" w:val="1"/><w:compatSetting w:name="enableOpenTypeFeatures" w:uri="http://schemas.microsoft.com/office/word" w:val="1"/><w:compatSetting w:name="doNotFlipMirrorIndents" w:uri="http://schemas.microsoft.com/office/word" w:val="1"/></w:compat><w:themeFontLang w:val="uz-Latn-UZ"/><w:decimalSymbol w:val=","/><w:listSeparator w:val=";"/></w:settings>', 't1', 'settings');
     h.oyoq.forEach(function (p, i) { qism('footer' + (i + 1) + '.xml', 'footer', D + '<w:ftr ' + W + '>' + p + '</w:ftr>', 'f' + (i + 1), 'footer'); });
+    media.forEach(function (u, i) { f['word/media/rasm' + (i + 1) + '.jpg'] = baytlar(u); rl += '<Relationship Id="m' + (i + 1) + '" Type="' + REL + 'image" Target="media/rasm' + (i + 1) + '.jpg"/>'; });
     f['docProps/core.xml'] = D + '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>' + x(model.nom || '') + '</dc:title></cp:coreProperties>';
-    f['[Content_Types].xml'] = D + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>' + ov + '</Types>';
+    f['[Content_Types].xml'] = D + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>' + (media.length ? '<Default Extension="jpg" ContentType="image/jpeg"/>' : '') + '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>' + ov + '</Types>';
     f['word/_rels/document.xml.rels'] = D + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + rl + '</Relationships>';
     return zip(f);
   }

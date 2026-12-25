@@ -40,6 +40,7 @@
   function maydon(m, q) {
     var x = xom()[m.id], id = idsi(m), o, quti;
     if (m.tur === 'takror') return takror(m, x);
+    if (m.tur === 'rasm') return rasmM(m, x);
     if (m.tur === 'tanlov') {
       o = el('select', { id: id }, [el('option', { value: '', text: T('Tanlang') })].concat(m.tanlov.map(function (t) { return el('option', { value: t[0], text: T(t[1]) }); })));
     } else if (m.tur === 'uzun') o = el('textarea', { id: id, rows: 3, placeholder: HU.namuna(m, v) || null });
@@ -53,6 +54,37 @@
       m.taklif ? el('datalist', { id: id + '-r' }, m.taklif.map(function (t) { return el('option', { value: t }); })) : null,
       el('div', { id: id + '-y' }, [m.yordam ? el('p', { 'class': 'hu-y', text: T(m.yordam) }) : null, el('p', { 'class': 'hu-x', id: id + '-x', hidden: true })])]);
     return quti;
+  }
+  /* 3x4 rasm: brauzerning o'zida kesiladi, hech qayerga yuborilmaydi. Surish: sichqon, barmoq yoki strelkalar */
+  function rasmM(m, x) {
+    var id = idsi(m), EN = 540, BO = 720, im = null, k = 1, dx = 0, dy = 0, bosh = null;
+    var c = el('canvas', { width: EN, height: BO, tabindex: 0, role: 'img', 'aria-label': T("3x4 rasm. Surish uchun strelkalarni bosing") }), g = c.getContext('2d');
+    var f = el('input', { id: id, type: 'file', accept: 'image/*', 'class': 'hu-fayl', tabindex: -1, 'aria-hidden': 'true' }), xe = el('p', { 'class': 'hu-x', id: id + '-x', hidden: true });
+    var z = el('input', { type: 'range', id: id + '-z', min: 1, max: 4, step: 0.01, value: 1 });
+    var tan = el('button', { type: 'button', 'class': 'hu-ikki', onclick: function () { f.click(); } }), och = el('button', { type: 'button', 'class': 'hu-ikki', text: T("Rasmni olib tashlash"), onclick: function () { im = null; xe.hidden = true; qoy(m, ''); holat(); tan.focus(); } });
+    var soz = el('div', { 'class': 'hu-rs' }, [el('label', { 'for': id + '-z', text: T("Kattalashtirish") }), z, el('p', { 'class': 'hu-y', text: T("Yuzni o'rtaga keltirish uchun rasmni suring.") })]);
+    function chiz() {
+      var s = Math.max(EN / im.naturalWidth, BO / im.naturalHeight) * k, w = im.naturalWidth * s, h = im.naturalHeight * s;
+      dx = Math.max(EN - w, Math.min(0, dx)); dy = Math.max(BO - h, Math.min(0, dy));
+      g.fillStyle = '#fff'; g.fillRect(0, 0, EN, BO); g.drawImage(im, dx, dy, w, h);
+    }
+    function saqla() { qoy(m, c.toDataURL('image/jpeg', 0.88)); }
+    function kat(y) { var e = y / k; dx = EN / 2 - (EN / 2 - dx) * e; dy = BO / 2 - (BO / 2 - dy) * e; k = y; chiz(); }
+    function holat() { c.hidden = soz.hidden = och.hidden = !im; tan.textContent = T(im ? "Boshqa rasm tanlash" : "Rasm tanlash"); }
+    function ol2(u, yangi) {
+      var r = new Image();
+      r.onload = function () { im = r; k = 1; z.value = 1; var s = Math.max(EN / r.naturalWidth, BO / r.naturalHeight); dx = (EN - r.naturalWidth * s) / 2; dy = (BO - r.naturalHeight * s) / 4; chiz(); holat(); xe.hidden = true; if (yangi) { URL.revokeObjectURL(u); saqla(); } };
+      r.onerror = function () { if (yangi) { URL.revokeObjectURL(u); xe.textContent = T("Bu rasm ochilmadi. JPG yoki PNG rasm tanlang."); xe.hidden = false; } };
+      r.src = u;
+    }
+    f.addEventListener('change', function () { if (f.files[0]) ol2(URL.createObjectURL(f.files[0]), true); f.value = ''; });
+    z.addEventListener('input', function () { kat(+z.value); }); z.addEventListener('change', saqla);
+    c.addEventListener('pointerdown', function (e) { bosh = [e.clientX - dx * c.clientWidth / EN, e.clientY - dy * c.clientWidth / EN]; c.setPointerCapture(e.pointerId); });
+    c.addEventListener('pointermove', function (e) { if (!bosh) return; var n = EN / c.clientWidth; dx = (e.clientX - bosh[0]) * n; dy = (e.clientY - bosh[1]) * n; chiz(); });
+    ['pointerup', 'pointercancel'].forEach(function (t) { c.addEventListener(t, function () { if (bosh) { bosh = null; saqla(); } }); });
+    c.addEventListener('keydown', function (e) { var y = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, -12], ArrowDown: [0, 12] }[e.key]; if (!y) return; e.preventDefault(); dx += y[0]; dy += y[1]; chiz(); saqla(); });
+    holat(); if (x) ol2(x);
+    return el('div', { 'class': 'hu-m hu-rasm' }, [el('span', { 'class': 'hu-lb' }, [document.createTextNode(T(m.nom)), el('i', { text: ' (' + T("ixtiyoriy") + ')' })]), el('div', { 'class': 'hu-rq2' }, [c, el('div', {}, [soz, el('div', { 'class': 'hu-rt' }, [tan, och]), f, xe, el('p', { 'class': 'hu-y', text: T(m.yordam) })])])]);
   }
   function takror(m, x) {
     var L = (x && x.length ? x : ['', '', '']).slice(), r = el('div', { 'class': 'hu-tk' }), id = idsi(m), qut;
@@ -126,7 +158,7 @@
     b.qator.forEach(function (q, n) {
       var keng = q.length === 1 && b.eni.length > 1;
       t.appendChild(el('tr', { style: b.boy ? 'height:' + b.boy + 'cm' : null }, q.map(function (k) {
-        return el('td', { colspan: keng ? b.eni.length : null, 'class': k.rasm ? 'rasm' : null, style: ((k.fon || b.fon && (!n || keng)) ? 'background:#' + (k.fon || b.fon) + ';' : '') + (k.chet ? 'padding:' + k.chet.join('cm ') + 'cm' : '') || null }, HU.satrlar(k).map(function (m) { var p = el('p', { 'class': 'v-' + m.uslub + (b.q === faolQism ? ' faol' : ''), 'data-q': b.q }); parcha(p, m.matn || (m.boshi ? '' : '\u00a0')); kuchli(p, m); return p; }));
+        return el('td', { colspan: keng ? b.eni.length : null, 'class': k.rasm ? 'rasm' : null, style: ((k.fon || b.fon && (!n || keng)) ? 'background:#' + (k.fon || b.fon) + ';' : '') + (k.chet ? 'padding:' + k.chet.join('cm ') + 'cm' : '') || null }, HU.satrlar(k).map(function (m) { var p = el('p', { 'class': 'v-' + m.uslub + (b.q === faolQism ? ' faol' : ''), 'data-q': b.q }); if (m.surat) { p.appendChild(el('img', { 'class': 'hu-surat', src: m.surat, alt: T("3x4 rasm"), style: 'width:' + m.en + 'cm;height:' + m.bo + 'cm' })); return p; } parcha(p, m.matn || (m.boshi ? '' : '\u00a0')); kuchli(p, m); return p; }));
       })));
     });
     return t;
@@ -265,7 +297,8 @@
     c.style.cssText = 'display:block;position:absolute;left:-9999px;top:0;--k:1'; faolQism = ''; betlar(c, false, r.model); faolQism = f; c.style.cssText = '';
     document.title = r.nom;
     addEventListener('afterprint', function qayt() { document.title = t; removeEventListener('afterprint', qayt); });
-    window.print();
+    var R = [].slice.call(c.querySelectorAll('img'));   /* rasm chizilishga tayyor bo'lgach chop etiladi */
+    if (!R.length) window.print(); else Promise.all(R.map(function (i) { return i.decode().catch(function () { /* baribir chop etiladi */ }); })).then(function () { window.print(); });
   }
 
   /* ---------- yozilish tartibi: ro'yxat hujjatning o'zidan, o'lchamlar USLUB dan ---------- */
@@ -372,7 +405,7 @@
   function hammasi() { boshi(); forma(); yangila(true); sozlar(); tartib(); }
   function til() {   /* tarjima fayli faqat kerak bo'lganda yuklanadi */
     if (!window.I18N || window.I18N.lang() === 'uz' || til.yuk) return;
-    til.yuk = 1; document.head.appendChild(el('script', { src: '../i18n/hujjat-ustasi.js?v=7', onload: function () { katalog(); if (topil(location.hash.slice(1))) hammasi(); } }));
+    til.yuk = 1; document.head.appendChild(el('script', { src: '../i18n/hujjat-ustasi.js?v=8', onload: function () { katalog(); if (topil(location.hash.slice(1))) hammasi(); } }));
   }
 
   yukla(location.hash.slice(1)); katalog(); korinish(); til();

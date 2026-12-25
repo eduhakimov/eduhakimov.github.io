@@ -132,6 +132,8 @@ Ariza, tushuntirish xati, murojaat va sud arizalari uchun. Kimga va kimdan bitta
 - CV: A4, hoshiyasiz (`sahifa.qatiq`), chap ustun 6,6 sm `1B2A41`, Calibri 10,5 pt. Jadval katagi: `fon`, `chet` (sm), `rasm`; qator balandligi `boy` (Word katak hoshiyasini unga qo'shadi).
 - Shapka: bitta abzas, `bolak: ['kimga', 'kimdan']` va matnda U+E002; ekranda har bo'lak o'z maydonini ochadi, Word'ga belgi yozilmaydi.
 
+- Rasm: maydon turi `rasm` (`RASM`), 540x720 JPEG, `__hu-profil` ichida faqat shu qurilmada. Satrda `{ surat, en, bo }` (sm); docx.js uni `word/media` ga qo'yadi. Namuna va bo'sh shablonga tushmaydi.
+
 ## 7. Til qoidalari (`til.js`)
 
 - Tutuq belgisi: `o'`, `g'` -> `o‘`, `g‘`; boshqa joyda `’`. Foydalanuvchi qaysi belgi bilan yozsa ham, natija bir xil.
