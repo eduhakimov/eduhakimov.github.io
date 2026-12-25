@@ -76,6 +76,62 @@
     }).catch(function (e) { xabar('kx', xato(e), 'xa'); }).then(function () { i.value = ''; });
   };
 
+  /* ---------- Dars jadvali: kod, yozuvlarni yuklash, bog'lanishlar ----------
+     Qoida: Saytlar/dars-jadvali-qoidasi.txt. Yozuvlar ro'yxatini muallif ham ko'chirib ololmaydi, faqat bog'lanishlar ko'rinadi */
+  var DOCS = 'projects/tez-yozish/databases/(default)/documents', yuk = [];
+  function matn(f) { return f && f.stringValue || ''; }
+  function boglar() {
+    var h = [];
+    function bet(tk) { return SSO.baza('/ustozbog?pageSize=300' + (tk ? '&pageToken=' + encodeURIComponent(tk) : '')).then(function (j) { h = h.concat(j.documents || []); return j.nextPageToken ? bet(j.nextPageToken) : null; }); }
+    return bet().then(function () {
+      var ul = $('dr'); ul.textContent = '';
+      h = h.map(function (d) { var f = d.fields || {}; return { u: d.name.split('/').pop(), i: matn(f.i), h: matn(f.h), e: matn(f.e), n: matn(f.n), t: f.t && +f.t.integerValue || 0 }; }).sort(function (a, b) { return b.t - a.t; });
+      if (!h.length) ul.appendChild(el('li', 'bo', "Hali hech kim bog'lanmagan."));
+      h.forEach(function (o) {
+        var ok = o.h === 'ok', li = el('li', ok ? '' : 'be'), n = el('span', 'nm'), b = el('button', 'ol', ok ? 'Bekor qilish' : 'Blokdan chiqarish'), t = 0, asl = b.textContent, ism = o.i.replace(/-/g, ' ').toUpperCase(); b.type = 'button'; b.setAttribute('aria-label', ism + ': ' + asl);
+        n.appendChild(el('b', '', ism)); n.appendChild(el('small', '', (o.n ? o.n + ', ' : '') + o.e + ', ' + sana(o.t) + (ok ? '' : '. Bekor qilingan')));
+        b.onclick = function () {
+          if (!b.classList.contains('ha')) { b.classList.add('ha'); b.textContent = 'Ha, tasdiqlayman'; t = setTimeout(function () { b.classList.remove('ha'); b.textContent = asl; }, 5000); return; }
+          clearTimeout(t); b.disabled = true;
+          (ok ? SSO.baza(':commit', { writes: [{ update: { name: DOCS + '/ustozbog/' + o.u, fields: { h: { stringValue: 'bekor' } } }, updateMask: { fieldPaths: ['h'] }, currentDocument: { exists: true } }, { 'delete': DOCS + '/ustozegasi/' + o.i }] }) : SSO.baza('/ustozbog/' + o.u, null, 'DELETE')).then(function () {
+            xabar('dx', ok ? "Bekor qilindi. Bu hisob endi darslarni ocholmaydi, nom esa haqiqiy egasi uchun bo'shadi." : "Blokdan chiqarildi. Bu hisob qayta bog'lana oladi.", 'ok'); return boglar();
+          }).catch(function (e) { b.disabled = false; xabar('dx', xato(e), 'xa'); });
+        };
+        li.appendChild(el('span', 'av', (ism[0] || '?'))); li.appendChild(n); li.appendChild(b); ul.appendChild(li);
+      });
+    });
+  }
+  function kodHolat() {
+    return SSO.baza('/sozlama/adu').then(function (d) { var k = matn(d.fields.k); return k; }, function (e) { if (e.kod === 404) return ''; throw e; }).then(function (k) {
+      $('dh').textContent = !k ? "Kod hali qo'yilmagan, shuning uchun baza hammaga yopiq." : "Hozirgi kod: " + k + '. ' + (k.length < 6 ? "Bu qisqa kod: uni topish oson. Faqat o'qituvchilarga beriladigan uzunroq kod xavfsizroq." : "Almashtirsangiz, oldin bog'langanlar ishlayveradi.");
+    });
+  }
+  $('df').onsubmit = function (h) {
+    h.preventDefault(); var k = $('dc').value.trim(), b = this.querySelector('button');
+    if (!/^[0-9A-Za-z-]{3,40}$/.test(k)) { xabar('dy', "Kod 3 tadan 40 tagacha belgi: lotin harfi, raqam yoki chiziqcha.", 'xa'); $('dc').focus(); return; }
+    b.disabled = true; SSO.baza('/sozlama/adu', { fields: { k: { stringValue: k }, t: { integerValue: String(Date.now()) } } }, 'PATCH').then(function () { $('dc').value = ''; xabar('dy', 'Kod saqlandi.', 'ok'); return kodHolat(); }).catch(function (e) { xabar('dy', xato(e), 'xa'); }).then(function () { b.disabled = false; });
+  };
+  $('di').onchange = function () {
+    var f = this.files[0], i = this; yuk = []; $('db').hidden = true; if (!f) return;
+    f.text().then(function (s) {
+      var j = null; try { j = JSON.parse(s); } catch (e) { }
+      var l = j && j.tur === 'dars-jadvali-ustoz' && Array.isArray(j.yozuvlar) ? j.yozuvlar : [];
+      if (!l.length || !l.every(function (x) { return /^[a-z0-9-]{3,80}$/.test(x.id) && ['n', 'f', 's', 'd', 'e'].every(function (k) { return typeof x[k] === 'string'; }); })) { xabar('dz', 'Bu fayl mos emas. yuklash_ICHKI.json faylini tanlang.', 'xa'); return; }
+      yuk = l; xabar('dz', l.length + " ta yozuv: " + l.slice(0, 5).map(function (x) { return x.n + (x.e ? ' (' + x.e + ')' : ' (email belgilanmagan)'); }).join(', ') + (l.length > 5 ? ' va boshqalar' : '')); $('db').textContent = 'Serverga yuklash: ' + l.length + ' ta'; $('db').hidden = false;
+    }).then(function () { i.value = ''; });
+  };
+  $('db').onclick = function () {
+    var b = this, l = yuk.slice(), n = 0; b.disabled = true;
+    (function keyingi() {
+      if (n >= l.length) return Promise.resolve();
+      var x = l[n], q = {}; ['n', 'f', 's', 'd', 'e'].forEach(function (k) { q[k] = { stringValue: x[k] }; }); q.t = { integerValue: String(Date.now()) };
+      return SSO.baza('/ustozdars/' + x.id, { fields: q }, 'PATCH').then(function () { n++; if (l.length > 1) xabar('dz', 'Yuklanmoqda: ' + n + ' / ' + l.length); return keyingi(); });
+    })().then(function () { yuk = []; b.hidden = true; xabar('dz', n + ' ta yozuv yuklandi.', 'ok'); }, function (e) { xabar('dz', n + ' tasi yuklandi. ' + xato(e), 'xa'); }).then(function () { b.disabled = false; });
+  };
+  function djOch() {   // qoida hali konsolga qo'yilmagan bo'lsa bo'lim ko'rinmaydi
+    return kodHolat().then(function () { $('dj').hidden = $('dk').hidden = false; return boglar(); }).catch(function (e) { if (e.kod !== 403) { $('dj').hidden = false; xabar('dx', xato(e), 'xa'); } });
+  }
+
   /* ---------- ishga tushirish ---------- */
   var navbat = 0;
   function och() {
@@ -86,13 +142,13 @@
       var a = r === 'admin'; $('eshik').hidden = true; $('panel').hidden = false; $('adm').hidden = $('y-st').hidden = !a;
       $('sar').textContent = a ? 'Boshqaruv' : "O'qituvchi bo'limi"; $('kim').textContent = u.name + (a ? ', sayt muallifi' : ", o'qituvchi");
       if (!a) return;
-      oqi().catch(function (e) { xabar('rx', xato(e), 'xa'); }); kalitOqi().catch(function (e) { xabar('kx', xato(e), 'xa'); });
+      oqi().catch(function (e) { xabar('rx', xato(e), 'xa'); }); kalitOqi().catch(function (e) { xabar('kx', xato(e), 'xa'); }); djOch();
     }).catch(function (e) { if (n === navbat) eshik("Ma'lumot kelmadi", e && e.kod === 403 ? 'Baza qoidasi hali yangilanmagan yoki bu hisobga ruxsat yo\'q.' : "Internetni tekshirib, qayta urinib ko'ring.", 'Qayta urinish', och); });
   }
   var k = 0, t = setInterval(function () {
     if (!window.SSO) { if (++k > 60) { clearInterval(t); eshik('Kirish xizmati yuklanmadi', 'Internetni tekshirib, sahifani yangilang.', 'Yangilash', function () { location.reload(); }); } return; }
     clearInterval(t); var oldi = null;
-    SSO.onAuth(function (u) { var id = u ? u.uid : ''; if (id === oldi) return; oldi = id; if (u) och(); else { navbat++; royxat = []; $('ry').textContent = ''; kirish(); } });
+    SSO.onAuth(function (u) { var id = u ? u.uid : ''; if (id === oldi) return; oldi = id; if (u) och(); else { navbat++; royxat = []; yuk = []; $('ry').textContent = $('dr').textContent = $('dh').textContent = $('dz').textContent = ''; $('dj').hidden = $('dk').hidden = $('db').hidden = true; kirish(); } });
     var hint = null; try { hint = localStorage.getItem('sso:hint'); } catch (e) { }
     if (SSO.user) { oldi = SSO.user.uid; och(); } else if (!hint) kirish(); else setTimeout(function () { if (!SSO.user && $('panel').hidden && $('e-b').hidden) kirish(); }, 12000);
   }, 250);
