@@ -32,8 +32,8 @@
     joy.className = "ov"; joy.setAttribute("role", "region"); joy.setAttribute("aria-label", "Ovozli dars");
     joy.innerHTML = "<div class='ov-b'><button type='button' class='ov-p' aria-label='Tinglash'>" + IK + "</button><div class='ov-n'><b></b><span></span></div></div>" +
       "<div class='ov-s'><input type='range' min='0' max='1000' value='0' step='1' aria-label='Dars vaqti'></div>" +
-      "<div class='ov-f'><span class='ov-v'>0:00</span><button type='button' data-s='-15' aria-label='15 soniya orqaga'>−15</button><button type='button' data-s='15' aria-label='15 soniya oldinga'>+15</button><button type='button' class='ov-z'></button><button type='button' class='ov-l' aria-expanded='false'>Bo‘limlar</button><button type='button' class='ov-k' hidden></button><button type='button' class='ov-xb' aria-expanded='false' hidden>Xato aytildimi?</button></div>" +
-      "<p class='ov-x' role='alert' hidden></p><p class='ov-g' hidden></p><div class='ov-e' role='group' aria-label='Xato aytilgan so‘zni belgilash' hidden></div><ol class='ov-r' hidden></ol><p class='ov-i'>Ovoz muallifning o‘z ovozidan sun’iy intellekt yordamida yaratilgan.</p>";
+      "<div class='ov-f'><span class='ov-v'>0:00</span><button type='button' data-s='-15' aria-label='15 soniya orqaga'>−15</button><button type='button' data-s='15' aria-label='15 soniya oldinga'>+15</button><button type='button' class='ov-z'></button><button type='button' class='ov-l' aria-expanded='false'>Bo‘limlar</button><button type='button' class='ov-k' hidden></button><button type='button' class='ov-xb' aria-expanded='false' hidden>Xato bormi?</button></div>" +
+      "<p class='ov-x' role='alert' hidden></p><p class='ov-g' hidden></p><div class='ov-e' role='group' aria-label='Xato so‘zni belgilash' hidden></div><ol class='ov-r' hidden></ol><p class='ov-i'>Ovoz muallifning o‘z ovozidan sun’iy intellekt yordamida yaratilgan.</p>";
     function q(s) { return joy.querySelector(s); }
     var a = new Audio(), P = q(".ov-p"), R = q("input"), V = q(".ov-v"), Z = q(".ov-z"), L = q(".ov-l"), G = q(".ov-g"), O = q(".ov-r"), X = q(".ov-x"), K = q(".ov-k"), XB = q(".ov-xb"), E = q(".ov-e"), XJ = [], xSon = 3, xOxir = 0, J = null, TB = {}, bolim = -1, qolSurdi = 0;
     try { J = JSON.parse(joy.getAttribute("data-joylar")); } catch (e) { J = null; }
@@ -71,7 +71,7 @@
     // ===== Xato aytilgan so'zni belgilash: oxirgi gaplar chiqadi, so'z bosiladi, xabar xato-xabari.js orqali muallifga boradi =====
     function xatoChiz() {
       E.textContent = ""; var bosh = Math.max(0, xOxir - xSon + 1), i;
-      E.appendChild(el("p", "ov-et", "Noto‘g‘ri aytilgan so‘zni bosing."));
+      E.appendChild(el("p", "ov-et", "Xato aytilgan yoki xato yozilgan so‘zni bosing."));
       for (i = bosh; i <= xOxir; i++) { E.appendChild(xatoGap(i)); }
       if (bosh > 0) { var o = el("button", "ov-ep", "Oldinroqdagi gaplar"); o.type = "button"; o.addEventListener("click", function () { xSon += 4; xatoChiz(); }); E.appendChild(o); }
     }
@@ -91,7 +91,7 @@
       });
       return p;
     }
-    function xatoYop() { E.hidden = true; XB.setAttribute("aria-expanded", "false"); XB.textContent = "Xato aytildimi?"; G.hidden = hozir < 0; }
+    function xatoYop() { E.hidden = true; XB.setAttribute("aria-expanded", "false"); XB.textContent = "Xato bormi?"; G.hidden = hozir < 0; }
     // ===== Sahifa bo'limlari yonidagi tugmalar =====
     function bolimQoy(b, t) {
       var ozi = !a.paused && bolim >= 0 && b === bolim + 1 && t - D.bob[b][0] < 1.5; // o'zi keyingisiga o'tdi
