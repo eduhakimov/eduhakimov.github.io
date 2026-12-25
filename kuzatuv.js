@@ -138,6 +138,7 @@
   /* ---------- sahifa oxiridagi ochiq yozuv ---------- */
   function izoh() {
     if (document.getElementById('eh-max') || HISOBSIZ) return;
+    if (window.ehPastki) { window.ehPastki.qator(function () { var t = T[til()]; return t.q + (til() === 'zh' ? '。' : '. ') + t.m; }, MAX); return; }
     var d = document.getElementById('eh-huquq') || document.getElementById('eh-hisob'), a = document.createElement('a'), s = document.createElement('span');
     if (!d) { d = document.createElement('div'); d.style.cssText = 'text-align:center;font:12px/1.4 system-ui,sans-serif;opacity:.7;padding:10px 12px 70px'; document.body.appendChild(d); }
     s.id = 'eh-max'; s.style.cssText = 'display:block;margin-top:6px'; a.href = MAX; a.style.cssText = 'color:inherit;text-decoration:underline;display:inline-block;padding:8px 4px'; s.appendChild(a); d.appendChild(s);

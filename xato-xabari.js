@@ -171,6 +171,7 @@
   /* ---------- sahifa oxiridagi eslatma ---------- */
   function eslatma() {
     if (SAHNA.test(PATH) || D.getElementById('eh-xato-e')) return;
+    if (window.ehPastki) { window.ehPastki.xato(function () { var l = L(), telefon = window.matchMedia && matchMedia('(hover:none) and (pointer:coarse)').matches && !TEST.test(PATH); return [l.b + ' ' + (telefon ? l.m : l.k), l.y]; }, function () { oyna(null); }); return; }
     var o = D.getElementById('eh-huquq') || D.getElementById('eh-hisob'), e = el('div'); e.id = 'eh-xato-e';
     e.style.cssText = 'box-sizing:border-box;max-width:980px;margin:0 auto;padding:14px 16px 4px;text-align:center;font:500 14px/1.6 Manrope,system-ui,sans-serif;color:inherit;opacity:.88';
     var a = el('span'), b = el('button'); b.type = 'button'; b.style.cssText = 'all:unset;cursor:pointer;display:inline-block;padding:10px 4px;font-weight:700;text-decoration:underline;text-underline-offset:3px';

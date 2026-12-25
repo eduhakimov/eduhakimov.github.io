@@ -19,12 +19,14 @@
   var UY = "https://eduhakimov.github.io/";
   var ASOSIY = H === "eduhakimov.github.io" && (P === "/" || P === "");
   /* Kirishlar soni (GoatCounter ochiq hisoblagichi): sahifa oxirida kichik yozuv. Ruxsat berilmagan bo'lsa, ko'rinmaydi. */
+  var SON = { uz: ["Sahifa ko'rilishi", "Barcha saytlar"], en: ["Page views", "All sites"], ru: ["Просмотров страницы", "Все сайты"], zh: ["本页浏览", "全站"] };
   function hisob() {
     if (document.getElementById("eh-hisob") || !window.fetch) { return; }
     var API = "https://eduhakimov.goatcounter.com/counter/";
     function ol(y) { return fetch(API + y + ".json").then(function (r) { if (!r.ok && r.status !== 404) { throw 0; } return r.json(); }).then(function (d) { return d.count; }); }
     Promise.all([ol(encodeURIComponent(ASOSIY ? "/" : location.pathname)), ol("TOTAL")]).then(function (v) {
-      var L = { uz: ["Sahifa ko'rilishi", "Barcha saytlar"], en: ["Page views", "All sites"], ru: ["Просмотров страницы", "Все сайты"], zh: ["本页浏览", "全站"] }[til()];
+      if (window.ehPastki) { window.ehPastki.qator(function () { var L = SON[til()]; return (v[0] !== "0" ? L[0] + ": " + v[0] + " · " : "") + L[1] + ": " + v[1]; }); return; }
+      var L = SON[til()];
       var d = document.createElement("div"); d.id = "eh-hisob";
       d.style.cssText = "text-align:center;font:600 13.5px/1.4 system-ui,sans-serif;opacity:.85;padding:10px 12px 70px";
       d.textContent = (v[0] !== "0" ? L[0] + ": " + v[0] + " · " : "") + L[1] + ": " + v[1];   // hali sanalmagan sahifa 404 va 0 qaytaradi
@@ -558,6 +560,13 @@
   if (window.SSO || window.__ehSsoYuk) { return; } window.__ehSsoYuk = 1;
   try { if (window.top !== window.self) { return; } } catch (e) { return; }
   var s = document.createElement("script"); s.src = "https://eduhakimov.github.io/sso.js"; s.async = true; document.head.appendChild(s);
+})();
+
+/* yagona pastki qism: huquq.js (mavzu.js ham ulaydi, ikki marta chizilmaydi) */
+(function () {
+  if (window.__ehHuquq) { return; }
+  try { if (window.top !== window.self) { return; } } catch (e) { return; }
+  var s = document.createElement("script"); s.src = "https://eduhakimov.github.io/huquq.js"; s.async = true; document.head.appendChild(s);
 })();
 
 /* foydalanish vaqti hisobi va kirish eslatmasi: kuzatuv.js (tushuntirish: /maxfiylik/) */
