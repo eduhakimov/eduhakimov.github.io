@@ -55,6 +55,8 @@ UI = {
                  "Windows 10 (1809+) или 11 · боту нужен интернет для подключения к Discord · узбекский, русский, английский",
                  "Windows 10（1809 及以上）或 11 · 机器人连接 Discord 需要联网 · 乌兹别克语、俄语、英语"),
     "dst.btn.dl": ("Yuklab olish", "Download", "Скачать", "下载"),
+    "dst.btn.ins": ("O‘rnatish", "Install", "Установить", "安装"),
+    "dst.btn.port": ("O‘rnatmasdan ishlatish", "Use without installing", "Использовать без установки", "免安装使用"),
     "dst.btn.gh": ("GitHub sahifasi", "GitHub page", "Страница на GitHub", "GitHub 页面"),
     "dst.h.docs": ("Hujjatlar", "Documentation", "Документация", "文档"),
     "dst.doc.m": ("Ilmiy maqola", "Research article", "Научная статья", "学术论文"),
@@ -103,6 +105,20 @@ UI = {
                 "по ссылке на этой странице; контрольная сумма SHA-256 указана на GitHub.",
                 "本程序只有一个文件：从 GitHub 下载后直接打开，无需安装。它没有付费数字签名，因此 Windows 可能提示"
                 "“未知发布者”。请仅通过本页链接获取文件，其 SHA-256 校验和已在 GitHub 上公布。"),
+    "dst.dl3": ("“O‘rnatish” o‘rnatgichni yuklaydi: u yorliqlarni qo‘yadi va eski versiyani ustidan yangilaydi, administrator huquqi "
+                "kerak emas. “O‘rnatmasdan ishlatish” bitta faylni yuklaydi: uni to‘g‘ridan to‘g‘ri ochasiz. Ikkalasida ham pullik "
+                "raqamli imzo yo‘q, shuning uchun Windows “noma’lum nashriyot” haqida ogohlantirishi mumkin. Fayllarni faqat shu "
+                "sahifadagi havolalardan oling; SHA-256 nazorat summalari GitHub sahifasida yozilgan.",
+                "“Install” downloads the installer: it adds shortcuts and updates an older version in place, with no administrator "
+                "rights. “Use without installing” downloads a single file that you open directly. Neither has a paid digital "
+                "signature, so Windows may warn about an unknown publisher. Get the files only through the links on this page; "
+                "their SHA-256 checksums are published on GitHub.",
+                "«Установить» скачивает установщик: он создаёт ярлыки и обновляет старую версию, права администратора не нужны. "
+                "«Использовать без установки» скачивает один файл, который открывается сразу. Платной цифровой подписи у них нет, "
+                "поэтому Windows может предупредить о неизвестном издателе. Берите файлы только по ссылкам на этой странице; "
+                "контрольные суммы SHA-256 указаны на GitHub.",
+                "“安装”会下载安装程序：它会创建快捷方式并直接更新旧版本，无需管理员权限。“免安装使用”会下载单个文件，直接打开即可。"
+                "两者均没有付费数字签名，因此 Windows 可能提示“未知发布者”。请仅通过本页链接获取文件，其 SHA-256 校验和已在 GitHub 上公布。"),
     "dst.lic": ("Dastur faqat shaxsiy foydalanish uchun bepul. Uni sotish, tijorat maqsadida ishlatish, o‘zgartirish, "
                 "kodini tiklash yoki o‘z nomidan tarqatish taqiqlanadi. Dastur kodi ochiq emas. Ulashmoqchi bo‘lsangiz, "
                 "shu sahifa havolasini yuboring.",
@@ -224,7 +240,9 @@ def sahifalar(OUT, g):
                  + L.el("p", "p.qisqa", d["qisqa"]["uz"], {l: d["qisqa"][l] for l in LANGS}, attrs=' class="sub"'))
         if dl:
             html += ('<div class="btns">'
-                     + _el(L, "a", "dst.btn.dl", ' class="btn p" href="%s"' % e(fayl))
+                     + (_el(L, "a", "dst.btn.ins", ' class="btn p" href="%s"' % e(repo + "/raw/main/" + d["orn_fayl"]))
+                        + _el(L, "a", "dst.btn.port", ' class="btn s" href="%s"' % e(fayl)) if d.get("orn_fayl") else
+                        _el(L, "a", "dst.btn.dl", ' class="btn p" href="%s"' % e(fayl)))
                      + _el(L, "a", "dst.btn.gh", ' class="btn s" href="%s"' % e(sah)) + "</div>")
         html += _el(L, "p", "dst.reqm" if d.get("model") else "dst.reqb" if s == "discord-bot-panel" else "dst.req", ' class="t"') + "\n"
         html += (L.el("h2", "p.h.nima", "Bu nima", g["S"]("p.h.nima"))
@@ -251,7 +269,7 @@ def sahifalar(OUT, g):
                      + "".join(_el(L, "a", k2, ' href="hujjat/%s-%s.html"' % (e(s), q2)) for _, q2, k2 in HQ.TUR)
                      + "</div>" + _el(L, "p", "dst.docs.note", ' class="t"') + "\n")
         if dl:
-            html += (_el(L, "h2", "dst.h.dl") + _el(L, "p", "dst.dl" if d.get("ornatgich", True) else "dst.dl2")
+            html += (_el(L, "h2", "dst.h.dl") + _el(L, "p", "dst.dl3" if d.get("orn_fayl") else "dst.dl" if d.get("ornatgich", True) else "dst.dl2")
                      + (_el(L, "p", "dst.model") if d.get("model") else "")
                      + _el(L, "div", "dst.lic", ' class="box"') + "\n")
         else:
