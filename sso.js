@@ -335,9 +335,9 @@
 
   /* ---------- matnlar (uz / ru / en) ---------- */
   var DICT = {
-    uz: { in: 'Kirish', out: 'Chiqish', ok: 'Saqlandi', sync: 'Sinxronlanmoqda…', err: 'Xato', off: 'Kirilmagan', upd: 'Bulutdagi progress yuklandi', refresh: 'Yangilash', resume: 'Davom ettiring', go: 'Ochish', my: 'Mening progressim', now: 'Hozir sinxronlash', none: 'Hali saqlangan progress yo\'q', hint: 'Google bilan bir marta kiring — barcha saytlarda progress saqlanadi', last: 'oxirgi', bsh: 'Boshqaruv', stat: 'Statistika', ust: "O'qituvchi bo'limi" },
-    ru: { in: 'Войти', out: 'Выйти', ok: 'Сохранено', sync: 'Синхронизация…', err: 'Ошибка', off: 'Не выполнен вход', upd: 'Прогресс из облака загружен', refresh: 'Обновить', resume: 'Продолжить', go: 'Открыть', my: 'Мой прогресс', now: 'Синхронизировать', none: 'Прогресс ещё не сохранён', hint: 'Войдите через Google один раз — прогресс сохранится на всех сайтах', last: 'последний', bsh: 'Управление', stat: 'Статистика', ust: 'Раздел учителя' },
-    en: { in: 'Sign in', out: 'Sign out', ok: 'Saved', sync: 'Syncing…', err: 'Error', off: 'Signed out', upd: 'Cloud progress loaded', refresh: 'Refresh', resume: 'Continue', go: 'Open', my: 'My progress', now: 'Sync now', none: 'No saved progress yet', hint: 'Sign in with Google once — your progress is saved across all sites', last: 'last', bsh: 'Admin panel', stat: 'Statistics', ust: 'Teacher section' }
+    uz: { in: 'Kirish', out: 'Chiqish', ok: 'Saqlandi', sync: 'Sinxronlanmoqda…', err: 'Xato', off: 'Kirilmagan', upd: 'Bulutdagi progress yuklandi', refresh: 'Yangilash', resume: 'Davom ettiring', go: 'Ochish', my: 'Mening progressim', now: 'Hozir sinxronlash', none: 'Hali saqlangan progress yo\'q', hint: 'Google bilan bir marta kiring — barcha saytlarda progress saqlanadi', last: 'oxirgi', xat: 'Xato xabarlari', bsh: 'Boshqaruv', stat: 'Statistika', ust: "O'qituvchi bo'limi" },
+    ru: { in: 'Войти', out: 'Выйти', ok: 'Сохранено', sync: 'Синхронизация…', err: 'Ошибка', off: 'Не выполнен вход', upd: 'Прогресс из облака загружен', refresh: 'Обновить', resume: 'Продолжить', go: 'Открыть', my: 'Мой прогресс', now: 'Синхронизировать', none: 'Прогресс ещё не сохранён', hint: 'Войдите через Google один раз — прогресс сохранится на всех сайтах', last: 'последний', xat: 'Сообщения об ошибках', bsh: 'Управление', stat: 'Статистика', ust: 'Раздел учителя' },
+    en: { in: 'Sign in', out: 'Sign out', ok: 'Saved', sync: 'Syncing…', err: 'Error', off: 'Signed out', upd: 'Cloud progress loaded', refresh: 'Refresh', resume: 'Continue', go: 'Open', my: 'My progress', now: 'Sync now', none: 'No saved progress yet', hint: 'Sign in with Google once — your progress is saved across all sites', last: 'last', xat: 'Mistake reports', bsh: 'Admin panel', stat: 'Statistics', ust: 'Teacher section' }
   };
   var LANG = (function () { var p = location.pathname, h = (document.documentElement.lang || '').toLowerCase(); if (/\/ru\//.test(p) || h.indexOf('ru') === 0) return 'ru'; if (/\/(en|zh)\//.test(p) || h.indexOf('en') === 0 || h.indexOf('zh') === 0) return 'en'; return 'uz'; })();
   function T(k) { return (DICT[LANG] || DICT.uz)[k] || DICT.uz[k] || k; }
@@ -471,7 +471,7 @@
       });
     }
     function rolMenyu() {
-      var l = rol === 'admin' ? [['/boshqaruv/', 'bsh'], ['/statistika/', 'stat'], ['/lingvix-listening/oqituvchi/', 'ust']] : rol === 'ustoz' ? [['/lingvix-listening/oqituvchi/', 'ust']] : [];
+      var l = rol === 'admin' ? [['/boshqaruv/', 'bsh'], ['/boshqaruv/xatolar/', 'xat'], ['/statistika/', 'stat'], ['/lingvix-listening/oqituvchi/', 'ust']] : rol === 'ustoz' ? [['/lingvix-listening/oqituvchi/', 'ust']] : [];
       return l.length ? '<nav class="rl">' + l.map(function (x) { return '<a href="' + x[0] + '">' + esc(T(x[1])) + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>'; }).join('') + '</nav>' : '';
     }
     function toast(msg, btn, fn, ms) {

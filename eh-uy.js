@@ -567,6 +567,13 @@
   var s = document.createElement("script"); s.src = "https://eduhakimov.github.io/kuzatuv.js"; s.async = true; document.head.appendChild(s);
 })();
 
+/* matndagi xato haqida xabar (belgilab, Ctrl+Enter): xato-xabari.js */
+(function () {
+  if (window.__ehXato || window.__ehXatoYuk) { return; } window.__ehXatoYuk = 1;
+  try { if (window.top !== window.self) { return; } } catch (e) { return; }
+  var s = document.createElement("script"); s.src = "https://eduhakimov.github.io/xato-xabari.js"; s.async = true; document.head.appendChild(s);
+})();
+
 
 /* Tor ekranda suzuvchi tugmalar (kirish, bosh sahifa, ko'rinish, fasl) chetga yig'iladi: sahifa mazmuni ustiga tushmaydi.
    Faqat chetda kichik tutqich turadi; bosilsa tugmalar chiqadi, boshqa joy bosilsa yana yig'iladi.
