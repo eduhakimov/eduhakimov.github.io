@@ -10,7 +10,7 @@
 <meta property="og:title" content="Hujjat ustasi"><meta property="og:description" content="Maydonlarni to'ldiring, varaqni ko'ring, tayyor Word faylni oling."><meta property="og:url" content="https://eduhakimov.github.io/hujjat-ustasi/"><meta property="og:image" content="https://eduhakimov.github.io/logo/og-bosh.png">
 <script>try{var t=localStorage.getItem('eduhakimov.theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');var r=localStorage.getItem('eduhakimov.rang');if(r)document.documentElement.setAttribute('data-rang',r)}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
 <link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../dizayn.css"><link rel="stylesheet" href="uslub.css?v=5">
+<link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../dizayn.css"><link rel="stylesheet" href="uslub.css?v=6">
 </head>
 <body class="hu-b">
 <header class="top"><div class="wrap"><a class="logo" href="../"><i>BH</i><span>Eduhakimov</span></a><div class="tr"><div data-i18n-sw></div><button class="tema" type="button" data-tema aria-label="Yorug' rejim"><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></div></header>
@@ -19,7 +19,7 @@
   <div class="hu-katalog">
   <div class="hu-bosh">
     <h1 data-i18n="hu.h1">Hujjat ustasi</h1>
-    <p data-i18n="hu.sub">Kerakli hujjatni toping, namunasini oling yoki o'zingizniki qilib to'ldiring.</p>
+    <p data-i18n="hu.sub">Kerakli hujjatni toping, bo'sh shablonini oling yoki shu yerda to'ldiring.</p>
   </div>
   <div class="hu-izla">
     <label for="kizla" data-i18n="hu.k.izla">Qanday hujjat kerak?</label>
@@ -35,10 +35,18 @@
 
   <div class="hu-hujjat">
   <nav class="hu-yol" aria-label="Yo'l" data-i18n-attr="aria-label:hu.yol"><a href="#" id="orqaga"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg><span data-i18n="hu.k.orqa">Hamma hujjatlar</span></a><span id="bolim"></span></nav>
-  <div class="hu-hb"><div><h1 id="hnom" tabindex="-1"></h1><p id="hqachon"></p></div><button type="button" class="hu-ikki" id="namuna" data-i18n="hu.k.nam">Tayyor namunani olish</button></div>
+  <div class="hu-hb"><div><h1 id="hnom" tabindex="-1"></h1><p id="hqachon"></p></div></div>
   <div class="hu-ish">
     <form class="hu-forma" id="forma" novalidate autocomplete="on">
       <div id="qismlar"></div>
+
+      <details class="hu-soz hu-tartib" id="tartib">
+        <summary data-i18n="hu.tar">Yozilish tartibi va qoidalari</summary>
+        <p data-i18n="hu.tar.i">Hujjat yuqoridan pastga shu tartibda yoziladi.</p>
+        <ol id="tartibt"></ol>
+        <h3 data-i18n="hu.tar.q">Hamma hujjatga tegishli qoidalar</h3>
+        <ul id="qoida"></ul>
+      </details>
 
       <details class="hu-soz" id="soz">
         <summary data-i18n="hu.soz">O'lchamlarni o'zgartirish</summary>
@@ -54,7 +62,7 @@
     </form>
 
     <section class="hu-varaq" id="varaq" aria-label="Varaq ko'rinishi" data-i18n-attr="aria-label:hu.varaq">
-      <div class="hu-vb"><p id="holat" role="status"></p><button type="button" class="hu-ikki" id="zoom" aria-pressed="false" data-i18n="hu.zoom">Kattalashtirish</button></div>
+      <div class="hu-vb"><div class="hu-tur" role="group" aria-label="Varaqda nima ko'rinsin" data-i18n-attr="aria-label:hu.tur"><button type="button" data-tur="shablon" aria-pressed="true" data-i18n="hu.tur.s">Hujjatim</button><button type="button" data-tur="namuna" aria-pressed="false" data-i18n="hu.tur.n">Namuna</button></div><p id="holat" role="status"></p><button type="button" class="hu-ikki" id="zoom" aria-pressed="false" data-i18n="hu.zoom">Kattalashtirish</button></div>
       <div class="hu-dasta" id="dasta" tabindex="0" aria-label="Varaqlar" data-i18n-attr="aria-label:hu.varaq"></div>
     </section>
   </div>
@@ -64,17 +72,20 @@
       <button type="button" data-oyna="forma" aria-pressed="true" data-i18n="hu.seg.f">To'ldirish</button><button type="button" data-oyna="varaq" aria-pressed="false" data-i18n="hu.seg.v">Varaq</button>
     </div>
     <p class="hu-qoldi" id="qoldi" aria-live="polite"></p>
-    <button type="button" class="hu-ikki" id="chop" data-i18n="hu.chop">Chop etish</button>
-    <button type="button" class="hu-asosiy" id="ol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span data-i18n="hu.ol">Word faylni olish</span></button>
+    <button type="button" class="hu-asosiy" id="ol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span data-i18n="hu.olf">Faylni olish</span></button>
   </div>
   <section class="hu-manba" aria-labelledby="mh"><div class="hu-mh"><h2 id="mh" data-i18n="hu.m.h">Asos bo'lgan manbalar</h2><p id="mkun"></p></div><ul id="manba"></ul></section>
   </div>
   <noscript><p>Bu sahifa JavaScript bilan ishlaydi. Brauzer sozlamasidan yoqing.</p></noscript>
 </main>
 
-<dialog class="hu-tayyor" id="tayyor" aria-labelledby="tn"><div><h2 id="tn" data-i18n="hu.t.h">Fayl tayyor</h2><p class="hu-fayl" id="fayl"></p><ol id="keyin"></ol><div class="hu-t"><button type="button" class="hu-ikki" id="ulash" hidden data-i18n="hu.t.u">Yuborish</button><button type="button" class="hu-asosiy" id="yop" data-i18n="hu.t.y">Tushunarli</button></div></div></dialog>
+<dialog class="hu-tayyor hu-olish" id="olish" aria-labelledby="ohnom"><div><h2 id="ohnom"></h2><div class="hu-chip" id="onima" role="group" aria-label="Nimani olasiz?" data-i18n-attr="aria-label:hu.o.n"></div><p class="hu-oi" id="oizoh" aria-live="polite"></p><div class="hu-of">
+<button type="button" data-format="word"><b>Word</b><span data-i18n="hu.o.w">Tahrirlash uchun, .docx fayl</span></button>
+<button type="button" data-format="pdf"><b data-i18n="hu.o.p">PDF yoki qog'oz</b><span data-i18n="hu.o.pi">Ochilgan oynada PDF saqlashni yoki printerni tanlang</span></button>
+<button type="button" data-format="google"><b>Google Docs</b><span data-i18n="hu.o.g">Fayl yuklanadi, uni Google Drive'ga qo'yasiz</span></button></div><div class="hu-t"><button type="button" class="hu-ikki" id="oyop" data-i18n="hu.o.y">Yopish</button></div></div></dialog>
+<dialog class="hu-tayyor" id="tayyor" aria-labelledby="tn"><div><h2 id="tn" data-i18n="hu.t.h">Fayl tayyor</h2><p class="hu-fayl" id="fayl"></p><ol id="keyin"></ol><div class="hu-t"><a class="hu-ikki" id="drive" hidden href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener" data-i18n="hu.o.d">Google Drive'ni ochish</a><button type="button" class="hu-ikki" id="ulash" hidden data-i18n="hu.t.u">Yuborish</button><button type="button" class="hu-asosiy" id="yop" data-i18n="hu.t.y">Tushunarli</button></div></div></dialog>
 
 <script src="../i18n.js"></script><script src="../mavzu.js"></script>
-<script src="til.js?v=4"></script><script src="docx.js?v=4"></script><script src="shablonlar.js?v=4"></script><script src="manba.js?v=4"></script><script src="katalog.js?v=4"></script><script src="ilova.js?v=5"></script>
+<script src="til.js?v=6"></script><script src="docx.js?v=6"></script><script src="shablonlar.js?v=6"></script><script src="manba.js?v=6"></script><script src="katalog.js?v=6"></script><script src="ilmiy.js?v=6"></script><script src="ilova.js?v=6"></script>
 </body>
 </html>

@@ -3,13 +3,13 @@
 (function (G) {
   'use strict';
   var HU = G.HU = G.HU || {};
-  var SAHIFA = { top: 2, bottom: 2, left: 3, right: 2, kegl: 14, oraliq: 1.5, xatboshi: 1.25 };
+  var SAHIFA = { top: 2, bottom: 2, left: 3, right: 1.5, kegl: 14, oraliq: 1.5, xatboshi: 1.25 };
   var ENI = 21, BOYI = 29.7, FONT = 'Times New Roman';
 
   /* chap, ong, tab: sm ; oldin, keyin: pt ; kegl: asosiy o'lchamga qo'shimcha.
      oraliq:'asos' va birinchi:'asos' foydalanuvchi sozlamasidan olinadi.
      tab joyi musbat bo'lsa chap hoshiyadan, 0 yoki manfiy bo'lsa o'ng hoshiyadan sanaladi.
-     Sonlar muallifning tekshirilgan dissertatsiyasidan (SXEMA.md, 6-bo'lim); _manba/hujjat-ustasi/olcham-tekshir.py ularni jadval bilan solishtiradi.
+     Sonlar muallifning o'z hujjatlaridan o'lchangan (SXEMA.md, 6-bo'lim); _manba/hujjat-ustasi/olcham-tekshir.py ularni jadval bilan solishtiradi.
      ilmiy: faqat ilmiy ish fayliga yoziladigan uslublar (jadval, rasm, formula: talaba Word'da o'zi qo'llaydi). */
   var USLUB = {
     Manzil:         { nom: 'Kimga', chap: 8.82, keyin: 2 },
@@ -17,11 +17,35 @@
     Kimdan:         { nom: 'Kimdan', chap: 8.82, keyin: 2 },
     Tashkilot:      { nom: 'Tashkilot nomi', tekis: 'center', qalin: 1 },
     SanaRaqam:      { nom: 'Raqam va sana', oldin: 12, tab: [[0, 'right']] },
-    Nom:            { nom: 'Hujjat nomi', oldin: 24, keyin: 12, tekis: 'center', qalin: 1, keyingi: 1 },
+    Nom:            { nom: 'Hujjat nomi', oldin: 12, keyin: 12, tekis: 'center', qalin: 1, keyingi: 1 },
     Matn:           { nom: 'Asosiy matn', oraliq: 'asos', birinchi: 'asos', tekis: 'both' },
     Izoh:           { nom: 'Ilova satri', oraliq: 'asos', birinchi: 'asos', tekis: 'both' },
     Imzo:           { nom: 'Imzo', oldin: 24, keyingi: 1, tab: [[-8.8, 'left'], [-5.6, 'left', 1], [0, 'right']] },
     ImzoIsm:        { nom: 'Imzo: uzun ism', tekis: 'right', keyingi: 1 },
+    ImzoQ:          { nom: 'Imzo: lavozim va ism', oldin: 24, qalin: 1, keyingi: 1, tab: [[0, 'right']] },
+    ImzoM:          { nom: 'Imzo: lavozim, muhr, ism', oldin: 24, qalin: 1, keyingi: 1, tab: [[-6.2, 'center'], [0, 'right']] },
+    ImzoIsmQ:       { nom: 'Imzo: uzun ism, qalin', tekis: 'right', qalin: 1, keyingi: 1 },
+    KimBosh:        { nom: 'Kim haqida', birinchi: 'asos', oraliq: 'asos', tekis: 'both', qalin: 1 },
+    Tugilgan:       { nom: "Tug'ilgan yili va millati", tekis: 'right', qalin: 1, kursiv: 1, keyin: 8 },
+    Juft:           { nom: 'Sana va joy', qalin: 1, keyin: 8, tab: [[0, 'right']] },
+    JuftT:          { nom: 'Sana va joy, tagi chizilgan', qalin: 1, tagi: 1, oldin: 8, keyin: 8, tab: [[0, 'right']] },
+    MatnNomi:       { nom: "Ro'yxat sarlavhasi", birinchi: 'asos', oraliq: 'asos', tekis: 'both', qalin: 1, keyingi: 1 },
+    Nuqtali:        { nom: "Ro'yxat: nuqta", oraliq: 'asos', birinchi: 'asos', tekis: 'both', raqam: 4, tab: [[2, 'left']] },
+    Orta:           { nom: "O'rtada", tekis: 'center' },
+    OrtaQ:          { nom: "O'rtada, qalin", tekis: 'center', qalin: 1 },
+    OrtaK:          { nom: "O'rtada, kursiv", tekis: 'center', kursiv: 1 },
+    Muallif:        { nom: 'Maqola muallifi', oldin: 8, tekis: 'center', qalin: 1 },
+    Annotatsiya:    { nom: 'Annotatsiya', oldin: 8, birinchi: 'asos', oraliq: 'asos', tekis: 'both' },
+    BolimNomi:      { nom: "Maqola bo'limi", oldin: 8, keyin: 4, oraliq: 'asos', tekis: 'center', qalin: 1, keyingi: 1 },
+    BetBoshi:       { nom: 'Yangi bet boshi', tekis: 'center', qalin: 1, bet: 1 },
+    ObNom:          { nom: "Ma'lumotnoma nomi", kegl: 2, keyin: 8, tekis: 'center', qalin: 1, keyingi: 1 },
+    ObIsm:          { nom: "Ma'lumotnoma: ism", kegl: 2, keyin: 6, tekis: 'center', qalin: 1 },
+    ObSavol:        { nom: "Ma'lumotnoma: savol", qalin: 1, keyingi: 1 },
+    ObJavob:        { nom: "Ma'lumotnoma: javob", keyin: 6 },
+    ObQarindosh:    { nom: "Ma'lumotnoma: qarindoshlar", kegl: 2, keyin: 8, tekis: 'center', qalin: 1, bet: 1, keyingi: 1 },
+    Jad:            { nom: 'Jadval: qisqa matn', tekis: 'center' },
+    JadM:           { nom: 'Jadval: uzun matn', tekis: 'both' },
+    JadN:           { nom: 'Jadval: bosh qator', tekis: 'center', qalin: 1 },
     Sana:           { nom: 'Sana', oldin: 6, tekis: 'right' },
     Muhr:           { nom: "Muhr o'rni", oldin: 12 },
     Osti:           { nom: 'Hujjat nomi osti', keyin: 12, tekis: 'center', keyingi: 1 },
@@ -31,8 +55,8 @@
     Guvoh:          { nom: 'Guvohlar', oldin: 24 },
     Katak:          { nom: 'Katak', keyin: 2 },
     KatakNomi:      { nom: 'Katak: nomi', keyin: 2, qalin: 1 },
-    Kichik:         { nom: 'Jadval matni', kegl: -3 },
-    KichikNomi:     { nom: 'Jadval boshi', kegl: -3, tekis: 'center', qalin: 1 },
+    Kichik:         { nom: 'Jadval matni', kegl: -2, tekis: 'center' },
+    KichikNomi:     { nom: 'Jadval boshi', kegl: -2, tekis: 'center', qalin: 1 },
     Oxiri:          { nom: 'Jadval osti', kegl: -13 },
     TitulTashkilot: { nom: 'Titul: tashkilot', tekis: 'center', qalin: 1, keyin: 12 },
     TitulKafedra:   { nom: 'Titul: fakultet va kafedra', tekis: 'center', qalin: 1, keyin: 40 },
@@ -55,8 +79,9 @@
     JadvalRaqami:   { nom: 'Jadval raqami', ilmiy: 1, oldin: 6, tekis: 'right', kursiv: 1, kegl: -2, keyingi: 1 },
     JadvalNomi:     { nom: 'Jadval nomi', ilmiy: 1, keyin: 4, tekis: 'center', qalin: 1, kegl: -2, keyingi: 1 },
     Rasm:           { nom: 'Rasm', ilmiy: 1, oldin: 6, keyin: 2, tekis: 'center', keyingi: 1 },
-    RasmNomi:       { nom: 'Rasm nomi', ilmiy: 1, keyin: 8, birinchi: 'asos', tekis: 'both', kegl: -2 },
-    Formula:        { nom: 'Formula', ilmiy: 1, oldin: 3, keyin: 3, tab: [[8.001, 'center'], [16.002, 'right']] },
+    RasmNomi:       { nom: 'Rasm nomi', ilmiy: 1, keyin: 8, tekis: 'center', qalin: 1, kegl: -2 },
+    MaqolaRasm:     { nom: 'Maqola: rasm nomi', ilmiy: 1, keyin: 6, tekis: 'center', kursiv: 1, kegl: -2 },
+    Formula:        { nom: 'Formula', ilmiy: 1, oldin: 3, keyin: 3, tab: [[-8.25, 'center'], [0, 'right']] },
     Kod:            { nom: 'Dastur kodi', ilmiy: 1, chap: 0.635, kegl: -4, font: 'Consolas' },
     IlovaRaqami:    { nom: 'Ilova raqami', ilmiy: 1, tekis: 'right', qalin: 1, kursiv: 1, keyingi: 1 },
     IlovaNomi:      { nom: 'Ilova nomi', ilmiy: 1, keyin: 6, tekis: 'center', qalin: 1, keyingi: 1 },
@@ -64,28 +89,30 @@
     Footer:         { nom: 'footer', tekis: 'center' }
   };
 
-  function olcham(o) {   /* foydalanuvchi o'zgartirgan qiymatlar xavfsiz chegarada */
+  /* o: foydalanuvchi o'zgartirgan qiymatlar (xavfsiz chegarada) ; s: shu hujjat turining o'z varag'i (model.sahifa) */
+  function olcham(o, s) {
     var r = {}, ch = { top: [0.5, 5], bottom: [0.5, 5], left: [1, 5], right: [0.5, 5], kegl: [10, 18], oraliq: [1, 2], xatboshi: [0, 3] };
-    for (var k in SAHIFA) { var v = o && o[k] !== '' && o[k] != null ? +o[k] : NaN; r[k] = v >= ch[k][0] && v <= ch[k][1] ? v : SAHIFA[k]; }
+    for (var k in SAHIFA) { var v = o && o[k] !== '' && o[k] != null ? +o[k] : NaN; r[k] = v >= ch[k][0] && v <= ch[k][1] ? v : s && s[k] != null ? s[k] : SAHIFA[k]; }
+    r.eni = s && s.yotiq ? BOYI : ENI; r.boyi = s && s.yotiq ? ENI : BOYI;
     r.raqam = o && o.raqam === 'right' ? 'right' : 'center';   /* sahifa raqami: odatda pastda o'rtada (dissertatsiyadagidek) */
     return r;
   }
   /* bitta uslubning yakuniy o'lchamlari */
   function hisob(id, o) {
-    var u = USLUB[id], w = ENI - o.left - o.right;
+    var u = USLUB[id], w = o.eni - o.left - o.right;
     return {
       nom: u.nom, asos: u.asos, oldin: u.oldin || 0, keyin: u.keyin || 0, oraliq: u.oraliq === 'asos' ? o.oraliq : 1,
       chap: u.chap ? Math.min(u.chap, w - 6) : 0, ong: u.ong || 0, birinchi: u.birinchi === 'asos' ? o.xatboshi : 0,
-      tekis: id === 'Footer' ? o.raqam : u.tekis || 'left', qalin: !!u.qalin, kursiv: !!u.kursiv, font: u.font, kegl: o.kegl + (u.kegl || 0), keyingi: !!u.keyingi, bet: !!u.bet,
+      tekis: id === 'Footer' ? o.raqam : u.tekis || 'left', qalin: !!u.qalin, kursiv: !!u.kursiv, tagi: !!u.tagi, font: u.font, kegl: Math.max(1, o.kegl + (u.kegl || 0)), keyingi: !!u.keyingi, bet: !!u.bet,
       daraja: u.daraja, raqam: u.raqam, tab: (u.tab || []).map(function (t) { return [t[0] > 0 ? t[0] : w + t[0], t[1], t[2] || 0]; })
     };
   }
 
   /* birinchi sarlavha beti: titul + mundarija necha bet egallasa, shuncha suriladi (qalin bosh harf eni o'rtacha 0,72 kegl) */
   function betdan(model, o) {
-    var w = (ENI - o.left - o.right) * 28.35, k = o.kegl, h = k * 1.15 + 10;
+    var w = (o.eni - o.left - o.right) * 28.35, k = o.kegl, h = k * 1.15 + 10;
     model.blok.forEach(function (b) { if (b.nishon) h += Math.ceil((b.matn.length + 6) * k * 0.72 / w) * k * 1.15 + 2; });
-    return 2 + Math.ceil(h / ((BOYI - o.top - o.bottom) * 28.35));
+    return 2 + Math.ceil(h / ((o.boyi - o.top - o.bottom) * 28.35));
   }
 
   /* ---------- XML ---------- */
@@ -114,7 +141,7 @@
     if (u.font) r += '<w:rFonts w:ascii="' + u.font + '" w:hAnsi="' + u.font + '" w:cs="' + u.font + '"/>';
     if (u.qalin) r += '<w:b/><w:bCs/>';
     if (u.kursiv) r += '<w:i/><w:iCs/>';
-    r += '<w:sz w:val="' + Math.round(u.kegl * 2) + '"/><w:szCs w:val="' + Math.round(u.kegl * 2) + '"/>';
+    r += '<w:sz w:val="' + Math.round(u.kegl * 2) + '"/><w:szCs w:val="' + Math.round(u.kegl * 2) + '"/>' + (u.tagi ? '<w:u w:val="single"/>' : '');
     return '<w:style w:type="paragraph"' + (oz ? ' w:customStyle="1"' : '') + ' w:styleId="' + id + '"><w:name w:val="' + x(u.nom) + '"/><w:basedOn w:val="' + (u.asos || 'Normal') + '"/>' +
       (/^Heading|^Band/.test(id) ? '<w:next w:val="Matn"/>' : '') + (/^TOC/.test(id) ? '<w:uiPriority w:val="39"/>' : '<w:qFormat/>') + '<w:pPr>' + p + '</w:pPr><w:rPr>' + r + '</w:rPr></w:style>';
   }
@@ -129,7 +156,16 @@
       Object.keys(USLUB).filter(function (id) { return ilmiy || !USLUB[id].ilmiy; }).map(function (id) { return uslubXml(id, o); }).join('') + '</w:styles>';
   }
 
-  function run(m, pr) {   /* \n -> satr uzilishi, \t -> tab, U+2011 -> uzilmas defis */
+  /* U+E000 ... U+E001: bo'sh shablondagi joy. Word'da bosilganda butunicha belgilanadi, yozilishi bilan yo'qoladi */
+  var JOY = /(\ue000[^\ue001]*\ue001)/, sanoq = 0;
+  function run(m, pr) {
+    return String(m).split(JOY).map(function (s) {
+      if (s.charAt(0) !== '\ue000') return s ? run1(s, pr) : '';
+      return '<w:sdt><w:sdtPr><w:id w:val="' + (20000 + ++sanoq) + '"/><w:temporary/><w:showingPlcHdr/></w:sdtPr><w:sdtContent>' + run1('[' + s.slice(1, -1) + ']', '<w:rStyle w:val="PlaceholderText"/>') + '</w:sdtContent></w:sdt>';
+    }).join('');
+  }
+  function ochiq(m) { return String(m).replace(/\ue000/g, '[').replace(/\ue001/g, ']'); }
+  function run1(m, pr) {   /* \n -> satr uzilishi, \t -> tab, U+2011 -> uzilmas defis */
     var s = '', b = String(m).split(/(\n|\t|\u2011)/);
     for (var i = 0; i < b.length; i++) if (b[i]) s += b[i] === '\n' ? '<w:br/>' : b[i] === '\t' ? '<w:tab/>' : b[i] === '\u2011' ? '<w:noBreakHyphen/>' : '<w:t xml:space="preserve">' + x(b[i]) + '</w:t>';
     return '<w:r>' + (pr ? '<w:rPr>' + pr + '</w:rPr>' : '') + s + '</w:r>';
@@ -139,21 +175,27 @@
   }
   function abzas(uslub, ich, qosh) { return '<w:p><w:pPr><w:pStyle w:val="' + uslub + '"/>' + (qosh || '') + '</w:pPr>' + ich + '</w:p>'; }
 
-  /* jadval: eni - ustun ulushlari (jami 1), chegara - chiziqli yoki chiziqsiz. Undan keyin Word abzas talab qiladi */
+  /* jadval: eni - ustun ulushlari (jami 1), chegara - chiziqli yoki chiziqsiz, fon - bosh qator rangi. Undan keyin Word abzas talab qiladi.
+     katak: { uslub, matn } yoki { satr: [{ uslub, matn, boshi }] } ; bitta katakli qator butun enini egallaydi */
+  function satrlar(k) { return k.satr || k.matn.split('\n').map(function (m) { return { uslub: k.uslub, matn: m }; }); }
   function jadval(b, o) {
-    var en = tw(ENI - o.left - o.right), U = b.eni.map(function (e) { return Math.round(e * en); });
+    var en = tw(o.eni - o.left - o.right), U = b.eni.map(function (e) { return Math.round(e * en); });
     var ch = ['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(function (t) { return '<w:' + t + ' w:val="' + (b.chegara ? 'single" w:sz="4" w:space="0" w:color="000000"' : 'nil"') + '/>'; }).join('');
     return '<w:tbl><w:tblPr><w:tblW w:w="' + en + '" w:type="dxa"/><w:tblInd w:w="0" w:type="dxa"/><w:tblBorders>' + ch + '</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="' + (b.chegara ? 85 : 0) + '" w:type="dxa"/><w:right w:w="85" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>' +
-      U.map(function (u) { return '<w:gridCol w:w="' + u + '"/>'; }).join('') + '</w:tblGrid>' + b.qator.map(function (q) {
-        return '<w:tr><w:trPr><w:cantSplit/></w:trPr>' + q.map(function (k, i) { return '<w:tc><w:tcPr><w:tcW w:w="' + U[i] + '" w:type="dxa"/></w:tcPr>' + k.matn.split('\n').map(function (m) { return abzas(k.uslub, run(m || '\u00a0')); }).join('') + '</w:tc>'; }).join('') + '</w:tr>';
+      U.map(function (u) { return '<w:gridCol w:w="' + u + '"/>'; }).join('') + '</w:tblGrid>' + b.qator.map(function (q, n) {
+        var keng = q.length === 1 && U.length > 1, rang = b.fon && (!n || keng);
+        return '<w:tr><w:trPr><w:cantSplit/>' + (b.chegara && !n ? '<w:tblHeader/>' : '') + '</w:trPr>' + q.map(function (k, i) {
+          return '<w:tc><w:tcPr><w:tcW w:w="' + (keng ? en : U[i]) + '" w:type="dxa"/>' + (keng ? '<w:gridSpan w:val="' + U.length + '"/>' : '') + (rang ? '<w:shd w:val="clear" w:color="auto" w:fill="' + b.fon + '"/>' : '') + (b.chegara ? '<w:vAlign w:val="center"/>' : '') + '</w:tcPr>' +
+            satrlar(k).map(function (m) { return abzas(m.uslub, (m.boshi ? run(m.boshi + ' ', '<w:rStyle w:val="Strong"/>') : '') + run(m.matn || (m.boshi ? '' : '\u00a0'))); }).join('') + '</w:tc>';
+        }).join('') + '</w:tr>';
       }).join('') + '</w:tbl>' + abzas('Oxiri', '');
   }
 
   /* Titulning shahar-yili alohida bo'lim (section) kolontitulida: mavzu uzaysa ham varaq pastida turadi */
   function yig(model, o) {
-    var body = '', oyoq = [], n = 0, id = 1;
+    sanoq = 0; var body = '', oyoq = [], n = 0, id = 1;
     var tana = function (pastki) {
-      return '<w:pgSz w:w="11907" w:h="16839"/><w:pgMar w:top="' + tw(o.top) + '" w:right="' + tw(o.right) + '" w:bottom="' + tw(o.bottom) + '" w:left="' + tw(o.left) + '" w:header="720" w:footer="' + (pastki ? tw(o.bottom) : 720) + '" w:gutter="0"/>';
+      return '<w:pgSz ' + (o.eni > o.boyi ? 'w:w="16839" w:h="11907" w:orient="landscape"' : 'w:w="11907" w:h="16839"') + '/><w:pgMar w:top="' + tw(o.top) + '" w:right="' + tw(o.right) + '" w:bottom="' + tw(o.bottom) + '" w:left="' + tw(o.left) + '" w:header="720" w:footer="' + (pastki ? tw(o.bottom) : 720) + '" w:gutter="0"/>';
     };
     function sect(turi, matn, davom) {
       var ref = '';
@@ -166,7 +208,7 @@
       if (b.tur === 'mundarija') {
         /* tayyor mundarija: Word ochilganda so'rovsiz ko'rinadi, keyin "Update Field" bilan yangilanadi */
         bosh.forEach(function (h, j) {
-          var ich = '<w:hyperlink w:anchor="_Toc' + (1000 + j) + '" w:history="1">' + run((h.raqam ? h.raqam + '. ' : '') + h.matn + '\t') + maydon('PAGEREF _Toc' + (1000 + j) + ' \\h', run(String(birinchi + j))) + '</w:hyperlink>';
+          var ich = '<w:hyperlink w:anchor="_Toc' + (1000 + j) + '" w:history="1">' + run(ochiq((h.raqam ? h.raqam + '. ' : '') + h.matn) + '\t') + maydon('PAGEREF _Toc' + (1000 + j) + ' \\h', run(String(birinchi + j))) + '</w:hyperlink>';
           if (!j) ich = '<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> TOC \\o "1-2" \\h \\u </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r>' + ich;
           if (j === bosh.length - 1) ich += '<w:r><w:fldChar w:fldCharType="end"/></w:r>';
           body += abzas('TOC1', ich);
@@ -189,10 +231,10 @@
     return { xml: D + '<w:document ' + W + '><w:body>' + body + '</w:body></w:document>', oyoq: oyoq };
   }
 
-  /* 1: reja bandi, 2: adabiyotlar, 3: chiziqchali ro'yxat. Ikkinchi va uchinchisi xatboshidan boshlanadi, matn 2 sm dan */
+  /* 1: reja bandi, 2: adabiyotlar, 3: chiziqchali, 4: nuqtali ro'yxat. Ikkinchi va uchinchisi xatboshidan boshlanadi, matn 2 sm dan */
   function raqamlash(o) {
-    function a(id, matn, royxat) { return '<w:abstractNum w:abstractNumId="' + id + '"><w:multiLevelType w:val="singleLevel"/><w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="' + (id === 3 ? 'bullet' : 'decimal') + '"/>' + (royxat ? '' : '<w:suff w:val="space"/>') + '<w:lvlText w:val="' + matn + '"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="0" w:firstLine="' + (royxat ? tw(o.xatboshi) : 0) + '"/></w:pPr></w:lvl></w:abstractNum>'; }
-    return D + '<w:numbering ' + W + '>' + a(1, '%1.') + a(2, '%1.', 1) + a(3, '\u2013', 1) + [1, 2, 3].map(function (n) { return '<w:num w:numId="' + n + '"><w:abstractNumId w:val="' + n + '"/></w:num>'; }).join('') + '</w:numbering>';
+    function a(id, matn, royxat) { return '<w:abstractNum w:abstractNumId="' + id + '"><w:multiLevelType w:val="singleLevel"/><w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="' + (id > 2 ? 'bullet' : 'decimal') + '"/>' + (royxat ? '' : '<w:suff w:val="space"/>') + '<w:lvlText w:val="' + matn + '"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="0" w:firstLine="' + (royxat ? tw(o.xatboshi) : 0) + '"/></w:pPr></w:lvl></w:abstractNum>'; }
+    return D + '<w:numbering ' + W + '>' + a(1, '%1.') + a(2, '%1.', 1) + a(3, '\u2013', 1) + a(4, '\u2022', 1) + [1, 2, 3, 4].map(function (n) { return '<w:num w:numId="' + n + '"><w:abstractNumId w:val="' + n + '"/></w:num>'; }).join('') + '</w:numbering>';
   }
 
   /* ---------- ZIP (siqmasdan) ---------- */
@@ -220,7 +262,7 @@
 
   /* model -> Uint8Array (.docx) */
   function docx(model, sozlama) {
-    var o = olcham(sozlama), h = yig(model, o), f = {}, ov = '', rl = '';
+    var o = olcham(sozlama, model.sahifa), h = yig(model, o), f = {}, ov = '', rl = '';
     function qism(nom, tur, xml, id, rel) { ov += '<Override PartName="/word/' + nom + '" ContentType="' + OF + tur + '+xml"/>'; if (rel) rl += '<Relationship Id="' + id + '" Type="' + REL + rel + '" Target="' + nom + '"/>'; f['word/' + nom] = xml; }
     f['[Content_Types].xml'] = ''; f['_rels/.rels'] = D + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="r1" Type="' + REL + 'officeDocument" Target="word/document.xml"/><Relationship Id="r2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>';
     qism('document.xml', 'document.main', h.xml);
@@ -234,6 +276,6 @@
     return zip(f);
   }
 
-  HU.USLUB = USLUB; HU.SAHIFA = SAHIFA; HU.ENI = ENI; HU.BOYI = BOYI; HU.olcham = olcham; HU.hisob = hisob; HU.docx = docx; HU.betdan = betdan;
+  HU.USLUB = USLUB; HU.SAHIFA = SAHIFA; HU.satrlar = satrlar; HU.olcham = olcham; HU.hisob = hisob; HU.docx = docx; HU.betdan = betdan;
   HU.MIME = OF + 'document';
 })(typeof globalThis !== 'undefined' ? globalThis : window);

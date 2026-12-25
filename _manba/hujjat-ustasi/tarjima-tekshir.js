@@ -1,6 +1,6 @@
 // Sahifadagi hamma matn 3 tilga tarjima qilinganini tekshiradi: node tarjima-tekshir.js [--royxat]
 const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..', '..'), K = path.join(R, 'hujjat-ustasi');
-for (const f of ['til', 'docx', 'shablonlar', 'manba', 'katalog']) require(path.join(K, f + '.js'));
+for (const f of ['til', 'docx', 'shablonlar', 'manba', 'katalog', 'ilmiy']) require(path.join(K, f + '.js'));
 const S = new Set(), q = s => s && S.add(s);
 for (const s of HU.SHABLON) {
   [s.nom, s.nomNega, (s.nomAsos || [])[1], s.ogoh, ...(s.keyin || []), ...(s.variant.length > 1 ? s.variant.map(v => v.nom) : []), ...(s.tekshir || []).map(t => t.xabar)].forEach(q);
@@ -13,6 +13,10 @@ for (const x of ["{n}-modda", "{n}-band", "\u00ab{n}\u00bb bo'limi", "Nizomni oc
 const J = fs.readFileSync(path.join(K, 'ilova.js'), 'utf8'), H = fs.readFileSync(path.join(K, 'index.html'), 'utf8');
 for (const m of J.matchAll(/T\(\s*(?:x === 1 \? \(.*? \? )?"([^"]+)"/g)) q(m[1]);
 for (const m of J.matchAll(/(?:rasmiy|qollanma|amaliyot|kafedra): "([^"]+)"|\['\w+', "([^"]+)", [\d.]+\]/g)) q(m[1] || m[2]);
+for (const i in HU.USLUB) if (HU.SHABLON.some(z => z.variant.some(v => HU.shablon(z, v.id).model.blok.some(b => b.uslub === i)))) q(HU.USLUB[i].nom === 'heading 1' ? "Bo'lim sarlavhasi" : HU.USLUB[i].nom);
+for (const x of ["Jadval", "Ustunli qism", "Mundarija", "o'rtada", "o'ngda", "ikki cheti tekis", "chapga tekis", "Tanlang"]) q(x);
+for (const n of ['NIMA', 'QOIDA']) { const t = J.slice(J.indexOf(n + ' = ')); for (const m of t.slice(0, t.indexOf('];')).matchAll(/"((?:[^"\\]|\\u[0-9a-f]{4})+)"/g)) q(JSON.parse('"' + m[1] + '"')); }
+for (const m of J.slice(J.indexOf('function olModel'), J.indexOf('function chop')).matchAll(/"([^"]{20,})"/g)) q(m[1]);
 q("Shu maydonni to'ldiring."); q("Shu joyni tanlang.");
 for (const m of H.matchAll(/data-i18n(?:-attr)?="([^"]+)"/g)) q(m[1].split(':').pop());
 for (const s of [...S]) if (s.includes("\\u")) S.delete(s);

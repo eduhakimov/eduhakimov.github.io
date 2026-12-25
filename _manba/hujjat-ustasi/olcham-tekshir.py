@@ -5,7 +5,7 @@ python olcham-tekshir.py <papka> --manba   # + jadvalning o'zini dissertatsiya f
 import sys, os, re, glob, zipfile
 from lxml import etree
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
-VARAQ = {"w": 11907, "h": 16839, "top": 1134, "right": 1134, "bottom": 1134, "left": 1701, "header": 720}
+VARAQ = {"w": 11907, "h": 16839, "top": 1134, "right": 850, "bottom": 1134, "left": 1701, "header": 720}
 #               oldin keyin satr chap birinchi tekis  yarim-pt qalin kursiv yangi-bet
 JADVAL = {
     "Matn":           (0, 0, 360, 0, 709, "both", 28, 0, 0, 0),
@@ -22,7 +22,7 @@ JADVAL = {
     "JadvalRaqami":   (120, 0, 240, 0, 0, "right", 24, 0, 1, 0),
     "JadvalNomi":     (0, 80, 240, 0, 0, "center", 24, 1, 0, 0),
     "Rasm":           (120, 40, 240, 0, 0, "center", 28, 0, 0, 0),
-    "RasmNomi":       (0, 160, 240, 0, 709, "both", 24, 0, 0, 0),
+    "RasmNomi":       (0, 160, 240, 0, 0, "center", 24, 1, 0, 0),
     "Formula":        (60, 60, 240, 0, 0, "left", 28, 0, 0, 0),
     "Kod":            (0, 0, 240, 360, 0, "left", 20, 0, 0, 0),
     "IlovaRaqami":    (0, 0, 240, 0, 0, "right", 28, 1, 1, 0),
@@ -41,7 +41,16 @@ JADVAL = {
     "Manzil":         (0, 40, 240, 5000, 0, "left", 28, 0, 0, 0),
     "Kimdan":         (0, 40, 240, 5000, 0, "left", 28, 0, 0, 0),
 }
-TAB = {"TOC1": [("right", 9062)], "TOC2": [("right", 9062)], "Royxat": [("left", 1134)], "Vazifa": [("left", 1134)], "Formula": [("center", 4536), ("right", 9072)]}
+# foydalanuvchining o'z hujjatlaridan (SXEMA.md, 6-bo'lim): 2026-12-25 qoidalari
+JADVAL.update({
+    "Nom":            (240, 240, 240, 0, 0, "center", 28, 1, 0, 0),
+    "ImzoQ":          (480, 0, 240, 0, 0, "left", 28, 1, 0, 0),
+    "KimBosh":        (0, 0, 360, 0, 709, "both", 28, 1, 0, 0),
+    "Tugilgan":       (0, 160, 240, 0, 0, "right", 28, 1, 1, 0),
+    "Nuqtali":        (0, 0, 360, 0, 709, "both", 28, 0, 0, 0),
+    "MatnNomi":       (0, 0, 360, 0, 709, "both", 28, 1, 0, 0),
+})
+TAB = {"TOC1": [("right", 9345)], "TOC2": [("right", 9345)], "Royxat": [("left", 1134)], "Vazifa": [("left", 1134)], "Formula": [("center", 4677), ("right", 9354)]}
 KEYIN = {"Heading1", "Band", "Heading2", "AdabiyotGuruhi", "JadvalRaqami", "JadvalNomi", "Rasm"}
 NOM = ("oldin", "keyin", "satr", "chap", "birinchi", "tekis", "kegl", "qalin", "kursiv", "yangi bet")
 

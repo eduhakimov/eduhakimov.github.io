@@ -19,9 +19,9 @@
   /* ---------- takrorlanadigan maydonlar ---------- */
   var FISH = { id: 'fish', nom: "Familiya, ism, otangizning ismi", tur: 'matn', majburiy: 1, namuna: "Rustamova Nodira Anvar qizi", profil: 1, avto: 'name' };
   var FAK = { id: 'fakultet', nom: "Fakultet", tur: 'matn', majburiy: 1, namuna: "Iqtisodiyot fakulteti", profil: 1 };
-  var KURS = { id: 'kurs', nom: "Kurs", tur: 'tanlov', majburiy: 1, namuna: '2', profil: 1, tanlov: [['1', '1-kurs'], ['2', '2-kurs'], ['3', '3-kurs'], ['4', '4-kurs'], ['5', '5-kurs']], yarim: 1 };
-  var GURUH = { id: 'guruh', nom: "Guruh", tur: 'matn', majburiy: 1, namuna: '204', profil: 1, yarim: 1 };
-  var SANA = { id: 'sana', nom: "Yozilgan sana", tur: 'sana', majburiy: 1, bugun: 1 };
+  var KURS = { id: 'kurs', nom: "Kurs", tur: 'tanlov', majburiy: 1, namuna: '2', profil: 1, tanlov: [['1', '1-kurs'], ['2', '2-kurs'], ['3', '3-kurs'], ['4', '4-kurs'], ['5', '5-kurs']], yarim: 1, qolip: '[raqam]' };
+  var GURUH = { id: 'guruh', nom: "Guruh", tur: 'matn', majburiy: 1, namuna: '204', qolip: '[guruh raqami]', profil: 1, yarim: 1 };
+  var SANA = { id: 'sana', nom: "Yozilgan sana", tur: 'sana', majburiy: 1, bugun: 1, qolip: '[yil, kun, oy]' };
   var OTM = { id: 'otm', nom: "Universitet yoki institut", tur: 'matn', majburiy: 1, namuna: "Zarafshon davlat universiteti", profil: 1 };
   function bilan(m, q) { var r = {}, k; for (k in m) r[k] = m[k]; for (k in q) r[k] = q[k]; return r; }
 
@@ -31,14 +31,16 @@
   function talaba(d) { return [fakultet(d.fakultet), d.kurs && d.kurs + '-bosqich', guruh(d.guruh)].filter(Boolean).join(' '); }
   function qosh() { return [].filter.call(arguments, Boolean).join(' '); }
   function sababsiz(s) { return T.bosh(T.uchsiz(s).replace(/\s+(tufayli|sababli|uchun)$/i, '')); }
-  function tirnoq(s) { return '\u00ab' + T.uchsiz(s).replace(/^[\u00ab\u201c"]+|[\u00bb\u201d"]+$/g, '') + '\u00bb'; }
+  function tirnoq(s) { return '\u201c' + T.uchsiz(s).replace(/^[\u00ab\u201c"]+|[\u00bb\u201d"]+$/g, '') + '\u201d'; }
 
-  /* imzo satri: lavozim (bo'lsa), imzo chizig'i, ism. Uzun ism chiziq yoniga sig'maydi, u keyingi satrda o'ngda turadi */
-  function imzo(chap, ism) {
-    var q = [], s = '';
-    chap.split('\n').forEach(function (satr) { satr.split(' ').forEach(function (w) { if (s && (s + ' ' + w).length > 26) { q.push(s); s = w; } else s = s ? s + ' ' + w : w; }); if (s) q.push(s); s = ''; });
-    s = q.join('\n') + '\t\t';
-    return ism.length > 22 ? [b('Imzo', 'imzo', s), b('ImzoIsm', 'imzo', ism)] : [b('Imzo', 'imzo', s + '\t' + ism)];
+  /* imzo satri. Lavozimsiz: imzo chizig'i va ism. Lavozim bilan: lavozim chapda, o'rtada imzo va muhrga joy, ism o'ng chetda, qalin */
+  function imzo(chap, ism, muhr) {
+    var q = [], s = '', uz = ism.replace(/[\ue000\ue001]/g, '').length;
+    if (!chap) return uz > 22 ? [b('Imzo', 'imzo', '\t\t'), b('ImzoIsm', 'imzo', ism)] : [b('Imzo', 'imzo', '\t\t\t' + ism)];
+    chap.split('\n').forEach(function (satr) { satr.split(/ (?![^\ue000]*\ue001)/).forEach(function (w) { if (s && (s + ' ' + w).length > 26) { q.push(s); s = w; } else s = s ? s + ' ' + w : w; }); if (s) q.push(s); s = ''; });
+    s = q.join('\n') + ':';
+    if (muhr && uz > 16) return [b('ImzoM', 'imzo', s + '\t' + muhr), b('ImzoIsmQ', 'imzo', ism)];
+    return uz > 32 ? [b('ImzoQ', 'imzo', s), b('ImzoIsmQ', 'imzo', ism)] : [muhr ? b('ImzoM', 'imzo', s + '\t' + muhr + '\t' + ism) : b('ImzoQ', 'imzo', s + '\t' + ism)];
   }
   function b(uslub, qism, matn, q) { return bilan({ tur: 'abzas', uslub: uslub, q: qism, matn: matn }, q || {}); }
   function abzaslar(uslub, qism, matn) { return T.toza(matn).split('\n').filter(Boolean).map(function (m) { return b(uslub, qism, m); }); }
@@ -48,7 +50,7 @@
     id: 'kimga', nom: "Kimga", nega: "Hujjat aniq bir rahbarga yoziladi: usiz uni kim hal qilishi noma'lum bo'ladi.", asos: KITOB,
     maydon: [
       { id: 'lavozim', nom: "Muassasa va lavozim", tur: 'matn', majburiy: 1, namuna: "Zarafshon davlat universiteti rektori", profil: 1, taklif: ["Andijon davlat universiteti rektori", "Fakultet dekani", "Kafedra mudiri"] },
-      { id: 'rahbar', nom: "Rahbarning ismi", tur: 'matn', majburiy: 1, namuna: "A. B. Karimov", yordam: "Qo'shimchasiz yozing: \"-ga\" o'zi qo'shiladi.", profil: 1 },
+      { id: 'rahbar', nom: "Rahbarning ismi", tur: 'matn', majburiy: 1, namuna: "A.B.Karimov", yordam: "Qo'shimchasiz yozing: \"-ga\" o'zi qo'shiladi.", profil: 1 },
       { id: 'kimga', nom: "Varaqda shunday chiqadi", tur: 'uzun', hosila: function (d) { return T.ga(qosh(T.uchsiz(d.lavozim), T.ajralmas(d.rahbar))); } }
     ]
   };
@@ -171,11 +173,11 @@
       },
       { id: 'maqsad', nom: "Qayerga beriladi", nega: "Shaxsiy ma'lumotnomada kimga yo'llangani tepada emas, matn oxirida yoziladi.", asos: KITOB, maydon: [{ id: 'joy', nom: "Tashkilot nomi", tur: 'matn', majburiy: 1, namuna: "yashash joyidagi mahalla fuqarolar yig'ini", yordam: "Qo'shimchasiz yozing: \"-ga\" o'zi qo'shiladi." }] },
       { id: 'imzo', nom: "Kim imzolaydi", nega: "Imzo va muhrsiz ma'lumotnoma hech narsani tasdiqlamaydi. Dastur ularni qo'ymaydi.", asos: KITOB,
-        maydon: [{ id: 'imzolavozim', nom: "Lavozimi", tur: 'matn', majburiy: 1, namuna: "Fakultet dekani" }, { id: 'imzoism', nom: "Ismi", tur: 'matn', majburiy: 1, namuna: "S. T. Qodirov" }] }
+        maydon: [{ id: 'imzolavozim', nom: "Lavozimi", tur: 'matn', majburiy: 1, namuna: "Fakultet dekani" }, { id: 'imzoism', nom: "Ismi", tur: 'matn', majburiy: 1, namuna: "S.T.Qodirov" }] }
     ],
     tuz: function (d) {
       return { blok: [b('Tashkilot', 'tashkilot', T.katta(d.otm) + '\n' + T.katta(fakultet(d.fakultet))), b('SanaRaqam', 'raqam', "_________-son\t" + T.sana(d.sana)), nomBlok("MA'LUMOTNOMA")]
-        .concat(abzaslar('Matn', 'matn', T.gap(d.matn)), [b('Matn', 'maqsad', "Ma'lumotnoma " + T.ga(d.joy) + " taqdim etish uchun berildi.")], imzo(T.uchsiz(d.imzolavozim), T.ajralmas(d.imzoism)), [b('Muhr', 'imzo', "(muhr o'rni)")]) };
+        .concat(abzaslar('Matn', 'matn', T.gap(d.matn)), [b('Matn', 'maqsad', "Ma'lumotnoma " + T.ga(d.joy) + " taqdim etish uchun berildi.")], imzo(T.uchsiz(d.imzolavozim), T.ajralmas(d.imzoism), "(muhr o'rni)")) };
     }
   };
 
@@ -192,7 +194,7 @@
         { id: 'mavzu', nom: "Mavzu", tur: 'uzun', majburiy: 1, v: ISH.concat('bmi'), namuna: "Bozor iqtisodiyotida narxning shakllanishi" },
         { id: 'manzil', nom: "Amaliyot o'tilgan joy", tur: 'uzun', majburiy: 1, v: ['amaliyot'], namuna: "Zarafshon shahar hokimligi, iqtisodiyot bo'limi" }] },
     { id: 'shaxslar', nom: "Kim bajardi, kim tekshirdi", nega: "Ish kimga tegishli va uni kim baholashi shu yerdan ko'rinadi.", asos: KAFEDRA,
-      maydon: [FISH, KURS, GURUH, { id: 'ustoz', nom: "O'qituvchi yoki rahbarning ismi", tur: 'matn', majburiy: 1, namuna: "S. T. Qodirov" }, { id: 'unvon', nom: "Uning lavozimi", tur: 'matn', namuna: "dotsent" }] },
+      maydon: [FISH, KURS, GURUH, { id: 'ustoz', nom: "O'qituvchi yoki rahbarning ismi", tur: 'matn', majburiy: 1, namuna: "S.T.Qodirov" }, { id: 'unvon', nom: "Uning lavozimi", tur: 'matn', namuna: "dotsent" }] },
     { id: 'joy', nom: "Shahar va yil", nega: "Varaqning eng pastida, o'rtada turadi. Mavzu uzun bo'lsa ham joyidan siljimaydi.", asos: KAFEDRA,
       maydon: [{ id: 'shahar', nom: "Shahar", tur: 'matn', majburiy: 1, namuna: "Zarafshon", profil: 1, yarim: 1 }, { id: 'yil', nom: "Yil", tur: 'matn', majburiy: 1, boshlangich: bugun().slice(0, 4), namuna: bugun().slice(0, 4), yarim: 1 }] }
   ];
@@ -208,7 +210,7 @@
       q('TitulShaxsNomi', "Bajardi:", 'shaxslar'), q('TitulShaxs', qosh(d.kurs + '-bosqich', guruh(d.guruh), 'talabasi') + '\n' + T.qisqa(d.fish), 'shaxslar'),
       q('TitulShaxsNomi', (v === 'amaliyot' ? "Amaliyot rahbari" : v === 'kurs' || v === 'bmi' ? "Ilmiy rahbar" : "Tekshirdi") + ':', 'shaxslar'), q('TitulShaxs', qosh(d.unvon && T.past(T.uchsiz(d.unvon)), T.ajralmas(d.ustoz)), 'shaxslar')];
     if (d.vazirlik) B.unshift(q('TitulTashkilot', ajrat(d.vazirlik), 'muassasa'));
-    if (v === 'bmi') B.push(q('TitulShaxsNomi', "\u00abHimoyaga ruxsat etildi\u00bb", 'shaxslar'), q('TitulShaxs', "Kafedra mudiri: ______________\n\u00ab____\u00bb ______________ " + yil + "-yil", 'shaxslar'));
+    if (v === 'bmi') B.push(q('TitulShaxsNomi', "\u201cHimoyaga ruxsat etildi\u201d", 'shaxslar'), q('TitulShaxs', "Kafedra mudiri: ______________\n\u201c____\u201d ______________ " + yil + "-yil", 'shaxslar'));
     return B;
   }
   function joyi(d) { return T.uchsiz(d.shahar) + ' \u2013 ' + T.uchsiz(d.yil).replace(/\D+$/, ''); }
@@ -261,6 +263,38 @@
 
   /* raw: {maydon: qiymat} ; qolda: {hosila: qo'lda yozilgan matn}
      natija: { d, model, xato:{maydon: xabar}, bosh:{maydon: ko'rsatilgan namuna} } */
+  /* bo'sh shablon: har maydon o'rnida nima yozilishi turadi. m.qolip bo'lsa shu yozuv, bo'lmasa maydon nomi */
+  function belgila(s) { return T.tutuq(s).replace(/\[([^\]]+)\]/g, '\ue000$1\ue001'); }
+  function qolip(m) {
+    if (m.boshlangich) return m.boshlangich;
+    if (m.qolip) return Array.isArray(m.qolip) ? m.qolip.map(belgila) : belgila(m.qolip);
+    var n = m.nom.replace(/\s*\(.*?\)/g, '').replace(/[\[\]]/g, '');
+    if (m.tur === 'tanlov') return m.tanlov.every(function (t) { return t[0].toLowerCase() === t[1].toLowerCase(); }) ? belgila('[' + m.tanlov.map(function (t) { return T.past(t[1]); }).join(' yoki ') + ']') : m.namuna;
+    if (m.tur === 'takror') return m.namuna.map(function (x, i) { return belgila('[' + n + ', ' + (i + 1) + ']'); });
+    return belgila('[' + n + (m.tur === 'sana' ? ': yil, kun, oy' : '') + ']');
+  }
+/* xira ko'rinish uchun: yozuv o'rnida to'qima namuna turadi va u ham belgilanadi, shunda faqat o'zgaradigan joy xiralashadi */
+  function xiraQ(m, v) {
+    var n = namuna(m, v), o = function (x) { return '\ue000' + T.toza(x) + '\ue001'; };
+    if (n == null || !n.length) return m.boshlangich || '';
+    if (m.tur === 'tanlov' || m.boshlangich) return m.boshlangich || n;
+    if (m.tur === 'sana') return o(T.sana(n));
+    if (Array.isArray(n)) return n.map(function (x) { return Array.isArray(m.qolip) && m.qolip[0].indexOf(';') > 0 ? x.split(';').map(function (y) { return T.toza(y) ? o(y) : ''; }).join('; ') : o(x); });
+    return String(n).split('\n').map(o).join('\n');
+  }
+  /* bor: foydalanuvchi yozganlari, ular belgilanmaydi */
+  function shablon(sh, v, bor, xira, qolda) {
+    var r = {};
+    maydonlar(sh, v).forEach(function (m) { if (!m.hosila) r[m.id] = bor && !bosh(bor[m.id]) ? bor[m.id] : bor && m.bugun ? bugun() : xira ? xiraQ(m, v) : qolip(m); });
+    return tayyorla(sh, v, r, qolda);
+  }
+
+  /* hujjat matnining yakuniy imlosi: tutuq belgisi, \u201c \u201d qo'shtirnoq, uzilmas defis */
+  function butun(s) {   /* matn bo'laklarga bo'linganda belgilangan joy ochiq qolmasin */
+    if (/^[^\ue000]*\ue001/.test(s)) s = '\ue000' + s;
+    return /\ue000[^\ue001]*$/.test(s) ? s + '\ue001' : s;
+  }
+  function imlo(s) { return T.tutuq(butun(s)).replace(/"([^"\n]*)"/g, '\u201c$1\u201d').replace(/\u00ab([^\u00bb\n]*)\u00bb/g, '\u201c$1\u201d').replace(/(\d)-(?=[a-z])/g, '$1\u2011').replace(/(\b\d{1,4})-(?=\d{1,4}\b)/g, /https?:|\+\d/.test(s) ? '$1-' : '$1\u2011'); }
   function tayyorla(sh, v, raw, qolda) {
     var d = {}, xato = {}, yoq = {}, M = maydonlar(sh, v);
     raw = raw || {}; qolda = qolda || {};
@@ -268,7 +302,7 @@
       if (m.hosila) return;
       var x = raw[m.id];
       if (x == null) x = m.bugun ? bugun() : m.boshlangich;
-      if (m.tur === 'takror') { x = (Array.isArray(x) ? x : []).map(T.uchsiz); d[m.id] = x.filter(Boolean); if (!d[m.id].length) { xato[m.id] = 1; d[m.id] = m.namuna.map(T.toza); yoq[m.id] = d[m.id]; } return; }
+      if (m.tur === 'takror') { x = (Array.isArray(x) ? x : []).map(T.uchsiz); d[m.id] = x.filter(Boolean); if (!d[m.id].length && m.majburiy) { xato[m.id] = 1; d[m.id] = m.namuna.map(T.toza); yoq[m.id] = d[m.id]; } return; }
       if (bosh(x)) { if (m.majburiy) { xato[m.id] = 1; d[m.id] = T.toza(namuna(m, v) || ''); yoq[m.id] = d[m.id]; } else d[m.id] = ''; }
       else d[m.id] = T.toza(String(x).replace(/\u00a0/g, ' '));
     });
@@ -276,14 +310,14 @@
     (sh.tekshir || []).forEach(function (t) { if ((!t.v || t.v.indexOf(v) >= 0) && !t.kerak.some(function (k) { return xato[k]; }) && !t.shart(d, v)) xato[t.maydon] = t.xabar; });
     var model = sh.tuz(d, v);
     model.nom = model.nom || sh.nom + (d.fish ? ': ' + d.fish : '');
-    model.blok.forEach(function (q) { if (q.qator) q.qator.forEach(function (s) { s.forEach(function (k) { k.matn = T.tutuq(k.matn).replace(/"([^"\n]*)"/g, '\u00ab$1\u00bb').replace(/(\d)-(?=[a-z])/g, '$1\u2011'); }); }); if (q.boshi) q.boshi = T.tutuq(q.boshi); if (q.matn) q.matn = T.tutuq(q.matn).replace(/"([^"\n]*)"/g, '\u00ab$1\u00bb').replace(/(\d)-(?=[a-z])/g, '$1\u2011'); });
+    function tozala(q) { if (q.boshi) q.boshi = imlo(q.boshi); if (q.matn) q.matn = imlo(q.matn); }
+    model.blok.forEach(function (q) { if (q.qator) q.qator.forEach(function (s) { s.forEach(function (k) { tozala(k); (k.satr || []).forEach(tozala); }); }); tozala(q); });
     if (model.joy) model.joy = T.tutuq(model.joy);
     return { d: d, model: model, xato: xato, yoq: yoq };
   }
-  function faylNomi(sh, d) {
-    var s = (d.fish || '').split(' ')[0].replace(/[\u2018\u2019]/g, '').replace(/[^\p{L}\p{N}-]+/gu, '');
-    return sh.nom.replace(/'/g, '').replace(/\s+/g, '-') + (s ? '-' + s.slice(0, 40) : '') + '.docx';
-  }
-  HU.ich = { b: b, bilan: bilan, imzo: imzo, abzaslar: abzaslar, qosh: qosh, tirnoq: tirnoq, talaba: talaba, sababsiz: sababsiz, ilovaBlok: ilovaBlok, nomBlok: nomBlok, kimdan: kimdan, KITOB: KITOB, QONUN: QONUN, VM140: VM140, FISH: FISH, SANA: SANA, ILOVA: ILOVA, KIMGA: KIMGA };
-  HU.tayyorla = tayyorla; HU.maydonlar = maydonlar; HU.faylNomi = faylNomi; HU.bugun = bugun; HU.namuna = namuna;
+  /* fayl nomida ham o\u2018 va g\u2018 to'g'ri yoziladi */
+  function nomdan(s) { return T.tutuq(s).replace(/[^\p{L}\p{N}\u2018\u2019]+/gu, '-').replace(/^-|-$/g, ''); }
+  function faylNomi(sh, d) { var s = nomdan((d.fish || '').split(' ')[0]).slice(0, 40); return nomdan(sh.nom) + (s ? '-' + s : ''); }
+  HU.ich = { fakultet: fakultet, kafedra: kafedra, OTM: OTM, FAK: FAK, KURS: KURS, KAFEDRA: KAFEDRA, OAK: OAK, belgila: belgila, b: b, bilan: bilan, imzo: imzo, abzaslar: abzaslar, qosh: qosh, tirnoq: tirnoq, talaba: talaba, sababsiz: sababsiz, ilovaBlok: ilovaBlok, nomBlok: nomBlok, kimdan: kimdan, KITOB: KITOB, QONUN: QONUN, VM140: VM140, FISH: FISH, SANA: SANA, ILOVA: ILOVA, KIMGA: KIMGA };
+  HU.shablon = shablon; HU.tayyorla = tayyorla; HU.maydonlar = maydonlar; HU.faylNomi = faylNomi; HU.nomdan = nomdan; HU.bugun = bugun; HU.namuna = namuna;
 })(typeof globalThis !== 'undefined' ? globalThis : window);

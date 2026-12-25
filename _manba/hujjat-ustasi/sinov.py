@@ -30,13 +30,13 @@ for r in R:
         X.parseString(z.read(n))
     bor(b'w:name="compatibilityMode"' in z.read("word/settings.xml"), f, "moslik yo'q")
     d = Document(p); s = d.sections[-1]
-    for nom, q in (("top_margin", 2), ("bottom_margin", 2), ("left_margin", 3), ("right_margin", 2)):
-        bor(abs(getattr(s, nom) - Cm(q)) < 2000, f, nom)
-    bor(abs(s.page_width - Cm(21)) < 2000 and abs(s.page_height - Cm(29.7)) < 2000, f, "A4 emas")
+    for nom, q in (("top_margin", 2), ("bottom_margin", 2), ("left_margin", 3), ("right_margin", 1.5)):
+        r["sahifa"] or bor(abs(getattr(s, nom) - Cm(q)) < 2000, f, nom)
+    (r["sahifa"] or {}).get("yotiq") or bor(abs(s.page_width - Cm(21)) < 2000 and abs(s.page_height - Cm(29.7)) < 2000, f, "A4 emas")
     doc = z.read("word/document.xml").decode("utf-8")
     for ab in re.findall(r"<w:p>.*?</w:p>", doc, re.S):
         t = "".join(re.findall(r"<w:t[ >][^<]*", ab))
-        bor("<w:t" in ab or "<w:tab/>" in ab or '"Oxiri"' in ab or '"Katak' in ab, f, "bo'sh abzas")   # imzo chizig'i: faqat tab
+        bor("<w:t" in ab or "<w:tab/>" in ab or '"Oxiri"' in ab or '"Katak' in ab or '"Jad' in ab or '"Kichik' in ab or '"Orta"' in ab, f, "bo'sh abzas")   # imzo chizig'i: faqat tab
         bor('<w:pStyle w:val="' in ab, f, "uslubsiz abzas")
         ichki = re.sub(r"<w:sectPr>.*?</w:sectPr>", "", ab)
         bor(not re.search(r"<w:(jc|ind|spacing|sz|b)[ /]", ichki), f, "qo'lda berilgan format")
@@ -45,7 +45,7 @@ for r in R:
     for m in r["matn"]:
         bor(not re.search(r"  |undefined|null|NaN|\[object", m), f, "yomon matn: " + m[:80])
         bor(r["holat"] == "yomon" or not re.search(r"[a-z]['`]", m), f, "tutuq belgisi: " + m[:80])
-xato += olcham_tekshir.tekshir([os.path.join(OUT, r["f"]) for r in R])
+xato += olcham_tekshir.tekshir([os.path.join(OUT, r["f"]) for r in R if not r["sahifa"]])
 print("tuzilish:", len(R), "fayl,", len(xato), "xato")
 
 if "--word" in sys.argv:

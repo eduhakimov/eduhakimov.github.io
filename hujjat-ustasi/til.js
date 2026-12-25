@@ -21,11 +21,14 @@
   function gap(s) { s = toza(s); return !s || /[.!?\u2026]$/.test(s) ? s : s + '.'; }
   function katta(s) { return toza(s).toUpperCase(); }
 
+  /* bo'sh shablondagi joy (U+E000 bilan boshlanadi): hisoblanmaydi, o'zi qaytadi */
+  function joy(s) { return /^\ue000/.test(s || ''); }
   function bol(iso) { var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(iso || ''); return m ? [+m[1], +m[2], +m[3]] : null; }
-  function sana(iso) { var b = bol(iso); return b ? b[0] + '-yil ' + b[2] + '-' + OY[b[1] - 1] : ''; }
+  function sana(iso) { if (joy(iso)) return iso; var b = bol(iso); return b ? b[0] + '-yil ' + b[2] + '-' + OY[b[1] - 1] : ''; }
   /* 2027-yil 11-yanvardan 15-yanvargacha ; bir kun bo'lsa "2027-yil 11-yanvar kuni" */
   function oraliq(a, b) {
     var x = bol(a), y = bol(b);
+    if (joy(a)) return dan(a) + ' ' + b + 'gacha';
     if (!x) return '';
     if (!y || a === b) return sana(a) + ' kuni';
     return sana(a) + 'dan ' + (x[0] === y[0] ? y[2] + '-' + OY[y[1] - 1] : sana(b)) + 'gacha';
@@ -37,17 +40,18 @@
   function ning(s) { s = uchsiz2(s); return s ? s + 'ning' : ''; }
   function uchsiz2(s) { return toza(s).replace(/[\s,;:.]+$/, ''); }
 
-  /* bosh harflar familiyadan ajralmasin: "A. B. Karimov" ichidagi probellar -> U+00A0 */
-  function ajralmas(s) { return toza(s).replace(/(^|[\s\u00a0])((?:[A-Z]|Sh|Ch|[OG]\u2018)\.) ?(?=\S)/g, '$1$2' + NB).replace(/(\.\u00a0)((?:[A-Z]|Sh|Ch|[OG]\u2018)\.) ?(?=\S)/g, '$1$2' + NB); }
-  /* "Rustamova Nodira Anvar qizi" -> "N. Rustamova" ; nuqtali yozilgan bo'lsa o'zi qoladi */
+  /* ism bosh harflari familiyaga qo'shib yoziladi: "A. B. Karimov" -> "A.B.Karimov" */
+  function ajralmas(s) { return toza(s).replace(/(^|[\s\u00a0(])((?:(?:[A-Z]|Sh|Ch|[OG]\u2018)\.[ \u00a0]?)+)(?=[A-Z][a-z\u2018])/g, function (m, a, b) { return a + b.replace(/[ \u00a0]/g, ''); }); }
+  /* "Rustamova Nodira Anvar qizi" -> "N.Rustamova" ; nuqtali yozilgan bo'lsa o'zi qoladi */
   function qisqa(s) {
     s = toza(s);
     if (!s) return '';
+    if (joy(s)) return '\ue000I.Familiya\ue001';
     if (s.indexOf('.') >= 0) return ajralmas(s);
     var w = s.split(' ');
     if (w.length < 2) return s;
     var m = /^(Sh|Ch|[OG]\u2018|.)/iu.exec(w[1]);
-    return bosh(m[1].toLowerCase()) + '.' + NB + w[0];
+    return bosh(m[1].toLowerCase()) + '.' + w[0];
   }
 
   /* kitob: ism, ota ismi, familiya. "Karimov Anvar Salimovich" -> "Anvar Salimovich Karimov".
@@ -55,7 +59,7 @@
   function ismOldin(s) {
     s = toza(s);
     var w = s.split(' ');
-    return w.length < 2 || /[."\u00ab]|\b(MCHJ|AJ|XK|QK|DUK|OK)\b/.test(s) || /\s(o\u2018g\u2018li|qizi)$/i.test(s) ? s : w.slice(1).concat(w[0]).join(' ');
+    return w.length < 2 || /[."\u00ab\u201c\ue000]|\b(MCHJ|AJ|XK|QK|DUK|OK)\b/.test(s) || /\s(o\u2018g\u2018li|qizi)$/i.test(s) ? s : w.slice(1).concat(w[0]).join(' ');
   }
 
   function da(s) { s = uchsiz2(s); return s ? s + 'da' : ''; }
@@ -77,5 +81,5 @@
     return /^\d{1,15}$/.test(n) ? n.replace(/^0+(?=\d)/, '').replace(/\B(?=(\d{3})+$)/g, NB) + ' (' + soz(+n) + ') so\u2018m' : toza(s);
   }
 
-  HU.til = { da: da, ni: ni, soz: soz, pul: pul, ismOldin: ismOldin, NB: NB, tutuq: tutuq, toza: toza, bosh: bosh, past: past, uchsiz: uchsiz, gap: gap, katta: katta, sana: sana, oraliq: oraliq, ga: ga, dan: dan, ning: ning, ajralmas: ajralmas, qisqa: qisqa };
+  HU.til = { joy: joy, da: da, ni: ni, soz: soz, pul: pul, ismOldin: ismOldin, NB: NB, tutuq: tutuq, toza: toza, bosh: bosh, past: past, uchsiz: uchsiz, gap: gap, katta: katta, sana: sana, oraliq: oraliq, ga: ga, dan: dan, ning: ning, ajralmas: ajralmas, qisqa: qisqa };
 })(typeof globalThis !== 'undefined' ? globalThis : window);

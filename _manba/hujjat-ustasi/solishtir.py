@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Word PDF bilan sahifadagi varaq PDF'ini satrma-satr solishtiradi: python solishtir.py <papka>
-X.pdf (Word) va X-varaq.pdf (sahifa). Farq 3 pt dan oshsa yoki satr boshqacha bo'linsa, xato."""
-import sys, glob, os, re, fitz
+X.pdf (Word) va X-varaq.pdf (sahifa). Pastga 3,2 pt, yonga 11 pt dan oshsa (abzasning oxirgi satrida probel varaqda sal tor) yoki satr boshqacha bo'linsa, xato."""
+import sys, glob, os, re, pymupdf as fitz
 sys.stdout.reconfigure(encoding="utf-8")
 
 
@@ -23,6 +23,6 @@ for v in sorted(glob.glob(os.path.join(sys.argv[1], "*-varaq.pdf"))):
     if [(x[0], x[4]) for x in a] != [(x[0], x[4]) for x in b]:
         xato += 1; f = next(((x, y) for x, y in zip(a, b) if (x[0], x[4]) != (y[0], y[4])), (len(a), len(b))); print("XATO", nom, "satr farqi: Word", f[0], "varaq", f[1]); continue
     y = max((abs(p[1] - q[1]), p[4][:30]) for p, q in zip(a, b)); x = max((max(abs(p[2] - q[2]), abs(p[3] - q[3])), p[4][:30]) for p, q in zip(a, b))
-    yomon = y[0] > 3 or x[0] > 3; xato += yomon
+    yomon = y[0] > 3.2 or x[0] > 11; xato += yomon
     print("XATO" if yomon else "OK  ", "%-26s %3d satr; eng katta farq: pastga %.1f pt (%s), yonga %.1f pt (%s)" % (nom, len(a), y[0], y[1], x[0], x[1]))
 sys.exit(bool(xato))

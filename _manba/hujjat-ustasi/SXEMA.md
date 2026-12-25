@@ -87,7 +87,7 @@ Matn asosi: `_manba/word_hujjatlar.py` (`HUJJATLAR`, qismlar, `nega`, `asos`) va
 | O'lcham | Qiymat | Manba |
 |---|---|---|
 | Varaq | A4, 11907×16839 | dissertatsiya |
-| Hoshiya | yuqori 2, pastki 2, chap 3, o'ng 2 sm | dissertatsiya |
+| Hoshiya | yuqori 2, pastki 2, chap 3, o'ng 1,5 sm | foydalanuvchining 93 hujjatidan 72 tasi |
 | Asosiy matn | Times New Roman 14, oraliq 1,5, xatboshi 1,25 sm, ikki tomonga | dissertatsiya |
 | Bosh sarlavha | bosh harf, qalin, markaz, keyin 12 pt, yangi betdan | dissertatsiya |
 | Kichik sarlavha | qalin, markaz, oldin 12, keyin 6 pt | dissertatsiya |
@@ -111,13 +111,24 @@ Vazirlik nomi: "Ta'lim va ilm-fan vazirligi" (PF-213, 2026-yil 3-oktabr, lex.uz/
 
 O'z DSt 1157:2008 matni ochilmagan: unga tayanib son yozilmaydi. Foydalanuvchi "Kafedram boshqacha so'raydi" bo'limida hoshiya, shrift o'lchami, oraliq, xatboshi va sahifa raqami joyini o'zgartira oladi; qiymat profilda saqlanadi.
 
+### 2026-12-25 qoidalari (foydalanuvchi tasdiqlagan, uning o'z hujjatlaridan o'lchangan)
+
+- Hujjat nomi 12/12 pt. Imzo: qalin, lavozim chapda ikki satrda va ikki nuqta bilan, muhr o'rtada, ism o'ng chetda bitta Tab bilan.
+- Ism `A.B.Karimov`, qo'shtirnoq “ ”, o‘ va g‘ U+2018, tutuq belgisi U+2019. Fayl nomida ham shunday.
+- Jadval: chiziq 0,5 pt, bosh qator qalin, markazda va keyingi betda takrorlanadi; ichi vertikal markazda. Fon faqat ilmiy ishlar ro'yxati va maqolada (`C1E4F5`).
+- Rasm nomi o'rtada, qalin; maqolada kursiv. Ro'yxat bandi `;`, oxirgisi `.` bilan.
+- Hujjat turining o'z varag'i bo'lsa, model `sahifa` beradi: `{ yotiq, top, bottom, left, right, kegl, oraliq }`.
+- Bo'sh shablon: `HU.shablon(sh, v, bor, xira)`. To'ldiriladigan joy U+E000 ... U+E001 orasida; Word'da bosilganda belgilanadigan maydon, varaqda qavsli kulrang yozuv, kartochkada xira.
+- Kartochkadagi xira yozuv ham to'qima. Haqiqiy hujjat matni, imzosi yoki rasmi saytga qo'yilmaydi.
+- Word ikki tomonga tekislaganda probelni 75% gacha siqadi: varaqda `word-spacing:-.06em`.
+
 ## 7. Til qoidalari (`til.js`)
 
 - Tutuq belgisi: `o'`, `g'` -> `o‘`, `g‘`; boshqa joyda `’`. Foydalanuvchi qaysi belgi bilan yozsa ham, natija bir xil.
 - Sana: `2027-yil 8-yanvar`. Kelishik bilan: `11-yanvardan 15-yanvargacha`.
 - Jo'nalish: `-ga`; faqat k bilan tugasa `-ka`, q bilan tugasa `-qa`; g va g‘ dan keyin ham `-ga` (pedagogga, Ulug‘ga). Chiqish: `-dan`.
 - Natija doim maydonda ko'rinadi va qo'lda o'zgartiriladi. Avtomat xato qilsa, foydalanuvchi qamalib qolmasin.
-- Ism: `Rustamova Nodira Anvar qizi` -> `N. Rustamova`; bosh harf va familiya orasida ajralmas probel (U+00A0).
+- Ism: `Rustamova Nodira Anvar qizi` -> `N.Rustamova`: bosh harflar familiyaga probelsiz qo'shiladi.
 - Birinchi versiyada hujjat tili lotin yozuvidagi o'zbekcha. Interfeys 4 tilda (`i18n`). Kirill va boshqa tillardagi hujjat keyingi bosqich.
 
 ## 8. Ekran
