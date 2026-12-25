@@ -77,7 +77,7 @@
     'burch.l': ["Animatsiya kursi", 'Animation course', 'Курс анимации', '动画课程'], 'burch.y': ["Ajoyib! Siz {n}° qo'ydingiz, farq {m}°.", 'Excellent! You set {n}°, off by {m}°.', 'Отлично! У вас {n}°, разница {m}°.', '太棒了！你放在 {n}°，相差 {m}°。'], 'burch.x': ["Siz {n}° qo'ydingiz, farq {m}°. Yana urinib ko'ring.", 'You set {n}°, off by {m}°. Try again.', 'У вас {n}°, разница {m}°. Попробуйте ещё.', '你放在 {n}°，相差 {m}°。再试一次。'],
     'juft.h': ["Beshta so'zni xatosiz juftlaysizmi?", 'Can you match all five words?', 'Соедините пять слов без ошибок?', '你能一次配对五个词吗？'],
     'juft.p': ["Avval inglizcha so'zni, keyin tarjimasini bosing.", 'Tap an English word, then its Uzbek translation.', 'Нажмите английское слово, затем перевод.', '先点英文单词，再点它的翻译。'],
-    'juft.l': ["43 kunlik lug'at kursi", '43-day vocabulary course', '43-дневный курс лексики', '43 天词汇课程'],
+    'juft.l': ["44 kunlik lug'at kursi", '44-day vocabulary course', '44-дневный курс лексики', '44 天词汇课程'],
     'juft.y': ["Hammasi topildi! {n} soniya, xato {m} ta.", 'All matched! {n} seconds, {m} mistakes.', 'Всё верно! Секунд: {n}, ошибок: {m}.', '全部配对！{n} 秒，错误 {m} 次。']
   };
   var GAP = [
