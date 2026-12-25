@@ -111,3 +111,11 @@
 }
 @media (prefers-reduced-motion:reduce){.sn *,.sn::after{animation:none!important;transition:none!important}}
 @media(max-width:379px){.sn-r{flex-wrap:wrap;width:220px;margin-inline:auto}.sn-r button,.sn-r button[aria-current=true]{width:28px}}
+
+/* Windows ilovasi bo'limi */
+.iw{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:44px;align-items:center;padding:44px 0 0 44px;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:radial-gradient(90% 120% at 100% 0,color-mix(in srgb,var(--acc) 26%,transparent),transparent 62%),radial-gradient(60% 90% at 30% 110%,color-mix(in srgb,var(--acc2) 14%,transparent),transparent 70%),var(--card)}
+.iw-m{padding-bottom:44px}.iw h2{margin:0 0 14px}.iw .kick{margin:0 0 12px}.iw p{margin:0 0 24px;max-width:46ch;color:var(--mut);font-size:16px;line-height:1.6}
+.iw .btn svg{width:18px;height:18px}.iw .btn:hover svg{transform:translateY(2px)}.iw small{display:block;margin-top:16px;max-width:50ch;color:var(--mut);font-size:13px;line-height:1.55}
+.iw img{display:block;align-self:end;width:112%;max-width:none;height:auto;border-radius:16px 0 0 0;border:1px solid rgba(255,255,255,.12);border-right:0;border-bottom:0;box-shadow:0 30px 70px -20px rgba(0,0,0,.6)}
+@media(max-width:900px){.iw{grid-template-columns:1fr;gap:26px;padding:28px 0 0 22px;border-radius:22px}.iw-m{padding:0 22px 0 0}.iw img{width:108%}}
+@media(max-width:480px){.iw .btn{width:100%;justify-content:center}}

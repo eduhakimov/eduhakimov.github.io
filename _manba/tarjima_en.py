@@ -233,6 +233,13 @@ INDEX = {
     "st.lang": "Languages: UZ, EN, RU, 中文",
     "tn.crs": "Courses",
     "tn.eng": "English",
+    "k.win": "Windows app",
+    "h.win": "Everything in one app",
+    "win.p": "Courses, tests, the reading room, English and 38 programs in one window. Save a section and it opens without internet.",
+    "win.btn": "Download for Windows",
+    "win.s": "Free, 11 MB. For Windows 10 and 11. If Windows shows a warning, choose “More info”, then “Run anyway”.",
+    "win.alt": "Home window of the Eduhakimov app",
+    "ft.win": "Windows app",
     "tn.app": "Software",
     "k.resume": "Where you left off",
     "h.resume": "Continue"

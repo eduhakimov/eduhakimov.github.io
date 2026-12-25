@@ -155,6 +155,7 @@
 "idx.ft.con": "Contact",
 "idx.ft.prv": "Privacy",
 "idx.ft.ter": "Terms of use",
+"idx.ft.win": "Windows app",
 "idx.g.en": "English",
 "idx.g.end": "Vocabulary, listening, reading and grammar",
 "idx.g.kb": "Touch typing",
@@ -170,6 +171,7 @@
 "idx.h.resume": "Continue",
 "idx.h.tools": "Learn the software",
 "idx.h.typ": "Typing and reading tools",
+"idx.h.win": "Everything in one app",
 "idx.hero.h": "What shall we learn today?",
 "idx.hero.nav": "Subjects",
 "idx.hero.p": "Read the lesson, run the experiment right on the page and check yourself with a test. Everything is free and works on your phone.",
@@ -181,6 +183,7 @@
 "idx.k.resume": "Where you left off",
 "idx.k.tools": "Software",
 "idx.k.typ": "Tools",
+"idx.k.win": "Windows app",
 "idx.men.btn": "About the author",
 "idx.men.short": "Graphic designer, teacher, junior researcher, photographer and video editor. Working in education and design since 2017.",
 "idx.ml.awd": "Achievements",
@@ -204,7 +207,11 @@
 "idx.tn.guides": "Guides",
 "idx.tn.lib": "Reading room",
 "idx.tool.kurs": "Course",
-"idx.typ.sub": "A touch-typing trainer, a reading room for PDF books and a maker of ready Word documents. Free, right in your browser."
+"idx.typ.sub": "A touch-typing trainer, a reading room for PDF books and a maker of ready Word documents. Free, right in your browser.",
+"idx.win.alt": "Home window of the Eduhakimov app",
+"idx.win.btn": "Download for Windows",
+"idx.win.p": "Courses, tests, the reading room, English and 38 programs in one window. Save a section and it opens without internet.",
+"idx.win.s": "Free, 11 MB. For Windows 10 and 11. If Windows shows a warning, choose “More info”, then “Run anyway”."
 },
 "ru": {
 "idx.app.sub": "Для преподавателей, студентов и всей семьи: расписание, проверка тестов, статистика, симуляторы и игры. Бесплатно, без установки.",
@@ -361,6 +368,7 @@
 "idx.ft.con": "Контакты",
 "idx.ft.prv": "Конфиденциальность",
 "idx.ft.ter": "Условия использования",
+"idx.ft.win": "Приложение для Windows",
 "idx.g.en": "Английский язык",
 "idx.g.end": "Лексика, аудирование, чтение и грамматика",
 "idx.g.kb": "Быстрая печать",
@@ -376,6 +384,7 @@
 "idx.h.resume": "Продолжить",
 "idx.h.tools": "Изучайте программы",
 "idx.h.typ": "Инструменты для письма и чтения",
+"idx.h.win": "Всё в одной программе",
 "idx.hero.h": "Чему научимся сегодня?",
 "idx.hero.nav": "Направления",
 "idx.hero.p": "Читайте урок, выполняйте опыт прямо на странице и проверяйте себя тестом. Всё бесплатно и работает на телефоне.",
@@ -387,6 +396,7 @@
 "idx.k.resume": "Где вы остановились",
 "idx.k.tools": "Программы",
 "idx.k.typ": "Инструменты",
+"idx.k.win": "Приложение для Windows",
 "idx.men.btn": "Об авторе",
 "idx.men.short": "Графический дизайнер, преподаватель, младший исследователь, фотограф и видеомонтажёр. В образовании и дизайне с 2017 года.",
 "idx.ml.awd": "Достижения",
@@ -410,7 +420,11 @@
 "idx.tn.guides": "Руководства",
 "idx.tn.lib": "Читальный зал",
 "idx.tool.kurs": "Курс",
-"idx.typ.sub": "Тренажёр быстрой печати, читальный зал для PDF-книг и мастер готовых документов Word. Бесплатно, прямо в браузере."
+"idx.typ.sub": "Тренажёр быстрой печати, читальный зал для PDF-книг и мастер готовых документов Word. Бесплатно, прямо в браузере.",
+"idx.win.alt": "Главное окно приложения Eduhakimov",
+"idx.win.btn": "Скачать для Windows",
+"idx.win.p": "Курсы, тесты, читальный зал, английский и 38 программ в одном окне. Сохраните нужный раздел, и он откроется без интернета.",
+"idx.win.s": "Бесплатно, 11 МБ. Для Windows 10 и 11. Если Windows покажет предупреждение, нажмите «Подробнее», затем «Выполнить в любом случае»."
 },
 "uz": {
 "idx.app.sub": "O'qituvchi, talaba va butun oila uchun: jadval, test tekshirish, tajriba hisobi, simulyator va o'yinlar. Bepul, o'rnatish shart emas.",
@@ -567,6 +581,7 @@
 "idx.ft.con": "Aloqa",
 "idx.ft.prv": "Maxfiylik",
 "idx.ft.ter": "Foydalanish shartlari",
+"idx.ft.win": "Windows ilovasi",
 "idx.g.en": "Ingliz tili",
 "idx.g.end": "Lug'at, tinglash, o'qish va grammatika",
 "idx.g.kb": "Tez yozish",
@@ -582,6 +597,7 @@
 "idx.h.resume": "Davom eting",
 "idx.h.tools": "Dasturlarni o'rganing",
 "idx.h.typ": "Yozish va o'qish vositalari",
+"idx.h.win": "Hammasi bitta dasturda",
 "idx.hero.h": "Bugun nimani o'rganamiz?",
 "idx.hero.nav": "Yo'nalishlar",
 "idx.hero.p": "Darsni o'qing, tajribani shu yerning o'zida bajaring va testda o'zingizni sinang. Hammasi bepul, telefonda ham ishlaydi.",
@@ -593,6 +609,7 @@
 "idx.k.resume": "Siz qoldirgan joy",
 "idx.k.tools": "Dasturlar",
 "idx.k.typ": "Vositalar",
+"idx.k.win": "Windows ilovasi",
 "idx.men.btn": "Muallif haqida",
 "idx.men.short": "Grafik dizayner, o'qituvchi, kichik tadqiqotchi, fotograf va montaj ustasi. 2017-yildan beri ta'lim va dizayn sohasida ishlaydi.",
 "idx.ml.awd": "Yutuqlar",
@@ -616,7 +633,11 @@
 "idx.tn.guides": "Qo'llanmalar",
 "idx.tn.lib": "O'qish zali",
 "idx.tool.kurs": "Darslik",
-"idx.typ.sub": "Klaviaturada tez yozish trenajyori, PDF kitoblar uchun o'qish zali va tayyor Word hujjatlari. Bepul, brauzerda ishlaydi."
+"idx.typ.sub": "Klaviaturada tez yozish trenajyori, PDF kitoblar uchun o'qish zali va tayyor Word hujjatlari. Bepul, brauzerda ishlaydi.",
+"idx.win.alt": "Eduhakimov ilovasining bosh oynasi",
+"idx.win.btn": "Windows uchun yuklab olish",
+"idx.win.p": "Kurslar, testlar, o'qish zali, ingliz tili va 38 ta dastur bir oynada. Kerakli bo'limni saqlab qo'ysangiz, internetsiz ham ochiladi.",
+"idx.win.s": "Bepul, 11 MB. Windows 10 va 11 uchun. Windows ogohlantirsa, «Batafsil», keyin «Baribir ishga tushirish» ni bosing."
 },
 "zh": {
 "idx.app.sub": "面向教师、学生和全家：课表、批改、统计、模拟器与游戏。免费，无需安装。",
@@ -773,6 +794,7 @@
 "idx.ft.con": "联系方式",
 "idx.ft.prv": "隐私",
 "idx.ft.ter": "使用条款",
+"idx.ft.win": "Windows 应用",
 "idx.g.en": "英语",
 "idx.g.end": "词汇、听力、阅读和语法",
 "idx.g.kb": "打字练习",
@@ -788,6 +810,7 @@
 "idx.h.resume": "继续学习",
 "idx.h.tools": "学习软件",
 "idx.h.typ": "打字与阅读工具",
+"idx.h.win": "一个应用，全部内容",
 "idx.hero.h": "今天想学什么？",
 "idx.hero.nav": "学习方向",
 "idx.hero.p": "阅读课程，直接在页面上动手实验，再用测试检验自己。全部免费，手机也能使用。",
@@ -799,6 +822,7 @@
 "idx.k.resume": "上次学到的位置",
 "idx.k.tools": "软件",
 "idx.k.typ": "工具",
+"idx.k.win": "Windows 应用",
 "idx.men.btn": "关于作者",
 "idx.men.short": "平面设计师、教师、初级研究者、摄影师和视频剪辑师。自2017年起从事教育与设计工作。",
 "idx.ml.awd": "成就",
@@ -822,6 +846,10 @@
 "idx.tn.guides": "指南",
 "idx.tn.lib": "阅读室",
 "idx.tool.kurs": "课程",
-"idx.typ.sub": "打字练习器、PDF 书籍阅读室和 Word 文档助手。免费，在浏览器中使用。"
+"idx.typ.sub": "打字练习器、PDF 书籍阅读室和 Word 文档助手。免费，在浏览器中使用。",
+"idx.win.alt": "Eduhakimov 应用主窗口",
+"idx.win.btn": "下载 Windows 版",
+"idx.win.p": "课程、测试、阅览室、英语学习和 38 款软件集中在一个窗口。保存所需栏目后，没有网络也能打开。",
+"idx.win.s": "免费，11 MB。适用于 Windows 10 和 11。如果 Windows 弹出警告，请点击“更多信息”，再点击“仍要运行”。"
 }
 });
