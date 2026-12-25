@@ -106,6 +106,14 @@ for til in TILLAR:
                 continue
             s = rd(f)
             qosh(1, sarlavha(s), matn(nom_kurs), "/%s/%s" % (slug, quote(url)))
+    # Hujjat ustasi: har hujjat (hujjat-ustasi/royxat.json ni _manba/hujjat-ustasi/sahifa-yasa.js yasaydi).
+    # Alohida sahifalar faqat o'zbekcha, boshqa tillarda tarjima qilingan ustaxonaning o'zi ochiladi.
+    hu = {q[0]: q[TILLAR.index(til)] for q in map(json.loads, re.findall(r'^(\["(?:[^"\\]|\\.)*"(?:,"(?:[^"\\]|\\.)*"){3}\]),?\s*$', rd(os.path.join(ROOT, "i18n", "hujjat-ustasi.js")), re.M))}
+    for h in json.loads(rd(os.path.join(ROOT, "hujjat-ustasi", "royxat.json"))):
+        if til == "uz":
+            qosh(2, h["n"], h["q"][:140], "/hujjat-ustasi/%s/" % h["m"])
+        elif hu.get(h["k"]):
+            qosh(2, hu[h["k"]], hu.get(h["q"], "")[:140], "/hujjat-ustasi/#" + h["h"])
     os.makedirs(os.path.join(ROOT, "qidiruv"), exist_ok=True)
     p = os.path.join(ROOT, "qidiruv", til + ".json")
     io.open(p, "w", encoding="utf-8", newline="\n").write(json.dumps(yozuv, ensure_ascii=False, separators=(",", ":")))

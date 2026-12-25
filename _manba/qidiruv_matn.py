@@ -51,7 +51,7 @@ def b36(n):
 
 for til in ("uz", "en", "ru"):
     asos = json.load(io.open(os.path.join(ROOT, "qidiruv", til + ".json"), encoding="utf-8"))
-    urls = [y[3] for y in asos if y[3].startswith("/")]
+    urls = [y[3] for y in asos if y[3].startswith("/") and "#" not in y[3]]
     qoshimcha = []
     # asosiy ko'rsatkichda yo'q o'z sahifalarimiz
     for f in glob.glob(os.path.join(ROOT, "index.html")) + glob.glob(os.path.join(ROOT, "*", "index.html")):

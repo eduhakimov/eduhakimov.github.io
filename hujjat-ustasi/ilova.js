@@ -279,7 +279,7 @@
     var y = k || HU.KATALOG.filter(function (z) { return z.s === S && z.v === V; })[0] || yozuv();
     return { model: r.model, nom: HU.nomdan((olK.t === 'namuna' ? 'Namuna ' : 'Shablon ') + y.nom), keyin: olK.t === 'namuna' ? ["Bu namuna: undagi ism va raqamlar o'ylab topilgan, o'zingiznikiga almashtiring."] : ["Faylni oching va qavs ichidagi yozuvni bir marta bosing: u belgilanadi.", "O'z ma'lumotingizni yozing, qavsli yozuv o'zi yo'qoladi."] };
   }
-  function ol(format) {
+  function ol(format) {   /* Word, PDF va Google Docs: hamma yuklash faqat shu yerdan o'tadi. Shart qo'shilsa, shu yerga qo'yiladi */
     var r = olModel(); if (!r) return;
     if (format === 'pdf') { chop(r); return; }
     var nom = r.nom + '.docx', blob = new Blob([HU.docx(r.model, profil.o)], { type: HU.MIME }), L = $('keyin'), G = format === 'google';
@@ -366,7 +366,7 @@
   function oddiy(s) { return s.toLowerCase().replace(/[\u2018\u2019\u02bb\u02bc'`\u00ab\u00bb\u201c\u201d"]/g, ''); }
   var bolim = '', kuzat = null, joyY = 0, kartalar = [];
   function katalog() {
-    var J = $('kroy'), F = $('kbol'); J.textContent = ''; F.textContent = ''; kartalar = [];
+    var J = $('kroy'), F = $('kbol'), uz = !window.I18N || window.I18N.lang() === 'uz';   /* hujjat haqidagi alohida sahifalar faqat o'zbekcha */ J.textContent = ''; F.textContent = ''; kartalar = [];
     if (kuzat) kuzat.disconnect();
     kuzat = new IntersectionObserver(function (E) { E.forEach(function (x) { if (x.isIntersecting) { kuzat.unobserve(x.target); kichik(x.target.k, x.target); } }); }, { rootMargin: '500px' });
     [['', "Hammasi"]].concat(HU.BOLIM).forEach(function (b) {
@@ -380,7 +380,7 @@
         v1.k = k; kuzat.observe(v1);
         var asos = m.joy.length && m.joy[0][1] && m.joy[0][0] ? T(m.nom) + ', ' + T(m.tur || m.joy[0][1] === 'modda' ? "{n}-modda" : "{n}-band", { n: m.joy[0][0] }) : m.joy.length && !m.joy[0][1] ? T(MAQOM[m.maqom]) + ': ' + T("\u00ab{n}\u00bb bo'limi", { n: m.joy[0][0] }) : T(m.nom);
         var c = el('article', { 'class': 'hu-ka' }, [v1, el('div', { 'class': 'hu-ki' }, [
-          el('h3', {}, [el('a', { href: h, text: T(k.nom) })]), el('p', { text: T(k.q) }), el('p', { 'class': 'hu-ks', text: asos }),
+          el('h3', {}, [el('a', { href: uz && HU.MANZIL[h.slice(1)] ? HU.MANZIL[h.slice(1)] + '/' : h, 'data-h': h, text: T(k.nom) })]), el('p', { text: T(k.q) }), el('p', { 'class': 'hu-ks', text: asos }),
           el('button', { type: 'button', 'class': 'hu-ikki', 'aria-label': T("Shablonni olish") + ': ' + T(k.nom), text: T("Shablonni olish"), onclick: function () { olish(k); } })])]);
         c.soz = oddiy([k.nom, T(k.nom), k.q, T(k.q), k.soz, b[1], T(b[1])].concat(M.map(function (x) { return x.nom; })).join(' ')); c.b = k.b; kartalar.push(c); g.appendChild(c);
       });
@@ -405,13 +405,18 @@
   function hammasi() { boshi(); forma(); yangila(true); sozlar(); tartib(); }
   function til() {   /* tarjima fayli faqat kerak bo'lganda yuklanadi */
     if (!window.I18N || window.I18N.lang() === 'uz' || til.yuk) return;
-    til.yuk = 1; document.head.appendChild(el('script', { src: '../i18n/hujjat-ustasi.js?v=8', onload: function () { katalog(); if (topil(location.hash.slice(1))) hammasi(); } }));
+    til.yuk = 1; document.head.appendChild(el('script', { src: '../i18n/hujjat-ustasi.js?v=9', onload: function () { katalog(); if (topil(location.hash.slice(1))) hammasi(); } }));
   }
 
   yukla(location.hash.slice(1)); katalog(); korinish(); til();
+  if (/[?&]ol=1/.test(location.search) && topil(location.hash.slice(1))) olish(yozuv());   /* hujjat sahifasidagi "Bo'sh shablonni olish" */
   if (window.I18N) window.I18N.on(function () { til(); katalog(); if (ILOVA.getAttribute('data-kor') === 'hujjat') hammasi(); });
   addEventListener('hashchange', function () { korinish(true); });
-  addEventListener('click', function (e) { if (e.target.closest('.hu-ka a')) joyY = scrollY; }, true);
+  addEventListener('click', function (e) {   /* havola alohida sahifaga olib boradi, oddiy bosishda esa hujjat shu yerning o'zida ochiladi */
+    var a = e.target.closest('.hu-ka a'); if (!a) return; joyY = scrollY;
+    if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault(); location.hash = a.getAttribute('data-h');
+  }, true);
   $('kizla').addEventListener('input', suz);
   var eni = 0; new ResizeObserver(function () { var w = $('dasta').clientWidth; if (w !== eni) { eni = w; varaq(); } }).observe($('dasta'));
   $('dasta').addEventListener('click', function (e) {

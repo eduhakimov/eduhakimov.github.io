@@ -26,6 +26,7 @@
 .hu-kyoq{margin:16px 0 0;font-size:18px}
 .hu-kyoq a,.hu-port a{color:var(--acct);font-weight:700}
 .hu-kyoq a{display:inline-flex;align-items:center;min-height:44px}
+.hu-oddiy{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:0 24px;margin:0;padding:0;list-style:none}.hu-oddiy a{display:flex;align-items:center;min-height:44px;color:var(--fg)}
 #kroy section{margin-top:30px}
 #kroy h2,.hu-port h2{margin:0 0 16px;font:800 26px/1.2 var(--fd);letter-spacing:-.02em}
 .hu-kt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}

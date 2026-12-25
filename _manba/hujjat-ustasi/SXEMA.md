@@ -230,3 +230,12 @@ Manba (faqat o'qildi): `D:\4. Loyihalar\2. Dasturlar\Yangi dasturiy loyihalar\` 
 - Qonunda yagona shakli topilmagan hujjat "Amaliyot" deb ochiq yoziladi (obyektivka, rezyume, titul va b.).
 - Kartochkadagi varaqcha rasm emas: `kichik()` haqiqiy varaqni ekranga yaqinlashganda chizadi.
 - Manzillar: `#ijara`, `#ariza/yotoqxona`; bo'sh yoki noma'lum bo'lsa, katalog.
+
+## Google uchun alohida sahifalar (2026-12-25)
+
+- `node sahifa-yasa.js`: 95 sahifa, `manzil.js`, `royxat.json`, `index.html` dagi skriptsiz ro'yxat va `sitemap-asosiy.xml`. Hujjat yoki manba o'zgarsa, qayta yasang; qo'lda tuzatmang.
+- Yangi hujjat: `sahifa-matn.txt` ga satr shart (manzil keyin o'zgarmaydi). `sahifa-variant.txt` ixtiyoriy: juda o'xshash sahifalarni farqlaydi.
+- Skript oxirida o'xshashlik foizi chiqadi: 60% dan yuqori juftlik ko'paysa, variant qo'shing.
+- Keyin `python _manba/qidiruv_qurish.py`, `python _manba/qidiruv_matn.py`, sinov: `python sahifa-sinov.py <papka> [--asos https://eduhakimov.github.io/]`.
+- Sahifalar faqat o'zbekcha, hreflang yo'q; boshqa tilda `#` li ustaxona taklif qilinadi.
+- Hamma yuklash `ilova.js` dagi `ol(format)` dan o'tadi.
