@@ -122,6 +122,16 @@ O'z DSt 1157:2008 matni ochilmagan: unga tayanib son yozilmaydi. Foydalanuvchi "
 - Kartochkadagi xira yozuv ham to'qima. Haqiqiy hujjat matni, imzosi yoki rasmi saytga qo'yilmaydi.
 - Word ikki tomonga tekislaganda probelni 75% gacha siqadi: varaqda `word-spacing:-.06em`.
 
+### Ariza qolipi (foydalanuvchi Word'da tuzatib bergan, 2026-12-25)
+
+Ariza, tushuntirish xati, murojaat va sud arizalari uchun. Kimga va kimdan bitta abzas: chapdan 8 sm, birinchi satr 0,75 sm, ikki cheti tekis. Oraliq 1,15. Nom 24/24 pt. Oxirida bitta qalin satr: sana 1,25 sm dan, ism 11,43 sm dan (uzun ism o'ng chetda), oldida 60 pt; imzo ular orasiga qo'yiladi. Namunadagi bo'sh Enter va Tablar uslub oralig'iga aylantirilgan. Telefon Shift+Enter bilan; `doNotExpandShiftReturn` undan oldingi satrni cho'zmaydi.
+
+### Ma'lumotnoma va CV (foydalanuvchi fayllaridan, 2026-12-25)
+
+- Ma'lumotnoma: 12 pt, nomi va ism 14 pt; rasm o'rni 3x4 sm o'ngda; juft ustun 46/54; qarindoshlar yangi betda, oxirida pasport, JSHSHIR, telefon.
+- CV: A4, hoshiyasiz (`sahifa.qatiq`), chap ustun 6,6 sm `1B2A41`, Calibri 10,5 pt. Jadval katagi: `fon`, `chet` (sm), `rasm`; qator balandligi `boy` (Word katak hoshiyasini unga qo'shadi).
+- Shapka: bitta abzas, `bolak: ['kimga', 'kimdan']` va matnda U+E002; ekranda har bo'lak o'z maydonini ochadi, Word'ga belgi yozilmaydi.
+
 ## 7. Til qoidalari (`til.js`)
 
 - Tutuq belgisi: `o'`, `g'` -> `o‘`, `g‘`; boshqa joyda `’`. Foydalanuvchi qaysi belgi bilan yozsa ham, natija bir xil.

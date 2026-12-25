@@ -81,6 +81,8 @@
 .hu-jad{width:100%;table-layout:fixed;border-collapse:collapse;border-spacing:0}
 .hu-jad tr{break-inside:avoid}
 .hu-jad td{padding:0 .15cm 0 0;vertical-align:top}
+.hu-jad td.rasm{border:.5pt solid #a6a6a6;vertical-align:middle}
+.hu-bet{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .hu-jad.chiziq td{padding:0 .15cm;border:.5pt solid #161412;vertical-align:middle}
 
 .hu-ish{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:36px;align-items:start}
@@ -151,6 +153,9 @@
 .hu-oqim p.faol::before{opacity:.17;box-shadow:0 0 0 1.5px var(--acc)}
 .hu-bet .joy{color:#6d675e;background:#efe9dd;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .hu-dasta .joy::before,#hu-chop .joy::before{content:"["}.hu-dasta .joy::after,#hu-chop .joy::after{content:"]"}
+.hu-oqim .bolak{border-radius:4px;transition:background .2s}.hu-oqim .bolak:hover{background:color-mix(in srgb,var(--acc) 10%,transparent)}.hu-oqim .bolak.faol{background:color-mix(in srgb,var(--acc) 18%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}
+#hu-chop .bolak{background:none!important;box-shadow:none!important}
+.hu-bet .v-CvYon .joy{color:#a9bbcb;background:rgba(255,255,255,.1)}
 .hu-oqim .orin{color:#767676}
 .hu-oqim .nb{white-space:nowrap}
 .hu-oqim{counter-reset:r2}

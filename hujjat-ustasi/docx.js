@@ -12,12 +12,17 @@
      Sonlar muallifning o'z hujjatlaridan o'lchangan (SXEMA.md, 6-bo'lim); _manba/hujjat-ustasi/olcham-tekshir.py ularni jadval bilan solishtiradi.
      ilmiy: faqat ilmiy ish fayliga yoziladigan uslublar (jadval, rasm, formula: talaba Word'da o'zi qo'llaydi). */
   var USLUB = {
-    Manzil:         { nom: 'Kimga', chap: 8.82, keyin: 2 },
+    Manzil:         { nom: 'Kimga va kimdan', chap: 8, birinchi: 0.75, oraliq: 'asos', tekis: 'both', keyin: 2 },
     Adresat:        { nom: 'Rasmiy xat: kimga', chap: 8.82, oldin: 18, keyin: 24 },
-    Kimdan:         { nom: 'Kimdan', chap: 8.82, keyin: 2 },
+    Kimdan:         { nom: 'Kimdan', chap: 8, birinchi: 0.75, oraliq: 'asos', tekis: 'both', keyin: 2 },
     Tashkilot:      { nom: 'Tashkilot nomi', tekis: 'center', qalin: 1 },
     SanaRaqam:      { nom: 'Raqam va sana', oldin: 12, tab: [[0, 'right']] },
     Nom:            { nom: 'Hujjat nomi', oldin: 12, keyin: 12, tekis: 'center', qalin: 1, keyingi: 1 },
+    ArizaNomi:      { nom: 'Ariza nomi', oldin: 24, keyin: 24, oraliq: 'asos', tekis: 'center', qalin: 1, keyingi: 1 },
+    ArizaNomiO:     { nom: 'Ariza nomi, osti bilan', oldin: 24, oraliq: 'asos', tekis: 'center', qalin: 1, keyingi: 1 },
+    ArizaOsti:      { nom: 'Ariza nomi osti', keyin: 24, oraliq: 'asos', tekis: 'center', keyingi: 1 },
+    SanaImzo:       { nom: 'Sana, imzo, ism', oldin: 60, chap: 1.25, oraliq: 'asos', qalin: 1, tab: [[-5.07, 'left']] },
+    SanaImzoU:      { nom: 'Sana, imzo, uzun ism', oldin: 60, chap: 1.25, oraliq: 'asos', qalin: 1, tab: [[0, 'right']] },
     Matn:           { nom: 'Asosiy matn', oraliq: 'asos', birinchi: 'asos', tekis: 'both' },
     Izoh:           { nom: 'Ilova satri', oraliq: 'asos', birinchi: 'asos', tekis: 'both' },
     Imzo:           { nom: 'Imzo', oldin: 24, keyingi: 1, tab: [[-8.8, 'left'], [-5.6, 'left', 1], [0, 'right']] },
@@ -38,11 +43,23 @@
     Annotatsiya:    { nom: 'Annotatsiya', oldin: 8, birinchi: 'asos', oraliq: 'asos', tekis: 'both' },
     BolimNomi:      { nom: "Maqola bo'limi", oldin: 8, keyin: 4, oraliq: 'asos', tekis: 'center', qalin: 1, keyingi: 1 },
     BetBoshi:       { nom: 'Yangi bet boshi', tekis: 'center', qalin: 1, bet: 1 },
-    ObNom:          { nom: "Ma'lumotnoma nomi", kegl: 2, keyin: 8, tekis: 'center', qalin: 1, keyingi: 1 },
-    ObIsm:          { nom: "Ma'lumotnoma: ism", kegl: 2, keyin: 6, tekis: 'center', qalin: 1 },
+    ObNom:          { nom: "Ma'lumotnoma nomi", kegl: 2, oraliq: 1.5, tekis: 'center', qalin: 1, keyingi: 1 },
+    ObIsm:          { nom: "Ma'lumotnoma: ism", kegl: 2, keyin: 12, oraliq: 1.5, tekis: 'center', qalin: 1 },
     ObSavol:        { nom: "Ma'lumotnoma: savol", qalin: 1, keyingi: 1 },
     ObJavob:        { nom: "Ma'lumotnoma: javob", keyin: 6 },
-    ObQarindosh:    { nom: "Ma'lumotnoma: qarindoshlar", kegl: 2, keyin: 8, tekis: 'center', qalin: 1, bet: 1, keyingi: 1 },
+    ObQarindosh:    { nom: "Ma'lumotnoma: qarindoshlar", keyin: 14, tekis: 'center', qalin: 1, bet: 1, keyingi: 1 },
+    ObIsh:          { nom: "Ma'lumotnoma: mehnat faoliyati", keyin: 6, tekis: 'both' },
+    ObPasport:      { nom: "Ma'lumotnoma: pasport va telefon", oldin: 28, qalin: 1, tab: [[6.35, 'left']] },
+    CvRasm:         { nom: 'CV: rasm', font: 'Calibri', ong: 1.1, keyin: 12, tekis: 'center', rang: 'D7E1EA', quti: '5B6B78' },
+    CvYonNom:       { nom: 'CV: yon sarlavha', font: 'Calibri', kegl: 1.5, oldin: 12, keyin: 4, qalin: 1, rang: 'FFFFFF', keyingi: 1 },
+    CvYon:          { nom: 'CV: yon matn', font: 'Calibri', kegl: -0.5, keyin: 3, rang: 'D7E1EA', yorug: 1 },
+    CvIsm:          { nom: 'CV: ism', font: 'Calibri', kegl: 14.5, keyin: 2, qalin: 1, rang: '1B2A41' },
+    CvKasb:         { nom: 'CV: kasb', font: 'Calibri', kegl: 2.5, keyin: 8, rang: '2F6F8F' },
+    CvBolim:        { nom: "CV: bo'lim nomi", font: 'Calibri', kegl: 3, oldin: 13, keyin: 5, qalin: 1, rang: '1B2A41', chiziq: 'C9D6DF', keyingi: 1 },
+    CvMatn:         { nom: 'CV: matn', font: 'Calibri', keyin: 4, oraliq: 1.1 },
+    CvBand:         { nom: 'CV: band nomi', font: 'Calibri', kegl: 0.5, qalin: 1, keyingi: 1 },
+    CvDavr:         { nom: 'CV: davr', font: 'Calibri', kegl: -0.5, keyin: 2, rang: '5B6B78' },
+    CvIzoh:         { nom: 'CV: izoh', font: 'Calibri', keyin: 3 },
     Jad:            { nom: 'Jadval: qisqa matn', tekis: 'center' },
     JadM:           { nom: 'Jadval: uzun matn', tekis: 'both' },
     JadN:           { nom: 'Jadval: bosh qator', tekis: 'center', qalin: 1 },
@@ -91,6 +108,7 @@
 
   /* o: foydalanuvchi o'zgartirgan qiymatlar (xavfsiz chegarada) ; s: shu hujjat turining o'z varag'i (model.sahifa) */
   function olcham(o, s) {
+    if (s && s.qatiq) o = null;   /* CV: hoshiyasiz rangli varaq, o'lchami o'zgartirilmaydi */
     var r = {}, ch = { top: [0.5, 5], bottom: [0.5, 5], left: [1, 5], right: [0.5, 5], kegl: [10, 18], oraliq: [1, 2], xatboshi: [0, 3] };
     for (var k in SAHIFA) { var v = o && o[k] !== '' && o[k] != null ? +o[k] : NaN; r[k] = v >= ch[k][0] && v <= ch[k][1] ? v : s && s[k] != null ? s[k] : SAHIFA[k]; }
     r.eni = s && s.yotiq ? BOYI : ENI; r.boyi = s && s.yotiq ? ENI : BOYI;
@@ -101,8 +119,8 @@
   function hisob(id, o) {
     var u = USLUB[id], w = o.eni - o.left - o.right;
     return {
-      nom: u.nom, asos: u.asos, oldin: u.oldin || 0, keyin: u.keyin || 0, oraliq: u.oraliq === 'asos' ? o.oraliq : 1,
-      chap: u.chap ? Math.min(u.chap, w - 6) : 0, ong: u.ong || 0, birinchi: u.birinchi === 'asos' ? o.xatboshi : 0,
+      nom: u.nom, asos: u.asos, oldin: u.oldin || 0, keyin: u.keyin || 0, oraliq: u.oraliq === 'asos' ? o.oraliq : u.oraliq || 1, rang: u.rang, chiziq: u.chiziq, quti: u.quti, yorug: u.yorug,
+      chap: u.chap ? Math.min(u.chap, w - 6) : 0, ong: u.ong || 0, birinchi: u.birinchi === 'asos' ? o.xatboshi : u.birinchi || 0,
       tekis: id === 'Footer' ? o.raqam : u.tekis || 'left', qalin: !!u.qalin, kursiv: !!u.kursiv, tagi: !!u.tagi, font: u.font, kegl: Math.max(1, o.kegl + (u.kegl || 0)), keyingi: !!u.keyingi, bet: !!u.bet,
       daraja: u.daraja, raqam: u.raqam, tab: (u.tab || []).map(function (t) { return [t[0] > 0 ? t[0] : w + t[0], t[1], t[2] || 0]; })
     };
@@ -121,7 +139,7 @@
   var REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/';
   /* XML 1.0 da taqiqlangan belgilar (boshqaruv belgilari, yolg'iz surrogat) olib tashlanadi */
   function x(s) {
-    return String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, '')
+    return String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ue002\ufffe\uffff]/g, '')
       .replace(/[\ud800-\udbff](?![\udc00-\udfff])/g, '').replace(/(^|[^\ud800-\udbff])[\udc00-\udfff]/g, '$1')
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
@@ -133,6 +151,7 @@
     if (u.keyingi) p += '<w:keepLines/>';
     if (u.bet) p += '<w:pageBreakBefore/>';
     if (u.raqam) p += '<w:numPr><w:numId w:val="' + u.raqam + '"/></w:numPr>';
+    if (u.quti || u.chiziq) p += '<w:pBdr>' + (u.quti ? ['top', 'left', 'bottom', 'right'] : ['bottom']).map(function (t) { return '<w:' + t + ' w:val="single" w:sz="6" w:space="' + (u.quti ? 0 : 3) + '" w:color="' + (u.quti || u.chiziq) + '"/>'; }).join('') + '</w:pBdr>';
     if (u.tab.length) p += '<w:tabs>' + u.tab.map(function (t) { return '<w:tab w:val="' + t[1] + '"' + (t[2] ? ' w:leader="' + (t[2] === 1 ? 'underscore' : 'dot') + '"' : '') + ' w:pos="' + tw(t[0]) + '"/>'; }).join('') + '</w:tabs>';
     p += '<w:spacing w:before="' + u.oldin * 20 + '" w:after="' + u.keyin * 20 + '" w:line="' + Math.round(u.oraliq * 240) + '" w:lineRule="auto"/>';
     p += '<w:ind w:left="' + tw(u.chap) + '" w:right="' + tw(u.ong) + '"' + ' w:firstLine="' + tw(u.birinchi) + '"/>';
@@ -141,6 +160,7 @@
     if (u.font) r += '<w:rFonts w:ascii="' + u.font + '" w:hAnsi="' + u.font + '" w:cs="' + u.font + '"/>';
     if (u.qalin) r += '<w:b/><w:bCs/>';
     if (u.kursiv) r += '<w:i/><w:iCs/>';
+    if (u.rang) r += '<w:color w:val="' + u.rang + '"/>';
     r += '<w:sz w:val="' + Math.round(u.kegl * 2) + '"/><w:szCs w:val="' + Math.round(u.kegl * 2) + '"/>' + (u.tagi ? '<w:u w:val="single"/>' : '');
     return '<w:style w:type="paragraph"' + (oz ? ' w:customStyle="1"' : '') + ' w:styleId="' + id + '"><w:name w:val="' + x(u.nom) + '"/><w:basedOn w:val="' + (u.asos || 'Normal') + '"/>' +
       (/^Heading|^Band/.test(id) ? '<w:next w:val="Matn"/>' : '') + (/^TOC/.test(id) ? '<w:uiPriority w:val="39"/>' : '<w:qFormat/>') + '<w:pPr>' + p + '</w:pPr><w:rPr>' + r + '</w:rPr></w:style>';
@@ -158,10 +178,10 @@
 
   /* U+E000 ... U+E001: bo'sh shablondagi joy. Word'da bosilganda butunicha belgilanadi, yozilishi bilan yo'qoladi */
   var JOY = /(\ue000[^\ue001]*\ue001)/, sanoq = 0;
-  function run(m, pr) {
+  function run(m, pr, yorug) {
     return String(m).split(JOY).map(function (s) {
       if (s.charAt(0) !== '\ue000') return s ? run1(s, pr) : '';
-      return '<w:sdt><w:sdtPr><w:id w:val="' + (20000 + ++sanoq) + '"/><w:temporary/><w:showingPlcHdr/></w:sdtPr><w:sdtContent>' + run1('[' + s.slice(1, -1) + ']', '<w:rStyle w:val="PlaceholderText"/>') + '</w:sdtContent></w:sdt>';
+      return '<w:sdt><w:sdtPr><w:id w:val="' + (20000 + ++sanoq) + '"/><w:temporary/><w:showingPlcHdr/></w:sdtPr><w:sdtContent>' + run1('[' + s.slice(1, -1) + ']', '<w:rStyle w:val="PlaceholderText"/>' + (yorug ? '<w:color w:val="A9BBCB"/>' : '')) + '</w:sdtContent></w:sdt>';
     }).join('');
   }
   function ochiq(m) { return String(m).replace(/\ue000/g, '[').replace(/\ue001/g, ']'); }
@@ -184,9 +204,9 @@
     return '<w:tbl><w:tblPr><w:tblW w:w="' + en + '" w:type="dxa"/><w:tblInd w:w="0" w:type="dxa"/><w:tblBorders>' + ch + '</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="' + (b.chegara ? 85 : 0) + '" w:type="dxa"/><w:right w:w="85" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>' +
       U.map(function (u) { return '<w:gridCol w:w="' + u + '"/>'; }).join('') + '</w:tblGrid>' + b.qator.map(function (q, n) {
         var keng = q.length === 1 && U.length > 1, rang = b.fon && (!n || keng);
-        return '<w:tr><w:trPr><w:cantSplit/>' + (b.chegara && !n ? '<w:tblHeader/>' : '') + '</w:trPr>' + q.map(function (k, i) {
-          return '<w:tc><w:tcPr><w:tcW w:w="' + (keng ? en : U[i]) + '" w:type="dxa"/>' + (keng ? '<w:gridSpan w:val="' + U.length + '"/>' : '') + (rang ? '<w:shd w:val="clear" w:color="auto" w:fill="' + b.fon + '"/>' : '') + (b.chegara ? '<w:vAlign w:val="center"/>' : '') + '</w:tcPr>' +
-            satrlar(k).map(function (m) { return abzas(m.uslub, (m.boshi ? run(m.boshi + ' ', '<w:rStyle w:val="Strong"/>') : '') + run(m.matn || (m.boshi ? '' : '\u00a0'))); }).join('') + '</w:tc>';
+        return '<w:tr><w:trPr>' + (b.boy > 20 ? '' : '<w:cantSplit/>') + (b.boy ? '<w:trHeight w:val="' + tw(b.boy - (q[0].chet ? q[0].chet[0] : 0)) + '" w:hRule="atLeast"/>' : '') + (b.chegara && !n ? '<w:tblHeader/>' : '') + '</w:trPr>' + q.map(function (k, i) {
+          return '<w:tc><w:tcPr><w:tcW w:w="' + (keng ? en : U[i]) + '" w:type="dxa"/>' + (keng ? '<w:gridSpan w:val="' + U.length + '"/>' : '') + (k.rasm ? '<w:tcBorders>' + ['top', 'left', 'bottom', 'right'].map(function (t) { return '<w:' + t + ' w:val="single" w:sz="4" w:space="0" w:color="A6A6A6"/>'; }).join('') + '</w:tcBorders>' : '') + (rang || k.fon ? '<w:shd w:val="clear" w:color="auto" w:fill="' + (k.fon || b.fon) + '"/>' : '') + (k.chet ? '<w:tcMar>' + [['top', 0], ['left', 3], ['right', 1]].map(function (t) { return '<w:' + t[0] + ' w:w="' + tw(k.chet[t[1]]) + '" w:type="dxa"/>'; }).join('') + '</w:tcMar>' : '') + (b.chegara || k.rasm ? '<w:vAlign w:val="center"/>' : '') + '</w:tcPr>' +
+            satrlar(k).map(function (m) { return abzas(m.uslub, (m.boshi ? run(m.boshi + ' ', '<w:rStyle w:val="Strong"/>') : '') + run(m.matn || (m.boshi ? '' : '\u00a0'), null, USLUB[m.uslub].yorug)); }).join('') + '</w:tc>';
         }).join('') + '</w:tr>';
       }).join('') + '</w:tbl>' + abzas('Oxiri', '');
   }
@@ -268,7 +288,7 @@
     qism('document.xml', 'document.main', h.xml);
     qism('styles.xml', 'styles', uslublar(o, model.raqam), 's1', 'styles');
     qism('numbering.xml', 'numbering', raqamlash(o), 'n1', 'numbering');
-    qism('settings.xml', 'settings', D + '<w:settings ' + W + '><w:zoom w:percent="100"/><w:defaultTabStop w:val="709"/><w:characterSpacingControl w:val="doNotCompress"/><w:compat><w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/><w:compatSetting w:name="overrideTableStyleFontSizeAndJustification" w:uri="http://schemas.microsoft.com/office/word" w:val="1"/><w:compatSetting w:name="enableOpenTypeFeatures" w:uri="http://schemas.microsoft.com/office/word" w:val="1"/><w:compatSetting w:name="doNotFlipMirrorIndents" w:uri="http://schemas.microsoft.com/office/word" w:val="1"/></w:compat><w:themeFontLang w:val="uz-Latn-UZ"/><w:decimalSymbol w:val=","/><w:listSeparator w:val=";"/></w:settings>', 't1', 'settings');
+    qism('settings.xml', 'settings', D + '<w:settings ' + W + '><w:zoom w:percent="100"/><w:defaultTabStop w:val="709"/><w:characterSpacingControl w:val="doNotCompress"/><w:compat><w:doNotExpandShiftReturn/><w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/><w:compatSetting w:name="overrideTableStyleFontSizeAndJustification" w:uri="http://schemas.microsoft.com/office/word" w:val="1"/><w:compatSetting w:name="enableOpenTypeFeatures" w:uri="http://schemas.microsoft.com/office/word" w:val="1"/><w:compatSetting w:name="doNotFlipMirrorIndents" w:uri="http://schemas.microsoft.com/office/word" w:val="1"/></w:compat><w:themeFontLang w:val="uz-Latn-UZ"/><w:decimalSymbol w:val=","/><w:listSeparator w:val=";"/></w:settings>', 't1', 'settings');
     h.oyoq.forEach(function (p, i) { qism('footer' + (i + 1) + '.xml', 'footer', D + '<w:ftr ' + W + '>' + p + '</w:ftr>', 'f' + (i + 1), 'footer'); });
     f['docProps/core.xml'] = D + '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>' + x(model.nom || '') + '</dc:title></cp:coreProperties>';
     f['[Content_Types].xml'] = D + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>' + ov + '</Types>';

@@ -38,8 +38,10 @@ JADVAL = {
     "TitulShaxsNomi": (0, 40, 240, 5000, 0, "left", 28, 1, 0, 0),
     "TitulShaxs":     (0, 400, 240, 5000, 0, "left", 28, 0, 0, 0),     # keyin: 40 va bitta bo'sh satr
     "TitulJoy":       (0, 0, 240, 0, 0, "center", 28, 1, 0, 0),
-    "Manzil":         (0, 40, 240, 5000, 0, "left", 28, 0, 0, 0),
-    "Kimdan":         (0, 40, 240, 5000, 0, "left", 28, 0, 0, 0),
+}
+ARIZA = {   # foydalanuvchi tuzatgan ariza namunasi (2026-12-25): shu varaqda oraliq 1,15
+    "Manzil": (0, 40, 276, 4535, 425, "both", 28, 0, 0, 0), "ArizaNomi": (480, 480, 276, 0, 0, "center", 28, 1, 0, 0),
+    "Matn": (0, 0, 276, 0, 709, "both", 28, 0, 0, 0), "Izoh": (0, 0, 276, 0, 709, "both", 28, 0, 0, 0), "SanaImzo": (1200, 0, 276, 709, 0, "left", 28, 1, 0, 0),
 }
 # foydalanuvchining o'z hujjatlaridan (SXEMA.md, 6-bo'lim): 2026-12-25 qoidalari
 JADVAL.update({
@@ -78,8 +80,8 @@ def tekshir(fayllar):
         U = {s.get(W + "styleId"): s for s in st.findall(W + "style")}; ishlatilgan = {e.get(W + "val") for e in doc.iter(W + "pStyle")}
         ilmiy = "MundarijaNomi" in ishlatilgan
         n = olch(U["Normal"].find(W + "pPr"), None)
-        if n[1:3] != (0, 360): x.append("%s: Normal %s" % (f, n))
-        for k, kut in JADVAL.items():
+        if n[1:3] not in ((0, 360), (0, 276)): x.append("%s: Normal %s" % (f, n))
+        for k, kut in (ARIZA if ishlatilgan & {'Manzil', 'ArizaNomi', 'ArizaNomiO'} else JADVAL).items():
             if k not in U:
                 if ilmiy or k in ishlatilgan: x.append("%s: %s uslubi yo'q" % (f, k))
                 continue

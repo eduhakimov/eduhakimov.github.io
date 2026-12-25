@@ -50,7 +50,7 @@ with sync_playwright() as pw:
         toldir(p, ARIZA); p.fill('#m-tugash', '2027-01-05'); p.click('#ol'); p.click('[data-format=word]')
         tek('boshlanishdan oldin' in p.locator('#m-tugash-x').inner_text(), f'{eni}: sana tartibi xatosi'); p.fill('#m-tugash', '2027-01-15')
         varaqqa(); t = p.locator('.hu-dasta .hu-ramka').first.inner_text(); tek('A.B.Karimovga' in t and not p.locator('.hu-dasta .joy').count(), f'{eni}: to\'lganda qavsli joy qolmaydi, ism probelsiz'); p.screenshot(path=OUT / f'{eni}-tola.png')
-        p.locator('.hu-oqim p[data-q=kimga]').first.click(); p.wait_for_timeout(600); tek(p.evaluate("document.activeElement.id") == 'm-lavozim', f'{eni}: varaqdagi joy maydonni ochadi')
+        p.locator('.hu-oqim [data-q=kimga]').first.click(); p.wait_for_timeout(600); tek(p.evaluate("document.activeElement.id") == 'm-lavozim', f'{eni}: varaqdagi joy maydonni ochadi')
         c.set_offline(True); p.click('#ol'); d = olish(p, 'toliq', 'word'); tek(d.suggested_filename == 'Ariza-Rustamova.docx', f'{eni}: internetsiz yuklandi: {d.suggested_filename}'); p.click('#yop')
         p.click('#ol'); olish(p, 'toliq', 'google'); tek(p.locator('#drive').is_visible(), f'{eni}: Google Drive havolasi'); p.wait_for_timeout(200); p.screenshot(path=OUT / f'{eni}-google.png'); p.click('#yop'); c.set_offline(False)
         p.click('#ol'); olish(p, 'toliq', 'pdf'); tek(p.evaluate("window._ch===1&&document.documentElement.classList.contains('eh-chop')&&document.title==='Ariza-Rustamova'"), f'{eni}: PDF oynasi ochiladi, nomi to\'g\'ri')

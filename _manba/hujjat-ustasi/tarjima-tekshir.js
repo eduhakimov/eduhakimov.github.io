@@ -13,7 +13,7 @@ for (const x of ["{n}-modda", "{n}-band", "\u00ab{n}\u00bb bo'limi", "Nizomni oc
 const J = fs.readFileSync(path.join(K, 'ilova.js'), 'utf8'), H = fs.readFileSync(path.join(K, 'index.html'), 'utf8');
 for (const m of J.matchAll(/T\(\s*(?:x === 1 \? \(.*? \? )?"([^"]+)"/g)) q(m[1]);
 for (const m of J.matchAll(/(?:rasmiy|qollanma|amaliyot|kafedra): "([^"]+)"|\['\w+', "([^"]+)", [\d.]+\]/g)) q(m[1] || m[2]);
-for (const i in HU.USLUB) if (HU.SHABLON.some(z => z.variant.some(v => HU.shablon(z, v.id).model.blok.some(b => b.uslub === i)))) q(HU.USLUB[i].nom === 'heading 1' ? "Bo'lim sarlavhasi" : HU.USLUB[i].nom);
+for (const i in HU.USLUB) if (HU.SHABLON.some(z => z.variant.some(v => HU.shablon(z, v.id).model.blok.some(b => b.uslub === i || b.royxat && JSON.stringify(b).includes('"uslub":"' + i + '"'))))) q(HU.USLUB[i].nom === 'heading 1' ? "Bo'lim sarlavhasi" : HU.USLUB[i].nom);
 for (const x of ["Jadval", "Ustunli qism", "Mundarija", "o'rtada", "o'ngda", "ikki cheti tekis", "chapga tekis", "Tanlang"]) q(x);
 for (const n of ['NIMA', 'QOIDA']) { const t = J.slice(J.indexOf(n + ' = ')); for (const m of t.slice(0, t.indexOf('];')).matchAll(/"((?:[^"\\]|\\u[0-9a-f]{4})+)"/g)) q(JSON.parse('"' + m[1] + '"')); }
 for (const m of J.slice(J.indexOf('function olModel'), J.indexOf('function chop')).matchAll(/"([^"]{20,})"/g)) q(m[1]);

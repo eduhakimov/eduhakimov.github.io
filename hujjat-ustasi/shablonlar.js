@@ -76,9 +76,14 @@
     return L.map(function (s, i) { return b('Izoh', 'ilova', (i ? '' : 'Ilova: ') + (L.length > 1 ? i + 1 + '. ' + T.bosh(s) : s) + '.'); });
   }
   function nomBlok(m) { return b('Nom', 'nom', m); }
-  function xatBoshi(d, nom) { return [b('Manzil', 'kimga', d.kimga), b('Kimdan', 'kimdan', d.kimdan), nomBlok(nom)]; }
-
-  function xat(d, nom, matn) { return { blok: xatBoshi(d, nom).concat(abzaslar('Matn', 'matn', T.gap(matn)), ilovaBlok(d), imzo('', d.ism), [b('Sana', 'imzo', T.sana(d.sana))]) }; }
+  /* ariza qolipi (foydalanuvchi tuzatgan namuna, 2026-12-25): kimga va kimdan bitta abzasda, 1,15 oraliq, oxirida sana chapda, ism o'ngda */
+  function xatNomi(nom, osti) { return osti ? [b('ArizaNomiO', 'nom', nom), b('ArizaOsti', 'nom', osti)] : [b('ArizaNomi', 'nom', nom)]; }
+  function xatOxiri(d) {
+    var ism = d.ism.replace('I.Familiya', 'F.I.Sh.');
+    return [b(ism.replace(/[\ue000\ue001]/g, '').length > 17 ? 'SanaImzoU' : 'SanaImzo', 'imzo', T.sana(d.sana) + '\t' + ism)];
+  }
+  function xatBoshi(d) { return [b('Manzil', 'kimga', d.kimga + ' \ue002' + d.kimdan, { bolak: ['kimga', 'kimdan'] })]; }
+  function xat(d, nom, matn) { return { sahifa: { oraliq: 1.15 }, blok: xatBoshi(d).concat(xatNomi(nom), abzaslar('Matn', 'matn', T.gap(matn)), ilovaBlok(d), xatOxiri(d)) }; }
 
   var ARIZA = {
     id: 'ariza', nom: "Ariza", kim: 'talaba',
@@ -86,7 +91,7 @@
       { id: 'ruxsat', nom: "Darsdan ruxsat" }, { id: 'yotoqxona', nom: "Yotoqxona" },
       { id: 'qayta', nom: "Qayta topshirish" }, { id: 'erkin', nom: "Boshqa mavzu" }],
     nomNega: "Hujjat turi bir qarashda ko'rinishi kerak: ish yurituvchi uni shu nom bo'yicha ro'yxatga oladi.", nomAsos: KITOB,
-    keyin: ["Faylni Word'da oching va bir marta o'qib chiqing.", "Chop eting va chiziq ustiga imzo qo'ying."],
+    keyin: ["Faylni Word'da oching va bir marta o'qib chiqing.", "Chop eting va ismingiz yoniga imzo qo'ying."],
     qism: [
       KIMGA,
       kimdan(QONUN, "Javob aynan sizga qaytishi kerak. Familiyasi ko'rsatilmagan murojaat anonim hisoblanadi va ko'rib chiqilmaydi."),
@@ -111,7 +116,7 @@
           }]
       },
       bilan(ILOVA, { maydon: [bilan(ILOVA.maydon[0], { namunaV: { ruxsat: "ota-onam arizasi, 1 varaq", yotoqxona: "yashash joyidan ma'lumotnoma, 1 varaq", qayta: "tibbiy ma'lumotnoma, 1 varaq" } })] }),
-      sanaImzo("Imzosiz ariza anonim hisoblanadi va ko'rib chiqilmaydi. Ko'rib chiqish muddati ariza kelib tushgan kundan sanaladi. Chop etgach, chiziq ustiga qo'lda imzo qo'ying.", QONUN)
+      sanaImzo("Imzosiz ariza anonim hisoblanadi va ko'rib chiqilmaydi. Ko'rib chiqish muddati ariza kelib tushgan kundan sanaladi. Chop etgach, ismingiz yoniga qo'lda imzo qo'ying.", QONUN)
     ],
     tekshir: [{ v: ['ruxsat'], maydon: 'tugash', kerak: ['boshlanish', 'tugash'], shart: function (d) { return d.tugash >= d.boshlanish; }, xabar: "Tugash sanasi boshlanishdan oldin. Sanani tekshiring." }],
     tuz: function (d, v) {
@@ -143,7 +148,7 @@
           }]
       },
       bilan(ILOVA, { maydon: [bilan(ILOVA.maydon[0], { namuna: '' })] }),
-      sanaImzo("Imzo matn sizniki ekanini tasdiqlaydi, sana esa xat qachon berilganini ko'rsatadi. Chop etgach, chiziq ustiga qo'lda imzo qo'ying.", KITOB)
+      sanaImzo("Imzo matn sizniki ekanini tasdiqlaydi, sana esa xat qachon berilganini ko'rsatadi. Chop etgach, ismingiz yoniga qo'lda imzo qo'ying.", KITOB)
     ],
     tekshir: [
       { v: ['kechikish'], maydon: 'daqiqa', kerak: ['daqiqa'], shart: function (d) { return parseInt(d.daqiqa, 10) > 0; }, xabar: "Faqat son yozing, masalan 30." },
@@ -318,6 +323,6 @@
   /* fayl nomida ham o\u2018 va g\u2018 to'g'ri yoziladi */
   function nomdan(s) { return T.tutuq(s).replace(/[^\p{L}\p{N}\u2018\u2019]+/gu, '-').replace(/^-|-$/g, ''); }
   function faylNomi(sh, d) { var s = nomdan((d.fish || '').split(' ')[0]).slice(0, 40); return nomdan(sh.nom) + (s ? '-' + s : ''); }
-  HU.ich = { fakultet: fakultet, kafedra: kafedra, OTM: OTM, FAK: FAK, KURS: KURS, KAFEDRA: KAFEDRA, OAK: OAK, belgila: belgila, b: b, bilan: bilan, imzo: imzo, abzaslar: abzaslar, qosh: qosh, tirnoq: tirnoq, talaba: talaba, sababsiz: sababsiz, ilovaBlok: ilovaBlok, nomBlok: nomBlok, kimdan: kimdan, KITOB: KITOB, QONUN: QONUN, VM140: VM140, FISH: FISH, SANA: SANA, ILOVA: ILOVA, KIMGA: KIMGA };
+  HU.ich = { xatBoshi: xatBoshi, xatNomi: xatNomi, xatOxiri: xatOxiri, fakultet: fakultet, kafedra: kafedra, OTM: OTM, FAK: FAK, KURS: KURS, KAFEDRA: KAFEDRA, OAK: OAK, belgila: belgila, b: b, bilan: bilan, imzo: imzo, abzaslar: abzaslar, qosh: qosh, tirnoq: tirnoq, talaba: talaba, sababsiz: sababsiz, ilovaBlok: ilovaBlok, nomBlok: nomBlok, kimdan: kimdan, KITOB: KITOB, QONUN: QONUN, VM140: VM140, FISH: FISH, SANA: SANA, ILOVA: ILOVA, KIMGA: KIMGA };
   HU.shablon = shablon; HU.tayyorla = tayyorla; HU.maydonlar = maydonlar; HU.faylNomi = faylNomi; HU.nomdan = nomdan; HU.bugun = bugun; HU.namuna = namuna;
 })(typeof globalThis !== 'undefined' ? globalThis : window);
