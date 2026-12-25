@@ -50,3 +50,4 @@
 .kz-k .kz-shelf{grid-template-columns:repeat(6,minmax(0,1fr))}@media (max-width:1080px){.kz-k .kz-shelf{grid-template-columns:repeat(4,minmax(0,1fr))}}@media (max-width:720px){.kz-k .kz-shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}.kz-f{margin-bottom:56px}
 .kz-bk header img{flex:none;border-radius:3px 7px 7px 3px;object-fit:cover}
 .kz-drop[hidden]{display:none}a.kz-kb{text-decoration:none;color:inherit}.kz-k .kz-shelf{margin-top:8px}
+.kz-qo{margin-top:22px;padding:9px 16px;border:1px solid var(--line,rgba(255,255,255,.14));border-radius:12px;background:none;color:var(--mut);font:600 13px/1.3 var(--fb);cursor:pointer}.kz-qo:hover,.kz-qo:focus-visible{color:var(--fg);border-color:currentColor}
