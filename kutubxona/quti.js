@@ -38,7 +38,7 @@
   function bayt(s) { var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
   function yech(b) { return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).json(); }
   function hujjat(i, maska) { return SSO.baza('/quti/' + i + (maska ? '?mask.fieldPaths=t' : '')).then(function (d) { return d.fields; }); }
-  function saqlangan() { return !bel('y') && (belgi() || bel('bor')) ? ol('r') : Promise.resolve(null); }
+  function saqlangan() { return !bel('y') && (belgi() || bel('bor')) ? ol('r').then(function (r) { if (r) bel('bor', '1'); return r; }) : Promise.resolve(null); }
   function korin(j) {   // hisobsiz: faqat shu qurilmada to'liq turgan kitoblar ko'rsatiladi
     if (belgi()) return Promise.resolve(j);
     return ish('readonly', function (s) { return s.getAllKeys(); }).then(function (K) { var k = j.k.filter(function (x) { return K.indexOf('k:' + x.id) >= 0; }), n = {}; for (var i in j) n[i] = j[i]; n.k = k; return k.length ? n : null; }, function () { return null; });
