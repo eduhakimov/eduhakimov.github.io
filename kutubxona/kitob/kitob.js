@@ -20,7 +20,7 @@
   function save() { try { localStorage.setItem('eh.kitob.' + id, JSON.stringify(st)); } catch (e) { /* xotira to'la */ } }
   var opt = load('eh.kitob.sozlama', {}); function saveOpt() { try { localStorage.setItem('eh.kitob.sozlama', JSON.stringify(opt)); } catch (e) { /* saqlanmadi */ } }
   /* --- matn yasash --- */
-  var br = function (s) { return esc(s).replace(/\n/g, '<br>'); }, par = function (s) { return String(s).split(/\n\s*\n/).map(function (p) { return '<p>' + br(p) + '</p>'; }).join(''); };
+  var br = function (s) { return esc(s).replace(/\n/g, '<br>'); }, par = function (s) { return String(s).split(/\n\s*\n/).map(function (p) { return '<p' + (p.length > 110 ? ' class="jus" lang="en"' : '') + '>' + br(p) + '</p>'; }).join(''); };
   var rb = function (x) { return esc(x).replace(/&lt;(\/?)b&gt;/g, '<$1b>'); };
   var mk = function (x) { return rb(x).replace(/\{([a-z]+):([^}]*)\}/g, function (z, c, t) { return '<span class="g' + c + '">' + t + '</span>'; }); };
   var fml = function (f) { return f.split('|').map(function (x) { var m = /^([a-z]):(.*)$/.exec(x); return x === 'S' ? '<span class="fc gs">' + H.s + '</span>' : m ? '<span class="fc g' + m[1] + '">' + rb(m[2]) + '</span>' : '<span class="fc">' + rb(x) + '</span>'; }).join(' '); };
@@ -45,6 +45,61 @@
     });
     return o + '<div class="ch"><button type="button" data-chk="' + key + '">' + T('check') + '</button><button type="button" data-rst="' + key + '">' + T('reset') + '</button><span role="status" class="nofx"></span></div></section>';
   }
+  /* --- skanerdan olingan matnni tartiblash: abzaslar, bo'lingan sarlavhalar, betlar orasida uzilgan gaplar, variantlar --- */
+  var OXIR = /[.!?:;…]["”’')\]]*$/, ULA = /(^|\s)(with|that|the|of|a|an|and|for|in|to|or|your|on|at|from|by|is|are|my|as|vs\.?|its|their|our|this)$/i;
+  var VAR = /^((Readings?|Articles?|Parts?) [\dA-C].{0,12}|(Not )?(Correct|Accurate)|Predictions?|True|False|Yes|No|T|F|N[AI]|Agree|Disagree)$/i;
+  function tartib(P) {
+    var o = [], txt = function (v) { return String(v).replace(/([a-z])-\n(?=[a-z])/g, '$1').replace(/\s*\n\s*/g, ' ').replace(/(\w) \.(?=\s|$)/g, '$1 …').replace(/ ([,;:?!])(?=\s|$)/g, '$1').trim(); };
+    P.forEach(function (p) {
+      if (p.p) o.push({ t: 'bet', v: p.p });
+      p.b.forEach(function (b) {
+        var k = b[0], v = b[1], l = o[o.length - 1];
+        if (k === 'img') return o.push({ t: k, v: v, w: b[2], h: b[3] });
+        if (k === 'rd') return v.forEach(function (r) { o.push({ t: 'p', v: txt(r[1]) }); });
+        if (k === 'tbl') {
+          if (v.length > 1) return o.push({ t: k, v: v });
+          var c = v[0].map(txt).filter(function (x, i, a) { return x && !a.some(function (y, j) { return j !== i && y.length > x.length && x.length > 6 && y.indexOf(x) === 0; }); });
+          if (c.length === 1) return o.push({ t: 'h2', v: c[0] });
+          return o.push(c.every(function (x) { return VAR.test(x); }) ? { t: 'var', v: c } : { t: k, v: [c] });
+        }
+        if (k === 'li') return o.push({ t: k, v: txt(v) });
+        if (k === 'h1' || k === 'h2') {
+          v = txt(v);
+          if (/^[^:]{1,40}:$/.test(v)) return o.push({ t: 'yor', v: v });
+          if (l && (l.t === 'h1' || l.t === 'h2') && l.v.length < 60 && !OXIR.test(l.v) && (ULA.test(l.v) || /^[a-z]/.test(v))) { l.v += ' ' + v; l.t = 'h1'; return; }
+          return o.push({ t: k, v: v });
+        }
+        var L = String(v).split('\n'), q = [], i;
+        if (L.length > 1 && /^[a-z]+( [a-z]+)?$/.test(L[0]) && /^(Discuss|Read|Look|Answer|Work) /.test(L[1])) L.shift();
+        for (i = 0; i < L.length; i++) {
+          q.push(L[i]); var w = Math.max.apply(0, L.slice(Math.max(0, i - 3), i + 4).map(function (x) { return x.length; }));
+          if (i === L.length - 1 || (L.length > 3 && /[.!?]["”’')]*$/.test(L[i]) && /^["“‘'(]?[A-Z]/.test(L[i + 1]) && L[i].length + L[i + 1].split(" ")[0].length + 1 < w * .92)) { o.push({ t: /^[A-Z][^:.?!]{0,38}:$/.test(txt(q.join('\n'))) ? 'yor' : 'p', v: txt(q.join('\n')) }); q = []; }
+        }
+      });
+    });
+    /* bet chegarasida uzilgan gap oldingi betdagi davomiga ulanadi */
+    for (var n = 1; n < o.length - 1; n++) {
+      if (o[n].t !== 'bet' || o[n + 1].t !== 'p' || !/^[a-z]/.test(o[n + 1].v)) continue;
+      var m = n - 1; while (m > 0 && o[m].t === 'img') m--;
+      if ((o[m].t === 'p' || o[m].t === 'li') && !/[.!?]["”’')]*$/.test(o[m].v)) { o[m].v = (o[m].v + ' ' + o[n + 1].v).replace(/([a-z])- (?=[a-z])/, '$1'); o.splice(n + 1, 1); }
+    }
+    return o;
+  }
+  var uz1 = function (s) { return String(s).length > 110 ? ' class="jus"' : ''; };
+  function skan(P, rasm) {
+    return '<div lang="en">' + tartib(P).map(function (b) {
+      var v = b.v, m;
+      if (b.t === 'bet') return '<span class="pn">' + esc(v) + '-' + T('page') + '</span>';
+      if (b.t === 'img') return '<img class="im" src="' + esc(rasm(v)) + '" width="' + b.w + '" height="' + b.h + '" alt="' + esc(T('pic')) + '">';
+      if (b.t === 'h1') return '<h2>' + esc(v) + '</h2>';
+      if (b.t === 'h2') return '<h3>' + esc(v) + '</h3>';
+      if (b.t === 'yor') return '<p class="yor"><b>' + esc(v) + '</b></p>';
+      if (b.t === 'var') return '<p class="var">' + v.map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + '</p>';
+      if (b.t === 'tbl') return '<table class="tb">' + v.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>';
+      m = b.t === 'li' && /^(\w{1,3})\.\s+([\s\S]*)$/.exec(v);
+      return m ? '<div class="li' + (/^[A-Z]$/.test(m[1]) ? ' top' : /^[a-h]$/.test(m[1]) ? ' ich' : '') + '"><b>' + esc(m[1]) + '.</b><span>' + esc(m[2]) + '</span></div>' : '<p' + uz1(v) + '>' + esc(v).replace(/^([A-Z][a-z]+(?: [A-Z][a-z]+)?:) (?=\S)/, '<b>$1</b> ') + '</p>';
+    }).join('') + '</div>';
+  }
   /* --- yopiq to'plam (../quti.js): faqat muallif hisobida, to'rt xil tuzilish --- */
   var alts = function (a) { return String(a).split('|').map(function (x) { return x.trim(); }).filter(Boolean); };
   var cv = function (q) { return { n: q[0], q: q[1], o: Array.isArray(q[3]) ? q[3] : 0, a: Array.isArray(q[3]) ? q[4] : alts(q[4]) }; };
@@ -57,7 +112,7 @@
     u: function (d) { return d.u.map(function (u, i) { var m = /^(.*?)\s+—\s+(.*)$/.exec(u.n); return { no: m ? m[1].replace(/^Unit /, '') : '', t: m ? m[2] : u.n, h: function () { var seen = {}, o = '<p class="gr">' + esc(m ? m[1] : '') + '</p><h1>' + esc(m ? m[2] : u.n) + '</h1>'; u.ex.forEach(function (e, j) { var r = e[4]; if (typeof r === 'number' && !seen[r] && d.R[r]) { seen[r] = 1; o += rule(d.R[r]); } o += (Array.isArray(e[7]) && e[7].length ? '<table class="tb">' + e[7].map(function (g) { return '<tr><td><b>' + esc(g[0]) + '</b></td><td>' + esc(g[1] || '') + '</td></tr>'; }).join('') + '</table>' : '') + ex(i + '.' + j, (j + 1) + '. ' + e[0], e[3], e[5].map(cv), e[6] || 0); }); return o; } }; }); },
     t: function (d) { return d.tests.map(function (t, i) { return { no: i + 1, t: t.t, g: d.books[t.b], h: function () { return '<p class="gr">' + esc(d.books[t.b]) + '</p><h1>' + esc(t.t) + '</h1>' + ex(String(i), '', '', t.q.map(cv), Array.isArray(t.x) ? t.x : 0); } }; }); },
     r: function (d) { return d.map(function (t, i) { return { no: i + 1, t: t.t, g: t.g, h: function () { return (t.g ? '<p class="gr">' + esc(t.g) + '</p>' : '') + '<h1>' + esc(t.t) + '</h1>' + (t.p && t.p.length > 200 ? par(t.p) : '<div class="rule"><p>' + T('notext') + '</p></div>') + ex(String(i), '', typeof t.s === 'string' ? t.s : '', t.q.map(function (q) { var k = q.o && Object.keys(q.o).sort(); return { n: q.n, q: q.qt || '', o: k ? k.map(function (x) { return q.o[x]; }) : 0, a: k ? k.indexOf(q.a) : alts(String(q.a).replace(/\s*\/\s*/g, '|')), s: q.s, e: q.e }; }), 0); } }; }); },
-    b: function (d, rasm) { return d.secs.map(function (s) { return { no: s.no || '', t: s.t, h: function () { return '<h1>' + esc(s.t) + '</h1>' + (s.sub ? '<p class="sub">' + esc(s.sub) + '</p>' : '') + s.pages.map(function (p) { return (p.p ? '<span class="pn">' + esc(p.p) + '-' + T('page') + '</span>' : '') + p.b.map(function (b) { var v = b[1]; if (b[0] === 'h1') return '<h2>' + esc(v) + '</h2>'; if (b[0] === 'h2') return '<h3>' + esc(v) + '</h3>'; if (b[0] === 'img') return '<img class="im" src="' + esc(rasm(v)) + '" width="' + (+b[2]) + '" height="' + (+b[3]) + '" alt="' + esc(T('pic')) + '">'; if (b[0] === 'tbl') return jad(v); if (b[0] === 'rd') return v.map(function (r) { return '<p>' + esc(r[1]) + '</p>'; }).join(''); v = String(v).replace(/-\n(?=[a-z])/g, '').replace(/\n/g, ' '); var m = b[0] === 'li' && /^(\w{1,3})\.\s+([\s\S]*)$/.exec(v); return m ? '<div class="li"><b>' + esc(m[1]) + '.</b><span>' + esc(m[2]) + '</span></div>' : '<p>' + esc(v) + '</p>'; }).join(''); }).join(''); } }; }); }
+    b: function (d, rasm) { return d.secs.map(function (s) { return { no: s.no || '', t: s.t, h: function () { return '<h1>' + esc(s.t) + '</h1>' + (s.sub ? '<p class="sub">' + esc(s.sub) + '</p>' : '') + skan(s.pages, rasm); } }; }); }
   };
   /* --- kitob manbalari --- */
   var J = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw r.status; return r.json(); }); };
