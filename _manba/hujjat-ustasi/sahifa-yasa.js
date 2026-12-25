@@ -135,6 +135,8 @@ yoz(path.join(K, 'royxat.json'), JSON.stringify(L.map(x => ({ h: hash(x.k), m: x
   for (const m of s.matchAll(/<loc>([^<]*\/hujjat-ustasi\/[^<]+)<\/loc><lastmod>([^<]+)/g)) eski[m[1]] = m[2];
   const t = s.replace(/[ \t]*<url><loc>[^<]*\/hujjat-ustasi\/[^<]*<\/loc>.*?<\/url>\r?\n/g, ''), q = [`  <url><loc>${HOST}</loc><lastmod>${bugun}</lastmod></url>`].concat(L.map(x => { const u = HOST + x.manzil + '/'; return `  <url><loc>${u}</loc><lastmod>${ozg.has(x.manzil) || !eski[u] ? bugun : eski[u]}</lastmod></url>`; }));
   yoz(p, t.replace(/([ \t]*<url><loc>[^<]*\/huquq\/)/, () => q.join(nl) + nl + RegExp.$1)); }
+/* sitemap.xml dagi sana: asosiy ro'yxatdagi eng yangi kun */
+{ const p = path.join(R, 'sitemap.xml'), kun = [...fs.readFileSync(path.join(R, 'sitemap-asosiy.xml'), 'utf8').matchAll(/<lastmod>([^<]+)/g)].map(m => m[1]).sort().pop(); yoz(p, fs.readFileSync(p, 'utf8').replace(/(sitemap-asosiy\.xml<\/loc><lastmod>)[^<]+/, (_, a) => a + kun)); }
 /* takror tekshiruvi: ikki sahifaning asosiy matni qanchalik bir xil (3 so'zlik bo'laklar) */
 const T = H.map(([x, s]) => { const w = s.slice(s.indexOf('<div class="hs-bosh">'), s.indexOf('<section class="hs-x">')).replace(/<[^>]+>/g, ' ').toLowerCase().split(/\s+/), g = new Set(); for (let i = 0; i < w.length - 2; i++) g.add(w.slice(i, i + 3).join(' ')); return [x.manzil, g, w.length]; });
 const J = []; T.forEach((a, i) => T.slice(i + 1).forEach(b => { let c = 0; a[1].forEach(z => { if (b[1].has(z)) c++; }); J.push([c / (a[1].size + b[1].size - c), a[0], b[0]]); })); J.sort((a, b) => b[0] - a[0]);
