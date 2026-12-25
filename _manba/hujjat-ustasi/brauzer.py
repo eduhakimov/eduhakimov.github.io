@@ -73,7 +73,7 @@ with sync_playwright() as pw:
     K = p.evaluate("HU.KATALOG.map(k=>k.s.id+(k.s.variant.length>1?'/'+k.v:''))"); print(len(K), 'hujjat')
     if not TEZ:
         for i, k in enumerate(K):
-            f = k.replace('/', '+'); kn = p.locator(f'.hu-ka:has(a[href="#{k}"]) button')
+            f = k.replace('/', '+'); kn = p.locator(f'.hu-ka:has(a[data-h="#{k}"]) button')
             for t in ('namuna', 'shablon'):
                 kn.click(); d = olish(p, t, 'word'); d.save_as(OUT / 'hujjat' / f'{f}-{t}.docx'); p.click('#yop')
                 kn.click(); olish(p, t, 'pdf'); p.evaluate("document.documentElement.classList.add('eh-chop')"); p.pdf(path=OUT / 'hujjat' / f'{f}-{t}-varaq.pdf', prefer_css_page_size=True)
