@@ -20,8 +20,8 @@
 
   var KEY = '__ehk', OFF = '__ehk:off', QADAM = 5000, HARAKATSIZ = 90000, YOZISH = 300000, YOPISH = 120000, KUTISH = 3600000;
   var FAOL_KUN = 60;            // kun "faol" sanalishi uchun kamida shuncha soniya
-  var KUNLAR = 3;               // shundan KO'P faol kun bo'lsa eslatma chiqadi
-  var KEYIN = [5, 10, 30];      // "Keyinroq" bosilgach necha kun jim turadi (1-, 2-, 3- va keyingi safar)
+  var XABAR = 2;                // xabar matni yangilansa oshiriladi: avvalgisini yopganlar ham yangisini bir marta ko'radi
+  var KEYIN = [3, 7, 30];       // "Keyinroq" bosilgach necha kun jim turadi (1-, 2-, 3- va keyingi safar)
   var API = 'https://firestore.googleapis.com/v1/projects/tez-yozish/databases/(default)/documents', KALIT = 'AIzaSyBmRa4x8RlKfgkxCEF96f3ryeZOHPeInRU';
   if (MAHALLIY) { API = ''; try { API = localStorage.getItem('__ehk:sinov') || ''; } catch (e) { } }   // mahalliy sinov jonli bazaga yozmaydi
   var PATH = location.pathname, HISOBSIZ = /^\/(statistika|maxfiylik)(\/|$)/.test(PATH);
@@ -127,10 +127,10 @@
 
   /* ---------- matnlar ---------- */
   var T = {
-    uz: { h: 'Natijalaringizni saqlab qo\'ying', p: 'Bu qurilmada bir necha kundan beri shug\'ullanyapsiz. Google bilan kirsangiz:', a: ['natijalaringiz saqlanadi', 'telefon yoki boshqa kompyuterda davom etasiz', 'brauzer tozalansa ham yo\'qolmaydi'], g: 'Google bilan kirish', k: 'Keyinroq', x: 'Yopish', m: 'Nima yig\'iladi?', q: 'Foydalanish vaqti hisoblanadi', z: 'Kirib bo\'lmadi. Internetni tekshirib, qayta urinib ko\'ring.' },
-    en: { h: 'Keep your progress safe', p: 'You have been studying on this device for several days. If you sign in with Google:', a: ['your results are saved', 'you can continue on a phone or another computer', 'nothing is lost if the browser is cleared'], g: 'Sign in with Google', k: 'Later', x: 'Close', m: 'What is collected?', q: 'Usage time is counted', z: 'Sign-in failed. Check your internet connection and try again.' },
-    ru: { h: 'Сохраните свои результаты', p: 'Вы занимаетесь на этом устройстве уже несколько дней. Если войти через Google:', a: ['ваши результаты сохранятся', 'можно продолжить на телефоне или другом компьютере', 'ничего не пропадёт после очистки браузера'], g: 'Войти через Google', k: 'Позже', x: 'Закрыть', m: 'Что собирается?', q: 'Время использования учитывается', z: 'Войти не удалось. Проверьте интернет и попробуйте ещё раз.' },
-    zh: { h: '保存您的学习成果', p: '您已在此设备上学习了好几天。使用 Google 登录后：', a: ['学习成绩会被保存', '可在手机或其他电脑上继续', '清理浏览器后也不会丢失'], g: '使用 Google 登录', k: '以后再说', x: '关闭', m: '收集哪些信息？', q: '本站统计使用时长', z: '登录失败，请检查网络后重试。' }
+    uz: { h: 'Google bilan kirib qo\'ying', p: 'Hozir saytda anonim ko\'rinyapsiz. Endi hammadan Google bilan kirishni so\'raymiz:', a: ['natijalaringiz o\'z hisobingizda saqlanadi', 'telefon yoki boshqa kompyuterda davom etasiz', 'faolligingiz ismingiz bilan hisoblanadi, uni faqat sayt muallifi ko\'radi'], g: 'Google bilan kirish', k: 'Keyinroq', x: 'Yopish', m: 'Nima yig\'iladi?', q: 'Foydalanish vaqti hisoblanadi', z: 'Kirib bo\'lmadi. Internetni tekshirib, qayta urinib ko\'ring.' },
+    en: { h: 'Please sign in with Google', p: 'You currently appear as anonymous on this site. We now ask everyone to sign in with Google:', a: ['your results are saved to your own account', 'you can continue on a phone or another computer', 'your activity is counted under your name, and only the site author sees it'], g: 'Sign in with Google', k: 'Later', x: 'Close', m: 'What is collected?', q: 'Usage time is counted', z: 'Sign-in failed. Check your internet connection and try again.' },
+    ru: { h: 'Войдите через Google', p: 'Сейчас вы на сайте анонимны. Теперь мы просим всех входить через Google:', a: ['результаты сохранятся в вашем аккаунте', 'можно продолжить на телефоне или другом компьютере', 'активность учитывается под вашим именем, её видит только автор сайта'], g: 'Войти через Google', k: 'Позже', x: 'Закрыть', m: 'Что собирается?', q: 'Время использования учитывается', z: 'Войти не удалось. Проверьте интернет и попробуйте ещё раз.' },
+    zh: { h: '请使用 Google 登录', p: '您目前以匿名身份浏览本站。现在我们请所有用户使用 Google 登录：', a: ['学习成绩保存在您自己的账号中', '可在手机或其他电脑上继续', '学习活动会以您的姓名统计，仅网站作者可见'], g: '使用 Google 登录', k: '以后再说', x: '关闭', m: '收集哪些信息？', q: '本站统计使用时长', z: '登录失败，请检查网络后重试。' }
   };
   function til() { var l = (document.documentElement.lang || '').slice(0, 2).toLowerCase(); if (!T[l]) l = ol('eduhakimov.lang'); return T[l] ? l : 'uz'; }
   var MAX = 'https://eduhakimov.github.io/maxfiylik/'; if (MAHALLIY) MAX = '/maxfiylik/';
@@ -152,18 +152,18 @@
   var JIM = /^\/(statistika|boshqaruv|maxfiylik|testlar|test-master|tez-yozish|afsun-arena|bobur-izidan|naqsh-ustasi|tirik-andijon|kompyuter-ustasi-3d|servis-laboratoriya|hujjat-ustasi)(\/|$)/;
   var karta = null;
   function kerak() {
-    if (JIM.test(PATH) || (window.SSO && SSO.user) || ol('sso:hint') || !window.SSO || !SSO.signIn) return false;
-    var o = oqi(); return (o.n || 0) > KUNLAR && !(o.z > Date.now());
+    if (JIM.test(PATH) || (window.SSO && SSO.user) || ol('sso:hint')) return false;
+    var o = oqi(); return o.xv !== XABAR || !(o.z > Date.now());   // kirmagan har kimga
   }
   function band() {   // odam yozyapti, tinglayapti yoki oyna ochiq: xalaqit bermaymiz
     var a = document.activeElement;
     return document.visibilityState !== 'visible' || document.fullscreenElement || document.pointerLockElement || ijro() || document.querySelector('dialog[open],[aria-modal="true"]') ||
       (a && (/^(INPUT|TEXTAREA|SELECT|IFRAME)$/.test(a.tagName) || a.isContentEditable));
   }
-  function urin(n) { if (!kerak()) return; if (band()) { if (n < 6) setTimeout(function () { urin(n + 1); }, 20000); return; } korsat(); }
+  function urin(n) { if (!kerak()) return; if (!window.SSO || !SSO.signIn || band()) { if (n < 6) setTimeout(function () { urin(n + 1); }, 20000); return; } korsat(); }
   if (!FAQAT) yuklangach(function () { urin(0); }, 6000);
   function yop(keyin) {
-    if (keyin) { var o = oqi(), i = o.zn || 0; o.z = Date.now() + KEYIN[Math.min(i, KEYIN.length - 1)] * 86400000; o.zn = i + 1; yoz(o); }
+    if (keyin) { var o = oqi(), i = o.xv === XABAR ? o.zn || 0 : 0; o.xv = XABAR; o.z = Date.now() + KEYIN[Math.min(i, KEYIN.length - 1)] * 86400000; o.zn = i + 1; yoz(o); }
     if (karta) { karta.remove(); karta = null; }
   }
   function korsat() {
@@ -181,7 +181,7 @@
       '.l{flex:1 0 auto;min-height:46px;padding:6px 16px;border-radius:999px;background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1px var(--ln)}.g:hover{filter:brightness(1.06)}.l:hover{box-shadow:inset 0 0 0 1px var(--a)}' +
       '.x{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radius:50%;background:none;color:var(--mut);display:grid;place-items:center}.x svg{width:18px;height:18px}.x:hover{color:var(--fg)}' +
       '.m{display:inline-block;margin-top:8px;padding:8px 0;color:var(--mut);font-size:13px}.e{color:var(--at)}.e:empty{display:none}:focus-visible{outline:2px solid var(--a);outline-offset:3px}' +
-      '@media(max-width:560px){:host{right:12px;left:32px;bottom:12px;width:auto;max-width:none}.k{padding:14px 16px 8px}h2{font-size:17px}.s{display:none}ul{gap:5px;margin:8px 0 12px}li{font-size:14px;line-height:1.35}.g{flex:1 1 150px;padding-right:12px;gap:8px}.l{padding:6px 14px}.m{margin-top:2px}}@media(prefers-reduced-motion:reduce){.k{animation:none}}@media print{:host{display:none}}</style>' +
+      '@media(max-width:560px){:host{right:12px;left:32px;bottom:12px;width:auto;max-width:none}.k{padding:14px 16px 8px}h2{font-size:17px}ul{gap:5px;margin:8px 0 12px}li{font-size:14px;line-height:1.35}.g{flex:1 1 150px;padding-right:12px;gap:8px}.l{padding:6px 14px}.m{margin-top:2px}}@media(prefers-reduced-motion:reduce){.k{animation:none}}@media print{:host{display:none}}</style>' +
       '<section class="k" role="region" aria-labelledby="h"><button class="x" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="h"></h2><p class="s"></p><ul></ul><div class="t"><button class="g" type="button"><i>' + G + '</i><span></span></button><button class="l" type="button"></button></div><p class="e" role="alert"></p><a class="m" target="_blank" rel="noopener"></a></section>';
     function $(s) { return r.querySelector(s); }
     function matn() {
@@ -221,7 +221,7 @@
     if (/^\/lingvix/.test(PATH)) document.addEventListener('pointerdown', function f(e) {
       if (karta === h && e.composedPath().indexOf(h) >= 0) return;
       document.removeEventListener('pointerdown', f, true); if (karta !== h) return;
-      var o = oqi(); o.z = Date.now() + 86400000; yoz(o); yop();
+      var o = oqi(); if (o.xv !== XABAR) { o.xv = XABAR; o.zn = 0; } o.z = Date.now() + 86400000; yoz(o); yop();
     }, true);
     joy(); setTimeout(joy, 1500); window.addEventListener('resize', joy);
   }
