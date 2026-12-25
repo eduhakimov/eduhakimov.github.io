@@ -211,7 +211,7 @@
 "idx.win.alt": "Home window of the Eduhakimov app",
 "idx.win.btn": "Download for Windows",
 "idx.win.p": "Courses, tests, the reading room, English and 38 programs in one window. Save a section and it opens without internet.",
-"idx.win.s": "Free, 11 MB. For Windows 10 and 11. If Windows shows a warning, choose “More info”, then “Run anyway”."
+"idx.win.s": "Free, 13 MB. For Windows 10 and 11. If Windows shows a warning, choose “More info”, then “Run anyway”."
 },
 "ru": {
 "idx.app.sub": "Для преподавателей, студентов и всей семьи: расписание, проверка тестов, статистика, симуляторы и игры. Бесплатно, без установки.",
@@ -424,7 +424,7 @@
 "idx.win.alt": "Главное окно приложения Eduhakimov",
 "idx.win.btn": "Скачать для Windows",
 "idx.win.p": "Курсы, тесты, читальный зал, английский и 38 программ в одном окне. Сохраните нужный раздел, и он откроется без интернета.",
-"idx.win.s": "Бесплатно, 11 МБ. Для Windows 10 и 11. Если Windows покажет предупреждение, нажмите «Подробнее», затем «Выполнить в любом случае»."
+"idx.win.s": "Бесплатно, 13 МБ. Для Windows 10 и 11. Если Windows покажет предупреждение, нажмите «Подробнее», затем «Выполнить в любом случае»."
 },
 "uz": {
 "idx.app.sub": "O'qituvchi, talaba va butun oila uchun: jadval, test tekshirish, tajriba hisobi, simulyator va o'yinlar. Bepul, o'rnatish shart emas.",
@@ -637,7 +637,7 @@
 "idx.win.alt": "Eduhakimov ilovasining bosh oynasi",
 "idx.win.btn": "Windows uchun yuklab olish",
 "idx.win.p": "Kurslar, testlar, o'qish zali, ingliz tili va 38 ta dastur bir oynada. Kerakli bo'limni saqlab qo'ysangiz, internetsiz ham ochiladi.",
-"idx.win.s": "Bepul, 11 MB. Windows 10 va 11 uchun. Windows ogohlantirsa, «Batafsil», keyin «Baribir ishga tushirish» ni bosing."
+"idx.win.s": "Bepul, 13 MB. Windows 10 va 11 uchun. Windows ogohlantirsa, «Batafsil», keyin «Baribir ishga tushirish» ni bosing."
 },
 "zh": {
 "idx.app.sub": "面向教师、学生和全家：课表、批改、统计、模拟器与游戏。免费，无需安装。",
@@ -850,6 +850,6 @@
 "idx.win.alt": "Eduhakimov 应用主窗口",
 "idx.win.btn": "下载 Windows 版",
 "idx.win.p": "课程、测试、阅览室、英语学习和 38 款软件集中在一个窗口。保存所需栏目后，没有网络也能打开。",
-"idx.win.s": "免费，11 MB。适用于 Windows 10 和 11。如果 Windows 弹出警告，请点击“更多信息”，再点击“仍要运行”。"
+"idx.win.s": "免费，13 MB。适用于 Windows 10 和 11。如果 Windows 弹出警告，请点击“更多信息”，再点击“仍要运行”。"
 }
 });

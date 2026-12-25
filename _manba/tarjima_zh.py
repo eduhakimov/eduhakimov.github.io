@@ -232,7 +232,7 @@ INDEX = {
     "h.win": "一个应用，全部内容",
     "win.p": "课程、测试、阅览室、英语学习和 38 款软件集中在一个窗口。保存所需栏目后，没有网络也能打开。",
     "win.btn": "下载 Windows 版",
-    "win.s": "免费，11 MB。适用于 Windows 10 和 11。如果 Windows 弹出警告，请点击“更多信息”，再点击“仍要运行”。",
+    "win.s": "免费，13 MB。适用于 Windows 10 和 11。如果 Windows 弹出警告，请点击“更多信息”，再点击“仍要运行”。",
     "win.alt": "Eduhakimov 应用主窗口",
     "ft.win": "Windows 应用",
     "tn.app": "软件",
