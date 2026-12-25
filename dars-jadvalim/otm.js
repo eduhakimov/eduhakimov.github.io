@@ -5,7 +5,7 @@
   let kut = null;
   function yukla() {   // bir marta yuklanadi; xato bo'lsa keyingi bosishda qayta uriniladi
     if (G.DJ_ADU) return Promise.resolve(G.DJ_ADU);
-    return kut = kut || new Promise((ok, yoq) => { const s = document.createElement('script'); s.src = JOY + 'otm/adu.js?v=2'; s.onload = () => { kut = null; G.DJ_ADU ? ok(G.DJ_ADU) : yoq(new Error('reja')); }; s.onerror = () => { kut = null; s.remove(); yoq(new Error('tarmoq')); }; document.head.appendChild(s); });
+    return kut = kut || new Promise((ok, yoq) => { const s = document.createElement('script'); s.src = JOY + 'otm/adu.js?v=3'; s.onload = () => { kut = null; G.DJ_ADU ? ok(G.DJ_ADU) : yoq(new Error('reja')); }; s.onerror = () => { kut = null; s.remove(); yoq(new Error('tarmoq')); }; document.head.appendChild(s); });
   }
   const oquvYil = sana => +sana.slice(0, 4) - (+sana.slice(5, 7) >= 8 ? 0 : 1), kuzgi = sana => { const o = +sana.slice(5, 7); return o >= 8 || o === 1; };
   const semlar = r => r[4].split(' ').map(q => +q.slice(0, q.indexOf(':')));
@@ -37,9 +37,14 @@
     A.bino.forEach((b, i) => { if (!q.length && i !== bi) return; b[2].forEach((x, j) => { const m = soda(x[0] + ' ' + b[0]); if (q.every(z => m.includes(z))) l.push({ k: i + ':' + j, nom: x[0], tur: x[1], sigim: x[2], bino: b[0] }); }); });
     return l;
   }
-  // adu.uz, 2026-12-25: smenalar 8:30 va 13:00 da boshlanadi, para 80 daqiqa. Tanaffus va paralar soni u yerda yozilmagan: taxminiy
-  const SMENA = [{ bosh: '08:30', dav: 80, tan: [10, 10], son: 3 }, { bosh: '13:00', dav: 80, tan: [10, 10], son: 3 }];
-  const smenami = a => SMENA.findIndex(s => s.bosh === a.bosh && s.dav === a.dav && s.son === a.son);
-  G.DJ_OTM = { SMENA, smenami, xonalar, yukla, oquvYil, shakllar, yonlar, kurslar, reja, fanlar, moslash };
+  // ADU qo'ng'iroqlari (2026-12-25): kunduzgi, 2-smena va kechki paralar bitta qatorda; dual ta'lim alohida
+  const VAQT = [{ bosh: '08:30', dav: 80, tan: [10, 10, 10, 10, 10, 10, 10], son: 8 }, { bosh: '09:00', dav: 80, tan: [10], son: 2 }];
+  const vaqtmi = a => VAQT.findIndex(s => s.bosh === a.bosh && s.dav === a.dav && s.son === a.son && s.tan.every((t, i) => a.tan[i] === t) && !Object.keys(a.qol || {}).length);
+  function guruhlar(A, fi, sorov, sana) {   // kurs qabul yilidan hisoblanadi
+    const q = soda(sorov || '').split(/\s+/).filter(Boolean), y = oquvYil(sana), l = [];
+    A.guruh.forEach((f, i) => { if (!q.length && i !== fi) return; f[1].forEach((x, j) => { const m = soda(x[0] + ' ' + f[0]); if (q.every(z => m.includes(z))) l.push({ k: i + ':' + j, nom: x[0], sigim: x[1], kurs: x[2] ? y - x[2] + 1 : 0, sh: x[3], bino: f[0] }); }); });
+    return l;
+  }
+  G.DJ_OTM = { VAQT, vaqtmi, guruhlar, xonalar, yukla, oquvYil, shakllar, yonlar, kurslar, reja, fanlar, moslash };
   if (typeof module !== 'undefined' && module.exports) module.exports = G.DJ_OTM;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -130,7 +130,7 @@ otm.adu ¦ Andijon davlat universiteti ¦ Андижанский государ�
 otm.boshqa ¦ Boshqa ¦ Другое ¦ Other ¦ 其他
 otm.nomi ¦ Muassasa nomi ¦ Название учреждения ¦ Institution name ¦ 院校名称
 otm.och ¦ Fanlarni o'quv rejadan tanlash ¦ Выбрать предметы из учебного плана ¦ Pick subjects from the curriculum ¦ 从教学计划选择课程
-otm.manba ¦ Bazada {y} o'quv yili rejalari bor. Fan va xona nomlari o'zbekcha. ¦ В базе учебные планы на {y} учебный год. Названия предметов и аудиторий на узбекском. ¦ The database holds curricula for {y}. Subject and room names are in Uzbek. ¦ 数据库收录{y}学年教学计划，课程和教室名称为乌兹别克语。
+otm.manba ¦ Bazada {y} o'quv yili rejalari bor. Fan, xona va guruh nomlari o'zbekcha. ¦ В базе учебные планы на {y} учебный год. Названия предметов, аудиторий и групп на узбекском. ¦ The database holds curricula for {y}. Subject, room and group names are in Uzbek. ¦ 数据库收录{y}学年教学计划，课程、教室和班级名称为乌兹别克语。
 otm.daraja ¦ Daraja ¦ Ступень ¦ Degree ¦ 学位层次
 otm.b ¦ Bakalavr ¦ Бакалавриат ¦ Bachelor's ¦ 本科
 otm.m ¦ Magistratura ¦ Магистратура ¦ Master's ¦ 硕士
@@ -154,11 +154,19 @@ otm.belgila ¦ Fanlarni belgilang ¦ Отметьте предметы ¦ Tick t
 otm.yuk ¦ O'quv rejalar yuklanmoqda ¦ Учебные планы загружаются ¦ Loading curricula ¦ 正在加载教学计划
 otm.xato ¦ O'quv rejalar yuklanmadi. Internetni tekshirib, qayta urinib ko'ring. ¦ Учебные планы не загрузились. Проверьте интернет и попробуйте снова. ¦ The curricula did not load. Check your connection and try again. ¦ 教学计划加载失败，请检查网络后重试。
 otm.qayta ¦ Qayta urinish ¦ Повторить ¦ Try again ¦ 重试
-otm.sm1 ¦ 1-smena ¦ 1-я смена ¦ Shift 1 ¦ 第一班次
-otm.sm2 ¦ 2-smena ¦ 2-я смена ¦ Shift 2 ¦ 第二班次
-otm.smT ¦ Jadvalda ikki smena tayyor turadi: 8:30 va 13:00, para 80 daqiqa. ¦ В расписании будут готовы две смены: 8:30 и 13:00, пара 80 минут. ¦ Two shifts will be ready: 8:30 and 13:00, 80-minute classes. ¦ 课表将预设两个班次：8:30 和 13:00，每节 80 分钟。
-otm.smQ ¦ 1- va 2-smena vaqtlarini qo'shish ¦ Добавить время 1-й и 2-й смены ¦ Add shift 1 and 2 times ¦ 添加两个班次的时间
-otm.smI ¦ Boshlanishi va para uzunligi adu.uz dan olingan. Tanaffuslar va paralar soni taxminiy, tekshirib to'g'rilang. ¦ Начало и длительность пары взяты с adu.uz. Перерывы и число пар примерные, проверьте и исправьте. ¦ Start time and class length are from adu.uz. Breaks and the number of classes are estimates, please check them. ¦ 开始时间和每节时长来自 adu.uz；课间和节数为估计值，请核对修改。
+otm.vq1 ¦ ADU ¦ АГУ ¦ ASU ¦ 安大
+otm.vq2 ¦ Dual ta'lim ¦ Дуальное обучение ¦ Dual education ¦ 双元制
+otm.vqT ¦ Para vaqtlari ham tayyor turadi: 8:30 dan, 8 ta para, tanaffus 10 daqiqa. ¦ Время пар тоже будет готово: с 8:30, 8 пар, перерыв 10 минут. ¦ Class times will be ready too: from 8:30, 8 classes, 10-minute breaks. ¦ 上课时间也已预设：8:30 开始，共 8 节，课间 10 分钟。
+otm.vqQ1 ¦ ADU para vaqtlarini qo'shish ¦ Добавить время пар АГУ ¦ Add ASU class times ¦ 添加安大上课时间
+otm.vqQ2 ¦ Dual ta'lim vaqtlarini qo'shish ¦ Добавить время дуального обучения ¦ Add dual education times ¦ 添加双元制上课时间
+otm.goch ¦ Guruhlarni fakultet bo'yicha tanlash ¦ Выбрать группы по факультетам ¦ Pick groups by faculty ¦ 按院系选择班级
+otm.gqid ¦ Guruh yoki fakultet nomi ¦ Группа или факультет ¦ Group or faculty ¦ 班级或院系名
+otm.gsoni ¦ {n} ta guruh ¦ групп: {n} ¦ {n} groups ¦ {n}个班级
+otm.gbelgila ¦ Guruhlarni belgilang ¦ Отметьте группы ¦ Tick the groups ¦ 请勾选班级
+otm.gyoq ¦ Bunday guruh topilmadi. Uni ro'yxatga qo'lda yozib qo'shing. ¦ Такой группы нет. Добавьте её в список вручную. ¦ No such group. Add it to the list by hand. ¦ 未找到该班级，请手动添加。
+otm.gmanba ¦ Guruhlar ro'yxati {s} holatiga. ¦ Список групп по состоянию на {s}. ¦ Group list as of {s}. ¦ 班级列表截至{s}。
+otm.kishi ¦ {n} talaba ¦ студентов: {n} ¦ {n} students ¦ {n}名学生
+otm.gurP ¦ Yana guruh qo'shish: vergul bilan yozing ¦ Другие группы через запятую ¦ Other groups, separated by commas ¦ 其他班级，用逗号分隔
 otm.xoch ¦ Xonalarni bino bo'yicha tanlash ¦ Выбрать аудитории по корпусам ¦ Pick rooms by building ¦ 按楼选择教室
 otm.xqid ¦ Xona yoki bino nomi ¦ Аудитория или корпус ¦ Room or building ¦ 教室或楼名
 otm.xsoni ¦ {n} ta xona ¦ аудиторий: {n} ¦ {n} rooms ¦ {n}间教室

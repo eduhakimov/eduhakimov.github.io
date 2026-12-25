@@ -122,6 +122,10 @@ test("xonalar: bino bo'yicha va qidiruv, tashqi joylar oxirida", () => {
   for (const b of A.bino) { eq(new Set(b[2].map(x => x[0].toLowerCase())).size, b[2].length); assert(b[2].every(x => x[0] && 'malsb'.includes(x[1]) && x[2] >= 0)); }
   assert(!JSON.stringify(A).match(/professor|dotsent|assistent/i));
 });
-test("ADU smenalari: vaqtlar ustma-ust tushmaydi", () => {
-  const O = rq('../otm.js'), v = O.SMENA.map(a => DJ.qongiroq({ ...a, qol: {} }).map(p => DJ.soat(p.b) + '-' + DJ.soat(p.t))); deq(v, [['08:30-09:50', '10:00-11:20', '11:30-12:50'], ['13:00-14:20', '14:30-15:50', '16:00-17:20']]); eq(O.smenami(DJ.ANDOZA), -1); eq(O.smenami(O.SMENA[1]), 1);
+test("ADU para vaqtlari", () => {
+  const O = rq('../otm.js'), v = O.VAQT.map(a => DJ.qongiroq({ ...a, qol: {} }).map(p => DJ.soat(p.b) + '-' + DJ.soat(p.t))); deq(v, [['08:30-09:50', '10:00-11:20', '11:30-12:50', '13:00-14:20', '14:30-15:50', '16:00-17:20', '17:30-18:50', '19:00-20:20'], ['09:00-10:20', '10:30-11:50']]); eq(O.vaqtmi(DJ.ANDOZA), -1); eq(O.vaqtmi({ ...O.VAQT[1], qol: {} }), 1); eq(O.vaqtmi({ ...O.VAQT[0], tan: [10, 20, 10, 10, 10, 10, 10] }), -1);
+});
+test("ADU guruhlari: takror va kod yo'q, kurs to'g'ri", () => {
+  const O = rq('../otm.js'), A = globalThis.DJ_ADU, l = A.guruh.flatMap(f => f[1]); eq(new Set(l.map(x => x[0].toLowerCase())).size, l.length); assert(l.length > 650 && l.every(x => x[1] > 0 && !/_|\d{7}|[<>]/.test(x[0]) && 'kesm'.includes(x[3])), JSON.stringify(l.filter(x => /_|\d{7}/.test(x[0])).slice(0, 5)));
+  const q = O.guruhlar(A, 0, 'kompyuter injiniringi 2024', '2026-12-25'); assert(q.length >= 2 && q.every(x => x.kurs === 3)); 
 });
