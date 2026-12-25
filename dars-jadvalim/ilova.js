@@ -185,20 +185,21 @@
   /* ================= BIRINCHI OCHILISH ================= */
   function semStandart() { const b = hz().sana, y = +b.slice(0, 4), o = +b.slice(5, 7); if (o >= 7 && o <= 10) return [y + '-09-02', (y + 1) + '-01-23']; const z = o > 10 ? y + 1 : y; let s = z + '-02-01'; while (hk(s) > 5) s = qosh(s, 1); return [s, z + '-06-12']; }
   function kirishHTML() {
-    if (!kir) { const [a, b] = semStandart(); kir = { q: 0, a: { ...nusxa(DJ.ANDOZA), qol: {} }, bosh: a, tug: b, birinchi: 'toq', ish: [1, 2, 3, 4, 5, 6], fan: '', guruh: '', xona: '', otm: { tur: '', nom: '' }, fanlar: [] }; }
+    if (!kir) { const [a, b] = semStandart(); kir = { q: 0, a: { ...nusxa(DJ.ANDOZA), qol: {} }, bosh: a, tug: b, birinchi: 'toq', ish: [1, 2, 3, 4, 5, 6], fan: '', guruh: '', xona: '', otm: { tur: '', nom: '' }, fanlar: [], xonalar: [] }; }
     const k = kir, q = DJ.qongiroq(k.a), b = q[0].b, t = q[q.length - 1].t, h = m => ((m - b) / (t - b) * 100).toFixed(2) + '%';
     const g = [T('kr.1'), T('kr.2'), T('kr.3')];
     const chap = [`<h1>${T('nom')}</h1><p class="lead">${T('kr.lead')}</p><div class="tugmalar"><button type="button" class="tg asos kat" data-a="krBosh">${T('kr.boshla')}</button><button type="button" class="tg kat" data-a="krNamuna">${T('kr.namuna')}</button></div><label class="izoh tikla">${T('kr.zaxira')} <u>${T('kr.fayl')}</u><input type="file" accept=".json,application/json" data-c="zaxFayl" class="yash"></label>`,
       `<h2>${g[0]}</h2><p>${T('kr.1i')}</p><div class="qator"><label>${T('birinchi')}<input type="time" data-c="kr" data-m="bosh" data-fk="kb" value="${k.a.bosh}"></label><label>${T('davom')}<input type="number" min="10" max="300" data-c="kr" data-m="dav" data-fk="kd" value="${k.a.dav}"></label><label>${T('soni')}<input type="number" min="1" max="14" data-c="kr" data-m="son" data-fk="ks" value="${k.a.son}"></label></div><div class="qator tanlar">${q.slice(0, -1).map((p, i) => `<label>${T('orasi', { a: i + 1, b: i + 2 })}<input type="number" min="0" max="300" data-c="krTan" data-i="${i}" data-fk="kt${i}" value="${p.tan}"></label>`).join('')}</div>`,
       `<h2>${g[1]}</h2><p>${T('kr.2i')}</p><div class="qator"><label>${T('sem.bosh')}<input type="date" data-c="krS" data-m="bosh" data-fk="sb" value="${k.bosh}"></label><label>${T('sem.tug')}<input type="date" data-c="krS" data-m="tug" data-fk="st" value="${k.tug}"></label><label>${T('sem.birinchi')}<select data-c="krS" data-m="birinchi" data-fk="s1"><option value="toq">${T('toq')}</option><option value="juft" ${k.birinchi === 'juft' ? 'selected' : ''}>${T('juft')}</option></select></label></div><div class="chiplar"><span>${T('ishkun')}</span>${[1, 2, 3, 4, 5, 6, 7].map(x => `<button type="button" class="chp" data-a="krKun" data-v="${x}" data-fk="kk${x}" aria-pressed="${k.ish.includes(x)}">${KUNQ(x)}</button>`).join('')}</div>`,
-      `<h2>${g[2]}</h2><p>${T('kr.3i')}</p><div class="otm-c"><span class="izoh">${T('otm.bosh')}</span>${otmTanla()}${k.fanlar.length ? `<div class="chiplar fl">${k.fanlar.map((n, i) => `<button type="button" class="chp olib" data-a="krFanOl" data-v="${i}" aria-label="${T('ochir')}: ${esc(n)}">${esc(n)}${bel('yop')}</button>`).join('')}</div>` : ''}</div>${[['fan', 'fanlar'], ['guruh', 'guruhlar'], ['xona', 'xonalar']].map(([m, n]) => `<label class="tola">${T(n)}<input data-c="krS" data-m="${m}" data-fk="k${m}" value="${esc(k[m])}" placeholder="${T(m === 'fan' && k.fanlar.length ? 'otm.fanP' : 'kr.' + m)}"></label>`).join('')}`][k.q];
+      `<h2>${g[2]}</h2><p>${T('kr.3i')}</p><div class="otm-c"><span class="izoh">${T('otm.bosh')}</span>${otmTanla()}${k.fanlar.length || k.xonalar.length ? `<div class="chiplar fl">${k.fanlar.map((n, i) => `<button type="button" class="chp olib" data-a="krFanOl" data-v="${i}" aria-label="${T('ochir')}: ${esc(n)}">${esc(n)}${bel('yop')}</button>`).join('')}${k.xonalar.map((x, i) => `<button type="button" class="chp olib" data-a="krXonOl" data-v="${i}" aria-label="${T('ochir')}: ${esc(x.nom)}">${esc(x.nom + ', ' + x.bino)}${bel('yop')}</button>`).join('')}</div>` : ''}</div>${[['fan', 'fanlar'], ['guruh', 'guruhlar'], ['xona', 'xonalar']].map(([m, n]) => `<label class="tola">${T(n)}<input data-c="krS" data-m="${m}" data-fk="k${m}" value="${esc(k[m])}" placeholder="${T(m === 'fan' && k.fanlar.length ? 'otm.fanP' : m === 'xona' && k.xonalar.length ? 'otm.xonP' : 'kr.' + m)}"></label>`).join('')}`][k.q];
     return `<section class="krish"><div class="kr-ch">${k.q ? `<ol class="qdm">${g.map((x, i) => `<li class="${i + 1 === k.q ? 'on' : i + 1 < k.q ? 'ot' : ''}"><span class="yash">${x}</span></li>`).join('')}</ol>` : ''}${chap}${k.q ? `<div class="tugmalar"><button type="button" class="tg kat" data-a="krOrqa">${T('orqa')}</button><button type="button" class="tg asos kat" data-a="krOldin">${T(k.q === 3 ? 'kr.tayyor' : 'davomet')}</button></div>` : ''}</div>
       <div class="kr-o" aria-hidden="true"><div class="kr-t">${q.map((p, i) => `<div class="kr-p" style="top:${h(p.b)};height:${((p.t - p.b) / (t - b) * 100).toFixed(2)}%"><b>${p.n}</b><span>${soat(p.b)}</span><span class="kr-kk">${k.ish.map((d, j) => { const z = (i * 5 + j * 7 + i * j) % 9; return `<i class="${z < 4 ? 't-' + TURLAR[z] : ''}" style="--c:${RANGLAR[(i * 2 + j) % 6]}"></i>`; }).join('')}</span></div>`).join('')}<div class="kr-c"><i></i></div></div></div></section>`;
   }
+  function xonQoy(Y, x) { let b = Y.binolar.find(z => z.nom === x.bino); if (!b) Y.binolar.push(b = { id: yangiId(), nom: x.bino }); if (!Y.xonalar.some(z => z.nom === x.nom && z.bino === b.id)) Y.xonalar.push({ id: yangiId(), nom: x.nom, bino: b.id, sigim: x.sigim }); }
   function krTugat(n) {
     const S0 = DJ.boshHolat(), k = kir, bol = s => [...new Set(s.split(/[,;\n]+/).map(x => x.trim()).filter(Boolean))].slice(0, 60);
     Object.assign(S0.andozalar[0], k.a, { namuna: !k.teg }); Object.assign(S0.semestrlar[0], { bosh: k.bosh, tug: k.tug, birinchi: k.birinchi, ish: k.ish });
-    S0.otm = { tur: k.otm.tur, nom: k.otm.tur === 'boshqa' ? k.otm.nom.trim() : '' }; S0.fanlar = [...new Set(k.fanlar.concat(bol(k.fan)))].map((nom, i) => ({ id: yangiId(), nom, qisqa: '', rang: RANGLAR[i % RANGLAR.length] })); S0.guruhlar = bol(k.guruh).map(nom => ({ id: yangiId(), nom, son: 0 })); S0.xonalar = bol(k.xona).map(nom => ({ id: yangiId(), nom, bino: '', sigim: 0 }));
+    S0.otm = { tur: k.otm.tur, nom: k.otm.tur === 'boshqa' ? k.otm.nom.trim() : '' }; S0.fanlar = [...new Set(k.fanlar.concat(bol(k.fan)))].map((nom, i) => ({ id: yangiId(), nom, qisqa: '', rang: RANGLAR[i % RANGLAR.length] })); S0.guruhlar = bol(k.guruh).map(nom => ({ id: yangiId(), nom, son: 0 })); S0.xonalar = bol(k.xona).map(nom => ({ id: yangiId(), nom, bino: '', sigim: 0 })); k.xonalar.forEach(x => xonQoy(S0, x));
     S0.bayramlar = bayYasa(k.bosh, k.tug); V.sana = hz().sana < k.bosh ? k.bosh : hz().sana > k.tug ? k.tug : hz().sana; kir = null; qoy(S0, '', true); tarix = []; chiz(); xabar(T('kr.tayyorX')); scrollTo(0, 0);
   }
   const bayYasa = (a, b) => DJ.bayramTaklif(a, b).map(x => ({ id: yangiId(), bosh: x.bosh, tug: x.tug, nom: T('by.' + x.kalit) + (x.kochgan ? ' (' + T('by.kochgan') + ')' : ''), taxminiy: !!x.taxminiy }));
@@ -267,7 +268,7 @@
 
   /* ================= TA'LIM MUASSASASI VA O'QUV REJA ================= */
   const oh = () => S ? S.otm : kir.otm, SHN = { k: 'otm.k', e: 'otm.e', s: 'otm.s', m: 'otm.mas' };
-  const otmTanla = () => `<div class="chiplar fl" role="group" aria-label="${T('otm.bosh')}">${chip('otmTur', 'adu', oh().tur === 'adu', T('otm.adu'))}${chip('otmTur', 'boshqa', oh().tur === 'boshqa', T('otm.boshqa'))}</div>${oh().tur === 'boshqa' ? `<label class="tola">${T('otm.nomi')}<input data-c="otmNom" data-fk="otn" maxlength="160" value="${esc(oh().nom)}"></label>` : oh().tur === 'adu' ? `<button type="button" class="tg" data-a="otmOch" data-fk="oto">${bel('tick')}<span>${T('otm.och')}</span></button><p class="izoh">${T('otm.manba', { y: '2025/2026' })}</p>` : ''}`;
+  const otmTanla = () => `<div class="chiplar fl" role="group" aria-label="${T('otm.bosh')}">${chip('otmTur', 'adu', oh().tur === 'adu', T('otm.adu'))}${chip('otmTur', 'boshqa', oh().tur === 'boshqa', T('otm.boshqa'))}</div>${oh().tur === 'boshqa' ? `<label class="tola">${T('otm.nomi')}<input data-c="otmNom" data-fk="otn" maxlength="160" value="${esc(oh().nom)}"></label>` : oh().tur === 'adu' ? `<button type="button" class="tg" data-a="otmOch" data-fk="oto">${bel('tick')}<span>${T('otm.och')}</span></button><button type="button" class="tg" data-a="xonOch" data-fk="otx">${bel('tick')}<span>${T('otm.xoch')}</span></button><p class="izoh">${T('otm.manba', { y: '2025/2026' })}</p>` : ''}`;
   const borFan = n => (S ? S.fanlar.map(f => f.nom) : kir.fanlar.concat(kir.fan.split(/[,;\n]+/))).some(x => DJ_ICS.past(x.trim()) === DJ_ICS.past(n));
   function otmOyna(hol) {
     const t = D.otm, A = window.DJ_ADU, f = document.activeElement && oyna.contains(document.activeElement) ? document.activeElement.getAttribute('data-fk') : null, y = ($('.on-t', oyna) || {}).scrollTop || 0; let ich = '', ost = '';
@@ -282,6 +283,21 @@
     }
     oyna.innerHTML = `<div class="on-b"><div><h2>${T('otm.och')}</h2><p>${T('otm.adu')}</p></div><button type="button" class="ik" data-a="yop" aria-label="${T('yop')}">${bel('yop')}</button></div><div class="on-t">${ich}</div>${ost}`; och(oyna);
     $('.on-t', oyna).scrollTop = y; const e = f && $(`[data-fk="${CSS.escape(f)}"]`, oyna); if (e) e.focus({ preventScroll: true });
+  }
+
+  /* xonalar: bino bo'yicha yoki qidiruv bilan */
+  const TURX = { m: 'maruza', a: 'amaliy', l: 'lab', s: 'seminar' };
+  const borXona = x => S ? S.xonalar.some(z => DJ_ICS.past(z.nom) === DJ_ICS.past(x.nom) && (top(S.binolar, z.bino) || {}).nom === x.bino) : kir.xonalar.some(z => z.k === x.k);
+  function xonRoyxat() {
+    const t = D.xon, l = DJ_OTM.xonalar(window.DJ_ADU, t.b, t.q), k = l.slice(0, 120);
+    $('#xon-l', oyna).innerHTML = l.length ? `<div class="otm-h"><h3>${T('otm.xbelgila')}</h3><span class="izoh">${T('otm.xsoni', { n: l.length })}</span></div><ul class="imp">${k.map(x => { const b = borXona(x); return `<li><label class="${b ? 'bor' : ''}"><input type="checkbox" data-c="xonBel" value="${x.k}" ${b || t.tan.includes(x.k) ? 'checked' : ''} ${b ? 'disabled' : ''}><span><b>${esc(x.nom)}</b><small>${[t.q ? esc(x.bino) : '', TURX[x.tur] ? T('tur.' + TURX[x.tur]).toLowerCase() : '', x.sigim ? T('otm.orin', { n: x.sigim }) : '', b ? T('otm.bor') : ''].filter(Boolean).join(' · ')}</small></span></label></li>`; }).join('')}</ul>${l.length > k.length ? `<p class="izoh">${T('otm.xkop', { n: l.length - k.length })}</p>` : ''}` : `<p class="izoh">${T('otm.xyoq')}</p>`;
+    const b = $('[data-a="xonQosh"]', oyna); b.disabled = !t.tan.length; b.textContent = T(t.tan.length ? 'otm.qosh' : 'otm.xbelgila', { n: t.tan.length });
+    $('.otm-t', oyna).hidden = !!t.q;
+    oyna.querySelectorAll('[data-a="xonBino"]').forEach(e => e.setAttribute('aria-pressed', !t.q && +e.dataset.v === t.b));
+  }
+  function xonOyna(hol) {
+    const A = window.DJ_ADU;
+    oyna.innerHTML = `<div class="on-b"><div><h2>${T('otm.xoch')}</h2><p>${T('otm.adu')}</p></div><button type="button" class="ik" data-a="yop" aria-label="${T('yop')}">${bel('yop')}</button></div><div class="on-t">${A ? `<div class="otm-s"><label class="tola">${T('otm.xqid')}<input type="search" data-c="xonQ" data-fk="xonq" maxlength="60" autocomplete="off"></label><div class="otm-t">${A.bino.map((b, i) => chip('xonBino', i, i === D.xon.b, esc(b[0]))).join('')}</div><p class="izoh">${T('otm.xmanba', { s: sanaM(A.xsana, 1) })}</p></div><div id="xon-l"></div>` : hol === 'xato' ? `<p>${T('otm.xato')}</p><button type="button" class="tg" data-a="xonOch">${T('otm.qayta')}</button>` : `<p role="status">${T('otm.yuk')}…</p>`}</div>${A ? `<div class="on-o"><div class="tugmalar"><button type="button" class="tg asos kat" data-a="xonQosh"></button></div></div>` : ''}`; och(oyna); if (A) xonRoyxat();
   }
 
   /* ================= IMPORT OYNALARI ================= */
@@ -355,7 +371,11 @@
     otmTur: e => { if (!S) { kir.otm.tur = e.v; chiz(); } else if (S.otm.tur !== e.v) { const Y = nusxa(S); Y.otm.tur = e.v; qoy(Y); } },
     otmOch: () => { if (!D || !D.otm) D = { otm: { d: 'b', sh: 'k', yon: null, kurs: null, sem: null, tan: [] } }; const d = D; otmOyna(); if (!window.DJ_ADU) DJ_OTM.yukla().then(() => { if (D === d && oyna.open) otmOyna(); }, () => { if (D === d && oyna.open) otmOyna('xato'); }); },
     otmT: e => { const [k, v] = e.v.split(':'), t = D.otm; t[k] = k === 'kurs' || k === 'sem' ? +v : v; if (k === 'kurs') t.sem = null; if (k === 'd') { t.yon = t.kurs = t.sem = null; } otmOyna(); },
-    otmQosh: () => { const l = D.otm.tan.filter(n => !borFan(n)); oyna.close(); if (!l.length) return; if (!S) { kir.fanlar.push(...l); chiz(); xabar(T('qoshildi')); } else { const Y = nusxa(S); l.forEach(n => royYangi(Y, 'fanlar', n)); qoy(Y, T('qoshildi')); } }, krFanOl: e => { kir.fanlar.splice(+e.v, 1); chiz(); },
+    otmQosh: () => { const l = D.otm.tan.filter(n => !borFan(n)); oyna.close(); if (!l.length) return; if (!S) { kir.fanlar.push(...l); chiz(); xabar(T('qoshildi')); } else { const Y = nusxa(S); l.forEach(n => royYangi(Y, 'fanlar', n)); qoy(Y, T('qoshildi')); } }, krXonOl: e => { kir.xonalar.splice(+e.v, 1); chiz(); },
+    xonOch: () => { if (!D || !D.xon) D = { xon: { b: 0, q: '', tan: [] } }; const d = D; xonOyna(); if (!window.DJ_ADU) DJ_OTM.yukla().then(() => { if (D === d && oyna.open) xonOyna(); }, () => { if (D === d && oyna.open) xonOyna('xato'); }); },
+    xonBino: e => { D.xon.b = +e.v; D.xon.q = ''; $('[data-c="xonQ"]', oyna).value = ''; xonRoyxat(); },
+    xonQosh: () => { const A = window.DJ_ADU, l = D.xon.tan.map(k => { const [i, j] = k.split(':'), x = A.bino[i][2][j]; return { k, nom: x[0], bino: A.bino[i][0], sigim: x[2] }; }); oyna.close(); if (!S) { kir.xonalar.push(...l); chiz(); xabar(T('qoshildi')); } else { const Y = nusxa(S); l.forEach(x => xonQoy(Y, x)); qoy(Y, T('qoshildi')); } },
+    krFanOl: e => { kir.fanlar.splice(+e.v, 1); chiz(); },
     krBosh: () => { kir.q = 1; chiz(); }, krOrqa: () => { kir.q--; chiz(); }, krOldin: () => { if (kir.q === 2 && (!DJ.sanami(kir.bosh) || !DJ.sanami(kir.tug) || kir.tug <= kir.bosh || farq(kir.bosh, kir.tug) > 380 || !kir.ish.length)) { xabar(T('sem.xato')); return; } if (kir.q === 3) krTugat(); else { kir.q++; chiz(); } }, krKun: e => { const k = +e.v; kir.ish = kir.ish.includes(k) ? kir.ish.filter(x => x !== k) : kir.ish.concat(k).sort(); chiz(); }, krNamuna: () => { kir = null; V.sana = hz().sana; if (hk(V.sana) === 7) V.sana = qosh(V.sana, tor768.matches ? 1 : 0); qoy(namuna(), '', true); tarix = []; chiz(); scrollTo(0, 0); }
   };
   function boshidan() { tarix = []; oldinga = []; S = null; nus = null; kir = null; try { localStorage.removeItem(KAL); localStorage.removeItem(KALG); } catch (e) { /* yopiq */ } chiz(); scrollTo(0, 0); }
@@ -370,6 +390,7 @@
   /* ---------- maydon o'zgarishlari ---------- */
   const son = (v, a, b, d) => { v = Math.round(+v); return v >= a && v <= b ? v : d; };
   const C = {
+    xonQ: () => {}, xonBel: e => { const t = D.xon.tan; if (e.checked) t.push(e.value); else t.splice(t.indexOf(e.value), 1); const b = $('[data-a="xonQosh"]', oyna); b.disabled = !t.length; b.textContent = T(t.length ? 'otm.qosh' : 'otm.xbelgila', { n: t.length }); },
     otmNom: e => { if (!S) { kir.otm.nom = e.value; return; } const Y = nusxa(S); Y.otm.nom = e.value.trim(); qoy(Y); }, otmYon: e => { D.otm.yon = e.value === '' ? null : +e.value; D.otm.kurs = D.otm.sem = null; otmOyna(); }, otmFan: e => { const t = D.otm.tan; if (e.checked) t.push(e.value); else t.splice(t.indexOf(e.value), 1); otmOyna(); },
     reja: (e, d) => { const Y = nusxa(S), n = son(e.value, 1, 4999, 0); if (n) Y.reja[d.k] = n; else delete Y.reja[d.k]; qoy(Y); },
     and: (e, d) => { const Y = nusxa(S), a = top(Y.andozalar, d.v), m = d.m; if (m === 'nom') a.nom = e.value.trim(); else if (m === 'bosh') { if (daq(e.value) == null) return; a.bosh = e.value; delete a.qol[0]; } else if (m === 'dav') a.dav = son(e.value, 10, 300, a.dav); else a.son = son(e.value, 1, 14, a.son); qoy(Y); },
@@ -390,10 +411,10 @@
   };
   document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled || !(ilova.contains(b) || oyna.contains(b) || $('#xabar').contains(b))) return; const f = A[b.dataset.a]; if (f) { if (b.dataset.a === 'orqaga' && oyna.open) oyna.close(); f(b.dataset); } });
   document.addEventListener('change', e => { const b = e.target.closest('[data-c]'); if (b && C[b.dataset.c]) C[b.dataset.c](b, b.dataset); });
-  document.addEventListener('input', e => { const b = e.target; if (b.dataset && b.dataset.c === 'xIzoh') D.x.izoh = b.value; if (b.dataset && b.dataset.c === 'krS') kir[b.dataset.m] = b.value; });
+  document.addEventListener('input', e => { const b = e.target; if (b.dataset && b.dataset.c === 'xIzoh') D.x.izoh = b.value; if (b.dataset && b.dataset.c === 'xonQ') { D.xon.q = b.value.trim(); xonRoyxat(); } if (b.dataset && b.dataset.c === 'krS') kir[b.dataset.m] = b.value; });
   document.addEventListener('submit', e => { const f = e.target.closest('[data-f]'); if (f) { e.preventDefault(); F[f.dataset.f](f, f.dataset.v); } });
   oyna.addEventListener('click', e => { if (e.target === oyna) oyna.close(); });
-  oyna.addEventListener('close', () => { imp = null; if (D && D.otm) D = null; });
+  oyna.addEventListener('close', () => { imp = null; if (D && (D.otm || D.xon)) D = null; });
 
   /* ---------- klaviatura ---------- */
   document.addEventListener('keydown', e => {

@@ -116,3 +116,9 @@ test("o'quv reja: har yo'nalish, kurs va semestrda fan bor, shaxsiy ma'lumot yo'
   const m = O.moslash(A, { d: 'b', sh: 'k', yon: A.yon.indexOf('Dizayn'), kurs: 2, sem: null }, '2026-12-25'); eq(m.sem, 3); eq(m.qabul, 2025); eq(O.oquvYil('2027-02-01'), 2026);
   eq(O.moslash(A, { d: 'm', sh: 'k', yon: A.yon.indexOf('Dizayn') }, '2026-12-25').yon, null);
 });
+test("xonalar: bino bo'yicha va qidiruv, tashqi joylar oxirida", () => {
+  const O = rq('../otm.js'), A = globalThis.DJ_ADU; eq(A.bino.length, 9); eq(A.bino[0][0], 'A. Asosiy bino'); deq(A.bino.map(b => b[1]), [0, 0, 0, 0, 0, 0, 1, 1, 1]);
+  eq(O.xonalar(A, 0, '').length, A.bino[0][2].length); const q = O.xonalar(A, 0, 'dizayn'); assert(q.length >= 6 && q.every(x => x.bino.startsWith('D.'))); eq(O.xonalar(A, 0, 'yo‘q xona zzz').length, 0); assert(O.xonalar(A, 3, "ma’ruza").length > 0);
+  for (const b of A.bino) { eq(new Set(b[2].map(x => x[0].toLowerCase())).size, b[2].length); assert(b[2].every(x => x[0] && 'malsb'.includes(x[1]) && x[2] >= 0)); }
+  assert(!JSON.stringify(A).match(/professor|dotsent|assistent/i));
+});

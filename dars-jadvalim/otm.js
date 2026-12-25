@@ -5,7 +5,7 @@
   let kut = null;
   function yukla() {   // bir marta yuklanadi; xato bo'lsa keyingi bosishda qayta uriniladi
     if (G.DJ_ADU) return Promise.resolve(G.DJ_ADU);
-    return kut = kut || new Promise((ok, yoq) => { const s = document.createElement('script'); s.src = JOY + 'otm/adu.js?v=1'; s.onload = () => { kut = null; G.DJ_ADU ? ok(G.DJ_ADU) : yoq(new Error('reja')); }; s.onerror = () => { kut = null; s.remove(); yoq(new Error('tarmoq')); }; document.head.appendChild(s); });
+    return kut = kut || new Promise((ok, yoq) => { const s = document.createElement('script'); s.src = JOY + 'otm/adu.js?v=2'; s.onload = () => { kut = null; G.DJ_ADU ? ok(G.DJ_ADU) : yoq(new Error('reja')); }; s.onerror = () => { kut = null; s.remove(); yoq(new Error('tarmoq')); }; document.head.appendChild(s); });
   }
   const oquvYil = sana => +sana.slice(0, 4) - (+sana.slice(5, 7) >= 8 ? 0 : 1), kuzgi = sana => { const o = +sana.slice(5, 7); return o >= 8 || o === 1; };
   const semlar = r => r[4].split(' ').map(q => +q.slice(0, q.indexOf(':')));
@@ -30,6 +30,13 @@
     const r = reja(A, x, x.kurs, y), se = kursSem(r, x.kurs); if (!se.includes(x.sem)) x.sem = se[kuzgi(sana) ? 0 : se.length - 1];
     return { ...x, sh_: sh, yo, ku, se, r, qabul: y - x.kurs + 1, l: fanlar(A, r, x.sem) };
   }
-  G.DJ_OTM = { yukla, oquvYil, shakllar, yonlar, kurslar, reja, fanlar, moslash };
+  // xona qidirish: so'rov bo'sh bo'lsa tanlangan bino, aks holda hamma bino (onlayn va tashqi joylar oxirida)
+  const soda = s => s.toLowerCase().replace(/[ʻʼ’‘`]/g, "'");
+  function xonalar(A, bi, sorov) {
+    const q = soda(sorov || '').split(/\s+/).filter(Boolean), l = [];
+    A.bino.forEach((b, i) => { if (!q.length && i !== bi) return; b[2].forEach((x, j) => { const m = soda(x[0] + ' ' + b[0]); if (q.every(z => m.includes(z))) l.push({ k: i + ':' + j, nom: x[0], tur: x[1], sigim: x[2], bino: b[0] }); }); });
+    return l;
+  }
+  G.DJ_OTM = { xonalar, yukla, oquvYil, shakllar, yonlar, kurslar, reja, fanlar, moslash };
   if (typeof module !== 'undefined' && module.exports) module.exports = G.DJ_OTM;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

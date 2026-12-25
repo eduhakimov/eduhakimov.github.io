@@ -130,7 +130,7 @@ otm.adu ¦ Andijon davlat universiteti ¦ Андижанский государ�
 otm.boshqa ¦ Boshqa ¦ Другое ¦ Other ¦ 其他
 otm.nomi ¦ Muassasa nomi ¦ Название учреждения ¦ Institution name ¦ 院校名称
 otm.och ¦ Fanlarni o'quv rejadan tanlash ¦ Выбрать предметы из учебного плана ¦ Pick subjects from the curriculum ¦ 从教学计划选择课程
-otm.manba ¦ Bazada {y} o'quv yili rejalari bor. Fan nomlari o'zbekcha. ¦ В базе учебные планы на {y} учебный год. Названия предметов на узбекском. ¦ The database holds curricula for {y}. Subject names are in Uzbek. ¦ 数据库收录{y}学年教学计划，课程名称为乌兹别克语。
+otm.manba ¦ Bazada {y} o'quv yili rejalari bor. Fan va xona nomlari o'zbekcha. ¦ В базе учебные планы на {y} учебный год. Названия предметов и аудиторий на узбекском. ¦ The database holds curricula for {y}. Subject and room names are in Uzbek. ¦ 数据库收录{y}学年教学计划，课程和教室名称为乌兹别克语。
 otm.daraja ¦ Daraja ¦ Ступень ¦ Degree ¦ 学位层次
 otm.b ¦ Bakalavr ¦ Бакалавриат ¦ Bachelor's ¦ 本科
 otm.m ¦ Magistratura ¦ Магистратура ¦ Master's ¦ 硕士
@@ -154,6 +154,15 @@ otm.belgila ¦ Fanlarni belgilang ¦ Отметьте предметы ¦ Tick t
 otm.yuk ¦ O'quv rejalar yuklanmoqda ¦ Учебные планы загружаются ¦ Loading curricula ¦ 正在加载教学计划
 otm.xato ¦ O'quv rejalar yuklanmadi. Internetni tekshirib, qayta urinib ko'ring. ¦ Учебные планы не загрузились. Проверьте интернет и попробуйте снова. ¦ The curricula did not load. Check your connection and try again. ¦ 教学计划加载失败，请检查网络后重试。
 otm.qayta ¦ Qayta urinish ¦ Повторить ¦ Try again ¦ 重试
+otm.xoch ¦ Xonalarni bino bo'yicha tanlash ¦ Выбрать аудитории по корпусам ¦ Pick rooms by building ¦ 按楼选择教室
+otm.xqid ¦ Xona yoki bino nomi ¦ Аудитория или корпус ¦ Room or building ¦ 教室或楼名
+otm.xsoni ¦ {n} ta xona ¦ аудиторий: {n} ¦ {n} rooms ¦ {n}间教室
+otm.xbelgila ¦ Xonalarni belgilang ¦ Отметьте аудитории ¦ Tick the rooms ¦ 请勾选教室
+otm.xyoq ¦ Bunday xona topilmadi. Uni ro'yxatga qo'lda yozib qo'shing. ¦ Такой аудитории нет. Добавьте её в список вручную. ¦ No such room. Add it to the list by hand. ¦ 未找到该教室，请手动添加。
+otm.xkop ¦ Yana {n} ta bor, qidiruvni aniqlashtiring. ¦ Ещё {n}, уточните запрос. ¦ {n} more, refine your search. ¦ 还有{n}间，请缩小搜索范围。
+otm.xmanba ¦ Xonalar ro'yxati {s} holatiga. ¦ Список аудиторий по состоянию на {s}. ¦ Room list as of {s}. ¦ 教室列表截至{s}。
+otm.orin ¦ {n} o'rin ¦ мест: {n} ¦ {n} seats ¦ {n}座
+otm.xonP ¦ Yana xona qo'shish: vergul bilan yozing ¦ Другие аудитории через запятую ¦ Other rooms, separated by commas ¦ 其他教室，用逗号分隔
 otm.fanP ¦ Yana fan qo'shish: vergul bilan yozing ¦ Другие предметы через запятую ¦ Other subjects, separated by commas ¦ 其他课程，用逗号分隔
 sz.roy ¦ Ro'yxatlar ¦ Списки ¦ Lists ¦ 列表
 sz.royI ¦ Dars qo'shganda shulardan tanlanadi. Bir nechtasini vergul bilan birdan kiritish mumkin. ¦ Из них выбирают при добавлении занятия. Можно ввести сразу несколько через запятую. ¦ You pick from these when adding a class. Enter several at once, separated by commas. ¦ 添加课程时从中选择。可用逗号一次输入多个。
