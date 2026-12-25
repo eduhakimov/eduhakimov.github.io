@@ -71,8 +71,23 @@
     function mini() {
       M.hidden = a.paused || korinadi;
       if (M.hidden) { return; }
-      var ks = document.querySelector(".ks-panel"), r = ks && ks.getBoundingClientRect(); // kurs sahifasidagi pastki panel ustiga tushmasin
-      M.style.bottom = r && r.height && r.bottom > innerHeight - 40 ? Math.round(innerHeight - r.top + 10) + "px" : "";
+      // pastda turgan panel (kurs paneli, qidiruv satri) ustiga tushmasin: egallagan joyidan yuqoriga chiqadi
+      var past = 16, w = M.offsetWidth / 2, h = M.offsetHeight, n, x, e, r;
+      M.style.pointerEvents = "none";
+      for (n = 0; n < 4; n++) {
+        r = null;
+        [-w, 0, w].forEach(function (dx) {
+          [6, h / 2, h - 2].forEach(function (dy) {
+            e = document.elementFromPoint(innerWidth / 2 + dx, innerHeight - past - dy);
+            for (x = e; x && x !== document.body && x !== document.documentElement; x = x.parentElement) {
+              if (getComputedStyle(x).position === "fixed") { var q = x.getBoundingClientRect(); if (q.height < innerHeight / 3 && (r === null || q.top < r)) { r = q.top; } break; }
+            }
+          });
+        });
+        if (r === null) { break; }
+        past = Math.round(innerHeight - r + 10);
+      }
+      M.style.pointerEvents = ""; M.style.bottom = past + "px";
     }
 
     tezI = Math.max(0, TEZ.indexOf(parseFloat(ol("eh-ovoz-tez")))); tezlik();
@@ -97,6 +112,7 @@
     a.addEventListener("pause", function () { joy.classList.remove("on"); M.classList.remove("on"); P.setAttribute("aria-label", "Tinglash"); saqla(KAL, a.currentTime.toFixed(1)); mini(); });
     a.addEventListener("ended", function () { saqla(KAL, "0"); oxirgi = 0; a.currentTime = 0; yangila(); });
     a.addEventListener("error", xato);
+    setInterval(function () { if (!M.hidden) { mini(); } }, 1000);
     // sahifadagi boshqa audio boshlansa, bu to'xtaydi
     document.addEventListener("play", function (e) { if (e.target !== a) { a.pause(); } }, true);
     if (window.IntersectionObserver) { new IntersectionObserver(function (r) { korinadi = r[r.length - 1].isIntersecting; mini(); }).observe(joy); }

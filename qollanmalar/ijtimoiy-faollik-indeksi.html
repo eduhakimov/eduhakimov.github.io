@@ -492,6 +492,7 @@ header.hero,section,footer{zoom:var(--zs,1)}
     </div>
     <p class="note" style="margin:0" data-i18n="au.n">Audio faqat «Play» bosganingizda yuklanadi, shuning uchun sahifa sekin internetda ham tez ochiladi.</p>
   </div>
+  <div data-ovoz="../audio/ifi-toliq" data-nom="To'liq qo'llanmani tinglang" style="max-width:760px"></div>
 </div></section>
 
 <section id="mezonlar"><div class="wrap">
@@ -1226,5 +1227,6 @@ var cm=new Date().getMonth()+1,box=document.getElementById("mlist");
 function mdraw(){box.innerHTML="";[[IFI_X("cal.ml1",{m:MN(cm)}),MM(cm,0)],[IFI_X("cal.ml2",{m:MN(cm)}),MM(cm,1)]].forEach(function(r){var d=document.createElement("div"),b=document.createElement("b"),p=document.createElement("span");b.textContent=r[0];p.textContent=r[1];d.appendChild(b);d.appendChild(p);box.appendChild(d)})}mdraw();if(window.I18N)I18N.on(function(){mdraw();setG()});
 })();
 </script>
+<script src="../ovoz-dars.js" defer></script>
 </body>
 </html>
