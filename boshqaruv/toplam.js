@@ -14,23 +14,31 @@
   function ketma(l, f) { return l.reduce(function (p, x) { return p.then(function () { return f(x); }); }, Promise.resolve()); }
   function takror(f, n) { return f().catch(function (e) { if (n < 1 || (e && e.kod && e.kod < 500 && e.kod !== 429)) throw e; return new Promise(function (r) { setTimeout(r, 1500); }).then(function () { return takror(f, n - 1); }); }); }
   function band(x) { $('tp-b').disabled = $('tp-o').disabled = $('tp-i').disabled = x; }
+  // To'plam bir necha faylga bo'lingan. Har faylda `hammasi` bor: to'plamda bo'lishi shart nomlar. Fayllarni birga ham, birma-bir ham yuklash mumkin
   $('tp-i').onchange = function () {
-    var f = this.files[0], i = this; fayl = null; $('tp-b').hidden = true; if (!f) return; xabar("Fayl o'qilmoqda…");
-    f.text().then(function (s) {
-      var j = null; try { j = JSON.parse(s); } catch (e) { }
-      var k = j && j.tur === 'yopiq-toplam' && j.b ? Object.keys(j.b) : [];
-      if (k.indexOf('royxat') < 0 || !k.every(function (x) { return /^[a-z0-9-]{1,60}$/.test(x) && typeof j.b[x] === 'string' && j.b[x].length <= 1200000; })) { xabar('Bu fayl mos emas. yuklash_TOPLAM_ICHKI.json faylini tanlang.', 'xa'); return; }
-      fayl = j.b; xabar(k.length + " ta bo'lak, " + (s.length * .75 / 1048576).toFixed(1) + ' MB.'); $('tp-b').textContent = 'Serverga yuklash'; $('tp-b').hidden = false;
-    }).then(function () { i.value = ''; });
+    var fs = [].slice.call(this.files), i = this, yigma = {}, ham = null, yomon = 0, hajm = 0; fayl = null; $('tp-b').hidden = true; if (!fs.length) return; xabar("Fayl o'qilmoqda…");
+    ketma(fs, function (f) {
+      return f.text().then(function (s) {
+        var j = null; try { j = JSON.parse(s); } catch (e) { }
+        var k = j && j.tur === 'yopiq-toplam' && j.b && Array.isArray(j.hammasi) ? Object.keys(j.b) : [], izi = k.length ? j.hammasi.join() : '';
+        if (!k.length || j.hammasi.indexOf('royxat') < 0 || (ham && ham.join() !== izi) || !k.every(function (x) { return /^[a-z0-9-]{1,60}$/.test(x) && j.hammasi.indexOf(x) >= 0 && typeof j.b[x] === 'string' && j.b[x].length <= 1200000; })) { yomon++; return; }
+        ham = j.hammasi; hajm += s.length; k.forEach(function (x) { yigma[x] = j.b[x]; });
+      });
+    }).then(function () {
+      if (yomon || !ham) { xabar("Bu fayl mos emas. yuklash_TOPLAM_ICHKI bilan boshlanadigan fayllarni tanlang.", 'xa'); return; }
+      fayl = { b: yigma, hammasi: ham }; xabar(Object.keys(yigma).length + " ta bo'lak, " + (hajm * .75 / 1048576).toFixed(1) + ' MB.'); $('tp-b').textContent = 'Serverga yuklash'; $('tp-b').hidden = false;
+    }).catch(function () { xabar("Fayl o'qilmadi. Qayta tanlang.", 'xa'); }).then(function () { i.value = ''; });
   };
-  $('tp-b').onclick = function () {   // avval bo'laklar, oxirida ro'yxat: yarim yuklangan to'plam hech qachon ko'rinmaydi
-    var b = fayl, hammasi = Object.keys(b).filter(function (k) { return k !== 'royxat'; }), n = 0; band(true);
+  $('tp-b').onclick = function () {   // avval bo'laklar; ro'yxat faqat hammasi serverda bo'lgach yoziladi, eskilari undan keyin o'chadi
+    var b = fayl.b, ham = fayl.hammasi, l = Object.keys(b).filter(function (k) { return k !== 'royxat'; }), n = 0; band(true);
     function yoz(k) { return takror(function () { return SSO.baza('/quti/' + k + '?mask.fieldPaths=t', { fields: { b: { bytesValue: b[k] }, t: { integerValue: String(Date.now()) } } }, 'PATCH'); }, 3); }
     oqi().then(function () {
-      return ketma(hammasi, function (k) { return (bor[k] ? Promise.resolve() : yoz(k)).then(function () { xabar('Yuklanmoqda: ' + (++n) + ' / ' + (hammasi.length + 1)); }); });
-    }).then(function () { return yoz('royxat'); }).then(function () {
-      return ketma(Object.keys(bor).filter(function (k) { return !b[k]; }), function (k) { return takror(function () { return SSO.baza('/quti/' + k, null, 'DELETE'); }, 3); });
-    }).then(oqi).then(function () { fayl = null; $('tp-b').hidden = true; xabar("To'plam yuklandi. U o'qish zalida faqat sizga ko'rinadi.", 'ok'); }).catch(function (e) { xabar(xato(e), 'xa'); }).then(function () { band(false); });
+      return ketma(l, function (k) { return (bor[k] ? Promise.resolve() : yoz(k)).then(function () { xabar('Yuklanmoqda: ' + (++n) + ' / ' + l.length); }); });
+    }).then(oqi).then(function () {
+      var yoq = ham.filter(function (k) { return k !== 'royxat' && !bor[k]; }).length;
+      if (yoq || !b.royxat) { xabar(yoq ? "Yuklandi. Yana " + yoq + " ta bo'lak qoldi, keyingi faylni tanlang." : "Bo'laklar joyida. Endi oxirgi faylni tanlang.", 'ok'); return; }
+      return yoz('royxat').then(function () { return ketma(Object.keys(bor).filter(function (k) { return ham.indexOf(k) < 0; }), function (k) { return takror(function () { return SSO.baza('/quti/' + k, null, 'DELETE'); }, 3); }); }).then(oqi).then(function () { xabar("To'plam yuklandi. U o'qish zalida faqat sizga ko'rinadi.", 'ok'); });
+    }).then(function () { fayl = null; $('tp-b').hidden = true; }).catch(function (e) { xabar(xato(e), 'xa'); }).then(function () { band(false); });
   };
   $('tp-o').onclick = function () {
     var b = this; if (!b.classList.contains('ha')) { b.classList.add('ha'); b.textContent = "Ha, to'plam o'chirilsin"; b.t = setTimeout(function () { b.classList.remove('ha'); b.textContent = "Serverdan o'chirish"; }, 5000); return; }
