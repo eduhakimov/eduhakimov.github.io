@@ -131,9 +131,9 @@ DASTURLAR = [
                "ru": "Набор требований: поля, шрифт, интервал, отступ, расположение заголовков и номера страниц. Все значения редактируются, а требования своего вуза можно сохранить как шаблон.",
                "zh": "一组排版要求，包括页边距、字体、行距、缩进、标题对齐和页码。所有数值均可编辑，本校要求也可保存为模板。"}),
          ]),
-    dict(slug="dars-jadvali", kat="talim", ochiq=True, versiya="1.1.0",
+    dict(slug="dars-jadvali", kat="talim", ochiq=True, versiya="1.2.0",
          teg=["Python", "PySide6", "Qt", "Oflayn"],
-         rasmlar=["docs/screenshots/%s.png" % n for n in (6, 2, 1, 5, 3, 7, 4, 8)],
+         rasmlar=["docs/screenshots/%s.png" % n for n in (6, 10, 2, 1, 5, 3, 7, 4, 8)],
          nom={"uz": "Dars jadvali va deadline eslatuvchisi", "en": "Timetable & Deadline Reminder", "ru": "Расписание занятий и напоминания о сроках", "zh": "课表与截止提醒"},
          qisqa={"uz": "O‘qituvchining haftalik dars jadvalini toq va juft haftalar bilan yuritadi, muddatli vazifalarni kuzatadi va dars hamda muddat oldidan Windows bildirishnomasi beradi. Kunning darslari ish stoli vidjetida ko‘rinib turadi.",
                 "en": "Keeps a lecturer’s weekly timetable with odd and even weeks, tracks tasks with deadlines and shows Windows notifications before classes and due dates. A desktop widget keeps the day’s classes in view.",
@@ -143,19 +143,19 @@ DASTURLAR = [
                 "en": "Many universities split the timetable into odd and even weeks, and a single lecturer teaches lectures, practicals and labs to several groups in different buildings. The current week’s parity is usually worked out by hand, mistakes are easy mid-semester, and general-purpose calendars do not support the concept. The program brings the timetable and deadline tasks together so that lecturers, students and doctoral candidates miss neither a class nor a due date.",
                 "ru": "Во многих вузах расписание делится на чётные и нечётные недели, а один преподаватель ведёт лекции, практические и лабораторные занятия в нескольких группах и разных корпусах. Чётность текущей недели обычно считают вручную, и в середине семестра легко ошибиться, а обычные календари такого понятия не поддерживают. Программа объединяет расписание и задачи со сроками, помогая преподавателям, студентам и докторантам не пропустить ни занятие, ни дедлайн.",
                 "zh": "许多高校的课表分为单周和双周，一位教师往往要在不同教学楼为多个班级讲授讲座、实践课和实验课。当前是单周还是双周通常靠手工推算，学期中途很容易算错，而通用日历并不支持这一概念。本软件把课表和截止任务集中在一起，帮助教师、学生和博士生不错过任何一节课或截止日期。"},
-         nima={"uz": "Python 3.12 va PySide6 asosidagi oflayn dastur bo‘lib, to‘rtta sahifadan iborat: “Bugun”, “Hafta”, “Vazifalar” va “Sozlamalar”. Hafta raqami va uning toq yoki juftligi semestr boshlanish sanasidan avtomatik hisoblanadi, darslar esa to‘g‘ri haftada ko‘rsatiladi. Rangli hafta to‘ri QPainter bilan chiziladi, joriy vaqt qizil chiziq bilan belgilanadi. Eslatmalar tizim tepsisidagi belgi orqali chiqadi, jadval PDF va PNG ga eksport qilinadi yoki chop etiladi.",
-              "en": "An offline application built on Python 3.12 and PySide6 with four pages: Today, Week, Tasks and Settings. The week number and its odd or even parity are computed automatically from the semester start date, and each class appears in the right week. The colour week grid is drawn with QPainter and the current time is marked with a red line. Reminders come from the system tray icon, and the timetable can be exported to PDF and PNG or printed.",
-              "ru": "Офлайн-приложение на Python 3.12 и PySide6 из четырёх страниц: «Сегодня», «Неделя», «Задачи» и «Настройки». Номер недели и её чётность вычисляются автоматически от даты начала семестра, и каждое занятие показывается в нужную неделю. Цветная сетка недели рисуется средствами QPainter, текущее время отмечено красной линией. Напоминания выводятся через значок в системном трее, расписание экспортируется в PDF и PNG или печатается.",
-              "zh": "这是一款基于 Python 3.12 和 PySide6 的离线应用，包含“今天”“本周”“任务”“设置”四个页面。周次及其单双周属性根据学期开始日期自动计算，每节课都显示在正确的周次中。彩色周课表网格由 QPainter 绘制，当前时间以红线标示。提醒通过系统托盘图标弹出，课表可导出为 PDF 和 PNG 或直接打印。"},
+         nima={"uz": "Python 3.12 va PySide6 asosidagi oflayn dastur bo‘lib, beshta sahifadan iborat: “Bugun”, “Hafta”, “Vazifalar”, “Vidjet” va “Sozlamalar”. Hafta raqami va uning toq yoki juftligi semestr boshlanish sanasidan avtomatik hisoblanadi, darslar esa to‘g‘ri haftada ko‘rsatiladi. Rangli hafta to‘ri QPainter bilan chiziladi, joriy vaqt qizil chiziq bilan belgilanadi. Eslatmalar tizim tepsisidagi belgi orqali chiqadi, jadval PDF va PNG ga eksport qilinadi yoki chop etiladi.",
+              "en": "An offline application built on Python 3.12 and PySide6 with five pages: Today, Week, Tasks, Widget and Settings. The week number and its odd or even parity are computed automatically from the semester start date, and each class appears in the right week. The colour week grid is drawn with QPainter and the current time is marked with a red line. Reminders come from the system tray icon, and the timetable can be exported to PDF and PNG or printed.",
+              "ru": "Офлайн-приложение на Python 3.12 и PySide6 из пяти страниц: «Сегодня», «Неделя», «Задачи», «Виджет» и «Настройки». Номер недели и её чётность вычисляются автоматически от даты начала семестра, и каждое занятие показывается в нужную неделю. Цветная сетка недели рисуется средствами QPainter, текущее время отмечено красной линией. Напоминания выводятся через значок в системном трее, расписание экспортируется в PDF и PNG или печатается.",
+              "zh": "这是一款基于 Python 3.12 和 PySide6 的离线应用，包含“今天”“本周”“任务”“小部件”“设置”五个页面。周次及其单双周属性根据学期开始日期自动计算，每节课都显示在正确的周次中。彩色周课表网格由 QPainter 绘制，当前时间以红线标示。提醒通过系统托盘图标弹出，课表可导出为 PDF 和 PNG 或直接打印。"},
          imkon=[
              {"uz": "Para vaqtlari o‘zi hisoblanadi: boshlanish vaqti, para davomiyligi va tanaffuslarni kiritasiz. Abet, katta tanaffus va kechki darslar alohida sozlanadi.",
               "en": "Period times are worked out for you: enter the start time, period length and breaks. Lunch, a long break and evening classes are set separately.",
               "ru": "Время пар рассчитывается само: укажите начало, длительность пары и перерывы. Обед, большой перерыв и вечерние занятия настраиваются отдельно.",
               "zh": "自动计算课节时间：只需输入开始时间、每节时长和课间休息。午休、大课间和晚间课程可分别设置。"},
-             {"uz": "Ish stoli vidjeti: kunning darslari ish stolida turadi, joyi, o‘lchami va uch xil ko‘rinishi sozlanadi.",
-              "en": "Desktop widget: the day’s classes stay on your desktop, with adjustable place, size and three looks.",
-              "ru": "Виджет рабочего стола: занятия дня всегда на виду, настраиваются место, размер и один из трёх видов.",
-              "zh": "桌面小部件：当天课程常驻桌面，可调整位置、大小，并有三种外观。"},
+             {"uz": "Ish stoli vidjeti: 1 kun, 3 kun yoki butun hafta. Joyi, ranglari, shaffofligi, shrifti va o‘lchamini o‘zingiz tanlaysiz.",
+              "en": "Desktop widget: 1 day, 3 days or the whole week. You choose its place, colours, transparency, font and size.",
+              "ru": "Виджет рабочего стола: 1 день, 3 дня или вся неделя. Место, цвета, прозрачность, шрифт и размер выбираете вы.",
+              "zh": "桌面小部件：显示 1 天、3 天或整周，位置、颜色、透明度、字体和大小均可自定义。"},
              {"uz": "Paralar soni o‘zgarsa, darslar kunning o‘z qismida qoladi: abetdan keyingi dars abetdan keyin qoladi.",
               "en": "When the number of periods changes, classes stay in their part of the day: an afternoon class remains after lunch.",
               "ru": "При изменении числа пар занятия остаются в своей части дня: послеобеденное занятие останется после обеда.",
@@ -2442,7 +2442,7 @@ NASHR = {
     "yangi-kompyuter": ("YangiKompyuter.exe", False),
 }
 # Bitta faylidan tashqari o'rnatgichi ham borlar: sahifada ikki tugma ("O'rnatish", "O'rnatmasdan ishlatish")
-IKKI = {"dars-jadvali": "DarsJadvali-ornatgich.exe"}
+IKKI = {s: f[:-4] + "-ornatgich.exe" for s, (f, orn) in NASHR.items() if not orn}
 # O'rnatish paytida nutqni aniqlash modelini internetdan oladiganlar
 MODELLI = {"avtomatik-subtitr", "ovozli-yordamchi"}
 

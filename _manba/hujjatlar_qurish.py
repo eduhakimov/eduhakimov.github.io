@@ -8,6 +8,7 @@ yuklab olish yo'riqnomasi (GitHub Releases, ZIP) shu yerda hozirgisiga almashtir
 import html as H
 import os
 import re
+from dasturlar import IKKI
 
 LOYIHA = "D:/4. Loyihalar/2. Dasturlar/Yangi dasturiy loyihalar/"
 PAPKA = {
@@ -80,15 +81,25 @@ def yangila(s, slug, exe):
     """Eski tarqatish usuli (GitHub, Releases, ZIP, PyInstaller, ochiq kod) haqidagi gaplarni hozirgi holatga keltiradi."""
     sahifa = "https://eduhakimov.github.io/ishlar/d-%s.html" % slug
     yuk = ("Dastur sahifasini oching (%s) va “Yuklab olish” tugmasini bosing: " % sahifa)
+    if slug in IKKI:      # o'rnatgichi ham, o'rnatmasdan ishlatiladigan fayli ham bor
+        yuk = yuk.replace("Yuklab olish", "O‘rnatmasdan ishlatish")
     out, orn, bosh = [], False, False
     for q in s.split("\n"):
         if q.startswith("## "):
             orn = bool(re.search(r"rnatish|ishga tushir", q)) and not bosh
             bosh = bosh or orn
             birinchi = True
+            if slug in IKKI and "O‘rnatish va ishga tushirish" in q and "1-usul" not in s:
+                out += [q, "", "**1-usul. O‘rnatgich bilan**", "",
+                        "1. Dastur sahifasini oching (%s) va “O‘rnatish” tugmasini bosing: %s fayli yuklanadi." % (sahifa, IKKI[slug]),
+                        "2. Faylni oching, tilni tanlang va “Davom etish” ni bosing. Administrator huquqi kerak emas.",
+                        "3. Papka va ish stolidagi yorliqni xohishingizga ko‘ra o‘zgartiring, so‘ng “O‘rnatish” ni bosing.",
+                        "4. Keyin dasturni “Pusk” menyusidan ochasiz. Yangi versiya chiqsa, uning o‘rnatgichini ustidan ishga tushirish kifoya: sozlama va ma’lumotlaringiz saqlanadi.",
+                        "", "**2-usul. O‘rnatmasdan ishlatish**", ""]
+                continue
         if orn and re.match(r"\d+\. ", q):
             m = re.match(r"\d+\. (.*)", q).group(1)
-            if birinchi and re.search(r"GitHub|github|Releases|muallifdan oling", m):
+            if birinchi and "1-usul" not in s and re.search(r"GitHub|github|Releases|muallifdan oling", m):
                 birinchi = False
                 if slug in ORNATGICH:
                     out += ["1. " + yuk + "%s-ornatgich.exe fayli yuklanadi." % exe,
