@@ -104,3 +104,15 @@ test('Excel: bitta katakdagi aralash matn', () => {
   deq(k("Falsafa (ma'ruza) 101-guruh 12-xona"), ['Falsafa', 'maruza', '101', '12']); deq(k('Mantiq 102-guruh aud. 14'), ['Mantiq', '', '102', '14']);
   deq(k('Философия (лекция) гр. 101 ауд. 12'), ['Философия', 'maruza', '101', '12']); deq(k('Rangshunoslik, amaliy, GD-21, 214'), ['Rangshunoslik', 'amaliy', 'GD-21', '214']); deq(k('Ingliz tili\n101-guruh\n3-xona'), ['Ingliz tili', '', '101', '3']);
 });
+test("muassasa: eski saqlangan jadval o'zgarmaydi, yangi maydon tekshiriladi", () => {
+  const S = DJ.boshHolat(); Object.assign(S.semestrlar[0], { bosh: '2026-09-02', tug: '2027-01-23' }); S.fanlar.push({ id: 'f1', nom: 'Rangshunoslik', qisqa: '', rang: '#112233' }); delete S.otm;
+  const y = DJ.tuzat(JSON.parse(JSON.stringify(S))); deq(y.otm, { tur: '', nom: '' }); deq(y.fanlar, S.fanlar); deq(y.semestrlar, S.semestrlar); deq(y.andozalar, S.andozalar);
+  deq(DJ.tuzat({ ...S, otm: { tur: 'adu', nom: 5 } }).otm, { tur: 'adu', nom: '5' }); deq(DJ.tuzat({ ...S, otm: { tur: '<b>' } }).otm, { tur: '', nom: '' }); deq(DJ.tuzat({ ...S, otm: null }).otm, { tur: '', nom: '' });
+});
+test("o'quv reja: har yo'nalish, kurs va semestrda fan bor, shaxsiy ma'lumot yo'q", () => {
+  globalThis.window = globalThis; rq('../otm/adu.js'); const O = rq('../otm.js'), A = globalThis.DJ_ADU; let n = 0;
+  for (const d of ['b', 'm']) for (const sh of O.shakllar(A, d)) for (const yon of O.yonlar(A, d, sh)) for (const kurs of O.kurslar(A, { d, sh, yon })) { const m = O.moslash(A, { d, sh, yon, kurs, sem: null }, '2026-12-25'); assert(m.r && m.l.length, [d, sh, A.yon[yon], kurs].join()); for (const s of m.se) for (const f of O.fanlar(A, m.r, s)) { assert(f.nom && f.kr >= 0 && f.kr <= 30, JSON.stringify(f)); n++; } }
+  assert(n > 3000); assert(A.fan.concat(A.yon).every(x => x === x.trim() && !/[А-Яа-я\\|<>]|xlsx|\d{8}/.test(x)));
+  const m = O.moslash(A, { d: 'b', sh: 'k', yon: A.yon.indexOf('Dizayn'), kurs: 2, sem: null }, '2026-12-25'); eq(m.sem, 3); eq(m.qabul, 2025); eq(O.oquvYil('2027-02-01'), 2026);
+  eq(O.moslash(A, { d: 'm', sh: 'k', yon: A.yon.indexOf('Dizayn') }, '2026-12-25').yon, null);
+});

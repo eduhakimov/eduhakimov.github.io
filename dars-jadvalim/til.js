@@ -124,6 +124,37 @@ davom ¦ Para davomiyligi, daqiqa ¦ Длительность пары, мин �
 soni ¦ Paralar soni ¦ Количество пар ¦ Number of periods ¦ 节数
 boshi ¦ {n}-para boshlanishi ¦ Начало {n}-й пары ¦ Period {n} start ¦ 第{n}节开始
 oxiri ¦ {n}-para tugashi ¦ Конец {n}-й пары ¦ Period {n} end ¦ 第{n}节结束
+otm.bosh ¦ Ta'lim muassasasi ¦ Учебное заведение ¦ Institution ¦ 院校
+otm.izoh ¦ Muassasangiz o'quv rejasi bazada bo'lsa, fanlarni qo'lda yozmasdan tanlaysiz. ¦ Если учебный план вашего вуза есть в базе, предметы можно выбрать, а не вводить вручную. ¦ If your institution's curriculum is in the database, you can pick subjects instead of typing them. ¦ 若贵校教学计划已收录，可直接选择课程，无需手动输入。
+otm.adu ¦ Andijon davlat universiteti ¦ Андижанский государственный университет ¦ Andijan State University ¦ 安集延国立大学
+otm.boshqa ¦ Boshqa ¦ Другое ¦ Other ¦ 其他
+otm.nomi ¦ Muassasa nomi ¦ Название учреждения ¦ Institution name ¦ 院校名称
+otm.och ¦ Fanlarni o'quv rejadan tanlash ¦ Выбрать предметы из учебного плана ¦ Pick subjects from the curriculum ¦ 从教学计划选择课程
+otm.manba ¦ Bazada {y} o'quv yili rejalari bor. Fan nomlari o'zbekcha. ¦ В базе учебные планы на {y} учебный год. Названия предметов на узбекском. ¦ The database holds curricula for {y}. Subject names are in Uzbek. ¦ 数据库收录{y}学年教学计划，课程名称为乌兹别克语。
+otm.daraja ¦ Daraja ¦ Ступень ¦ Degree ¦ 学位层次
+otm.b ¦ Bakalavr ¦ Бакалавриат ¦ Bachelor's ¦ 本科
+otm.m ¦ Magistratura ¦ Магистратура ¦ Master's ¦ 硕士
+otm.shakl ¦ Ta'lim shakli ¦ Форма обучения ¦ Study mode ¦ 学习形式
+otm.k ¦ Kunduzgi ¦ Дневная ¦ Full-time ¦ 全日制
+otm.e ¦ Kechki ¦ Вечерняя ¦ Evening ¦ 夜校
+otm.s ¦ Sirtqi ¦ Заочная ¦ Part-time ¦ 函授
+otm.mas ¦ Masofaviy ¦ Дистанционная ¦ Distance ¦ 远程
+otm.yon ¦ Yo'nalish ¦ Направление ¦ Programme ¦ 专业
+otm.yonT ¦ Yo'nalishni tanlang ¦ Выберите направление ¦ Choose a programme ¦ 请选择专业
+otm.kurs ¦ {n}-kurs ¦ {n} курс ¦ Year {n} ¦ {n}年级
+otm.semn ¦ {n}-semestr ¦ {n} семестр ¦ Semester {n} ¦ 第{n}学期
+otm.reja ¦ {q}-yil qabuli uchun reja, {y} o'quv yilida tasdiqlangan holati. ¦ План для набора {q} года, по состоянию на {y} учебный год. ¦ Curriculum for the {q} intake, as of {y}. ¦ {q}级教学计划（{y}学年版本）。
+otm.yaqin ¦ Bu kursning o'z rejasi bazada yo'q, shuning uchun {q}-yil qabuli rejasi ko'rsatildi ({y}). Fanlarni tekshirib oling. ¦ Плана именно этого курса в базе нет, показан план набора {q} года ({y}). Проверьте предметы. ¦ This year's own curriculum is not in the database, so the {q} intake plan is shown ({y}). Please check the subjects. ¦ 数据库中没有该年级的计划，现显示{q}级计划（{y}），请核对课程。
+otm.kredit ¦ {n} kredit ¦ кредитов: {n} ¦ {n} credits ¦ {n}学分
+otm.tanlov ¦ tanlov fani ¦ по выбору ¦ elective ¦ 选修
+otm.bor ¦ ro'yxatingizda bor ¦ уже в списке ¦ already in your list ¦ 已在列表中
+otm.soni ¦ {n} ta fan ¦ предметов: {n} ¦ {n} subjects ¦ {n}门课程
+otm.qosh ¦ Qo'shish: {n} ta ¦ Добавить: {n} ¦ Add: {n} ¦ 添加：{n}门
+otm.belgila ¦ Fanlarni belgilang ¦ Отметьте предметы ¦ Tick the subjects ¦ 请勾选课程
+otm.yuk ¦ O'quv rejalar yuklanmoqda ¦ Учебные планы загружаются ¦ Loading curricula ¦ 正在加载教学计划
+otm.xato ¦ O'quv rejalar yuklanmadi. Internetni tekshirib, qayta urinib ko'ring. ¦ Учебные планы не загрузились. Проверьте интернет и попробуйте снова. ¦ The curricula did not load. Check your connection and try again. ¦ 教学计划加载失败，请检查网络后重试。
+otm.qayta ¦ Qayta urinish ¦ Повторить ¦ Try again ¦ 重试
+otm.fanP ¦ Yana fan qo'shish: vergul bilan yozing ¦ Другие предметы через запятую ¦ Other subjects, separated by commas ¦ 其他课程，用逗号分隔
 sz.roy ¦ Ro'yxatlar ¦ Списки ¦ Lists ¦ 列表
 sz.royI ¦ Dars qo'shganda shulardan tanlanadi. Bir nechtasini vergul bilan birdan kiritish mumkin. ¦ Из них выбирают при добавлении занятия. Можно ввести сразу несколько через запятую. ¦ You pick from these when adding a class. Enter several at once, separated by commas. ¦ 添加课程时从中选择。可用逗号一次输入多个。
 roy.fanlar ¦ Fan nomi ¦ Предмет ¦ Subject ¦ 课程名称

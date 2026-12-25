@@ -13,9 +13,11 @@ def tek(nom, shart, qoshimcha=''):
 def rasm(pg, nom, full=True):
     if OUT: OUT.mkdir(parents=True, exist_ok=True); pg.evaluate("document.querySelector('#xabar').classList.remove('on');scrollTo(0,0)"); pg.wait_for_timeout(350); pg.screenshot(path=OUT / (nom + '.png'), full_page=full)
 konsol = []
-def och(b, port, w=1440, h=900, mavzu='dark', til='uz', soat='2026-12-24T10:35:20+05:00', mobil=False):
-    c = b.new_context(viewport={'width': w, 'height': h}, has_touch=mobil, is_mobile=mobil, device_scale_factor=2 if mobil else 1, timezone_id='Asia/Tashkent', accept_downloads=True)
+def och(b, port, w=1440, h=900, mavzu='dark', til='uz', soat='2026-12-24T10:35:20+05:00', mobil=False, sw='allow'):
+    c = b.new_context(viewport={'width': w, 'height': h}, has_touch=mobil, is_mobile=mobil, device_scale_factor=2 if mobil else 1, timezone_id='Asia/Tashkent', accept_downloads=True, service_workers=sw)
     c.add_init_script(f"if(!localStorage.getItem('eduhakimov.theme')){{localStorage.setItem('eduhakimov.theme','{mavzu}');localStorage.setItem('eduhakimov.lang','{til}')}}")
+    # saytning umumiy kirish eslatmasi tugmalarni to'sib, sinovni tasodifiy to'xtatadi
+    c.add_init_script("addEventListener('DOMContentLoaded',()=>{const e=document.createElement('style');e.textContent='#eh-eslat{display:none!important}';document.head.append(e)})")
     pg = c.new_page(); pg.set_default_timeout(5000); pg.clock.install(time=datetime.datetime.fromisoformat(soat))
     # tashqi hisoblagich bu sahifani hali bilmaydi (404): sayt chiqquncha kutilgan holat
     pg.on('console', lambda m: m.type in ('error', 'warning') and 'goatcounter' not in str(m.location.get('url', '')) and konsol.append(m.text + ' ' + str(m.location.get('url', ''))))
@@ -90,6 +92,24 @@ with sync_playwright() as p:
         bos(pg, 'bolim', 'sozlash'); e = pg.locator('[data-c="and"][data-m="bosh"]').first; e.fill('09:00'); pg.keyboard.press('Tab'); pg.wait_for_timeout(150); tek("birinchi para o'zgardi, qolganlari hisoblandi", pg.locator('.qg-l input[type=time]').nth(2).input_value() == '10:30', pg.locator('.qg-l input[type=time]').nth(2).input_value())
         # ---- internetsiz ----
         pg.clock.run_for(3000); pg.wait_for_timeout(2500); pg.context.set_offline(True); n = len(konsol); pg.reload(); pg.wait_for_timeout(1500); tek('internetsiz ochildi', pg.locator('.dars').count() > 3); del konsol[n:]; pg.context.close()
+        # ---- ta'lim muassasasi va o'quv reja ----
+        yuk = lambda pg: pg.evaluate("performance.getEntriesByType('resource').filter(r=>r.name.includes('otm/adu.js')).length")
+        for w, m in ((1440, False), (375, True)):
+            pg = och(b, port, w, 812 if m else 900, soat='2026-09-08T09:00:00+05:00', mobil=m); bos(pg, 'krBosh'); bos(pg, 'krOldin'); bos(pg, 'krOldin'); pg.wait_for_timeout(200)
+            tek(f'{w}px: muassasa tanlanmaguncha baza yo\'q', pg.locator('[data-a="otmOch"]').count() == 0 and yuk(pg) == 0); rasm(pg, f'otm-kirish0-{w}', False)
+            bos(pg, 'otmTur', 'boshqa'); pg.locator('[data-c="otmNom"]').fill('Sinov instituti'); pg.keyboard.press('Tab'); rasm(pg, f'otm-boshqa-{w}', False); tek(f'{w}px: boshqa muassasada baza chiqmaydi', pg.locator('[data-a="otmOch"]').count() == 0 and yuk(pg) == 0)
+            bos(pg, 'otmTur', 'adu'); bos(pg, 'otmOch'); pg.wait_for_selector('[data-c="otmYon"]'); rasm(pg, f'otm-oyna0-{w}', False)
+            pg.locator('[data-c="otmYon"]').select_option(label='Dizayn'); bos(pg, 'otmT', 'kurs:2'); pg.wait_for_timeout(150); l = pg.locator('.imp input[type=checkbox]'); jami = l.count(); l.nth(0).click(); l.nth(1).click(); pg.wait_for_timeout(100)
+            nomlar = [l.nth(i).get_attribute('value') for i in (0, 1)]; tek(f'{w}px: reja fanlari chiqdi, ikkitasi belgilandi', jami > 4 and pg.locator('.imp input:checked').count() == 2, str(jami)); rasm(pg, f'otm-oyna-{w}', False)
+            tek(f'{w}px: oynada yon surilish yo\'q', not pg.evaluate("(()=>{const t=document.querySelector('.on-t');return t.scrollWidth>t.clientWidth+1})()") and pg.evaluate('document.documentElement.scrollWidth<=innerWidth'))
+            bos(pg, 'otmQosh'); pg.wait_for_timeout(200); rasm(pg, f'otm-kirish1-{w}', False); pg.locator('[data-c="krS"][data-m="fan"]').fill('Mehnat muhofazasi'); bos(pg, 'krOldin'); pg.wait_for_timeout(200); s = S(pg)
+            tek(f'{w}px: fanlar jadvalga tushdi', [f['nom'] for f in s['fanlar']] == nomlar + ['Mehnat muhofazasi'] and s['otm'] == {'tur': 'adu', 'nom': ''}, str((s['otm'], s['fanlar'])))
+            bos(pg, 'bolim', 'sozlash'); pg.wait_for_timeout(150); rasm(pg, f'otm-sozlash-{w}'); bos(pg, 'otmOch'); pg.wait_for_selector('[data-c="otmYon"]'); pg.locator('[data-c="otmYon"]').select_option(label='Dizayn'); bos(pg, 'otmT', 'kurs:2')
+            tek(f'{w}px: bor fan qayta qo\'shilmaydi', pg.locator('.imp input:disabled').count() == 2); pg.locator('.imp input:not(:disabled)').first.click(); bos(pg, 'otmQosh'); pg.wait_for_timeout(200); tek(f'{w}px: sozlashdan ham qo\'shiladi', len(S(pg)['fanlar']) == 4)
+            bos(pg, 'otmTur', 'boshqa'); pg.wait_for_timeout(100); tek(f'{w}px: boshqaga o\'tsa fanlar turadi, baza yashirinadi', len(S(pg)['fanlar']) == 4 and pg.locator('[data-a="otmOch"]').count() == 0)
+            # eski jadval: otm maydoni yo'q
+            e0 = S(pg); pg.evaluate("(()=>{const k=Object.keys(localStorage).find(k=>k.endsWith('dars-jadvalim'));const x=JSON.parse(localStorage[k]);delete x.otm;localStorage[k]=JSON.stringify(x)})()"); pg.reload(); pg.wait_for_timeout(600); s = S(pg); tek(f'{w}px: eski jadval saqlandi', s['fanlar'] == e0['fanlar'] and s['semestrlar'] == e0['semestrlar'] and s['otm'] == {'tur': '', 'nom': ''}); pg.context.close()
+        n = len(konsol); pg = och(b, port, soat='2026-09-08T09:00:00+05:00', sw='block'); pg.route('**/otm/adu.js*', lambda r: r.abort()); bos(pg, 'krBosh'); bos(pg, 'krOldin'); bos(pg, 'krOldin'); bos(pg, 'otmTur', 'adu'); bos(pg, 'otmOch'); pg.wait_for_timeout(500); qayta = pg.locator('#oyna [data-a="otmOch"], dialog[open] [data-a="otmOch"]').count(); pg.unroute('**/otm/adu.js*'); pg.locator('dialog[open] [data-a="otmOch"]').click(); pg.wait_for_selector('[data-c="otmYon"]'); tek("reja yuklanmasa xabar va qayta urinish", qayta >= 1); del konsol[n:]; pg.context.close()
         # ---- hozirgi dars ----
         pg = och(b, port, soat='2026-12-24T12:00:30+05:00'); bos(pg, 'krNamuna'); pg.wait_for_timeout(200); tek('hozir: tugashiga qoldi', '49:30' in pg.inner_text('#hz-vaqt') or '49:2' in pg.inner_text('#hz-vaqt'), pg.inner_text('#hz-vaqt')); pg.context.close()
         # ---- telefon ----

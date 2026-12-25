@@ -259,7 +259,7 @@
   const ANDOZA = { bosh: '08:30', dav: 80, tan: [10, 10, 40, 10, 10], son: 6 };
   function boshHolat() {
     const id = yangiId();
-    return { v: 1, ism: '', andozalar: [{ id: yangiId(), nom: '', namuna: true, qol: {}, ...nusxa(ANDOZA) }], fanlar: [], guruhlar: [], binolar: [], xonalar: [], yol: 15, soatPara: 2, eslatma: 10,
+    return { v: 1, ism: '', otm: { tur: '', nom: '' }, andozalar: [{ id: yangiId(), nom: '', namuna: true, qol: {}, ...nusxa(ANDOZA) }], fanlar: [], guruhlar: [], binolar: [], xonalar: [], yol: 15, soatPara: 2, eslatma: 10,
       semestrlar: [{ id, nom: '', bosh: '', tug: '', birinchi: 'toq', ish: [1, 2, 3, 4, 5, 6] }], sem: id, bayramlar: [], darslar: [], reja: {}, icsN: 0, icsOldin: {} };
   }
   // zaxira fayli yoki eski saqlangan holat: noto'g'ri qismlar tashlanadi, dastur qulamaydi
@@ -269,6 +269,7 @@
     const idm = v => /^[\w-]{1,80}$/.test(v || '') ? v : null, l = v => Array.isArray(v) ? v.filter(i => i && typeof i === 'object' && idm(i.id)).slice(0, 2000) : [];
     const vr = v => Array.isArray(v) && v[0] >= 0 && v[1] > v[0] && v[1] <= 1440 ? [+v[0], +v[1]] : null;
     S.ism = str(x.ism); S.yol = son(x.yol, 0, 120, 15); S.soatPara = son(x.soatPara, 1, 6, 2); S.eslatma = son(x.eslatma, 0, 1440, 10); S.icsN = son(x.icsN, 0, 1e9, 0); S.namuna = !!x.namuna;
+    const o = x.otm && typeof x.otm === 'object' ? x.otm : {}; S.otm = { tur: ['adu', 'boshqa'].includes(o.tur) ? o.tur : '', nom: str(o.nom, 160) };
     S.andozalar = l(x.andozalar).map(a => { const q = {}; for (const k in a.qol || {}) if (/^\d{1,2}$/.test(k)) { const z = a.qol[k] || {}, y = {}; if (z.b >= 0 && z.b < 1440) y.b = +z.b; if (z.t > 0 && z.t < 1440) y.t = +z.t; if (y.b != null || y.t != null) q[k] = y; }
       return { id: a.id, nom: str(a.nom), namuna: !!a.namuna, bosh: daq(a.bosh) == null ? '08:30' : soat(daq(a.bosh)), dav: son(a.dav, 10, 300, 80), son: son(a.son, 1, 14, 6), tan: (Array.isArray(a.tan) ? a.tan : []).slice(0, 14).map(t => son(t, 0, 300, 10)), qol: q }; });
     if (!S.andozalar.length) S.andozalar = boshHolat().andozalar;
