@@ -44,10 +44,12 @@
     saqla(); chiz();
   };
   function kod() {
-    var o = { v: D.v, id: S.id, odam: S.odam, bosh: S.bosh, tugadi: S.tugadi, javob: S.javob, umumiy: $('umumiy').value.trim() }, b = new TextEncoder().encode(JSON.stringify(o)), s = '';
+    var o = { v: D.v, id: S.id, odam: S.odam, bosh: S.bosh, tugadi: S.tugadi, javob: S.javob, umumiy: $('umumiy').value.trim(), tanish: $('tanish').value }, b = new TextEncoder().encode(JSON.stringify(o)), s = '';
     b.forEach(function (x) { s += String.fromCharCode(x); }); return btoa(s);
   }
+  function tanishmi() { if ($('tanish').value) return true; $('yx').textContent = 'Avval «Bu ovoz egasini taniysizmi?» savoliga javob bering.'; $('tanish').focus(); return false; }
   $('yubor').onclick = function () {
+    if (!tanishmi()) return;
     var f = new File([kod()], 'javob-' + S.id + '.txt', { type: 'text/plain' }), nus = function () {
        
       var a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); $('yx').textContent = '«' + f.name + '» fayli saqlandi. Uni Telegramda havolani yuborgan odamga jo\'nating.';
@@ -55,6 +57,7 @@
     if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f] }).then(function () { $('yx').textContent = 'Yuborildi. Rahmat!'; }).catch(function (e) { if (e.name !== 'AbortError') nus(); }); else nus();
   };
   $('nusxa').onclick = function () {
+    if (!tanishmi()) return;
     var k = $('kod'); k.value = kod(); k.hidden = false; k.focus(); k.select();
     var ok = function () { $('yx').textContent = "Nusxalandi. Telegramda havolani yuborgan odamga qo'yib yuboring."; }, qol = function () { var r = false; try { r = document.execCommand('copy'); } catch (e) { } if (r) ok(); else $('yx').textContent = "Yuqoridagi matnni o'zingiz belgilab nusxalang va yuboring."; };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(k.value).then(ok, qol); else qol();
