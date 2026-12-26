@@ -146,7 +146,7 @@
 
   // ---- ulash
   $('rozi').addEventListener('submit', function (e) {
-    e.preventDefault(); odam = { ism: $('ism').value.trim(), yosh: +$('yosh').value, jins: $('jins').value, rozilik: new Date().toISOString(), shart: Array.prototype.map.call(document.querySelectorAll('#kirish .ob-quti li'), function (l) { return l.textContent; }) };
+    e.preventDefault(); odam = { ism: $('ism').value.trim(), yosh: +$('yosh').value, jins: $('jins').value, joy: $('joy').value.trim(), rozilik: new Date().toISOString(), shart: Array.prototype.map.call(document.querySelectorAll('#kirish .ob-quti li'), function (l) { return l.textContent; }) };
     if (!odam.ism) return; localStorage.setItem(KAL, JSON.stringify(odam)); if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
     n = 0; sahifa('yozish'); chiz();
   });
