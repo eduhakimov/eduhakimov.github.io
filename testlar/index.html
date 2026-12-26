@@ -121,6 +121,20 @@ select{font:inherit;padding:.45em .6em;border-radius:8px;border:1px solid var(--
 .kbd{font-size:.8rem;color:var(--muted);margin-top:12px}
 kbd{font-family:var(--mono);font-size:.8em;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 .35em;background:var(--card)}
 
+/* cards */
+#fc-h,#fc-dh{scroll-margin-top:110px}
+.fcard{display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;perspective:1400px;touch-action:pan-y}
+.fc-in{display:grid;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.3,.8,.3,1)}
+.fcard.on .fc-in{transform:rotateY(180deg)}
+.fc-side{grid-area:1/1;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;
+  padding:26px 22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(150deg,var(--card),var(--soft));backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fc-a{transform:rotateY(180deg);border-color:var(--accent)}
+.fc-t{font-family:var(--serif);font-size:1.35rem;line-height:1.4;white-space:pre-line;overflow-wrap:anywhere}
+.fc-e,.fc-side small{color:var(--muted);font-size:.95rem;max-width:60ch}
+.fc-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.fc-btns .btn{min-height:52px;justify-content:center;text-align:center}
+@media (prefers-reduced-motion:reduce){.fc-in{transition:none}}
+
 /* result */
 .score{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 18px}
 .stat{flex:1 1 140px;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
@@ -201,6 +215,8 @@ dialog p{margin:0 0 16px}
             <span data-i18n="tst.setup.practice">Mashq<small>Har bir javobdan keyin toʻgʻri javob va izoh koʻrsatiladi.</small></span></label>
           <label class="choice"><input type="radio" name="mode" value="exam">
             <span data-i18n="tst.setup.exam">Imtihon<small>Natija va izohlar faqat test yakunlangach koʻrsatiladi.</small></span></label>
+          <label class="choice"><input type="radio" name="mode" value="card">
+            <span data-i18n="tst.setup.card">Kartochka<small>Savolni oʻqing, kartani aylantirib javobini koʻring. Bilmaganlaringiz qaytib keladi.</small></span></label>
         </fieldset>
         <fieldset>
           <legend data-i18n="tst.setup.count">Savollar soni</legend>
@@ -255,6 +271,42 @@ dialog p{margin:0 0 16px}
         <div class="dots" id="dots" role="group" aria-labelledby="nav-h"></div>
       </div>
       <p class="kbd" data-i18n="tst.quiz.kbd">Klaviatura: <kbd>1</kbd>–<kbd>4</kbd> / <kbd>A</kbd>–<kbd>D</kbd> javob, <kbd>Enter</kbd> keyingi, <kbd>←</kbd> <kbd>→</kbd> harakat.</p>
+    </div>
+  </section>
+
+  <!-- CARDS -->
+  <section id="fcards" class="hidden" aria-labelledby="fc-h">
+    <div class="qtop">
+      <div>
+        <h2 id="fc-h" tabindex="-1" style="margin:0;font-size:1.15rem"></h2>
+        <div class="info" id="fc-info" aria-live="polite"></div>
+      </div>
+      <div class="row">
+        <button type="button" class="btn ghost hidden" id="fc-voice" aria-pressed="false"></button>
+        <button type="button" class="btn ghost" id="fc-exit" data-i18n="tst.quiz.exit">Chiqish</button>
+      </div>
+    </div>
+    <div class="bar"><span id="fc-bar"></span></div>
+    <div id="fc-play">
+      <button type="button" class="fcard" id="fc-card">
+        <span class="fc-in">
+          <span class="fc-side fc-q"><span class="fc-t" id="fc-q"></span><small data-i18n="tst.card.flip">Aylantirish uchun bosing</small></span>
+          <span class="fc-side fc-a"><span class="fc-t" id="fc-a"></span><span class="fc-e" id="fc-e"></span></span>
+        </span>
+      </button>
+      <div class="fc-btns">
+        <button type="button" class="btn" id="fc-again" data-i18n="tst.card.again">Yana</button>
+        <button type="button" class="btn primary" id="fc-know" data-i18n="tst.card.know">Bilaman</button>
+      </div>
+      <p class="kbd" data-i18n="tst.card.kbd">Klaviatura: <kbd>Boʻsh joy</kbd> aylantirish, <kbd>→</kbd> bilaman, <kbd>←</kbd> yana. Telefonda kartani oʻngga yoki chapga suring.</p>
+    </div>
+    <div class="panel hidden" id="fc-done">
+      <h2 id="fc-dh" tabindex="-1" data-i18n="tst.card.done">Hamma kartochka takrorlandi</h2>
+      <p class="muted" id="fc-sum"></p>
+      <div class="row">
+        <button type="button" class="btn hidden" id="fc-hard" data-i18n="tst.card.hard">Qiyinlarini takrorlash</button>
+        <button type="button" class="btn primary" id="fc-test" data-i18n="tst.card.test">Test ishlash</button>
+      </div>
     </div>
   </section>
 
@@ -555,7 +607,7 @@ dialog p{margin:0 0 16px}
     return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
   }
 
-  var SCREENS = ['home', 'setup', 'quiz', 'result'];
+  var SCREENS = ['home', 'setup', 'quiz', 'result', 'fcards'];
   function show(id, focusId) {
     SCREENS.forEach(function (s) { $(s).classList.toggle('hidden', s !== id); });
     window.scrollTo(0, 0);
@@ -645,6 +697,7 @@ dialog p{margin:0 0 16px}
     var mode = document.querySelector('input[name="mode"]:checked').value;
     var count = parseInt(document.querySelector('input[name="count"]:checked').value, 10) || 0;
     var minutes = mode === 'exam' ? (parseInt($('timer-sel').value, 10) || 0) : 0;
+    if (mode === 'card') { startCards(setupSubject, setupSubject.questions, count); return; }
     startQuiz(setupSubject, mode, setupSubject.questions, count, minutes, false);
   });
 
@@ -848,6 +901,84 @@ dialog p{margin:0 0 16px}
     if (k === 'ArrowLeft') { e.preventDefault(); if (S.idx > 0) go(S.idx - 1); }
   });
 
+  /* ---------- cards ---------- */
+  var F = null, fcX = null, fcSwiped = false;
+  var fcOn = true; try { fcOn = localStorage.getItem('testlar.ovoz') !== '0'; } catch (e) {}
+  /* the questions are in Uzbek: read them only when the device has an Uzbek voice */
+  function uzVoice() {
+    try { return speechSynthesis.getVoices().filter(function (v) { return /^uz/i.test(v.lang); })[0] || null; } catch (e) { return null; }
+  }
+  function fcHush() { try { speechSynthesis.cancel(); } catch (e) {} }
+  function fcSay() {
+    fcHush();
+    var v = uzVoice(); if (!v || !fcOn || !F || !F.queue.length) return;
+    var u = new SpeechSynthesisUtterance(F.open ? F.queue[0].o[0] : F.queue[0].q); u.voice = v; u.lang = v.lang;
+    speechSynthesis.speak(u);
+  }
+  function startCards(subj, pool, count) {
+    var qs = shuffle(pool.slice()); if (count && count < qs.length) qs = qs.slice(0, count);
+    F = { subj: subj, queue: qs, total: qs.length, done: 0, hard: [], open: false };
+    renderCard(); show('fcards', 'fc-h'); fcSay();
+  }
+  function renderCard() {
+    if (!F) return;
+    $('fc-h').textContent = sT(F.subj, 'title');
+    $('fc-info').textContent = T('card.info', { d: F.done, n: F.total });
+    $('fc-bar').style.width = Math.round(F.done / F.total * 100) + '%';
+    var vb = $('fc-voice'); vb.classList.toggle('hidden', !uzVoice());
+    vb.textContent = T(fcOn ? 'card.voice_on' : 'card.voice_off'); vb.setAttribute('aria-pressed', String(fcOn));
+    var end = !F.queue.length;
+    $('fc-play').classList.toggle('hidden', end); $('fc-done').classList.toggle('hidden', !end);
+    if (end) {
+      $('fc-sum').textContent = T('card.sum', { k: F.total - F.hard.length, h: F.hard.length });
+      $('fc-hard').classList.toggle('hidden', !F.hard.length); return;
+    }
+    var q = F.queue[0], c = $('fc-card');
+    /* a new card must not show its answer while the old one turns back */
+    c.firstElementChild.style.transition = F.open ? '' : 'none';
+    c.classList.toggle('on', F.open); void c.offsetWidth; c.firstElementChild.style.transition = '';
+    $('fc-q').textContent = q.q; $('fc-a').textContent = q.o[0]; $('fc-e').textContent = q.e || '';
+    c.querySelector('.fc-q').setAttribute('aria-hidden', String(F.open)); c.querySelector('.fc-a').setAttribute('aria-hidden', String(!F.open));
+  }
+  function fcFlip() {
+    if (!F || !F.queue.length) return;
+    F.open = !F.open; var c = $('fc-card'); c.classList.toggle('on', F.open);
+    c.querySelector('.fc-q').setAttribute('aria-hidden', String(F.open)); c.querySelector('.fc-a').setAttribute('aria-hidden', String(!F.open));
+    fcSay();
+  }
+  function fcRate(ok) {
+    if (!F || !F.queue.length) return;
+    var q = F.queue.shift();
+    if (ok) F.done++;
+    else { if (F.hard.indexOf(q) < 0) F.hard.push(q); F.queue.splice(Math.min(F.queue.length, 4), 0, q); }
+    F.open = false; renderCard(); fcSay();
+    if (!F.queue.length) $('fc-dh').focus();
+  }
+  $('fc-card').addEventListener('click', function () { if (fcSwiped) { fcSwiped = false; return; } fcFlip(); });
+  $('fc-card').addEventListener('touchstart', function (e) { fcSwiped = false; fcX = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
+  $('fc-card').addEventListener('touchend', function (e) {
+    if (!fcX) return;
+    var dx = e.changedTouches[0].clientX - fcX[0], dy = e.changedTouches[0].clientY - fcX[1]; fcX = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) { e.preventDefault(); fcRate(dx > 0); }
+  });
+  $('fc-again').addEventListener('click', function () { fcRate(false); });
+  $('fc-know').addEventListener('click', function () { fcRate(true); });
+  $('fc-voice').addEventListener('click', function () {
+    fcOn = !fcOn; try { localStorage.setItem('testlar.ovoz', fcOn ? '1' : '0'); } catch (e) {}
+    renderCard(); fcSay();
+  });
+  $('fc-exit').addEventListener('click', function () { fcHush(); var s = F.subj; F = null; openSetup(s.id); });
+  $('fc-hard').addEventListener('click', function () { startCards(F.subj, F.hard, 0); });
+  $('fc-test').addEventListener('click', function () { fcHush(); var s = F.subj; F = null; startQuiz(s, 'practice', s.questions, 10, 0, false); });
+  try { speechSynthesis.addEventListener('voiceschanged', function () { if (F) $('fc-voice').classList.toggle('hidden', !uzVoice()); }); } catch (e) {}
+  window.addEventListener('pagehide', fcHush);
+  document.addEventListener('keydown', function (e) {
+    if (!F || !F.queue.length || $('fcards').classList.contains('hidden') || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); fcRate(true); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); fcRate(false); }
+    else if (e.key === ' ' && (e.target.tagName !== 'BUTTON')) { e.preventDefault(); fcFlip(); }
+  });
+
   /* ---------- result ---------- */
   function finish(timeUp) {
     if (!S || S.done) return;
@@ -935,6 +1066,7 @@ dialog p{margin:0 0 16px}
 
   /* til almashganda ochiq ekranni qayta chizish */
   if (window.I18N) window.I18N.on(function () {
+    if (F) renderCard();
     if (!$('home').classList.contains('hidden')) renderHome();
     if (!$('setup').classList.contains('hidden') && setupSubject) renderSetupText(setupSubject);
     if (!$('quiz').classList.contains('hidden') && S) { renderQuizHead(); renderQuestion(); }
