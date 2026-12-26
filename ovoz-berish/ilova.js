@@ -55,14 +55,22 @@
   function och() {
     return new Promise(function (h, x) { var r = indexedDB.open('ovoz-berish', 1); r.onupgradeneeded = function () { r.result.createObjectStore('y', { keyPath: 'id' }); }; r.onsuccess = function () { h(r.result); }; r.onerror = function () { x(r.error); }; });
   }
+  // Xotira ochilmasa (maxfiy oyna, ba'zi ilova ichidagi brauzerlar) yozuvlar sahifa yopilguncha shu yerda turadi
+  var X = {}, vaqtincha = {
+    put: function (o) { X[o.id] = o; return {}; }, get: function (i) { return { result: X[i] }; },
+    getAll: function () { return { result: Object.keys(X).map(function (i) { return X[i]; }) }; }, clear: function () { X = {}; return {}; }
+  };
   function baza(tur, ish) {
+    if (!db) return Promise.resolve().then(function () { return ish(vaqtincha).result; });
     return new Promise(function (h, x) { var t = db.transaction('y', tur), r = ish(t.objectStore('y')); t.oncomplete = function () { h(r && r.result); }; t.onerror = t.onabort = function () { x(t.error); }; });
   }
 
   // ---- ko'rinish
   function sahifa(i) { ['kirish', 'yozish', 'yuborish'].forEach(function (s) { $(s).hidden = s !== i; }); scrollTo(0, 0); }
   function xabar(m, t) { $('xabar').textContent = m || ''; $('xabar').className = 'ob-xabar ' + (t || ''); }
-  function rozimi() { return !!(bor['roz-01'] && bor['roz-01'].yaxshi); }
+  function rozimi() {                                          // shovqin yoki past ovoz yo'lni to'smaydi, faqat chala o'qilgan rozilik to'sadi
+    var y = bor['roz-01']; return !!y && (y.yaxshi || hijo(y.matn) / Math.max(.3, y.uzun - .6) <= 9.5);
+  }
   function chiz() {
     var k = K[n], b = M.bolimlar.filter(function (x) { return x[0] === k.tur; })[0], s = Object.keys(bor).length;
     $('bol').textContent = b[1]; $('son').textContent = s + ' / ' + K.length; $('chiz').style.width = 100 * s / K.length + '%';
@@ -106,7 +114,7 @@
     mikrofon().then(function () { bolak = []; uzun = 0; yoz = true; $('yoz').classList.add('on'); $('yoz').querySelector('span').textContent = "To'xtatish"; xabar('Gapiring'); })
       .catch(function (e) {
         yop();
-        xabar(e.name === 'NotAllowedError' ? "Mikrofonga ruxsat berilmadi. Brauzer sozlamasidan shu sayt uchun mikrofonni yoqing." : e.name === 'eski' ? "Bu yerda mikrofon ishlamaydi. Havolani nusxalab, Chrome yoki Safari brauzerida oching." : e.name === 'NotFoundError' ? 'Mikrofon topilmadi.' : "Mikrofon ochilmadi. Boshqa ilovani yopib, qayta bosing.", 'yomon');
+        xabar(ICHKI || e.name === 'eski' ? "Bu yerda mikrofon ishlamaydi. Havolani nusxalab, Chrome yoki Safari brauzerida oching: " + location.host + location.pathname : e.name === 'NotAllowedError' ? "Mikrofonga ruxsat berilmadi. Manzil yonidagi belgini bosib, mikrofonni yoqing va qayta bosing." : e.name === 'NotFoundError' ? 'Mikrofon topilmadi.' : "Mikrofon ochilmadi (" + (e.name || 'xato') + "). Boshqa ilovani yopib, qayta bosing.", 'yomon');
       }).then(function () { band = false; });
   }
   function toxta() {
@@ -119,7 +127,7 @@
       bor[k.id] = y; band = false; chiz();
       if (y.yaxshi && n < K.length - 1) { xabar('Yaxshi yozildi.', 'yaxshi'); setTimeout(function () { if (!yoz && !band && K[n] === k) ot(n + 1); }, 900); }
       else if (y.yaxshi) yakun();
-      else xabar(y.xulosa, 'yomon');
+      else xabar(y.xulosa + (k.id === 'roz-01' && rozimi() ? " Bo'lmasa, › bilan davom eting." : ''), 'yomon');
     }).catch(function () { band = false; chiz(); xabar("Saqlanmadi: telefonda joy yetmagan bo'lishi mumkin. Joy bo'shatib, qayta yozing.", 'yomon'); });
     clearTimeout(uyqu); uyqu = setTimeout(function () { if (!yoz && !band) yop(); }, 120000);
   }
@@ -149,9 +157,14 @@
 
   // ---- ulash
   $('rozi').addEventListener('submit', function (e) {
-    e.preventDefault(); odam = { ism: $('ism').value.trim(), yosh: +$('yosh').value, jins: $('jins').value, joy: $('joy').value.trim(), rozilik: new Date().toISOString(), shart: Array.prototype.map.call(document.querySelectorAll('#kirish .ob-quti li'), function (l) { return l.textContent; }) };
-    if (!odam.ism) return; if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
-    baza('readwrite', function (s) { return s.put({ id: KAL, odam: odam }); }).then(function () { n = 0; sahifa('yozish'); chiz(); });
+    e.preventDefault(); var yo = +$('yosh').value;
+    var x = !$('ism').value.trim() ? ['ism', 'Ism va familiyangizni yozing.'] : !yo ? ['yosh', 'Yoshingizni raqam bilan yozing.'] : yo < 18 ? ['yosh', "Kechirasiz, tadqiqotda faqat 18 yoshdan kattalar qatnashadi."] : yo > 99 ? ['yosh', "Yoshingizni to'g'ri yozing."]
+      : !$('jins').value ? ['jins', 'Jinsingizni tanlang.'] : !$('joy').value.trim() ? ['joy', "Qayerda katta bo'lganingizni yozing."] : !$('b1').checked ? ['b1', "Davom etish uchun rozilik belgisini qo'ying."] : null;
+    $('fx').textContent = x ? x[1] : ''; if (x) { $(x[0]).focus(); return; }
+    odam = { ism: $('ism').value.trim(), yosh: +$('yosh').value, jins: $('jins').value, joy: $('joy').value.trim(), rozilik: new Date().toISOString(), shart: Array.prototype.map.call(document.querySelectorAll('#shart li'), function (l) { return l.textContent; }) };
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+    var b = $('rozi').querySelector('button'); b.disabled = true; b.textContent = 'Ochilyapti';
+    TAY.then(function () { return baza('readwrite', function (s) { return s.put({ id: KAL, odam: odam }); }); }).catch(function () { db = null; vaqtincha.put({ id: KAL, odam: odam }); }).then(function () { n = 0; sahifa('yozish'); chiz(); if (!db) xabar("Bu brauzer yozuvni saqlab qolmaydi: tugatib, faylni yubormaguncha sahifani yopmang.", 'yomon'); });
   });
   $('yoz').onclick = function () { yoz ? toxta() : boshla(); };
   $('old').onclick = function () { ot(n - 1); }; $('key').onclick = function () { ot(n + 1); };
@@ -163,12 +176,16 @@
   document.addEventListener('visibilitychange', function () { if (document.hidden) { if (yoz) toxta(); yop(); } });
   addEventListener('beforeunload', function (e) { if (yoz) e.preventDefault(); });
 
-  och().then(function (x) { db = x; return baza('readonly', function (s) { return s.getAll(); }); }).then(function (r) {
+  // iPhone va ilova ichidagi brauzerlarda xotira ba'zan umuman javob bermaydi: 5 soniya kutib, vaqtincha xotira bilan ishlaymiz
+  var ICHKI = /; wv\)/.test(navigator.userAgent) || !!window.TelegramWebviewProxy || (/iPhone|iPad/.test(navigator.userAgent) && !/Safari\//.test(navigator.userAgent));
+  $('ichki').hidden = !ICHKI; $('nus').onclick = function () { var h = location.origin + location.pathname; navigator.clipboard.writeText(h).then(function () { $('nus').textContent = 'Nusxalandi'; }, function () { prompt('Havola', h); }); };
+  var kech = false, TAY = Promise.race([och().then(function (x) { if (kech) { x.close(); return; } db = x; }), new Promise(function (h) { setTimeout(h, 5000); })]).catch(function () { }).then(function () { kech = true; });
+  TAY.then(function () { return baza('readonly', function (s) { return s.getAll(); }); }).then(function (r) {
     r.forEach(function (x) { if (x.meta) bor[x.id] = x.meta; else odam = x.odam; });
     var E = 'eduhakimov.ovozBerish';                          // oldingi nusxada yozishni boshlaganlar ishini yo'qotmasin
     if (!odam && r.length) { try { odam = JSON.parse(localStorage.getItem(E)); } catch (e) { odam = null; } if (odam) baza('readwrite', function (s) { return s.put({ id: KAL, odam: odam }); }); }
-    localStorage.removeItem(E);
+    try { localStorage.removeItem(E); } catch (e) { }
     if (odam) { var i = K.findIndex(function (k) { return !bor[k.id]; }); if (i < 0) yakun(); else { n = i; sahifa('yozish'); chiz(); } }
-  }).catch(function () { $('rozi').innerHTML = "<p>Bu brauzer yozuvni saqlay olmaydi. Maxfiy (inkognito) oynadan chiqib, Chrome yoki Safari'da oching.</p>"; });
+  }).catch(function () { });
   window.OVOZ_SINOV = { olcha: olcha, xulosa: xulosa, wav: wav, crc: crc, zip: zip, yigish: yigish };
 })();

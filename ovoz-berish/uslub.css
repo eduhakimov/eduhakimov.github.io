@@ -62,3 +62,7 @@
   #juft{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
 }
 @media (prefers-reduced-motion:reduce){.ob *{transition:none!important}}
+.ob-fx{margin:0;color:#ff9b8f;font-weight:700;font-size:16px}.ob-fx:empty{display:none}
+.ob-ichki{border:1px solid var(--acc);background:var(--glow);border-radius:var(--r2);padding:14px;display:grid;gap:10px}.ob-ichki[hidden]{display:none}.ob-ichki p{margin:0;font-size:16px;line-height:1.5}
+.ob-ichki button{min-height:46px;border-radius:99px;border:1px solid var(--acc);background:none;color:var(--fg);font:700 16px var(--fb);cursor:pointer}
+.ob-tal{margin-bottom:16px}.ob-tal b{color:var(--acct)}
