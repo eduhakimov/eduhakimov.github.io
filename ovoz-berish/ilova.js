@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var $ = function (i) { return document.getElementById(i); };
-  var M = window.OVOZ_MATN, K = M.kartalar, KAL = 'eduhakimov.ovozBerish';
+  var M = window.OVOZ_MATN, K = M.kartalar, KAL = '_odam';   // ism localStorage ga YOZILMAYDI: sso.js uni hisob bilan bulutga ko'chiradi
   var bor = {}, odam = null, n = 0, db, ctx, oqim, manba, tugun, bolak = [], uzun = 0, yoz = false, band = false, tayyor = null, audio = new Audio(), uyqu;
 
   // ---- hisoblar (ustoz/studiya.py va ustoz/shablon.py bilan bir xil mantiq; telefon uchun chegarasi yumshoqroq)
@@ -125,6 +125,7 @@
   // ---- fayl
   function yigish() {
     return baza('readonly', function (s) { return s.getAll(); }).then(function (r) {
+      r = r.filter(function (x) { return x.meta; });
       var j = new TextEncoder().encode(JSON.stringify({ shakl: 1, odam: odam, qurilma: navigator.userAgent, yozuvlar: r.map(function (x) { return x.meta; }) }, null, 1)).buffer;
       var f = [{ nom: 'royxat.json', tana: j, crc: crc(j) }].concat(r.map(function (x) { return { nom: x.meta.fayl, tana: x.wav, crc: x.crc }; }));
       var nom = 'ovoz-' + (odam.ism.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'yozuv') + '.zip';
@@ -147,8 +148,8 @@
   // ---- ulash
   $('rozi').addEventListener('submit', function (e) {
     e.preventDefault(); odam = { ism: $('ism').value.trim(), yosh: +$('yosh').value, jins: $('jins').value, joy: $('joy').value.trim(), rozilik: new Date().toISOString(), shart: Array.prototype.map.call(document.querySelectorAll('#kirish .ob-quti li'), function (l) { return l.textContent; }) };
-    if (!odam.ism) return; localStorage.setItem(KAL, JSON.stringify(odam)); if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
-    n = 0; sahifa('yozish'); chiz();
+    if (!odam.ism) return; if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+    baza('readwrite', function (s) { return s.put({ id: KAL, odam: odam }); }).then(function () { n = 0; sahifa('yozish'); chiz(); });
   });
   $('yoz').onclick = function () { yoz ? toxta() : boshla(); };
   $('old').onclick = function () { ot(n - 1); }; $('key').onclick = function () { ot(n + 1); };
@@ -156,12 +157,12 @@
   $('tugat').onclick = function () { if (!yoz && !band) yakun(); };
   $('qayt').onclick = function () { var i = K.findIndex(function (k) { return !bor[k.id]; }); n = i < 0 ? 0 : i; sahifa('yozish'); chiz(); };
   $('fayl').onclick = yubor;
-  $('ochir').onclick = function () { if (confirm("Hamma yozuvlar shu telefondan o'chiriladi. Fayl yetib borganiga ishonchingiz komilmi?")) baza('readwrite', function (s) { return s.clear(); }).then(function () { localStorage.removeItem(KAL); location.reload(); }); };
+  $('ochir').onclick = function () { if (confirm("Hamma yozuvlar shu telefondan o'chiriladi. Fayl yetib borganiga ishonchingiz komilmi?")) baza('readwrite', function (s) { return s.clear(); }).then(function () { location.reload(); }); };
   document.addEventListener('visibilitychange', function () { if (document.hidden) { if (yoz) toxta(); yop(); } });
   addEventListener('beforeunload', function (e) { if (yoz) e.preventDefault(); });
 
   och().then(function (x) { db = x; return baza('readonly', function (s) { return s.getAll(); }); }).then(function (r) {
-    r.forEach(function (x) { bor[x.id] = x.meta; }); try { odam = JSON.parse(localStorage.getItem(KAL)); } catch (e) { odam = null; }
+    r.forEach(function (x) { if (x.meta) bor[x.id] = x.meta; else odam = x.odam; }); localStorage.removeItem('eduhakimov.ovozBerish');
     if (odam) { var i = K.findIndex(function (k) { return !bor[k.id]; }); if (i < 0) yakun(); else { n = i; sahifa('yozish'); chiz(); } }
   }).catch(function () { $('rozi').innerHTML = "<p>Bu brauzer yozuvni saqlay olmaydi. Maxfiy (inkognito) oynadan chiqib, Chrome yoki Safari'da oching.</p>"; });
   window.OVOZ_SINOV = { olcha: olcha, xulosa: xulosa, wav: wav, crc: crc, zip: zip, yigish: yigish };
