@@ -221,12 +221,17 @@
   $$('[data-t]').forEach(function (e) { var v = T(e.dataset.t); if (e.dataset.a != null) { e.setAttribute('aria-label', v); e.title = v; } else e.textContent = v; }); q.placeholder = T('f'); q.setAttribute('aria-label', T('f'));
   function start() {
     var h = location.hash.slice(1).split('/'), nid = h[0], go = h[1] !== undefined && h[1] !== '' ? +h[1] : null; if (nid === id && S.length) { if (go !== null && go !== cur) show(go, 0); return; }
-    id = nid; S = []; var nm = Object.prototype.hasOwnProperty.call(B, id) ? B[id] : ''; if (!nm) return yopiq(go);
+    id = nid; S = []; var nm = Object.prototype.hasOwnProperty.call(B, id) ? B[id] : ''; ab.hidden = true; if (!nm) return yopiq(go);
     D.title = nm + ' | Eduhakimov'; och(nm, '../muqova/' + id + '.webp?v=2', '', go, function () { return SRC[id](); });
   }
   function yoq() { fl.innerHTML = '<p class="msg">' + T('none') + '</p><p class="msg"><a class="ib" href="../">' + T('shelf') + '</a></p>'; }
+  /* "Asl bet": shu bo'limning asl PDF beti o'qish zalida ochiladi (faqat muallif hisobida) */
+  var ab = D.createElement('button'), AS = null; ab.className = 'ib'; ab.type = 'button'; ab.id = 'asl'; ab.hidden = true; ab.textContent = { uz: 'Asl bet', en: 'Original', ru: 'Оригинал', zh: '原页' }[lg] || 'Asl bet'; $('#v').parentNode.insertBefore(ab, $('#v'));
+  ab.onclick = function () { location.href = '../#asl=' + id + '/' + (cur && AS.b[cur - 1] || 1); };
+  function aslbet() { var my = id; AS = null; ab.hidden = true; if (window.QUTI && QUTI.asl) QUTI.asl().then(function (j) { if (my === id && j && j.a[my]) { AS = j.a[my]; ab.hidden = false; } }).catch(function () { }); }
+  if (window.QUTI && QUTI.ozgardi) QUTI.ozgardi(function (m) { if (m) aslbet(); else ab.hidden = true; });
   function yopiq(go) {   // o'z kitobimiz emas: muallifning yopiq to'plamidan so'raladi. Nomi sahifa sarlavhasiga (statistikaga) chiqmaydi
-    D.title = 'Eduhakimov'; $('#nm').textContent = $('#sec').textContent = ''; if (!window.QUTI || !/^[a-z0-9]{1,12}$/.test(id)) return yoq();
+    D.title = 'Eduhakimov'; $('#nm').textContent = $('#sec').textContent = ''; if (!window.QUTI || !/^[a-z0-9]{1,12}$/.test(id)) return yoq(); aslbet();
     och('', '', '', go, function () { var my = id; return QUTI.kitob(id, function (n, j) { var m = $('.msg', fl); if (my === id && m) m.textContent = T('load') + ' ' + n + ' / ' + j; }).then(function (k) { return k && { nm: k.m.n, man: k.m.m, cov: 'data:image/webp;base64,' + k.m.w, L: YO[k.m.f](k.d, k.rasm) }; }); });
   }
   function och(nm, cov, man, go, olib) {

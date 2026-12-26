@@ -7,10 +7,10 @@ const el = (h) => { const t = document.createElement("template"); t.innerHTML = 
 /* --- ombor --- */
 const db = new Promise((ok, no) => { const r = indexedDB.open("eduhakimov-kutubxona", 1); r.onupgradeneeded = () => { r.result.createObjectStore("kitob", { keyPath: "id" }); r.result.createObjectStore("fayl"); }; r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
 const tx = async (st, m, f) => { const d = await db; return new Promise((ok, no) => { const t = d.transaction(st, m), q = f(t.objectStore(st)); t.oncomplete = () => ok(q && q.result); t.onerror = t.onabort = () => no(t.error); }); };
-const all = () => tx("kitob", "readonly", s => s.getAll()), putB = b => tx("kitob", "readwrite", s => s.put(b));
+const all = () => tx("kitob", "readonly", s => s.getAll()), putB = b => tx("kitob", "readwrite", s => s.put(b.y ? { ...b, name: "" } : b));   // yopiq kitob nomi qurilmaga yozilmaydi
 /* --- javon --- */
 async function shelf() {
-  const L = (await all()).sort((a, b) => b.t - a.t), box = $("#kzShelf"); box.innerHTML = ""; $("#kzMy").hidden = !L.length;
+  const L = (await all()).filter(b => !b.y).sort((a, b) => b.t - a.t), box = $("#kzShelf"); box.innerHTML = ""; $("#kzMy").hidden = !L.length;
   for (const b of L) {
     const e = el(`<div class="kz-b"><button class="op" type="button"><span class="cv"><img alt="" src="${b.cover}"></span><b>${esc(b.name)}</b><small>${b.page} / ${b.n} ${T("page")}${b.links.length ? " · " + b.links.length + " " + T("lesk") : ""}</small></button><button class="rm" type="button" aria-label="${esc(T("del") + ": " + b.name)}">×</button></div>`);
     $(".op", e).onclick = () => open(b.id);
@@ -53,20 +53,21 @@ async function match(b) {
 const I = { back: "M15 5l-7 7 7 7", prev: "M15 5l-7 7 7 7", next: "M9 5l7 7-7 7", sel: "M5 3l6 17 2.500-6.500L20 11z", pen: "M4 20l1-5L16 4l4 4L9 19z", hi: "M4 21h16M7 16l-1-4L15 3l5 5-9 9z", line: "M5 19L19 5", box: "M4 6h16v12H4z", er: "M8 20h12M4 14L14 4l6 6-9 9H8z", note: "M5 4h14v11l-5 5H5zM14 20v-5h5", laser: "M12 9v6M9 12h6M12 2v3M12 19v3M2 12h3M19 12h3", spot: "M12 7a5 5 0 100 10 5 5 0 000-10zM12 1v2M12 21v2M1 12h2M21 12h2", cur: "M4 4h16M6 4v9h12V4M12 13v7", undo: "M8 5L4 9l4 4M4 9h10a6 6 0 010 12h-3", trash: "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13", zin: "M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5M8 11h6M11 8v6", zout: "M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5M8 11h6", fit: "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5", two: "M12 5v15M3 5h18v15H3z", moon: "M20 14A8 8 0 0110 4a8 8 0 1010 10z", mark: "M7 3h10v18l-5-4-5 4z", side: "M3 5h18v14H3zM15 5v14", full: "M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5", time: "M12 6a8 8 0 100 16 8 8 0 000-16zM12 10v4l3 2M9 2h6" };
 const ib = (a, k, x = "") => `<button class="kz-i ${x}" type="button" data-a="${a}" title="${esc(T(k))}" aria-label="${esc(T(k))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${I[a] || I[k]}"/></svg></button>`;
 const COL = ["#e5342b", "#1769e0", "#12924a", "#111111", "#ffd21f", "#ff8a1f"];
-let R, B, doc, st, busy = 0, tab = "th", timer, thObs, saveT;
+let qayt, R, B, doc, st, busy = 0, tab = "th", timer, thObs, saveT;
 const TOOLS = ["sel", "pen", "hi", "line", "box", "er", "note", "laser"];
 const save = () => { clearTimeout(saveT); saveT = setTimeout(() => B && putB(B), 350); };
 async function open(id) {
-  const L = await all(); B = L.find(x => x.id === id); const f = await tx("fayl", "readonly", s => s.get(id)); if (!B || !f) return;
-  B.t = Date.now(); await match(B); doc = await P.getDocument({ data: await f.arrayBuffer(), cMapUrl: "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/cmaps/", cMapPacked: true, standardFontDataUrl: "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/standard_fonts/" }).promise;
+  const y = id && id.f && id, L = await all(), k = y ? "yopiq:" + y.id : id; let f; B = L.find(x => x.id === k);
+  if (y) { B = B || { id: k, y: 1, page: 1, ink: {}, notes: [], marks: [], links: [] }; B.name = y.n; if (y.bet) B.page = y.bet; f = y.f; qayt = y.qayt; } else { f = await tx("fayl", "readonly", s => s.get(id)); if (!B || !f) return; qayt = ""; }
+  B.t = Date.now(); if (!y) await match(B); doc = await P.getDocument({ data: await f.arrayBuffer(), cMapUrl: "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/cmaps/", cMapPacked: true, standardFontDataUrl: "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/standard_fonts/" }).promise;
   st = { t: "sel", c: "#e5342b", w: 3, two: B.two == null ? innerWidth > 1100 && innerWidth > innerHeight * 1.3 : B.two, z: 0, fit: innerWidth < 760 ? "width" : "page", bg: 0, q: "", undo: [] };
   R && R.remove(); R = el(`<div class="kz" role="dialog" aria-modal="true" aria-label="${esc(B.name)}" data-t="sel">
 <div class="kz-top">${ib("back", "back")}<span class="nm">${esc(B.name)}</span><span class="kz-tm" hidden></span>${ib("time", "time", "big")}<span class="kz-seg" role="group" aria-label="${esc(T("view"))}"><button type="button" data-a="v1" title="${esc(T("v1"))} (1)">${T("v1")}</button><button type="button" data-a="v2" title="${esc(T("v2"))} (2)">${T("v2")}</button></span>${ib("moon", "moon")}${ib("mark", "mark")}${ib("side", "side")}${ib("full", "full")}</div>
 <div class="kz-st" tabindex="0"><div class="kz-in"></div></div><aside class="kz-sd" hidden><div class="kz-tb" role="tablist">${["th", "toc", "find", "my", "les"].map(k => `<button type="button" role="tab" data-tab="${k}">${T("t_" + k)}</button>`).join("")}</div><div class="kz-bd"></div></aside><section class="kz-fr" hidden><div><b></b><a class="kz-i" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">↗</a><button class="kz-i" type="button" data-a="frx" aria-label="${T("close")}">×</button></div><iframe title="${T("t_les")}" allow="fullscreen; autoplay"></iframe></section>
 <div class="kz-bar">${ib("prev", "prev")}<span class="kz-pg"><input inputmode="numeric" aria-label="${T("page")}"> / ${doc.numPages}</span>${ib("next", "next")}<span class="kz-sep"></span>${TOOLS.map(k => ib(k, k)).join("")}<span class="kz-sep"></span>${COL.map(c => `<button class="kz-c" type="button" style="--c:${c}" data-c="${c}" aria-label="${T("color")} ${c}"></button>`).join("")}<input class="kz-w" type="range" min="1" max="12" value="3" aria-label="${T("width")}"><span class="kz-sep"></span>${ib("undo", "undo")}${ib("trash", "trash")}<span class="kz-sep"></span>${ib("spot", "spot")}${ib("cur", "cur")}<span class="kz-sep"></span>${ib("zout", "zout")}<select class="kz-z" aria-label="${esc(T("zoom"))}"><option value="cur" hidden></option><option value="page">${T("zpage")}</option><option value="width">${T("zwidth")}</option>${[50, 75, 100, 125, 150, 200, 300, 400].map(z => `<option value="${z}">${z}%</option>`).join("")}</select>${ib("zin", "zin")}</div></div>`);
-  document.body.append(R); document.documentElement.style.overflow = "hidden"; document.documentElement.classList.add("kz-on"); bind(); ui(); await draw(); $(".kz-st", R).focus();
+  document.body.append(R); document.documentElement.style.overflow = "hidden"; document.documentElement.classList.add("kz-on"); bind(); ui(); if (y && y.ok) y.ok(); await draw(); R && $(".kz-st", R).focus();
 }
-function close() { if (document.fullscreenElement) document.exitFullscreen(); clearInterval(timer); putB(B).then(shelf); doc.destroy(); R.remove(); R = null; document.documentElement.style.overflow = ""; document.documentElement.classList.remove("kz-on"); }
+function close() { if (document.fullscreenElement) document.exitFullscreen(); clearInterval(timer); putB(B).then(shelf); doc.destroy(); R.remove(); R = null; document.documentElement.style.overflow = ""; document.documentElement.classList.remove("kz-on"); if (qayt) location.replace(qayt); }
 const pages = () => { let p = B.page; if (!st.two) return [p]; if (p === 1) return [1]; p -= p % 2; return p + 1 <= doc.numPages ? [p, p + 1] : [p]; };
 function go(p) { p = Math.max(1, Math.min(doc.numPages, p | 0)); B.page = p; save(); $(".kz-st", R).scrollTo(0, 0); draw(); }
 const step = d => { const p = pages(); go(d > 0 ? p[p.length - 1] + 1 > doc.numPages ? p[0] : p[p.length - 1] + 1 : st.two && p[0] > 2 ? p[0] - 2 : p[0] - 1); };
@@ -182,4 +183,4 @@ let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() 
 const dz = $("#kzDrop"), fi = $("#kzFile"); $("#kzAdd").onclick = () => fi.click(); fi.onchange = () => { add([...fi.files]); fi.value = ""; };
 ["dragenter", "dragover"].forEach(n => addEventListener(n, v => { v.preventDefault(); dz.classList.add("on"); })); addEventListener("dragleave", v => { if (!v.relatedTarget) dz.classList.remove("on"); }); addEventListener("drop", v => { v.preventDefault(); dz.classList.remove("on"); if (!R) add([...v.dataTransfer.files]); });
 new MutationObserver(() => shelf()).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] }); shelf().catch(() => { $("#kzMsg").textContent = T("nodb"); });
-window.__kz = { add };
+window.__kz = { add, och: open, yop: () => { if (R && B.y) { qayt = ""; close(); } } };
