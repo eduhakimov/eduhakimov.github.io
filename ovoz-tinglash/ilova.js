@@ -54,8 +54,16 @@
     };
     if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f] }).then(function () { $('yx').textContent = 'Yuborildi. Rahmat!'; }).catch(function (e) { if (e.name !== 'AbortError') nus(); }); else nus();
   };
+  $('nusxa').onclick = function () {
+    var k = $('kod'); k.value = kod(); k.hidden = false; k.focus(); k.select();
+    var ok = function () { $('yx').textContent = "Nusxalandi. Telegramda havolani yuborgan odamga qo'yib yuboring."; }, qol = function () { var r = false; try { r = document.execCommand('copy'); } catch (e) { } if (r) ok(); else $('yx').textContent = "Yuqoridagi matnni o'zingiz belgilab nusxalang va yuboring."; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(k.value).then(ok, qol); else qol();
+  };
   $('rozi').addEventListener('submit', function (e) {
-    e.preventDefault(); var b = new Uint8Array(5); crypto.getRandomValues(b);
+    e.preventDefault();
+    var y = +$('yosh').value, x = !y ? 'Yoshingizni yozing.' : y < 18 ? "So'rovda faqat 18 yoshdan kattalar qatnashadi." : y > 99 ? "Yoshingizni to'g'ri yozing." : !$('joy').value.trim() ? "Qaysi viloyatda katta bo'lganingizni yozing." : !$('asbob').value ? 'Hozir nimada eshitayotganingizni tanlang.' : !this.querySelector('[type=checkbox]').checked ? 'Rozilik katagini belgilang.' : '';
+    $('fx').textContent = x; if (x) return;
+    var b = new Uint8Array(5); crypto.getRandomValues(b);
     S = { v: D.v, id: Array.prototype.map.call(b, function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''), odam: { yosh: +$('yosh').value, jins: $('jins').value, joy: $('joy').value.trim(), asbob: $('asbob').value }, bosh: new Date().toISOString(), reja: tuz(), javob: [] };
     saqla(); chiz();
   });

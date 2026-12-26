@@ -15,3 +15,7 @@
 .ot-izoh input,.ot-izoh textarea{width:100%;box-sizing:border-box;min-height:50px;padding:12px 14px;border-radius:var(--r2);border:1px solid var(--line2);background:var(--card);color:var(--fg);font:500 16px/1.5 var(--fb);resize:vertical}
 .ot-past{display:flex;align-items:center;justify-content:space-between;gap:16px}.ot-past p{margin:0;color:var(--mut);font-size:15px}.ot-past .btn{min-height:52px;font-size:16px;cursor:pointer;flex:none}
 @media (min-width:900px){.ot-juft{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}.ot-v{padding:24px}.ot-t{width:72px;height:72px}.ot-gap{margin-bottom:26px;max-width:46ch}}
+
+.ot-fx{margin:0;color:#f0a35e;font-weight:600}.ot-fx:empty{display:none}
+.ot-nus{display:block;width:100%;min-height:48px;margin-top:10px;background:none;border:1px solid var(--line,#3a4144);border-radius:12px;color:inherit;font:inherit;cursor:pointer}
+.ot-kod{width:100%;height:90px;margin-top:10px;font-size:16px;word-break:break-all}.ot-kod[hidden]{display:none}

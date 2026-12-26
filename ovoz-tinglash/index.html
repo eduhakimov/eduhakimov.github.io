@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>try{var t=localStorage.getItem('eduhakimov.theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
 <link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../dizayn.css"><link rel="stylesheet" href="../ovoz-berish/uslub.css?v=2"><link rel="stylesheet" href="uslub.css?v=1">
+<link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../dizayn.css"><link rel="stylesheet" href="../ovoz-berish/uslub.css?v=2"><link rel="stylesheet" href="uslub.css?v=2">
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="logo" href="../"><i>BH</i><span>Eduhakimov</span></a></div></header>
@@ -25,12 +25,13 @@
       <li>Bu ixtiyoriy: istagan payt to'xtatishingiz mumkin, bahoga yoki ishga ta'siri yo'q.</li>
     </ul><p class="ob-m">Savol bo'lsa: <a href="../aloqa/">Bahtiyorjon Hakimov bilan aloqa</a></p></div>
   </div>
-  <form id="rozi" class="ob-forma ob-panel">
+  <form id="rozi" class="ob-forma ob-panel" novalidate>
     <div class="ob-ikki"><label>Yoshingiz<input id="yosh" type="number" inputmode="numeric" min="18" max="99" required></label>
     <label>Jinsingiz<select id="jins"><option value="">Aytmayman</option><option value="ayol">Ayol</option><option value="erkak">Erkak</option></select></label></div>
     <label>Qaysi viloyatda katta bo'lgansiz<input id="joy" maxlength="60" required></label>
     <label>Hozir nimada eshitasiz<select id="asbob" required><option value="">Tanlang</option><option value="quloqchin">Quloqchin</option><option value="telefon">Telefon karnayi</option><option value="kolonka">Kolonka yoki noutbuk</option></select></label>
     <label class="ob-bel"><input type="checkbox" required><span>18 yoshdan kattaman, o'zbek tili ona tilim, eshitishimda muammo yo'q va qatnashishga roziman.</span></label>
+    <p id="fx" class="ot-fx" role="alert"></p>
     <button class="btn btn-p ob-keng" type="submit">Boshlash</button>
   </form>
 </section>
@@ -46,12 +47,14 @@
   <div><p class="ob-k">Oxirgi qadam</p><h1>Rahmat! Endi javobni yuboring</h1>
   <label class="ot-izoh">Umumiy fikringiz <small>(ixtiyoriy)</small><textarea id="umumiy" rows="4" maxlength="800" placeholder="Sizga eng ko'p nima xalaqit berdi? Nimasi yoqdi?"></textarea></label>
   <button id="yubor" class="btn btn-p ob-keng" type="button">Javobni yuborish</button>
+  <button id="nusxa" class="ot-nus" type="button">Yuborilmasa: javobni nusxalash</button>
+  <textarea id="kod" class="ot-kod" spellcheck="false" hidden aria-label="Javob kodi"></textarea>
   <p id="yx" class="ob-m" role="status" aria-live="polite"></p></div>
-  <div class="ob-quti"><h2>Qanday yuborasiz</h2><ol><li>Tugmani bosing va Telegramni tanlang.</li><li>Sizga shu havolani yuborgan odamga jo'nating.</li><li>Telegram ochilmasa, kichik fayl saqlanadi: uni chatga fayl qilib yuboring.</li></ol></div>
+  <div class="ob-quti"><h2>Qanday yuborasiz</h2><ol><li>Tugmani bosing va Telegramni tanlang.</li><li>Sizga shu havolani yuborgan odamga jo'nating.</li><li>Telegram ochilmasa, «javobni nusxalash»ni bosing va matnni chatga qo'yib yuboring.</li></ol></div>
 </section>
 <section id="yoq" hidden><h1>So'rov hali ochilmagan</h1><p class="ob-p">Ovozlar tayyorlanyapti. Keyinroq shu havoladan kiring.</p></section>
 <noscript><p>Bu sahifa JavaScript bilan ishlaydi.</p></noscript>
 </main>
-<script src="../i18n.js"></script><script src="../mavzu.js"></script><script src="ilova.js?v=1"></script>
+<script src="../i18n.js"></script><script src="../mavzu.js"></script><script src="ilova.js?v=2"></script>
 </body>
 </html>
