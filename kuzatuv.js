@@ -24,7 +24,7 @@
   var KEYIN = [3, 7, 30];       // "Keyinroq" bosilgach necha kun jim turadi (1-, 2-, 3- va keyingi safar)
   var API = 'https://firestore.googleapis.com/v1/projects/tez-yozish/databases/(default)/documents', KALIT = 'AIzaSyBmRa4x8RlKfgkxCEF96f3ryeZOHPeInRU';
   if (MAHALLIY) { API = ''; try { API = localStorage.getItem('__ehk:sinov') || ''; } catch (e) { } }   // mahalliy sinov jonli bazaga yozmaydi
-  var PATH = location.pathname, HISOBSIZ = /^\/(statistika|maxfiylik)(\/|$)/.test(PATH);
+  var PATH = location.pathname, HISOBSIZ = /^\/(statistika|maxfiylik|ovoz-berish)(\/|$)/.test(PATH);
 
   /* ---------- qurilmadagi holat ---------- */
   function ol(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -150,7 +150,7 @@
 
   /* ---------- eslatma ---------- */
   /* To'liq ekranli o'yin, sahna va test ilovalarida umuman chiqmaydi */
-  var JIM = /^\/(statistika|boshqaruv|maxfiylik|testlar|test-master|tez-yozish|afsun-arena|bobur-izidan|naqsh-ustasi|tirik-andijon|kompyuter-ustasi-3d|servis-laboratoriya|hujjat-ustasi)(\/|$)/;
+  var JIM = /^\/(statistika|boshqaruv|maxfiylik|testlar|test-master|tez-yozish|afsun-arena|bobur-izidan|naqsh-ustasi|tirik-andijon|kompyuter-ustasi-3d|servis-laboratoriya|hujjat-ustasi|ovoz-berish)(\/|$)/;
   var karta = null;
   function kerak() {
     if (JIM.test(PATH) || (window.SSO && SSO.user) || ol('sso:hint')) return false;

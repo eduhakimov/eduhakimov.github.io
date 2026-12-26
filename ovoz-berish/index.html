@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ovoz berish: tadqiqot uchun ovoz yozish | Eduhakimov</title>
+<meta name="description" content="O'zbekcha sun'iy ovoz tadqiqoti uchun o'z ovozingizni telefonda yozib bering. Yozuvlar serverga yuborilmaydi.">
+<meta name="robots" content="noindex,nofollow">
+<script>try{var t=localStorage.getItem('eduhakimov.theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../dizayn.css"><link rel="stylesheet" href="uslub.css?v=1">
+</head>
+<body class="ob-b">
+<header class="top"><div class="wrap"><a class="logo" href="../"><i>BH</i><span>Eduhakimov</span></a></div></header>
+<main class="wrap ob">
+<section id="kirish">
+  <p class="ob-k">Ilmiy tadqiqot</p>
+  <h1>Ovozingizni yozib bering</h1>
+  <p class="ob-p">O'zbekcha sun'iy ovozni tabiiyroq qilish ustida ishlayapmiz. Telefoningiz yetarli, 25 daqiqacha ketadi. To'xtab, keyin shu telefonda davom ettirsangiz bo'ladi.</p>
+  <div class="ob-quti">
+    <h2>Nimaga rozilik berasiz</h2>
+    <ul>
+      <li>Yozuvingizdan kompyuterda sun'iy ovoz yasaladi.</li>
+      <li>Shu sun'iy ovozdan va yozuvingizdan qisqa parchalarni so'rovda qatnashganlar eshitadi.</li>
+      <li>Natijasi ilmiy maqolada raqamlar bilan yoziladi, ismingiz yozilmaydi.</li>
+      <li>Yozuv va model tadqiqotchining kompyuterida saqlanadi, boshqa maqsadda ishlatilmaydi.</li>
+      <li>Bu ixtiyoriy. Rad etsangiz ham, keyin fikringizdan qaytsangiz ham hech qanday oqibati yo'q: aytsangiz, yozuv va model o'chiriladi.</li>
+    </ul>
+    <p class="ob-m">Savol yoki o'chirish uchun: <a href="../aloqa/">Bahtiyorjon Hakimov bilan aloqa</a></p>
+  </div>
+  <form id="rozi" class="ob-forma">
+    <label>Ism va familiya<input id="ism" autocomplete="name" required maxlength="60"></label>
+    <div class="ob-ikki">
+      <label>Yoshingiz<input id="yosh" type="number" inputmode="numeric" min="18" max="99" required></label>
+      <label>Jinsingiz<select id="jins" required><option value="">Tanlang</option><option value="ayol">Ayol</option><option value="erkak">Erkak</option></select></label>
+    </div>
+    <label class="ob-bel"><input type="checkbox" id="b1" required><span>18 yoshdan kattaman, yuqoridagilarni o'qidim va o'z xohishim bilan roziman.</span></label>
+    <button class="btn btn-p ob-keng" type="submit">Boshlash</button>
+  </form>
+</section>
+<section id="yozish" hidden>
+  <div class="ob-yol"><span id="bol"></span><span id="son"></span></div>
+  <div class="ob-chiz"><i id="chiz"></i></div>
+  <p id="usul" class="ob-m"></p>
+  <article class="ob-karta"><span id="kay" class="ob-kay"></span><p id="matn"></p><ul id="esl"></ul></article>
+  <div class="ob-xabar" id="xabar" role="status" aria-live="polite"></div>
+  <div class="ob-boshqar">
+    <button id="old" class="ob-yon" type="button" aria-label="Oldingi matn">‹</button>
+    <button id="yoz" class="ob-yoz" type="button"><i></i><span>Yozish</span></button>
+    <button id="key" class="ob-yon" type="button" aria-label="Keyingi matn">›</button>
+  </div>
+  <div class="ob-past"><button id="tingla" type="button" hidden>Eshitib ko'rish</button><button id="tugat" type="button">Yig'ish va yuborish</button></div>
+</section>
+<section id="yuborish" hidden>
+  <p class="ob-k">Oxirgi qadam</p>
+  <h1 id="yh"></h1>
+  <p class="ob-p" id="yp"></p>
+  <button id="fayl" class="btn btn-p ob-keng" type="button">Faylni tayyorlash</button>
+  <div class="ob-quti"><h2>Qanday yuborasiz</h2><ol><li>Tugmani bossangiz, bitta fayl tayyor bo'ladi.</li><li>Uni Telegramda sizga shu havolani yuborgan odamga jo'nating: qisqich belgisi, keyin <b>Fayl</b>.</li><li>U «keldi» deb javob bermaguncha bu sahifadagi yozuvlarni o'chirmang.</li></ol></div>
+  <div class="ob-past"><button id="qayt" type="button">Yozishga qaytish</button><button id="ochir" type="button">Bu telefondan o'chirish</button></div>
+</section>
+<noscript><p>Bu sahifa JavaScript bilan ishlaydi.</p></noscript>
+</main>
+<script src="../i18n.js"></script><script src="../mavzu.js"></script>
+<script src="matnlar.js?v=1"></script><script src="ilova.js?v=1"></script>
+</body>
+</html>
