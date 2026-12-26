@@ -1,0 +1,25 @@
+/* Qanday gapirish namunalari: karta id si, kayfiyat yoki bo'lim bo'yicha. [tasavvur, shunday, bunday emas] */
+window.OVOZ_NAMUNA = {
+  'erk-01': ["Eski do'stingiz ko'chada uchrab, «nima ishlar qilyapsan?» deb so'radi.", "Menmi? Hmm, qayerdan boshlasam... Xullas, ustachilik qilaman-da. Boshida, rosti, yoqmasdi. Keyin bilmay qoldim, o'rganib ketibman.", "Mening ismim Ali. Men usta bo'lib ishlayman. Menga kasbim juda yoqadi."],
+  'erk-02': ["Choy ustida o'tiribsiz, gap kulgili voqeaga ulanib ketdi.", "Voy, o'tgan hafta nima bo'ldi, eshit. Kalitni qidiryapman, uyni ostin-ustun qildim. Bir qarasam... qo'limda turibdi!", "Bir kuni men kalitimni yo'qotib qo'ydim. Keyin uni topdim. Bu juda kulgili voqea edi."],
+  'erk-03': ["Ukangiz yoningizda turibdi, birinchi marta qilyapti.", "Mana qara, avval suvini qaynatib ol. Yo'q, shoshma, hali solma. Ha, endi solaver. Ko'plar shu yerda adashadi, bilasanmi?", "Birinchi bosqichda suv qaynatiladi. Ikkinchi bosqichda mahsulot solinadi."],
+  'erk-04': ["O'sha odamni yaqin do'stingizga aytib beryapsiz.", "Bir ustozim bor edi... Hech baqirmasdi, bilasizmi. Shunday qarab qo'yardi, o'zing tushunib olarding. Haliyam esimda.", "Mening ustozim juda yaxshi inson edi. U menga ko'p narsa o'rgatgan."],
+  'erk-05': ["Jiyaningiz sizdan maslahat so'radi.", "Bitta gap aytaymi? Birovga qarama. Rost aytyapman. Men ham ancha vaqtimni shunga ketkazganman, foydasi yo'q ekan.", "Yoshlar vaqtdan unumli foydalanishlari va ko'p kitob o'qishlari kerak."],
+  'erk-06': ["Uydagilar bilan eskilarni eslab o'tiribsiz. Uyda qanday gapirsangiz, xuddi shunday.", "Bizani ko'chada katta tut bo'lardi. Yozda tushmasdik-da undan, onam chaqiraverib charchab ketardila.", "Mening bolaligim go'zal qishloqda o'tgan. U yerda daraxtlar ko'p edi."],
+  'erk-07': ["Boshqa viloyatlik do'stingiz qiziqib so'rayapti.", "Bizada to'y bo'sa, bir hafta oldin boshlanadi-da! Qo'shnilar chiqadi, birov sabzi to'g'raydi, birov gapni...", "To'y marosimi milliy urf-odatlarimiz asosida o'tkaziladi."],
+  'erk-08': ["U so'zni tushunmay, sizga hayron bo'lib qarab turibdi.", "Bizada shunaqa so'z bor, eshitganmisiz? Yo'q? Mana masalan, bozorda birov shuni desa, bilingki...", "Ushbu so'zning ma'nosi quyidagicha izohlanadi."],
+  sokin: ["Yoningizda bola endigina uxlagan. Uyg'otib yubormang."],
+  quvnoq: ["Do'stingiz hozir zo'r xabar aytdi, siz ham quvonib ketdingiz."],
+  jiddiy: ["Yaqin odamingiz xato qilib qo'yishi mumkin, uni to'xtatyapsiz."],
+  hazil: ["Davrada o'tiribsiz. Kuling, lekin oxirigacha sir bermang."],
+  hayrat: ["Buni hozirgina eshitdingiz, ishongingiz kelmayapti."],
+  hamdard: ["Do'stingiz charchab, yoningizga kelib o'tirdi."],
+  dalda: ["Ukangizning ishi o'xshamadi, boshini egib turibdi."],
+  ula: ["Yoningizdagi odamga tushuntiryapsiz, u boshini qimirlatib turibdi.", "Bozorga borsangiz, avval ro'yxat tuzing. (to'xtang) Nega? (to'xtang) Chunki ro'yxatsiz borgan odam...", "Hammasini bir nafasda, bir xil ohangda o'qib chiqish."],
+  oxi: ["Savolni haqiqiy odamga beryapsiz va javobini kutyapsiz."],
+  ozl: ["Uyda yoki ishda shu gap og'zingizdan chiqib ketdi. To'g'ri talaffuz qilishga urinmang."],
+  ing: ["Do'stingizga telefonda tushuntiryapsiz. Inglizchasini chiroyli qilishga urinmang."],
+  son: ["Kimdir yozib olyapti, siz unga aytib turibsiz."],
+  tov: ["Eshitishi pastroq bobongizga gapiryapsiz: sekinroq, lekin mehr bilan."],
+  roz: ["Shu bitta matn o'qiladi. Qolganlarida o'zingizdek gapirasiz."]
+};

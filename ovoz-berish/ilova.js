@@ -68,11 +68,13 @@
     $('bol').textContent = b[1]; $('son').textContent = s + ' / ' + K.length; $('chiz').style.width = 100 * s / K.length + '%';
     $('usul').textContent = b[2]; $('kay').textContent = k.kayfiyat; $('kay').hidden = !k.kayfiyat; $('matn').textContent = k.matn;
     $('esl').innerHTML = ''; k.eslatma.forEach(function (e) { var l = document.createElement('li'); l.textContent = e; $('esl').appendChild(l); });
+    var N = window.OVOZ_NAMUNA, m = N[k.id] || N[k.kayfiyat] || N[k.tur];
+    $('nam').hidden = !m; if (m) { $('tas').textContent = m[0]; $('juft').hidden = !m[1]; $('ha').textContent = m[1] || ''; $('yoq').textContent = m[2] || ''; }
     var y = bor[k.id]; $('tingla').hidden = !y; $('old').disabled = n === 0; $('key').disabled = n === K.length - 1 || !rozimi(); $('tugat').disabled = !rozimi();
     $('yoz').querySelector('span').textContent = y ? 'Qayta' : 'Yozish';
     y ? xabar(y.yaxshi ? 'Yozilgan.' : y.xulosa, y.yaxshi ? 'yaxshi' : 'yomon') : xabar(n ? '' : "Shu matnni o'qing, oxirida ism, familiya va bugungi sanani ayting.");
   }
-  function ot(i) { if (yoz || band) return; audio.pause(); n = Math.max(0, Math.min(K.length - 1, i)); chiz(); }
+  function ot(i) { if (yoz || band) return; audio.pause(); if (scrollY > 90) scrollTo(0, 0); n = Math.max(0, Math.min(K.length - 1, i)); chiz(); }
   function yakun() {
     var s = Object.keys(bor).length, q = K.length - s; tayyor = null; $('fayl').textContent = 'Faylni tayyorlash';
     $('yh').textContent = q ? s + ' ta yozuv tayyor' : 'Hammasi yozildi, rahmat!';
@@ -162,7 +164,10 @@
   addEventListener('beforeunload', function (e) { if (yoz) e.preventDefault(); });
 
   och().then(function (x) { db = x; return baza('readonly', function (s) { return s.getAll(); }); }).then(function (r) {
-    r.forEach(function (x) { if (x.meta) bor[x.id] = x.meta; else odam = x.odam; }); localStorage.removeItem('eduhakimov.ovozBerish');
+    r.forEach(function (x) { if (x.meta) bor[x.id] = x.meta; else odam = x.odam; });
+    var E = 'eduhakimov.ovozBerish';                          // oldingi nusxada yozishni boshlaganlar ishini yo'qotmasin
+    if (!odam && r.length) { try { odam = JSON.parse(localStorage.getItem(E)); } catch (e) { odam = null; } if (odam) baza('readwrite', function (s) { return s.put({ id: KAL, odam: odam }); }); }
+    localStorage.removeItem(E);
     if (odam) { var i = K.findIndex(function (k) { return !bor[k.id]; }); if (i < 0) yakun(); else { n = i; sahifa('yozish'); chiz(); } }
   }).catch(function () { $('rozi').innerHTML = "<p>Bu brauzer yozuvni saqlay olmaydi. Maxfiy (inkognito) oynadan chiqib, Chrome yoki Safari'da oching.</p>"; });
   window.OVOZ_SINOV = { olcha: olcha, xulosa: xulosa, wav: wav, crc: crc, zip: zip, yigish: yigish };

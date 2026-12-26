@@ -8,15 +8,16 @@
 <meta name="robots" content="noindex,nofollow">
 <script>try{var t=localStorage.getItem('eduhakimov.theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
 <link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../dizayn.css"><link rel="stylesheet" href="uslub.css?v=1">
+<link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../dizayn.css"><link rel="stylesheet" href="uslub.css?v=2">
 </head>
 <body class="ob-b">
 <header class="top"><div class="wrap"><a class="logo" href="../"><i>BH</i><span>Eduhakimov</span></a></div></header>
 <main class="wrap ob">
-<section id="kirish">
+<section id="kirish" class="ob-ikkita">
+  <div>
   <p class="ob-k">Ilmiy tadqiqot</p>
   <h1>Ovozingizni yozib bering</h1>
-  <p class="ob-p">O'zbekcha sun'iy ovozni tabiiyroq qilish ustida ishlayapmiz. Telefoningiz yetarli, yarim soatcha ketadi. Adabiy tilda gapirishga urinmang, o'zingiz qanday gapirsangiz, shunday ayting. To'xtab, keyin shu telefonda davom ettirsangiz bo'ladi.</p>
+  <p class="ob-p">O'zbekcha sun'iy ovozni tabiiyroq qilish ustida ishlayapmiz. Telefoningiz yetarli, yarim soatcha ketadi. Do'stingizga ovozli xabar yuborayotgandek gapiring: adabiy tilga ham, chiroyli chiqishiga ham urinmang. To'xtab, keyin shu telefonda davom ettirsangiz bo'ladi.</p>
   <div class="ob-quti">
     <h2>Nimaga rozilik berasiz</h2>
     <ul>
@@ -28,7 +29,8 @@
     </ul>
     <p class="ob-m">Savol yoki o'chirish uchun: <a href="../aloqa/">Bahtiyorjon Hakimov bilan aloqa</a></p>
   </div>
-  <form id="rozi" class="ob-forma">
+  </div>
+  <form id="rozi" class="ob-forma ob-panel">
     <label>Ism va familiya<input id="ism" autocomplete="name" required maxlength="60"></label>
     <div class="ob-ikki">
       <label>Yoshingiz<input id="yosh" type="number" inputmode="numeric" min="18" max="99" required></label>
@@ -42,27 +44,36 @@
 <section id="yozish" hidden>
   <div class="ob-yol"><span id="bol"></span><span id="son"></span></div>
   <div class="ob-chiz"><i id="chiz"></i></div>
-  <p id="usul" class="ob-m"></p>
-  <article class="ob-karta"><span id="kay" class="ob-kay"></span><p id="matn"></p><ul id="esl"></ul></article>
-  <div class="ob-xabar" id="xabar" role="status" aria-live="polite"></div>
-  <div class="ob-boshqar">
-    <button id="old" class="ob-yon" type="button" aria-label="Oldingi matn">‹</button>
-    <button id="yoz" class="ob-yoz" type="button"><i></i><span>Yozish</span></button>
-    <button id="key" class="ob-yon" type="button" aria-label="Keyingi matn">›</button>
+  <div class="ob-ikkita ob-ish">
+    <div class="ob-chap">
+      <article class="ob-karta"><span id="kay" class="ob-kay"></span><p id="matn"></p><ul id="esl"></ul></article>
+      <div id="nam" class="ob-nam"><p class="ob-tas"><b>Tasavvur qiling</b><span id="tas"></span></p><div id="juft"><p class="ha"><b>Shunday</b><span id="ha"></span></p><p class="yoq"><b>Bunday emas</b><span id="yoq"></span></p></div></div>
+      <p id="usul" class="ob-m"></p>
+    </div>
+    <div class="ob-ong ob-panel">
+      <div class="ob-xabar" id="xabar" role="status" aria-live="polite"></div>
+      <div class="ob-boshqar">
+        <button id="old" class="ob-yon" type="button" aria-label="Oldingi matn">‹</button>
+        <button id="yoz" class="ob-yoz" type="button"><i></i><span>Yozish</span></button>
+        <button id="key" class="ob-yon" type="button" aria-label="Keyingi matn">›</button>
+      </div>
+      <div class="ob-past"><button id="tingla" type="button" hidden>Eshitib ko'rish</button><button id="tugat" type="button">Yig'ish va yuborish</button></div>
+    </div>
   </div>
-  <div class="ob-past"><button id="tingla" type="button" hidden>Eshitib ko'rish</button><button id="tugat" type="button">Yig'ish va yuborish</button></div>
 </section>
-<section id="yuborish" hidden>
+<section id="yuborish" class="ob-ikkita" hidden>
+  <div>
   <p class="ob-k">Oxirgi qadam</p>
   <h1 id="yh"></h1>
   <p class="ob-p" id="yp"></p>
   <button id="fayl" class="btn btn-p ob-keng" type="button">Faylni tayyorlash</button>
+  <div class="ob-past"><button id="qayt" type="button">Yozishga qaytish</button><button id="ochir" type="button">Bu qurilmadan o'chirish</button></div>
+  </div>
   <div class="ob-quti"><h2>Qanday yuborasiz</h2><ol><li>Tugmani bossangiz, bitta fayl tayyor bo'ladi.</li><li>Uni Telegramda sizga shu havolani yuborgan odamga jo'nating: qisqich belgisi, keyin <b>Fayl</b>.</li><li>U «keldi» deb javob bermaguncha bu sahifadagi yozuvlarni o'chirmang.</li></ol></div>
-  <div class="ob-past"><button id="qayt" type="button">Yozishga qaytish</button><button id="ochir" type="button">Bu telefondan o'chirish</button></div>
 </section>
 <noscript><p>Bu sahifa JavaScript bilan ishlaydi.</p></noscript>
 </main>
 <script src="../i18n.js"></script><script src="../mavzu.js"></script>
-<script src="matnlar.js?v=2"></script><script src="ilova.js?v=3"></script>
+<script src="matnlar.js?v=3"></script><script src="namuna.js?v=1"></script><script src="ilova.js?v=4"></script>
 </body>
 </html>
