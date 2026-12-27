@@ -31,6 +31,7 @@ body{
   min-height: 100vh;
 }
 body.no-scroll{ overflow:hidden; height:100vh; }
+body.no-scroll > #eh-huquq{ position:absolute; height:0; margin:0; overflow:hidden; visibility:hidden; }
 
 /* ============== THEME DEFINITIONS ============== */
 html[data-theme="paper"]{
@@ -1722,8 +1723,10 @@ function isCorrect(q, given){
 }
 
 const root = document.getElementById('app');
-function setBodyScroll(lock){ document.body.classList.toggle('no-scroll', lock); }
+// Test ekrani qulflanganda sahifa tepada turishi shart: aks holda pastda qotib qoladi
+function setBodyScroll(lock){ if(lock) window.scrollTo(0,0); document.body.classList.toggle('no-scroll', lock); }
 function setLayoutMode(fit){
+  if(fit) window.scrollTo(0,0);
   document.body.classList.toggle('no-scroll', fit);
   root.classList.toggle('exam-fit', fit);
   document.body.classList.toggle('has-bottomnav', !fit);
@@ -4135,6 +4138,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <script data-goatcounter="https://eduhakimov.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="/lx-orqaga.js"></script>
 <script src="/eh-uy.js" defer></script>
+<script src="/toliq-ekran.js" defer></script>
 <script src="/ingliz-oyin.js" data-bolim="lis" defer></script>
 <!-- lsn-tahlil -->
 <style>
