@@ -19,3 +19,13 @@
 .ot-fx{margin:0;color:#f0a35e;font-weight:600}.ot-fx:empty{display:none}
 .ot-nus{display:block;width:100%;min-height:48px;margin-top:10px;background:none;border:1px solid var(--line,#3a4144);border-radius:12px;color:inherit;font:inherit;cursor:pointer}
 .ot-kod{width:100%;height:90px;margin-top:10px;font-size:16px;word-break:break-all}.ot-kod[hidden]{display:none}
+
+.ot-yo{height:4px;border-radius:9px;background:var(--line);margin-top:14px;overflow:hidden}.ot-yo i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.ot-h{margin:8px 0 0;min-height:22px;font-size:15px;line-height:1.45;color:var(--mut)}
+.kut{opacity:.5}
+.ot-t.yuk svg{opacity:.35}.ot-t.yuk{animation:ot-yuk 1s ease-in-out infinite alternate}@keyframes ot-yuk{to{opacity:.55}}
+.ot-t.chaqir{animation:ot-ch .5s ease-in-out 3}@keyframes ot-ch{50%{box-shadow:0 0 0 12px var(--glow);transform:scale(1.08)}}
+.ot-ot{min-height:44px;margin-top:8px;padding:0 16px;border-radius:99px;border:1px solid var(--line2);background:none;color:var(--fg);font:600 15px var(--fb);cursor:pointer}
+.ot-t,.ot-s,.ot-x button,.ot-past .btn{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media (max-width:899px){#savol .ot-past{position:sticky;bottom:0;z-index:40;margin:0 -20px;padding:12px 20px calc(12px + env(safe-area-inset-bottom)) 48px;background:linear-gradient(180deg,transparent,var(--bg) 22%)}}
+@media (prefers-reduced-motion:reduce){.ot-t.yuk,.ot-t.chaqir{animation:none}.ot-t.chaqir{box-shadow:0 0 0 6px var(--glow)}}
