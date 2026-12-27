@@ -1,6 +1,7 @@
 /* Kitob o'qish zali: PDF faqat foydalanuvchi qurilmasida ochiladi va saqlanadi (IndexedDB). (c) Hakimov B.M. */
-import * as P from "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs";
-P.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
+/* asosiy manba ochilmasa, zaxirasidan olinadi */
+let zx = 0; const ZX = "https://unpkg.com/pdfjs-dist@4.10.38/", P = await import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs").catch(() => { zx = 1; return import(ZX + "build/pdf.min.mjs"); });
+P.GlobalWorkerOptions.workerSrc = zx ? ZX + "build/pdf.worker.min.mjs" : "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
 const D = window.KZ_T, lang = () => { const l = (document.documentElement.lang || "uz").slice(0, 2); return D[l] ? l : "uz"; }, T = k => D[lang()][k] || D.uz[k] || k;
 const $ = (s, r = document) => r.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const el = (h) => { const t = document.createElement("template"); t.innerHTML = h.trim(); return t.content.firstChild; };
@@ -50,27 +51,44 @@ async function match(b) {
   if (k || t) { b.bog = 1; await putB(b); }
 }
 /* --- o'quvchi oynasi --- */
-const I = { back: "M15 5l-7 7 7 7", prev: "M15 5l-7 7 7 7", next: "M9 5l7 7-7 7", sel: "M5 3l6 17 2.500-6.500L20 11z", pen: "M4 20l1-5L16 4l4 4L9 19z", hi: "M4 21h16M7 16l-1-4L15 3l5 5-9 9z", line: "M5 19L19 5", box: "M4 6h16v12H4z", er: "M8 20h12M4 14L14 4l6 6-9 9H8z", note: "M5 4h14v11l-5 5H5zM14 20v-5h5", laser: "M12 9v6M9 12h6M12 2v3M12 19v3M2 12h3M19 12h3", spot: "M12 7a5 5 0 100 10 5 5 0 000-10zM12 1v2M12 21v2M1 12h2M21 12h2", cur: "M4 4h16M6 4v9h12V4M12 13v7", undo: "M8 5L4 9l4 4M4 9h10a6 6 0 010 12h-3", trash: "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13", zin: "M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5M8 11h6M11 8v6", zout: "M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5M8 11h6", fit: "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5", two: "M12 5v15M3 5h18v15H3z", moon: "M20 14A8 8 0 0110 4a8 8 0 1010 10z", mark: "M7 3h10v18l-5-4-5 4z", side: "M3 5h18v14H3zM15 5v14", full: "M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5", time: "M12 6a8 8 0 100 16 8 8 0 000-16zM12 10v4l3 2M9 2h6" };
+const I = { back: "M15 5l-7 7 7 7", prev: "M15 5l-7 7 7 7", next: "M9 5l7 7-7 7", sel: "M5 3l6 17 2.500-6.500L20 11z", hand: "M8 12V6a1.500 1.500 0 013 0v5V4.500a1.500 1.500 0 013 0V11V6a1.500 1.500 0 013 0v8a6 6 0 01-6 6h-1a6 6 0 01-5-3l-3-5a1.500 1.500 0 012.500-1.500L8 13", chap: "M12 4v16M3 5h18v14H3zM9 9l-3 3 3 3", pen: "M4 20l1-5L16 4l4 4L9 19z", hi: "M4 21h16M7 16l-1-4L15 3l5 5-9 9z", line: "M5 19L19 5", box: "M4 6h16v12H4z", er: "M8 20h12M4 14L14 4l6 6-9 9H8z", note: "M5 4h14v11l-5 5H5zM14 20v-5h5", laser: "M12 9v6M9 12h6M12 2v3M12 19v3M2 12h3M19 12h3", spot: "M12 7a5 5 0 100 10 5 5 0 000-10zM12 1v2M12 21v2M1 12h2M21 12h2", cur: "M4 4h16M6 4v9h12V4M12 13v7", undo: "M8 5L4 9l4 4M4 9h10a6 6 0 010 12h-3", trash: "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13", zin: "M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5M8 11h6M11 8v6", zout: "M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5M8 11h6", fit: "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5", two: "M12 5v15M3 5h18v15H3z", moon: "M20 14A8 8 0 0110 4a8 8 0 1010 10z", mark: "M7 3h10v18l-5-4-5 4z", side: "M3 5h18v14H3zM15 5v14", full: "M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5", time: "M12 6a8 8 0 100 16 8 8 0 000-16zM12 10v4l3 2M9 2h6" };
 const ib = (a, k, x = "") => `<button class="kz-i ${x}" type="button" data-a="${a}" title="${esc(T(k))}" aria-label="${esc(T(k))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${I[a] || I[k]}"/></svg></button>`;
 const COL = ["#e5342b", "#1769e0", "#12924a", "#111111", "#ffd21f", "#ff8a1f"];
 let qayt, R, B, doc, st, busy = 0, tab = "th", timer, thObs, saveT;
-const TOOLS = ["sel", "pen", "hi", "line", "box", "er", "note", "laser"];
+const TOOLS = ["sel", "hand", "pen", "hi", "line", "box", "er", "note", "laser"];
 const save = () => { clearTimeout(saveT); saveT = setTimeout(() => B && putB(B), 350); };
 async function open(id) {
   const y = id && id.f && id, L = await all(), k = y ? "yopiq:" + y.id : id; let f; B = L.find(x => x.id === k);
   if (y) { B = B || { id: k, y: 1, page: 1, ink: {}, notes: [], marks: [], links: [] }; B.name = y.n; if (y.bet) B.page = y.bet; f = y.f; qayt = y.qayt; } else { f = await tx("fayl", "readonly", s => s.get(id)); if (!B || !f) return; qayt = ""; }
-  B.t = Date.now(); if (!y) await match(B); doc = await P.getDocument({ data: await f.arrayBuffer(), cMapUrl: "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/cmaps/", cMapPacked: true, standardFontDataUrl: "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/standard_fonts/" }).promise;
+  B.t = Date.now(); if (!y) await match(B); doc = await P.getDocument({ data: await f.arrayBuffer(), cMapUrl: zx ? ZX + "cmaps/" : "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/cmaps/", cMapPacked: true, standardFontDataUrl: zx ? ZX + "standard_fonts/" : "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/standard_fonts/" }).promise;
   st = { t: "sel", c: "#e5342b", w: 3, two: B.two == null ? innerWidth > 1100 && innerWidth > innerHeight * 1.3 : B.two, z: 0, fit: innerWidth < 760 ? "width" : "page", bg: 0, q: "", undo: [] };
   R && R.remove(); R = el(`<div class="kz" role="dialog" aria-modal="true" aria-label="${esc(B.name)}" data-t="sel">
-<div class="kz-top">${ib("back", "back")}<span class="nm">${esc(B.name)}</span><span class="kz-tm" hidden></span>${ib("time", "time", "big")}<span class="kz-seg" role="group" aria-label="${esc(T("view"))}"><button type="button" data-a="v1" title="${esc(T("v1"))} (1)">${T("v1")}</button><button type="button" data-a="v2" title="${esc(T("v2"))} (2)">${T("v2")}</button></span>${ib("moon", "moon")}${ib("mark", "mark")}${ib("side", "side")}${ib("full", "full")}</div>
+<div class="kz-top">${ib("back", "back")}<span class="nm">${esc(B.name)}</span><span class="kz-tm" hidden></span>${ib("time", "time", "big")}<span class="kz-seg" role="group" aria-label="${esc(T("view"))}"><button type="button" data-a="v1" title="${esc(T("v1"))} (1)">${T("v1")}</button><button type="button" data-a="v2" title="${esc(T("v2"))} (2)">${T("v2")}</button></span>${ib("chap", "chap")}${ib("moon", "moon")}${ib("mark", "mark")}${ib("side", "side")}${ib("full", "full")}</div>
 <div class="kz-st" tabindex="0"><div class="kz-in"></div></div><aside class="kz-sd" hidden><div class="kz-tb" role="tablist">${["th", "toc", "find", "my", "les"].map(k => `<button type="button" role="tab" data-tab="${k}">${T("t_" + k)}</button>`).join("")}</div><div class="kz-bd"></div></aside><section class="kz-fr" hidden><div><b></b><a class="kz-i" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">↗</a><button class="kz-i" type="button" data-a="frx" aria-label="${T("close")}">×</button></div><iframe title="${T("t_les")}" allow="fullscreen; autoplay"></iframe></section>
 <div class="kz-bar">${ib("prev", "prev")}<span class="kz-pg"><input inputmode="numeric" aria-label="${T("page")}"> / ${doc.numPages}</span>${ib("next", "next")}<span class="kz-sep"></span>${TOOLS.map(k => ib(k, k)).join("")}<span class="kz-sep"></span>${COL.map(c => `<button class="kz-c" type="button" style="--c:${c}" data-c="${c}" aria-label="${T("color")} ${c}"></button>`).join("")}<input class="kz-w" type="range" min="1" max="12" value="3" aria-label="${T("width")}"><span class="kz-sep"></span>${ib("undo", "undo")}${ib("trash", "trash")}<span class="kz-sep"></span>${ib("spot", "spot")}${ib("cur", "cur")}<span class="kz-sep"></span>${ib("zout", "zout")}<select class="kz-z" aria-label="${esc(T("zoom"))}"><option value="cur" hidden></option><option value="page">${T("zpage")}</option><option value="width">${T("zwidth")}</option>${[50, 75, 100, 125, 150, 200, 300, 400].map(z => `<option value="${z}">${z}%</option>`).join("")}</select>${ib("zin", "zin")}</div></div>`);
-  document.body.append(R); document.documentElement.style.overflow = "hidden"; document.documentElement.classList.add("kz-on"); bind(); ui(); if (y && y.ok) y.ok(); await draw(); R && $(".kz-st", R).focus();
+  document.body.append(R); document.documentElement.style.overflow = "hidden"; document.documentElement.classList.add("kz-on"); bind(); ui(); if (y && y.ok) y.ok(); const d = doc; if (B.par == null) await toqJuft(d).catch(() => { B.par = 0; }); if (!R || d !== doc) return; await draw(); R && $(".kz-st", R).focus(); if (!B.un) setTimeout(() => R && d === doc && unitlar(d).catch(() => { }), 1500);
 }
 function close() { if (document.fullscreenElement) document.exitFullscreen(); clearInterval(timer); putB(B).then(shelf); doc.destroy(); R.remove(); R = null; document.documentElement.style.overflow = ""; document.documentElement.classList.remove("kz-on"); if (qayt) location.replace(qayt); }
-const pages = () => { let p = B.page; if (!st.two) return [p]; if (p === 1) return [1]; p -= p % 2; return p + 1 <= doc.numPages ? [p, p + 1] : [p]; };
-function go(p) { p = Math.max(1, Math.min(doc.numPages, p | 0)); B.page = p; save(); $(".kz-st", R).scrollTo(0, 0); draw(); }
-const step = d => { const p = pages(); go(d > 0 ? p[p.length - 1] + 1 > doc.numPages ? p[0] : p[p.length - 1] + 1 : st.two && p[0] > 2 ? p[0] - 2 : p[0] - 1); };
+const pages = () => { const p = B.page, N = doc.numPages; if (!st.two || p === 1) return [p]; let a = 2; if (B.par && N > 2 && !boshi(3)) { if (p === 2) return [2]; a = 3; } for (; ;) { const j = a < N && !boshi(a + 1); if (p <= a + (j ? 1 : 0)) return j ? [a, a + 1] : [a]; a += j ? 2 : 1; } };
+/* juft betlar: muqova yolg'iz; juft raqamli bet kitobdagidek chapda (B.par), unit boshi har doim chapda (B.un o'zi topadi, B.chap ni o'quvchi belgilaydi) */
+const boshi = n => (B.chap || []).includes(n) || ((B.un || []).includes(n) && !(B.chapY || []).includes(n));
+const go = p => { p = Math.max(1, Math.min(doc.numPages, p | 0)); B.page = p; save(); $(".kz-st", R).scrollTo(0, 0); draw(); };
+const step = d => { const p = pages(), z = p[p.length - 1]; if (d > 0) { if (z < doc.numPages) go(z + 1); } else if (p[0] > 1) { B.page = p[0] - 1; go(pages()[0]); } };
+function chapga() { const p = pages(), y = boshi(p[0]), n = y ? p[0] : p[1], o = (k, x) => { B[k] = (B[k] || []).filter(z => z !== n); if (x) B[k].push(n); }; if (!n) return; o("chap", !y); o("chapY", y && (B.un || []).includes(n)); B.page = n; save(); draw(); }
+const satr = async n => { const g = await doc.getPage(n), H = g.getViewport({ scale: 1 }).height; return (await g.getTextContent()).items.filter(x => x.str.trim()).map(x => ({ s: x.str.trim(), z: Math.hypot(x.transform[2], x.transform[3]), y: 1 - (x.transform[5] - g.view[1]) / H })); };
+/* bosma bet raqami toq bo'lsa o'ngda, juft bo'lsa chapda: namuna betlardan siljish topiladi */
+async function toqJuft(d) {
+  const N = doc.numPages, V = {}; let t = 0; if (/(^|:|asl-)ht[123](\/|$)/.test(B.id) || /^ht[123]$/.test(B.kat || "")) { B.par = 1; return save(); } /* skaner matnida bet raqami buzilgan */ for (let i = 0; i < 16; i++) { const n = Math.round(4 + (N - 6) * i / 15); if (n < 2 || n > N) continue; const s = new Set, aniq = new Set; for (const x of await satr(n)) { const u = /^\d{1,3}\s+unit\s+\d|^unit\s+\d.*\s\d{1,3}$/i.test(x.s); if (u || x.y < .1 || x.y > .9) for (const r of [/^(\d{1,3})(?!\d)/, /(?:^|\D)(\d{1,3})$/]) { const m = r.exec(x.s); if (m) (u ? aniq : s).add(m[1] - n); } } if (d !== doc) return; if (s.size || aniq.size) t++; s.forEach(k => V[k] = (V[k] || 0) + 1); aniq.forEach(k => V[k] = (V[k] || 0) + 3); }
+  const e = Object.entries(V).sort((a, b) => b[1] - a[1])[0]; B.par = e && e[1] >= 4 && e[1] >= t * .4 ? Math.abs(e[0] % 2) : 0; save();
+}
+/* unit boshlari: sahifaning yuqori yarmida yirik "Unit N", tartib bilan 1, 2, 3... Fonda, bir marta */
+async function unitlar(d) {
+  const U = []; let k = 1; for (let n = 2; n <= doc.numPages; n++) {
+    const L = await satr(n); if (!R || d !== doc) return; if (L.length) { const z = L.map(x => x.z).sort((a, b) => a - b)[L.length >> 1], q = new Set; L.forEach((x, i) => { const m = /^unit\s*(\d{1,2})?(?!\d)/i.exec(x.s), v = m && (m[1] || (/^unit$/i.test(x.s) && L[i + 1] && /^\d{1,2}$/.test(L[i + 1].s) && L[i + 1].s)); if (v && x.z >= z * 1.35 && x.y < .5) q.add(+v); }); if (q.size === 1 && q.has(k)) { U.push(n); k++; } }
+    if (n % 4 === 0) await new Promise(r => setTimeout(r, 12));
+  }
+  const e = st.two && pages().join(); B.un = U.length > 3 && U.every((n, i) => !i || n - U[i - 1] > 2) ? U : []; save(); if (st.two && pages().join() !== e) draw();
+}
 async function draw() {
   const my = ++busy, S = $(".kz-st", R), ps = pages(), g = await Promise.all(ps.map(n => doc.getPage(n))); if (my !== busy || !R) return;
   const b = g.map(p => p.getViewport({ scale: 1 })), W = S.clientWidth - 32 - (ps.length - 1) * 4, H = S.clientHeight - 32, tw = b.reduce((a, v) => a + v.width, 0), mh = Math.max(...b.map(v => v.height)), fit = st.fit === "width" ? W / tw : Math.min(W / tw, H / mh), k = st.k = st.z ? st.z : fit, fr = document.createDocumentFragment(), jobs = [];
@@ -80,7 +98,7 @@ async function draw() {
     jobs.push(async () => { await p.render({ canvasContext: c.getContext("2d"), viewport: v, transform: [dpr, 0, 0, dpr, 0, 0] }).promise; if (my !== busy) return; const tl = $(".kz-tl", e); tl.style.setProperty("--scale-factor", k); const t = new P.TextLayer({ textContentSource: await p.getTextContent(), container: tl, viewport: v }); await t.render(); hl(tl); });
     setTimeout(() => ink(e)); notes(e);
   });
-  const N = $(".kz-in", R); N.replaceChildren(fr); $(".kz-pg input", R).value = ps.join("-"); ui(); lessons();
+  const N = $(".kz-in", R); N.replaceChildren(fr); if (st.an) { const [fx, fy, x, y] = st.an, S0 = S.getBoundingClientRect(), r = N.getBoundingClientRect(); S.scrollLeft += r.left + fx * r.width - S0.left - x; S.scrollTop += r.top + fy * r.height - S0.top - y; st.an = null; } $(".kz-pg input", R).value = ps.join("-"); ui(); lessons();
   for (const j of jobs) await j().catch(() => { });
   if (tab === "th" && !$(".kz-sd", R).hidden) side();
 }
@@ -103,6 +121,11 @@ function bind() {
   const S = $(".kz-st", R); let cur, pt, pe, sx, multi = 0;
   const at = (v, e) => { const r = e.getBoundingClientRect(); return [(v.clientX - r.left) / r.width, (v.clientY - r.top) / r.height]; };
   const rub = (e, q) => { const L = B.ink[e.dataset.p] || [], r = e.clientHeight / e.clientWidth, seg = (a, b) => { const X = b[0] - a[0], Y = (b[1] - a[1]) * r, l = X * X + Y * Y, u = l ? Math.max(0, Math.min(1, ((q[0] - a[0]) * X + (q[1] - a[1]) * r * Y) / l)) : 0; return Math.hypot(q[0] - a[0] - u * X, (q[1] - a[1]) * r - u * Y); }, hit = s => { let p = s.p; if (s.t === "box" && p[1]) { const [a, b] = p; p = [a, [b[0], a[1]], b, [a[0], b[1]], a]; } return p.some((z, i) => seg(p[Math.max(0, i - 1)], z) < .014); }, K = L.filter(s => !hit(s)); if (K.length !== L.length) { st.undo.push([e.dataset.p, L]); B.ink[e.dataset.p] = K; ink(e); save(); } };
+  /* panja: asbob, probel bosib turish yoki sichqoncha g'ildiragi bilan surish */
+  let pj; S.addEventListener("pointerdown", v => { if (!(v.button === 1 || !v.button && (st.t === "hand" || R.dataset.sp)) || v.target.closest("button,.kz-cur")) return; v.preventDefault(); v.stopImmediatePropagation(); pj = [v.pointerId, v.clientX, v.clientY, S.scrollLeft, S.scrollTop]; st.spS = 1; S.setPointerCapture(v.pointerId); R.dataset.sur = 1; }, true);
+  S.addEventListener("pointermove", v => { if (!pj || v.pointerId !== pj[0]) return; S.scrollLeft = pj[3] + pj[1] - v.clientX; S.scrollTop = pj[4] + pj[2] - v.clientY; });
+  ["pointerup", "pointercancel"].forEach(n => S.addEventListener(n, v => { if (pj && v.pointerId === pj[0]) { pj = null; delete R.dataset.sur; } }));
+  S.addEventListener("mousedown", v => { if (v.button === 1) v.preventDefault(); });
   S.addEventListener("pointerdown", v => {
     if (v.target.closest(".kz-n,.kz-cur,.kz-go")) return; const e = v.target.closest(".kz-p"); sx = [v.clientX, v.clientY, v.pointerType];
     if (st.t === "note" && e) { const q = at(v, e); return note({ p: +e.dataset.p, x: q[0], y: q[1], s: "" }, 1); }
@@ -116,20 +139,21 @@ function bind() {
   });
   const up = v => { if (v.pointerId === pt && cur) { if (cur.p.length > 1 || cur.t === "pen") { const k = pe.dataset.p, L = B.ink[k] || []; st.undo.push([k, L]); cur.p = cur.p.map(q => q.map(n => Math.round(n * 1e4) / 1e4)); B.ink[k] = L.concat(cur); save(); } ink(pe); } else if (sx && sx[2] === "touch" && st.t === "sel" && !st.z && Math.abs(v.clientX - sx[0]) > 70 && Math.abs(v.clientY - sx[1]) < 60 && !String(getSelection())) step(v.clientX < sx[0] ? 1 : -1); cur = pe = pt = sx = null; };
   S.addEventListener("pointerup", up); S.addEventListener("pointercancel", () => { if (pe) ink(pe); cur = pe = pt = sx = null; });
-  S.addEventListener("wheel", v => { if (v.ctrlKey) { v.preventDefault(); zoom(v.deltaY < 0 ? 1.12 : .89); } }, { passive: false });
+  S.addEventListener("wheel", v => { if (v.ctrlKey) { v.preventDefault(); zoom(v.deltaY < 0 ? 1.12 : .89, v.clientX, v.clientY); } }, { passive: false });
   R.addEventListener("click", v => {
     const b = v.target.closest("button"); if (!b) return; if (b.dataset.c) { st.c = b.dataset.c; if (!["pen", "hi", "line", "box"].includes(st.t)) tool("pen"); return ui(); } if (b.dataset.tab) { tab = b.dataset.tab; return side(); } const a = b.dataset.a; if (a) act(a);
   });
   $(".kz-w", R).oninput = v => { st.w = +v.target.value; };
   $(".kz-z", R).onchange = v => { const x = v.target.value; if (x === "page" || x === "width") { st.z = 0; st.fit = x; } else st.z = +x / 100 * 96 / 72; draw(); v.target.blur(); };
-  S.addEventListener("dblclick", v => { if (st.t !== "sel" || v.target.closest(".kz-tl span,.kz-n")) return; if (st.z) { st.z = 0; draw(); } else zoom(2); });
+  S.addEventListener("dblclick", v => { if (st.t !== "sel" || v.target.closest(".kz-tl span,.kz-n")) return; if (st.z) { st.z = 0; draw(); } else zoom(2, v.clientX, v.clientY); });
   const pi = $(".kz-pg input", R); pi.onchange = () => { const n = parseInt(pi.value); n ? go(n) : draw(); pi.blur(); };
 }
 function tool(t) { st.t = t; R.dataset.t = t; $(".kz-ls", R)?.remove(); if (t === "laser") R.append(el('<i class="kz-ls"></i>')); ui(); }
-function zoom(f) { st.z = Math.max(.3, Math.min(6, (st.z || st.k) * f)); draw(); }
+/* x, y: kattalashganda joyida qoladigan nuqta (sichqoncha yoki oyna markazi) */
+function zoom(f, x, y) { const S = $(".kz-st", R), r = $(".kz-in", R).getBoundingClientRect(), o = S.getBoundingClientRect(); x = x == null ? o.width / 2 : x - o.left; y = y == null ? o.height / 2 : y - o.top; st.an = [(o.left + x - r.left) / r.width, (o.top + y - r.top) / r.height, x, y]; st.z = Math.max(.3, Math.min(6, (st.z || st.k) * f)); draw(); }
 function act(a) {
   if (TOOLS.includes(a)) return tool(a); const S = $(".kz-st", R);
-  if (a === "back") close(); else if (a === "prev") step(-1); else if (a === "next") step(1); else if (a === "zin") zoom(1.2); else if (a === "zout") zoom(1 / 1.2); else if (a === "fit") { st.z = 0; st.fit = "page"; draw(); } else if (a === "v1" || a === "v2") { st.two = B.two = a === "v2"; st.z = 0; save(); draw(); }
+  if (a === "chap") return chapga(); if (a === "back") close(); else if (a === "prev") step(-1); else if (a === "next") step(1); else if (a === "zin") zoom(1.2); else if (a === "zout") zoom(1 / 1.2); else if (a === "fit") { st.z = 0; st.fit = "page"; draw(); } else if (a === "v1" || a === "v2") { st.two = B.two = a === "v2"; st.z = 0; save(); draw(); }
   else if (a === "moon") { st.bg = (st.bg + 1) % 3; R.style.setProperty("--pf", ["none", "sepia(.45) brightness(.94)", "invert(.9) hue-rotate(180deg)"][st.bg]); R.style.setProperty("--ib", st.bg === 2 ? "normal" : "multiply"); }
   else if (a === "mark") { const p = B.page, i = B.marks.indexOf(p); i < 0 ? B.marks.push(p) : B.marks.splice(i, 1); B.marks.sort((x, y) => x - y); save(); if (tab === "my") side(); }
   else if (a === "side") { const s = $(".kz-sd", R); s.hidden = !s.hidden; if (!s.hidden) side(); draw(); }
@@ -145,7 +169,7 @@ function act(a) {
 function ui() {
   const on = { [st.t]: 1, v1: !st.two, v2: st.two, moon: st.bg > 0, mark: B.marks.includes(B.page), side: !$(".kz-sd", R).hidden, spot: st.spot, cur: !!$(".kz-cur", R), time: !$(".kz-tm", R).hidden };
   R.querySelectorAll("[data-a]").forEach(b => { if (b.dataset.a in on || TOOLS.includes(b.dataset.a) || ["spot", "cur", "mark", "side", "v1", "v2", "moon", "time"].includes(b.dataset.a)) b.setAttribute("aria-pressed", !!on[b.dataset.a]); });
-  R.querySelectorAll(".kz-c").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === st.c)); const p = pages(); $("[data-a=prev]", R).disabled = p[0] === 1; $("[data-a=next]", R).disabled = p[p.length - 1] === doc.numPages; $("[data-a=undo]", R).disabled = !st.undo.length;
+  R.querySelectorAll(".kz-c").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === st.c)); const p = pages(); $("[data-a=prev]", R).disabled = p[0] === 1; $("[data-a=next]", R).disabled = p[p.length - 1] === doc.numPages; $("[data-a=undo]", R).disabled = !st.undo.length; const ch = $("[data-a=chap]", R); ch.hidden = !st.two || p[0] === 1; ch.setAttribute("aria-pressed", boshi(p[0]));
   const zs = $(".kz-z", R); if (st.k) { zs.options[0].textContent = Math.round(st.k * 72 / 96 * 100) + "%"; zs.value = st.z ? "cur" : st.fit; }
 }
 /* --- yon panel --- */
@@ -177,8 +201,10 @@ function lessons() { $(".kz-go", R)?.remove(); if (!$(".kz-fr", R).hidden) retur
 function lesson(l) { const f = $(".kz-fr", R); $(".kz-sd", R).hidden = true; f.hidden = false; $("b", f).textContent = l.s; $("a", f).href = l.u; $("iframe", f).src = l.u; draw(); ui(); }
 addEventListener("keydown", v => {
   if (!R || /^(INPUT|TEXTAREA|SELECT)$/.test(v.target.tagName) || $("dialog", R)) return; const k = v.key;
-  if (["ArrowRight", "PageDown", " "].includes(k)) step(1); else if (["ArrowLeft", "PageUp"].includes(k)) step(-1); else if (k === "Home") go(1); else if (k === "End") go(doc.numPages); else if (k === "+" || k === "=") zoom(1.2); else if (k === "-") zoom(1 / 1.2); else if (k === "0") act("fit"); else if (k === "1") act("v1"); else if (k === "2") act("v2"); else if (k === "9") { st.z = 0; st.fit = "width"; draw(); } else if ((v.ctrlKey || v.metaKey) && k.toLowerCase() === "z") act("undo"); else if (v.ctrlKey || v.metaKey || v.altKey) return; else if (k === "Escape") { if (document.fullscreenElement) return; tool("sel"); } else { const m = { v: "sel", p: "pen", h: "hi", l: "line", r: "box", e: "er", n: "note", z: "laser", s: "spot", c: "cur", f: "full", b: "mark" }[k.toLowerCase()]; if (!m) return; act(m); } v.preventDefault(); v.stopPropagation();
+  if (k === " ") { if (!R.dataset.sp) { R.dataset.sp = 1; st.spS = 0; } } else if (["ArrowRight", "PageDown"].includes(k)) step(1); else if (["ArrowLeft", "PageUp"].includes(k)) step(-1); else if (k === "Home") go(1); else if (k === "End") go(doc.numPages); else if (k === "+" || k === "=") zoom(1.2); else if (k === "-") zoom(1 / 1.2); else if (k === "0") act("fit"); else if (k === "1") act("v1"); else if (k === "2") act("v2"); else if (k === "9") { st.z = 0; st.fit = "width"; draw(); } else if ((v.ctrlKey || v.metaKey) && k.toLowerCase() === "z") act("undo"); else if (v.ctrlKey || v.metaKey || v.altKey) return; else if (k === "Escape") { if (document.fullscreenElement) return; tool("sel"); } else { const m = { m: "hand", u: "chap", v: "sel", p: "pen", h: "hi", l: "line", r: "box", e: "er", n: "note", z: "laser", s: "spot", c: "cur", f: "full", b: "mark" }[k.toLowerCase()]; if (!m) return; act(m); } v.preventDefault(); v.stopPropagation();
 }, true);
+/* probel qisqa bosilsa, avvalgidek keyingi bet; bosib turib sudralsa, faqat suradi */
+addEventListener("keyup", v => { if (v.key !== " " || !R || !R.dataset.sp) return; delete R.dataset.sp; v.preventDefault(); if (!st.spS) step(1); }, true); addEventListener("blur", () => { if (R) delete R.dataset.sp; });
 let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (R) { $(".kz-cur", R)?.remove(); if (st.spot) act("spot"); draw(); } }, 160); });
 const dz = $("#kzDrop"), fi = $("#kzFile"); $("#kzAdd").onclick = () => fi.click(); fi.onchange = () => { add([...fi.files]); fi.value = ""; };
 ["dragenter", "dragover"].forEach(n => addEventListener(n, v => { v.preventDefault(); dz.classList.add("on"); })); addEventListener("dragleave", v => { if (!v.relatedTarget) dz.classList.remove("on"); }); addEventListener("drop", v => { v.preventDefault(); dz.classList.remove("on"); if (!R) add([...v.dataTransfer.files]); });
