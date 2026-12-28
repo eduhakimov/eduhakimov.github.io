@@ -79,7 +79,7 @@
       });
       function yorliq() { var s = t('rang.label', 'Dizayn rangi'); b.setAttribute('aria-label', s); b.title = s; sar.textContent = s; }
       yorliq(); if (window.I18N && window.I18N.on) { window.I18N.on(yorliq); }
-      b.addEventListener('click', function (e) { e.stopPropagation(); w.classList.toggle('ochiq'); });
+      b.addEventListener('click', function (e) { e.stopPropagation(); var mq = document.querySelector('.top.menu-ochiq'); if (mq) { mq.classList.remove('menu-ochiq'); } w.classList.toggle('ochiq'); });
       document.addEventListener('click', function (e) { if (!w.contains(e.target)) { w.classList.remove('ochiq'); } });
       w.appendChild(b); w.appendChild(p); tr.insertBefore(w, tema);
     }
@@ -87,7 +87,7 @@
     if (top && tn && tr && !document.querySelector('.menu-tg')) {
       var m = document.createElement('button'); m.type = 'button'; m.className = 'menu-tg'; m.innerHTML = MENU;
       m.setAttribute('aria-label', t('menu.label', 'Menyu')); m.setAttribute('aria-expanded', 'false');
-      m.addEventListener('click', function (e) { e.stopPropagation(); var o = top.classList.toggle('menu-ochiq'); m.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+      m.addEventListener('click', function (e) { e.stopPropagation(); var rq = document.querySelector('.rang.ochiq'); if (rq) { rq.classList.remove('ochiq'); } var o = top.classList.toggle('menu-ochiq'); m.setAttribute('aria-expanded', o ? 'true' : 'false'); });
       [].forEach.call(tn.querySelectorAll('a'), function (a) { a.addEventListener('click', function () { top.classList.remove('menu-ochiq'); }); });
       document.addEventListener('click', function (e) { if (!top.contains(e.target)) { top.classList.remove('menu-ochiq'); } });
       tr.appendChild(m);

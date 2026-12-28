@@ -16,8 +16,8 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
 /* tepa */
 .ftop{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--fon1) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--chiz)}
 .fin{max-width:1180px;margin:auto;padding:8px 20px;display:flex;align-items:center;gap:10px;min-height:60px}
-.flogo{display:flex;align-items:center;gap:11px;text-decoration:none;font:700 16px/1.15 var(--fd);letter-spacing:-.01em;min-height:44px;min-width:0}.flogo img{flex:none}
-.fong{margin-left:auto;display:flex;align-items:center;gap:8px}.fong .i18n-sw{margin:0}.fong .i18n-g{border-color:var(--chiz)}.fong .i18n-g button{min-height:44px;color:var(--xira)}
+.flogo{display:flex;align-items:center;gap:11px;text-decoration:none;font:700 16px/1.15 var(--fd);letter-spacing:-.01em;min-height:44px;min-width:44px}.flogo img{flex:none}
+.fong{margin-left:auto;display:flex;align-items:center;gap:8px}.fong .i18n-sw{margin:0}.fong .i18n-g{--i18n-fon:var(--sirt);border-color:var(--chiz)}.fong .i18n-g button{min-height:44px;color:var(--xira)}
 .fong .i18n-g button[aria-pressed=true]{background:var(--mark);color:#12201f}.fong .i18n-g button+button{border-color:var(--chiz)}
 .dum{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--chiz);background:var(--sirt);display:grid;place-items:center;padding:0}.dum:hover{border-color:var(--mark)}
 [data-theme=dark] .oy,[data-theme=light] .kun{display:none}

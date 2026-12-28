@@ -36,7 +36,10 @@ def tuzat(s):
     return re.sub(r'\{"q":\d+,(?:(?!\{"q":).)*?"en":"Full of sth".*?(?=\{"q":|</script>|$)', sav, s) if 0 else re.sub(r'\{"q":\d+,"stem":"Full of sth"(?:(?!\{"q":)[^\n])*', sav, s)
 if __name__ == '__main__':
     for f in ('lingvix-vocabulary/index.html', 'kutubxona/kitob/lx.json', 'ingliz-oyin.json'):
-        s = io.open(f, encoding='utf-8', newline='').read(); SON.clear(); n = tuzat(s)
+        if 'vocab' in f:
+            import vocabulary_bolish as VB   # so'zlar malumot/ da: yig'ib tuzatiladi, keyin qayta ajratiladi
+        s = VB.yigilgan() if 'vocab' in f else io.open(f, encoding='utf-8', newline='').read(); SON.clear(); n = tuzat(s)
         print(f, sum(SON.values()), dict(SON.most_common(200)) if 'vocab' in f else '')
         assert tuzat(n) == n, 'qayta ishlaganda o\'zgardi'
-        if '--sinov' not in sys.argv: io.open(f, 'w', encoding='utf-8', newline='').write(n)
+        if '--sinov' not in sys.argv and 'vocab' in f: VB.yoz(n)
+        elif '--sinov' not in sys.argv: io.open(f, 'w', encoding='utf-8', newline='').write(n)

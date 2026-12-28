@@ -135,8 +135,30 @@
     '.i18n-g button:hover{color:var(--acc,var(--accent,inherit))}' +
     '.i18n-g button[aria-pressed="true"]{background:var(--acct,var(--acc,var(--accent,#1f5fa8)));color:var(--accfg,var(--bg,#fff))}' +
     '.i18n-g button:focus-visible{outline:2px solid var(--acc,var(--accent,#1f5fa8));outline-offset:-3px}' +
+    '.i18n-g .i18n-n{display:none}.i18n-t{display:none}' +
+    /* telefon va planshet: har tugma kamida 44x44; tor ekranda sarlavhadagi tillar bitta tugmaga yig'iladi */
+    '@media (max-width:1080px),(pointer:coarse){.i18n-g button{min-width:44px!important;min-height:44px}}' +
+    '@media (max-width:600px){' +
+    '.i18n-y{position:relative}' +
+    '.i18n-y .i18n-t{display:grid;place-items:center;box-sizing:border-box;width:44px;height:44px;padding:0;border-radius:999px;border:1px solid var(--line2,var(--line,rgba(127,127,127,.4)));background:var(--card,transparent);color:var(--fg,inherit);font:700 12.5px/1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.02em;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}' +
+    '.i18n-y .i18n-t[aria-expanded="true"]{border-color:var(--acc,var(--accent,#ff8a4c));color:var(--acc,var(--accent,#ff8a4c))}' +
+    '.i18n-y .i18n-t:focus-visible{outline:2px solid var(--acc,var(--accent,#ff8a4c));outline-offset:2px}' +
+    '.i18n-y .i18n-g{display:none;position:absolute;z-index:70;right:0;top:calc(100% + 10px);width:176px;box-sizing:border-box;padding:6px;flex-direction:column;gap:2px;border-radius:18px!important;background:var(--i18n-fon,var(--card,#16181d));box-shadow:0 24px 60px -18px rgba(0,0,0,.6)}' +
+    '.i18n-y.i18n-o .i18n-g{display:flex}' +
+    '.i18n-y .i18n-g button{display:flex;align-items:center;gap:12px;width:100%;padding:0 12px!important;border:0!important;border-radius:12px;font-size:15px;text-align:left}' +
+    '.i18n-y .i18n-g .i18n-q{flex:none;width:30px;font-size:12px;opacity:.75}.i18n-y .i18n-g .i18n-n{display:block}' +
+    '}' +
     '@media print{.i18n-sw{display:none!important}}';
-  var group = null;
+  var group = null, toggle = null, uy = null;
+
+  function ochiq(o) {
+    if (!toggle) return;
+    uy.classList.toggle('i18n-o', o);
+    toggle.setAttribute('aria-expanded', o ? 'true' : 'false');
+    if (!o) return;
+    group.style.left = group.style.right = '';
+    if (group.getBoundingClientRect().left < 8) { group.style.left = '0'; group.style.right = 'auto'; }
+  }
 
   function buildSwitcher() {
     if (group) return;
@@ -162,7 +184,7 @@
     for (var i = 0; i < LANGS.length; i++) {
       var l = LANGS[i], b = document.createElement('button');
       b.type = 'button';
-      b.textContent = SHORT[l];
+      b.innerHTML = '<span class="i18n-q">' + SHORT[l] + '</span><span class="i18n-n">' + FULL[l] + '</span>';
       b.title = FULL[l];
       b.setAttribute('lang', HTML_LANG[l]);
       b.setAttribute('data-lang', l);
@@ -170,15 +192,34 @@
       b.addEventListener('click', onClick);
       group.appendChild(b);
     }
+    /* faqat sarlavha ichida yig'iladi: sahifa boshidagi alohida qatorda joy yetarli */
+    if (host.closest && host.closest('header,.top,.topbar')) {
+      uy = host;
+      host.className += ' i18n-y';
+      toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'i18n-t';
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.addEventListener('click', function () { ochiq(!uy.classList.contains('i18n-o')); });
+      document.addEventListener('click', function (e) { if (!uy.contains(e.target)) ochiq(false); }, true);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && uy.classList.contains('i18n-o')) { ochiq(false); toggle.focus(); } });
+      host.appendChild(toggle);
+    }
     host.appendChild(group);
   }
   function onClick(ev) {
     var l = ev.currentTarget.getAttribute('data-lang');
     if (l && l !== cur) set(l, true);
+    ochiq(false);
   }
   function syncSwitcher() {
     if (!group) return;
     group.setAttribute('aria-label', t('sw.label'));
+    if (toggle) {
+      toggle.textContent = SHORT[cur];
+      toggle.title = t('sw.label') + ': ' + FULL[cur];
+      toggle.setAttribute('aria-label', toggle.title);
+    }
     var bs = group.getElementsByTagName('button');
     for (var i = 0; i < bs.length; i++) {
       bs[i].setAttribute('aria-pressed', bs[i].getAttribute('data-lang') === cur ? 'true' : 'false');

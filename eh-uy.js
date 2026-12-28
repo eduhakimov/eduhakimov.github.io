@@ -59,6 +59,8 @@
       "#eh-uy span{max-width:0;opacity:0;white-space:nowrap;transition:max-width .25s,opacity .2s,margin .25s}" +
       "#eh-uy:hover,#eh-uy:focus-visible{background:rgba(20,22,26,.94);border-color:#ff8a4c;outline:none}" +
       "#eh-uy:hover span,#eh-uy:focus-visible span{max-width:140px;opacity:1;margin-right:14px}" +
+      /* kurslar va Lingvix sarlavhasidagi kichik tugmalar: ko'rinishi o'zgarmaydi, bosiladigan joyi 44x44 px */
+      "@media (max-width:1080px),(pointer:coarse){:where(header,.topbar,.top,.ix-top) :where(.icon-btn){position:relative}:is(header,.topbar,.top,.ix-top) .icon-btn::after{content:'';position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:inherit}}" +
       "@media print{#eh-uy{display:none!important}}";
     document.head.appendChild(st);
     var a = document.createElement("a");
@@ -373,7 +375,7 @@
     document.head.appendChild(st);
     if (suzma) {
       st = document.createElement("style");
-      st.textContent = "#eh-kt{position:fixed;top:12px;right:14px;z-index:2147482990;width:40px;height:40px;padding:0;display:grid;place-items:center;border-radius:999px;border:1px solid rgba(127,127,127,.45);background:rgba(127,127,127,.2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:inherit;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.2)}#eh-kt:hover,#eh-kt:focus-visible{border-color:#ff8a4c;outline:none}#eh-kt svg{width:19px;height:19px}@media(max-width:700px){#eh-kt{top:68px;right:10px;width:36px;height:36px}}";
+      st.textContent = "#eh-kt{position:fixed;top:12px;right:14px;z-index:2147482990;width:40px;height:40px;padding:0;display:grid;place-items:center;border-radius:999px;border:1px solid rgba(127,127,127,.45);background:rgba(127,127,127,.2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:inherit;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.2)}#eh-kt:hover,#eh-kt:focus-visible{border-color:#ff8a4c;outline:none}#eh-kt svg{width:19px;height:19px}@media(max-width:700px){#eh-kt{top:68px;right:10px;width:36px;height:36px}}#eh-kt::after{content:'';position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%}";
       document.head.appendChild(st);
       b = document.createElement("button"); b.type = "button"; b.id = "eh-kt"; document.body.appendChild(b);
       /* Tugma sahifaning yopishqoq sarlavhasi bilan tekislanadi: keng ekranda sarlavha o'rtasida, tor ekranda sarlavhadan 8px pastda. */
@@ -383,8 +385,19 @@
           r = hs[i].getBoundingClientRect(); p = getComputedStyle(hs[i]).position;
           if (r.top <= 2 && r.height > 30 && r.height < 130 && r.width > innerWidth * 0.5 && (p === "sticky" || p === "fixed")) { h = r; break; }
         }
-        if (!h) { b.style.top = ""; return; }
-        b.style.top = Math.round(innerWidth <= 700 ? h.bottom + 8 : (h.height - b.offsetHeight) / 2) + "px";
+        b.style.top = h ? Math.round(innerWidth <= 700 ? h.bottom + 8 : (h.height - b.offsetHeight) / 2) + "px" : "";
+        /* sarlavhadagi biror tugma ustiga tushsa, uning ostiga suriladi */
+        var tg = document.querySelectorAll("button,a,.icon-btn,[role=button]"), k, q, t, tegdi;
+        for (k = 0; k < 4; k++) {
+          p = b.getBoundingClientRect(); tegdi = false;
+          for (i = 0; i < tg.length && !tegdi; i++) {
+            if (tg[i] === b || (tg[i].id || "").indexOf("eh-") === 0) { continue; }
+            q = tg[i].getBoundingClientRect(); t = q.top + scrollY;
+            if (!q.width || q.height > 80 || q.width > 240 || t > 200 || getComputedStyle(tg[i]).visibility === "hidden") { continue; }
+            if (q.left < p.right + 2 && q.right > p.left - 2 && t < p.bottom + 2 && t + q.height > p.top - 2) { b.style.top = Math.round(t + q.height + 8) + "px"; tegdi = true; }
+          }
+          if (!tegdi) { break; }
+        }
       };
       tekisla(); window.addEventListener("resize", tekisla); window.addEventListener("load", tekisla);
       setTimeout(tekisla, 600); setTimeout(tekisla, 2000);

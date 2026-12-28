@@ -8,6 +8,9 @@ ko'rsatiladi.
 Qo'shiladi: mualliflik meta teglari, har sahifada (c) yozuvi va bosh saytga havola, himoya skripti,
 "O'rganish > Platforma" bo'limida "Manbalar" bandi, LICENSE.txt.
 
+DIQQAT (2026-12-29): ochiq nusxa endi bo'laklangan (vocabulary_bolish.py, malumot/ papkasi) va kodi backupdan
+farq qiladi. Bu skript uni ustidan yozib yuboradi; kunlik so'z uchun splice46.py ishlatiladi.
+
 Ishga tushirish (repo ildizidan):
     python -X utf8 _manba/lingvix_tozalash.py <asl_lingvix.html>
 Natija: lingvix-vocabulary/index.html va lingvix-vocabulary/LICENSE.txt  (lingvix-vocabulary/sw.js alohida fayl, qo'lda yoziladi)

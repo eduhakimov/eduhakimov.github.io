@@ -9,7 +9,7 @@ POCHTA = "eduhakimov@gmail.com"
 
 # kalit: (uz, en, ru, zh)
 M = {
-    "title": ("Aloqa | Eduhakimov", "Contact | Eduhakimov", "Контакты | Eduhakimov", "联系方式 | Eduhakimov"),
+    "title": ("Aloqa: pochta, Telegram va xato haqida xabar | Eduhakimov", "Contact: email, Telegram and error reports | Eduhakimov", "Контакты: почта, Telegram и сообщения об ошибках | Eduhakimov", "联系方式：邮箱、Telegram 和错误反馈 | Eduhakimov"),
     "h1": ("Savol, taklif yoki xato haqida yozing", "Send a question, an idea or a mistake you found", "Напишите о вопросе, идее или ошибке", "欢迎来信提问、建议或指出错误"),
     "lead": ("Sayt muallifi: Bahtiyorjon Hakimov, Andijon davlat universiteti. O'zbek, rus yoki ingliz tilida yozishingiz mumkin.",
              "Site author: Bahtiyorjon Hakimov, Andijan State University. You can write in Uzbek, Russian or English.",

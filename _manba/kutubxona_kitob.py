@@ -15,9 +15,9 @@ with sync_playwright() as p:
     for l, n in (("index", "gm.json"), ("ru", "gm-ru.json")):
         g.goto(B + f"grammatika-metro/{l}.html"); g.wait_for_timeout(500)
         d = g.evaluate("({L:LESSONS.map(l=>{const {aud,...r}=l;return {...r,mn:MN[l.id]||''}}),N:Object.fromEntries(LINES.map(l=>[l.id,[l.n,l.t]])),T:TENSES.map(t=>[t.n,t.uz]),I:IRREG})"); yoz(n, d)
-    g.goto(B + "eduhakimov.github.io/lingvix-vocabulary/index.html"); g.wait_for_timeout(4000)
-    D = g.evaluate("""()=>{const J=i=>JSON.parse(document.getElementById(i).textContent),X=J('lexdata'),R=new Map(J('rudata').w.map(w=>[w[0]+'|'+w[1],w[2]])),I=new Map(X.w.map((w,i)=>[w[0]+'|'+w[1],i]));
-      return DATA.filter(x=>x.book.startsWith('Ustoz')).map(x=>({n:x.test_num,w:x.glossary.map(([e,u])=>{const k=e+'|'+u,i=I.get(k),z=i==null?[]:X.ex[i]||[];const q=x.questions.find(q=>q.en===e&&q.uz===u);return [e,i==null?'':X.w[i][2]||'',u,(q&&q.ru)||R.get(k)||'',z[0]||'',z[1]||'']}),q:x.questions.map(q=>[q.stem,Object.values(q.options),Object.keys(q.options).indexOf(q.answer),q.en])}))}"""); b.close()
+    import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from vocabulary_bolish import bloklar  # ma'lumot sahifada emas, malumot/ da
+    D = g.evaluate("""(M)=>{const J=i=>M[i],DATA=M.testdata,X=J('lexdata'),R=new Map(J('rudata').w.map(w=>[w[0]+'|'+w[1],w[2]])),I=new Map(X.w.map((w,i)=>[w[0]+'|'+w[1],i]));
+      return DATA.filter(x=>x.book.startsWith('Ustoz')).map(x=>({n:x.test_num,w:x.glossary.map(([e,u])=>{const k=e+'|'+u,i=I.get(k),z=i==null?[]:X.ex[i]||[];const q=x.questions.find(q=>q.en===e&&q.uz===u);return [e,i==null?'':X.w[i][2]||'',u,(q&&q.ru)||R.get(k)||'',z[0]||'',z[1]||'']}),q:x.questions.map(q=>[q.stem,Object.values(q.options),Object.keys(q.options).indexOf(q.answer),q.en])}))}""", bloklar()); b.close()
 son = [0, 0, 0]
 for x in D:
     n = len(x["q"]); t = [x["q"][i] for i in sorted({round(i * (n - 1) / 9) for i in range(10)})]; bor = {q[3] for q in t}; g = []

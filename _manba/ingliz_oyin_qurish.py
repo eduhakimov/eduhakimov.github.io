@@ -2,7 +2,10 @@
 # Manba: kutubxona/kitob/lx.json (o'zimizning lug'at kitobi) va Lingvix Vocabulary tarjimalari.
 import json, re, io
 K = json.load(io.open('kutubxona/kitob/lx.json', encoding='utf-8'))
-s = io.open('lingvix-vocabulary/index.html', encoding='utf-8').read()
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from vocabulary_bolish import yigilgan
+s = yigilgan()
 def tar(i):
     return json.loads(re.search(r'<script id="%s"[^>]*>(.*?)</script>' % i, s, re.S)[1])['w']
 qis = lambda t, b: re.split(r'[,;/，；、]', t)[0].strip()[:b + 1]
