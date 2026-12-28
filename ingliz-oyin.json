@@ -513,4 +513,7 @@
 ["desert", "sahro", "пустыня", "沙漠", "very dry sandy area"],
 ["extinct", "yo'q bo'lib ketgan", "потухший", "灭绝的", "no longer existing as a species"],
 ["recycle", "qayta ishlamoq", "рециркулировать", "回收利用", "process waste so it becomes useful"],
-["reuse", "qayta foydalanmoq", "снова использовать", "重复使用", "employ something again"]]
+["reuse", "qayta foydalanmoq", "снова использовать", "重复使用", "employ something again"],
+["floor", "pol", "пол", "地板", "surface you walk on; building level"],
+["fuss", "xavotir", "суматоха", "大惊小怪", "unnecessary excitement or worry"],
+["long", "uzun", "длинный", "长的", "great in length"]]
