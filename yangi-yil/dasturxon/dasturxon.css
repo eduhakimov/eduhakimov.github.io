@@ -34,3 +34,4 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 #uch{position:fixed;inset:0;z-index:70;background:#070a20}
 @media (max-width:760px){.nom b{max-width:30vw;font-size:15px}.soat{font-size:13.5px;padding:7px 10px}.soat small,#chaqir span{display:none}#dok{gap:1px}#dok button{min-width:57px;font-size:11.5px;padding:7px 3px 5px}#masshtab{bottom:calc(104px + env(safe-area-inset-bottom));right:8px}#yon{left:8px;right:8px;top:auto;width:auto!important;height:62vh;bottom:calc(92px + env(safe-area-inset-bottom))}#kat{height:46vh;bottom:calc(92px + env(safe-area-inset-bottom))}#buyumlar{grid-template-columns:repeat(4,1fr)}.kk{padding:24px 20px}.kk h1{font-size:24px}#tanlov{top:auto;bottom:calc(98px + env(safe-area-inset-bottom));width:max-content}}
 .ur{top:134px!important}
+#masshtab button[data-m="0"]{font-size:12.5px;letter-spacing:-.02em}
