@@ -39,6 +39,8 @@ T = {
  "full": ("Brauzer xotirasi to'ldi. Keraksiz kitobni o'chirib, qayta urinib ko'ring.", "Browser storage is full. Delete a book and try again.", "Память браузера заполнена. Удалите книгу и повторите.", "浏览器存储已满，请删除一本书后重试。"),
  "bad": ("Faylni ochib bo'lmadi. Boshqa nusxasini sinab ko'ring.", "The file could not be opened. Try another copy.", "Не удалось открыть файл. Попробуйте другую копию.", "无法打开文件，请尝试其他副本。"),
  "nodb": ("Brauzer saqlashga ruxsat bermayapti. Maxfiy (inkognito) rejimdan chiqib oching.", "The browser blocks storage. Open this page outside private mode.", "Браузер запрещает хранение. Откройте страницу вне приватного режима.", "浏览器禁止存储，请退出隐私模式后打开。"),
+ "hand": ("Panja: betni surish (M yoki probelni bosib turing)", "Hand: move the page (M or hold Space)", "Рука: двигать страницу (M или удерживайте пробел)", "抓手：移动页面（M 或按住空格）"),
+ "chap": ("O'ng betni chapga o'tkazish (U)", "Start the right page on the left (U)", "Правую страницу влево (U)", "将右页移到左侧（U）"),
  "close": ("Yopish", "Close", "Закрыть", "关闭"), "back": ("Javonga qaytish", "Back to shelf", "К полке", "返回书架"),
  "prev": ("Oldingi bet", "Previous page", "Предыдущая страница", "上一页"), "next": ("Keyingi bet", "Next page", "Следующая страница", "下一页"),
  "sel": ("Matn tanlash (V)", "Select text (V)", "Выбор текста (V)", "选择文字 (V)"), "pen": ("Qalam (P)", "Pen (P)", "Ручка (P)", "画笔 (P)"), "hi": ("Marker (H)", "Highlighter (H)", "Маркер (H)", "荧光笔 (H)"),
@@ -82,7 +84,7 @@ h = f'''<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="v
 <title data-i18n="kz.title">{S["title"][0]}</title>
 <meta name="description" data-i18n-attr="content:kz.desc" content="{e(S["desc"][0])}">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o'g'li"><link rel="canonical" href="{B}kutubxona/"><meta property="og:image" content="{B}logo/og-bosh.png">
-{pre}<link rel="stylesheet" href="zal.css?v=10"><link rel="icon" href="/favicon.ico" sizes="any">
+{pre}<link rel="stylesheet" href="zal.css?v=15"><link rel="icon" href="/favicon.ico" sizes="any">
 </head><body>
 {hd}
 <main class="wrap">
@@ -93,7 +95,7 @@ h = f'''<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="v
 <section class="kz-f">{"".join("<div>" + d("f%d" % i, "b") + d("f%dd" % i, "p") + "</div>" for i in (1, 2, 3))}</section>
 </main>
 <script>(window.I18N_D=window.I18N_D||[]).push({js(i18n)});window.KZ_T={js(TT)};window.KZ_DARS={js(DARS)};window.KZ_KAT={js({k[0]: [k[1][0], "kitob/#" + k[0]] for k in KAT})};</script>
-<script src="../i18n.js"></script><script src="../mavzu.js"></script><script type="module" src="zal.js?v=8"></script><script src="quti.js?v=4"></script>
+<script src="../i18n.js"></script><script src="../mavzu.js"></script><script type="module" src="zal.js?v=9"></script><script src="quti.js?v=7"></script><script src="ruxsat.js?v=2"></script>
 </body></html>
 '''
 io.open(os.path.join(ROOT, "kutubxona", "index.html"), "w", encoding="utf-8", newline="\n").write(h)
