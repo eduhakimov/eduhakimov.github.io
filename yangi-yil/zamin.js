@@ -1,0 +1,50 @@
+/* Zamin: dasturxon, ko'rpachalar, uy rejasi yoki hovli. Hamma xonada bir xil chiziladi, uni hech kim surolmaydi. */
+window.Zamin = (function () {
+  'use strict';
+  var Q = 480, B = 300;   // bir bo'lak dasturxon
+  var im = function (n, x, y, w, h, g) { return '<image href="' + Zamin.yol + n + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" preserveAspectRatio="none"' + (g ? ' transform="' + g + '"' : '') + '/>'; };
+  var r = function (x, y, w, h, f, q) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + f + '" ' + (q || '') + '/>'; };
+  var t = function (x, y, s, m) { return '<text x="' + x + '" y="' + y + '" font-family="Unbounded,Manrope,sans-serif" font-weight="700" font-size="' + s + '" fill="#f7f2e6" fill-opacity=".62">' + m + '</text>'; };
+  var tur = ['korpacha-anor.svg', 'korpacha-feruza.svg', 'korpacha-binafsha.svg'];
+  function dasturxon(n) {
+    var w = n * Q, x0 = -w / 2, s = '<rect x="' + (x0 - 14) + '" y="' + (-B / 2 - 14) + '" width="' + (w + 28) + '" height="' + (B + 28) + '" rx="10" fill="#000" fill-opacity=".34"/>', i;
+    for (i = 0; i < n; i++) s += im(tur[i % 3], x0 + i * Q + 5, -B / 2 - 186, Q - 10, 172) + im(tur[(i + 1) % 3], x0 + i * Q + 5, B / 2 + 14, Q - 10, 172);
+    s += im(tur[2], -B / 2 - 6, -86, B + 12, 172, 'translate(' + (x0 - 100) + ' 0) rotate(-90)') + im(tur[2], -B / 2 - 6, -86, B + 12, 172, 'translate(' + (-x0 + 100) + ' 0) rotate(90)');
+    for (i = 0; i < n; i++) s += im('dasturxon.svg', x0 + i * Q, -B / 2, Q + .6, B);
+    return s + '<rect x="' + x0 + '" y="' + -B / 2 + '" width="' + w + '" height="' + B + '" fill="none" stroke="#f6b93b" stroke-width="5"/>';
+  }
+  function xona(x, y, w, h, f, nom, naq) { return r(x, y, w, h, f) + (naq ? r(x, y, w, h, 'url(#' + naq + ')') : '') + t(x + 34, y + 66, 34, nom); }
+  function uy(n) {
+    var W = Math.max(n * Q + 760, 2700), x = -W / 2, y = -780, H = 1560, o = 1000, D = 'stroke="#e9e2cf" stroke-width="22" stroke-linejoin="round" fill="none"';
+    var k1 = Math.round(W * .36), k2 = Math.round(W * .64), s = '';
+    s += xona(x, y, W, H, '#5b4030', 'Mehmonxona', 'pol') + im('gilam-qizil.svg', -W / 2 + 90, -640, W - 180, 1280);
+    s += xona(x, y - o, k1, o, '#3d4a4f', 'Oshxona', 'kafel') + xona(x + k1, y - o, k2 - k1, o, '#4a3a2e', 'Dahliz', 'pol') + xona(x + k2, y - o, W - k2, o, '#2f4550', 'Hammom', 'kafel');
+    s += xona(x, y + H, k1, o, '#3b2f55', 'Yotoqxona', 'pol') + xona(x + k1, y + H, k2 - k1, o, '#26335c', 'O\'yin xonasi', 'pol') + xona(x + k2, y + H, W - k2, o, '#33503f', 'Bolalar xonasi', 'pol');
+    s += r(x + W, y, 520, H, '#26304f') + t(x + W + 34, y + 66, 34, 'Balkon');
+    // oshxona jihozi
+    s += r(x + 30, y - o + 100, 150, o - 140, '#c9b79a', 'rx="8"') + r(x + 46, y - o + 150, 118, 190, '#20232c', 'rx="10"') + [0, 1, 2, 3].map(function (i) { return '<circle cx="' + (x + 78 + (i % 2) * 54) + '" cy="' + (y - o + 198 + (i >> 1) * 92) + '" r="22" fill="none" stroke="#ff7a3a" stroke-width="6"/>'; }).join('') + r(x + 50, y - o + 430, 110, 150, '#e8edf3', 'rx="16"') + r(x + 64, y - o + 446, 82, 118, '#aeb8c6', 'rx="12"');
+    // eshiklar: devordagi ochiq joylar
+    var dev = 'M' + x + ' ' + (y - o) + 'H' + (x + W) + 'V' + y + 'M' + x + ' ' + (y - o) + 'V' + (y + H + o) + 'H' + (x + W) + 'V' + (y + H) + 'M' + x + ' ' + y + 'H' + (x + k1 - 260) + 'M' + (x + k1 - 90) + ' ' + y + 'H' + (x + (k1 + k2) / 2 - 130) + 'M' + (x + (k1 + k2) / 2 + 130) + ' ' + y + 'H' + (x + W)
+      + 'M' + (x + k1) + ' ' + (y - o) + 'V' + y + 'M' + (x + k2) + ' ' + (y - o) + 'V' + (y - 300) + 'M' + (x + k2) + ' ' + (y - 120) + 'V' + y
+      + 'M' + x + ' ' + (y + H) + 'H' + (x + k1 - 300) + 'M' + (x + k1 - 120) + ' ' + (y + H) + 'H' + (x + (k1 + k2) / 2 - 90) + 'M' + (x + (k1 + k2) / 2 + 90) + ' ' + (y + H) + 'H' + (x + k2 + 120) + 'M' + (x + k2 + 300) + ' ' + (y + H) + 'H' + (x + W) + 'M' + (x + k1) + ' ' + (y + H) + 'v' + o + 'M' + (x + k2) + ' ' + (y + H) + 'v' + o
+      + 'M' + (x + W) + ' ' + y + 'V' + (y + 560) + 'M' + (x + W) + ' ' + (y + H - 560) + 'V' + (y + H);
+    return s + '<path d="' + dev + '" ' + D + '/><path d="M' + (x + W) + ' ' + y + 'h520v' + H + 'h-520" ' + D.replace('22', '10') + ' stroke-dasharray="60 14"/>';
+  }
+  function hovli(n) {
+    var W = n * Q, L = -W / 2 - 900, R = W / 2 + 700, s = r(L - 2300, -2500, R - L + 4100, 5600, '#dfeaf6', 'rx="160"') + r(L - 2300, -2500, R - L + 4100, 5600, 'url(#qor)', 'rx="160"');
+    s += r(-W / 2 - 420, -560, W + 840, 1120, '#7a5233', 'rx="26"') + r(-W / 2 - 420, -560, W + 840, 1120, 'url(#pol)', 'rx="26"') + im('gilam-kok.svg', -W / 2 - 330, -480, W + 660, 960);
+    s += im('avtoturargoh.svg', L - 2000, -1000, 1800, 1120) + im('avtoturargoh.svg', L - 2000, 200, 1800, 1120) + im('yol.svg', L - 2300, -1500, R - L + 4100, 300);
+    s += im('hovuz-bog.webp', R + 250, -760, 1150, 940) + im('muz.svg', R + 200, 420, 1250, 812);
+    s += im('futbol-maydon.svg', -2050, 1250, 1950, 1256) + im('basketbol-maydon.svg', 200, 1300, 1750, 972);
+    [[-1500, -2100], [-900, -2200], [-200, -2080], [500, -2230], [1200, -2100], [1800, -2200], [-2300, 2200], [2250, 1500], [2300, 2300], [L + 150, 900], [R + 80, -1080]].forEach(function (p, i) { s += im(['daraxt-yashil.webp', 'buta.webp', 'daraxt-yashil.webp'][i % 3], p[0], p[1], 330, 330) + '<circle cx="' + (p[0] + 150) + '" cy="' + (p[1] + 140) + '" r="92" fill="#fff" fill-opacity=".72"/>'; });
+    return s + '<g style="mix-blend-mode:multiply">' + t(L - 1960, -1050, 60, '').replace('#f7f2e6', '#26304f') + '</g>';
+  }
+  var DEF = '<defs><pattern id="pol" width="240" height="60" patternUnits="userSpaceOnUse"><path d="M0 0H240M0 30H240M80 0V30M200 30V60" stroke="#000" stroke-opacity=".22" stroke-width="2" fill="none"/></pattern><pattern id="kafel" width="90" height="90" patternUnits="userSpaceOnUse"><path d="M0 0H90V90" stroke="#fff" stroke-opacity=".13" stroke-width="3" fill="none"/></pattern><pattern id="qor" width="420" height="420" patternUnits="userSpaceOnUse"><path d="M20 90q60-40 130 0M230 260q80-46 150 0M60 350q50-30 110 0" stroke="#b9cde4" stroke-width="7" stroke-linecap="round" fill="none"/></pattern></defs>';
+  function chegara(fon, n) { var W = n * Q; if (fon === 'uy') { var w = Math.max(W + 760, 2700); return [-w / 2 - 40, -1820, w + 620, 4200 - 560]; } if (fon === 'hovli') return [-W / 2 - 3200, -2500, W + 5700, 5600]; return [-W / 2 - 300, -380, W + 600, 760]; }
+  return {
+    yol: '../rasm/', Q: Q, B: B, chegara: chegara,
+    svg: function (fon, n) { var c = chegara(fon, n); return { c: c, s: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + c.join(' ') + '" width="' + c[2] + '" height="' + c[3] + '">' + DEF + (fon === 'uy' ? uy(n) : fon === 'hovli' ? hovli(n) : '') + dasturxon(n) + '</svg>' }; },
+    /* o'rinlar: har ko'rpachada uch kishi, chetlarda bittadan */
+    orinlar: function (n) { var o = [], i, j, x0 = -n * Q / 2; var tart = []; for (i = 0; i < n; i++) tart.push(i); tart.sort(function (a, b) { return Math.abs(a - (n - 1) / 2) - Math.abs(b - (n - 1) / 2); }); tart.forEach(function (i) { for (j = 0; j < 3; j++) { o.push([x0 + i * Q + 90 + j * 150, -B / 2 - 104]); o.push([x0 + i * Q + 90 + j * 150, B / 2 + 96]); } }); o.push([x0 - 100, 0], [-x0 + 100, 0]); return o; }
+  };
+})();

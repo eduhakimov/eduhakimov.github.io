@@ -12,7 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP_DIRS = {".git", "_arxiv", "_manba", "node_modules", "scripts", "data", "i18n", "_libs"}
 SKIP_FILES = {"offline.html", "404.html"}
 # Word ichidagi tor yon panel (add-in): u yerga suzuvchi tugmalar mos kelmaydi
-SKIP_PATHS = ("word/panel/",)
+SKIP_PATHS = ("word/panel/", "yangi-yil/dasturxon/", "yangi-yil/oyin/")  # oxirgi ikkitasi: butun ekranli ilova
 OK = ("mavzu.js", "eh-uy.js")
 
 def sahifalar():

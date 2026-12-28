@@ -1,0 +1,14 @@
+/* Yangi yil bo'limi: tungi ko'k, anor, zar va feruza (atlas ranglari) */
+:root{--tun:#0a0f2c;--tun2:#141a45;--sirt:#171d4a;--sirt2:#202760;--chiz:rgba(190,204,255,.16);--qor:#f7f2e6;--xira:#b3bbe0;--anor:#d4213f;--anor2:#ff5a5f;--zar:#f6b93b;--feruza:#38b8b0;--fd:"Unbounded","Unbounded zaxira","Manrope",sans-serif;--fb:"Manrope","Manrope zaxira",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;background:var(--tun);color:var(--qor);font:500 16px/1.5 var(--fb);-webkit-text-size-adjust:100%}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--zar);outline-offset:2px}
+.tg{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:11px 20px;border:0;border-radius:14px;background:var(--sirt2);color:var(--qor);font-weight:700;text-decoration:none;transition:filter .15s,transform .1s}
+.tg:hover{filter:brightness(1.14)}.tg:active{transform:scale(.97)}.tg:disabled{opacity:.5;cursor:default}
+.tg.a{background:linear-gradient(120deg,#c3173a,#e8463f 60%,#f28a3a);color:#fff}.tg.z{background:var(--zar);color:#241500}.tg.k{min-height:38px;padding:7px 13px;border-radius:11px;font-size:14.5px}
+.mx{display:block;width:100%;min-height:48px;padding:11px 14px;border:1.5px solid var(--chiz);border-radius:13px;background:rgba(6,9,30,.6);color:var(--qor)}.mx:focus{outline:0;border-color:var(--zar)}.mx::placeholder{color:#8089b5}
+.yz{display:block;margin:0 0 7px;font-weight:700;font-size:14.5px}
+.ur{position:fixed;left:50%;top:calc(76px + env(safe-area-inset-top));width:max-content;z-index:90;max-width:min(92vw,520px);transform:translateX(-50%);padding:12px 18px;border-radius:14px;background:var(--qor);color:#1a1433;font-weight:700;font-size:15px;box-shadow:0 14px 40px #0008;text-align:center}
+.svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.belgi{display:grid;place-items:center;border-radius:50%;overflow:hidden;background:var(--sirt2);font:800 20px/1 var(--fd);color:#fff;flex:none}.belgi img{width:100%;height:100%;object-fit:cover;display:block}.belgi img.b{width:78%;height:78%;object-fit:contain}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
