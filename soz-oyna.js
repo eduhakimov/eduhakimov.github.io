@@ -96,8 +96,9 @@
   }
   /* o'zbekcha yoki ruscha izoh ichidagi so'z inglizcha deb olinmasin: atrofdagi so'zlarning yarmidan ko'pi bazada bo'lishi kerak */
   function inglizcha(p, yoq) {   // yoq: so'zning o'zi topilmagan, faqat eng yaqin so'zlarga qaraladi
-    var b = p.n.parentNode.closest('p,li,td,th,h1,h2,h3,h4,.li,.q,.rule,.lsn-task,.opt,.kz-tl') || p.n.parentNode, s = b.matches('.kz-tl') ? p.n.data : b.textContent, i = Math.max(0, s.indexOf(p.n.data)) + p.a;
+    var b = p.n.parentNode.closest('p,li,td,th,h1,h2,h3,h4,.li,.q,.rule,.lsn-task,.opt,.kz-tl') || p.n.parentNode, s = b.matches('.kz-tl') || (p.n.data.match(/[A-Za-z']+/g) || []).length > 4 ? p.n.data : b.textContent, i = Math.max(0, s.indexOf(p.n.data)) + p.a;
     var L = (s.slice(Math.max(0, i - (yoq ? 32 : 90)), i + (yoq ? 44 : 110)).match(/[A-Za-z\u0400-\u04ff]+(?:['’ʻ‘][A-Za-z]+)*/g) || []).slice(1, -1); if (L.length < (yoq ? 1 : 3)) return true;
+    if (!yoq && (p.n.parentNode.textContent.match(/[A-Za-z\u0400-\u04ff]+/g) || []).length < 4) return true;   // alohida turgan so'z yoki ibora
     if (yoq) { L = L.filter(function (w) { return /^[a-z]..|[\u0400-\u04ff]/.test(w); }); if (!L.length) return true; }
     return L.filter(function (w) { return /^[A-Z]/.test(w) || top(w); }).length >= L.length * .55;
   }
