@@ -27,7 +27,7 @@ window.Bayram = (function () {
       for (var i = 0; i < L.length; i++) try {
         var P = 'xona/' + L[i].x, z = (await D.get(D.ref(db, P))).val(); if (!z || !z.info) continue; if (z.info.egasi === es) await D.set(D.ref(b2, P + '/info/egasi'), yangi);
         var y = {}, o = {}; ['mehmon', 'foto', 'narsa', 'tilak'].forEach(function (n) { var v = (z[n] || {})[es]; if (!v) return; if (!(z[n] || {})[yangi]) y[n] = v; o[P + '/' + n + '/' + es] = null; });
-        if (y.mehmon) await D.set(D.ref(db, P + '/mehmon/' + yangi), y.mehmon); for (var n of ['foto', 'narsa', 'tilak']) if (y[n]) for (var k of Object.keys(y[n])) await D.set(D.ref(db, P + '/' + n + '/' + yangi + '/' + k), y[n][k]).catch(function () { }); for (var q of Object.keys(o)) await D.remove(D.ref(db, q)).catch(function () { return D.remove(D.ref(b2, q)).catch(function () { }); });
+        if (y.mehmon) await D.set(D.ref(db, P + '/mehmon/' + yangi), y.mehmon); for (var n of ['foto', 'narsa', 'tilak']) if (y[n]) for (var k of Object.keys(y[n])) await D.set(D.ref(db, P + '/' + n + '/' + yangi + '/' + k), y[n][k]).catch(function (e) { console.warn(n, k, e.code); delete o[P + '/' + n + '/' + es]; }); for (var q of Object.keys(o)) await D.remove(D.ref(db, q)).catch(function () { return D.remove(D.ref(b2, q)).catch(function () { }); });
       } catch (e) { console.warn(L[i].x, e.code || e.message); } D.goOffline(b2); }
     localStorage.setItem('bayram.kochdi', '1'); await m[0].deleteApp(ap).catch(function () { });
   }
