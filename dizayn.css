@@ -96,7 +96,7 @@ a{color:var(--acct)}
 /* kurs kartochkalari (belgilash HTML'i o'zgarmagan: .kc .ki .km .kd .kt) */
 .kurslar{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:k}
 .kc{counter-increment:k;position:relative;display:flex;flex-direction:column;gap:8px;min-height:250px;padding:24px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--fg);text-decoration:none;box-shadow:var(--shadow);overflow:hidden;isolation:isolate;transition:transform .3s,border-color .3s}
-.kc::before{content:"0" counter(k);position:absolute;top:22px;right:66px;font:600 12px/1 var(--fd);color:var(--mut);letter-spacing:.06em}
+.kc::before{content:counter(k);position:absolute;top:22px;right:66px;font:600 12px/1 var(--fd);color:var(--mut);letter-spacing:.06em}
 .kc::after{content:"";position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);
   background:var(--card2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff6a2b' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") center/16px no-repeat;transition:.3s}
 .kc:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}
