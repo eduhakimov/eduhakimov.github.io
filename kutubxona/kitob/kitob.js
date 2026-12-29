@@ -159,8 +159,33 @@
     fl.style.transform = 'translateX(' + -pg * step + 'px)'; $('#n').textContent = (pg + 1) + ' / ' + N; var g = $('#r'); g.max = N; g.value = pg + 1; g.hidden = N < 2;
     $('#p').disabled = !cur && !pg; $('#x').disabled = cur === S.length - 1 && pg === N - 1; st.s = cur; st.p = pg; save();
   }
+  /* --- ikki ko'rinish (elektron va asl kitob) va javoblar. AS: asl nusxasi {b: bo'lim boshi betlari, f: alohida fayllari}. Javoblarni o'qituvchi yashirsa, tanlov shu qurilmada eslab qolinadi --- */
+  var AS = null, yp = false, ochiq = false, KN = { uz: ['Elektron kitob', 'Asl kitob', 'Javoblar', 'Yopish', 'Javoblarni yashirish', "Javoblarni ko'rsatish"], en: ['E-book', 'Original', 'Answers', 'Close', 'Hide the answers', 'Show the answers'], ru: ['Электронная', 'Оригинал', 'Ответы', 'Закрыть', 'Скрыть ответы', 'Показать ответы'], zh: ['电子版', '原版', '答案', '关闭', '隐藏答案', '显示答案'] }[lg];
+  var qs = D.createElement('div'); qs.className = 'qs'; qs.hidden = true; qs.innerHTML = '<span class="sg" role="group"><button type="button" aria-pressed="true">' + KN[0] + '</button><button type="button" id="asl" aria-pressed="false">' + KN[1] + '</button></span><button type="button" class="jv" id="jv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 10a4.500 4.500 0 100 9 4.500 4.500 0 000-9zM12 11.500L20 3.500M16 7.500l3 3"/></svg><span></span></button><button type="button" class="ib" id="jk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M10 5.200A9.500 9.500 0 0112 5c5 0 8.500 4 10 7a14 14 0 01-3 3.900M6.500 6.700A14 14 0 002 12c1.500 3 5 7 10 7a9.700 9.700 0 004.200-1M9.900 9.900a3 3 0 004.200 4.200"/></svg></button>';
+  $('.bar .nm').insertAdjacentElement('afterend', qs); var jv = $('#jv'), jk = $('#jk');
+  function yash() { try { return localStorage.getItem('eh.javob-yashir') === '1'; } catch (e) { return false; } }
+  /* asl nusxadagi joy: musbat son - bet, manfiy - alohida faylning raqami, 0 - yo'q */
+  function aslJoy() {
+    if (!AS) return 0; if (!cur) return 1; var b = AS.b[cur - 1]; if (!b) return AS.f && AS.f[cur - 1] ? -cur : 0;
+    var w = sp.getBoundingClientRect(), n = b, t = false; $$('.pn', fl).forEach(function (e, i) { var x = e.getBoundingClientRect().left; if (t || x > w.right - 8) return; n = +e.dataset.i || b + i; t = x >= w.left; }); return n;
+  }
+  function holat() {
+    var m = !!$('[data-q]', fl), y = yash(); $('.sg', qs).hidden = !aslJoy(); jv.hidden = !yp || !m || y; jk.hidden = !yp || !m; qs.hidden = $('.sg', qs).hidden && jk.hidden;
+    jv.setAttribute('aria-pressed', ochiq); $('span', jv).textContent = KN[ochiq ? 3 : 2]; jk.setAttribute('aria-pressed', y); jk.title = KN[y ? 5 : 4]; jk.setAttribute('aria-label', jk.title);
+  }
+  function togri(q) { return q.o ? [].concat(q.a).map(function (i) { return q.o[i]; }).join(' / ') : q.a[0]; }
+  function javoblar(on) {
+    ochiq = on; $$('.fx', fl).forEach(function (e) { e.remove(); });
+    if (on) $$('[data-q]', fl).forEach(function (w) { var q = A[w.dataset.q], x = D.createElement('span'); if (!q) return; x.className = 'fx nofx'; x.innerHTML = T('right') + ': <b>' + esc(togri(q)) + '</b>'; (w.classList.contains('q') ? w.lastElementChild : w).appendChild(x); });
+    else (st.c[cur] || []).forEach(function (k) { grade(k, true); }); holat(); fit(pg);
+  }
+  jv.onclick = function () { javoblar(!ochiq); };
+  jk.onclick = function () { try { if (yash()) localStorage.removeItem('eh.javob-yashir'); else localStorage.setItem('eh.javob-yashir', '1'); } catch (e) { /* xotira yopiq */ } javoblar(false); };
+  $('#asl').onclick = function () { var n = aslJoy(); if (n) location.href = '../#asl=' + id + (n > 0 ? '/' + n : '-' + -n); };
+  function pnga(k) { var e = $$('.pn', fl)[k]; if (!e || k < 1) return; pg = Math.max(0, Math.min(N - 1, Math.floor((e.getBoundingClientRect().left - fl.getBoundingClientRect().left + 4) / step))); put(); }   // asl kitobdan qaytganda o'sha bet
   function show(i, keep) {
-    cur = Math.max(0, Math.min(S.length - 1, i)); var s = S[cur]; $('#sec').textContent = cur ? (s.no ? s.no + '. ' : '') + s.t : T('cover'); fl.innerHTML = s.h(); back(); paint(); pop(); fit(keep || 0);
+    ochiq = false;
+    cur = Math.max(0, Math.min(S.length - 1, i)); var s = S[cur]; $('#sec').textContent = cur ? (s.no ? s.no + '. ' : '') + s.t : T('cover'); fl.innerHTML = s.h(); back(); paint(); pop(); holat(); fit(keep || 0);
     $$('img', fl).forEach(function (m) { if (!m.complete) m.onload = function () { fit(pg); }; }); history.replaceState(null, '', '#' + id + '/' + cur);
   }
   function turn(d) { if (d > 0) { if (pg < N - 1) { pg++; put(); } else if (cur < S.length - 1) show(cur + 1, 0); } else if (pg) { pg--; put(); } else if (cur) show(cur - 1, 'end'); pop(); }
@@ -172,11 +197,11 @@
     $$('.fx', box).forEach(function (e) { e.remove(); }); $$('.ok,.no', box).forEach(function (e) { e.classList.remove('ok', 'no'); });
     $$('[data-q]', box).forEach(function (w) {
       var k = w.dataset.q, q = A[k], good, right, E = $$('[data-k]', w); n++;
-      if (q.o) { var v = st.a[k]; good = v != null && v !== '' && (Array.isArray(q.a) ? q.a.indexOf(+v) >= 0 : +v === q.a); right = [].concat(q.a).map(function (i) { return q.o[i]; }).join(' / '); }
-      else if (q.m) { var L = q.a.map(function (x) { return x.split(/\s*,\s*/); }); good = L.some(function (x) { return x.every(function (y, i) { return nz(y) === nz(st.a[k + '.' + i]); }); }); right = q.a[0]; }
-      else { good = q.a.some(function (x) { return nz(x) === nz(st.a[k]); }); right = q.a[0]; }
+      right = togri(q); if (q.o) { var v = st.a[k]; good = v != null && v !== '' && (Array.isArray(q.a) ? q.a.indexOf(+v) >= 0 : +v === q.a); }
+      else if (q.m) { var L = q.a.map(function (x) { return x.split(/\s*,\s*/); }); good = L.some(function (x) { return x.every(function (y, i) { return nz(y) === nz(st.a[k + '.' + i]); }); }); }
+      else { good = q.a.some(function (x) { return nz(x) === nz(st.a[k]); }); }
       if (good) ok++; E.forEach(function (e) { if (e.dataset.o == null || e.classList.contains('on')) e.classList.add(good ? 'ok' : 'no'); });
-      var f = (good ? '' : T('right') + ': <b>' + esc(right) + '</b>') + (q.s || q.e ? (good ? '' : '<br>') + (q.s ? '“' + esc(q.s) + '” ' : '') + esc(q.e || '') : '');
+      var f = yash() ? '' : (good ? '' : T('right') + ': <b>' + esc(right) + '</b>') + (q.s || q.e ? (good ? '' : '<br>') + (q.s ? '“' + esc(q.s) + '” ' : '') + esc(q.e || '') : '');
       if (f) { var x = D.createElement('span'); x.className = 'fx nofx'; x.innerHTML = f; (w.classList.contains('q') ? w.lastElementChild : w).appendChild(x); }
     });
     $('.ch span', box).textContent = ok + ' / ' + n; if (!jim) { var c = st.c[cur] = st.c[cur] || []; if (c.indexOf(key) < 0) c.push(key); save(); fit(pg); }
@@ -188,7 +213,7 @@
     var b = e.target.closest('button,mark'); if (!b) return; var d = b.dataset;
     if (d.go) { if ($('#toc').open) $('#toc').close(); show(+d.go, 0); }
     else if (d.o != null) { st.a[d.k] = +d.o; save(); $$('[data-k="' + d.k + '"]', fl).forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.classList.remove('ok', 'no'); x.setAttribute('aria-pressed', on); }); }
-    else if (d.chk) grade(d.chk);
+    else if (d.chk) { if (ochiq) javoblar(false); grade(d.chk); }
     else if (d.rst) { Object.keys(st.a).forEach(function (k) { if (k.indexOf(d.rst + '.') === 0) delete st.a[k]; }); st.c[cur] = (st.c[cur] || []).filter(function (k) { return k !== d.rst; }); save(); show(cur, pg); }
     else if (b.tagName === 'MARK') pop({ i: +d.i });
   });
@@ -219,24 +244,21 @@
   var x0 = null, y0, t0; sp.addEventListener('touchstart', function (e) { x0 = e.touches.length === 1 && !e.target.closest('input,select') ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; t0 = Date.now(); }, { passive: true }); sp.addEventListener('touchend', function (e) { if (x0 == null || Date.now() - t0 > 600 || String(getSelection())) return; var d = e.changedTouches[0].clientX - x0, y = e.changedTouches[0].clientY - y0; if (Math.abs(d) > 50 && Math.abs(d) > 1.6 * Math.abs(y)) turn(d < 0 ? 1 : -1); }, { passive: true });
   var rw = innerWidth, rt; addEventListener('resize', function () { if (innerWidth === rw && D.activeElement && D.activeElement.matches('input')) return; rw = innerWidth; clearTimeout(rt); rt = setTimeout(function () { if (S.length) fit(); }, 120); });
   $$('[data-t]').forEach(function (e) { var v = T(e.dataset.t); if (e.dataset.a != null) { e.setAttribute('aria-label', v); e.title = v; } else e.textContent = v; }); q.placeholder = T('f'); q.setAttribute('aria-label', T('f'));
-  function start() {
-    var h = location.hash.slice(1).split('/'), nid = h[0], go = h[1] !== undefined && h[1] !== '' ? +h[1] : null; if (nid === id && S.length) { if (go !== null && go !== cur) show(go, 0); return; }
-    id = nid; S = []; var nm = Object.prototype.hasOwnProperty.call(B, id) ? B[id] : ''; ab.hidden = true; if (!nm) return yopiq(go);
+  var bkut = 0; function start() {
+    var h = location.hash.slice(1).split('/'), nid = h[0], bk = /^b(\d+)$/.exec(h[2] || ''), go = h[1] !== undefined && h[1] !== '' ? +h[1] : null; if (nid === id && S.length) { if (go !== null && go !== cur) show(go, 0); if (bk) pnga(+bk[1]); return; }
+    bkut = bk ? +bk[1] : 0; id = nid; S = []; var nm = Object.prototype.hasOwnProperty.call(B, id) ? B[id] : ''; AS = null; yp = false; qs.hidden = true; if (!nm) return yopiq(go);
     D.title = nm + ' | Eduhakimov'; och(nm, '../muqova/' + id + '.webp?v=2', '', go, function () { return SRC[id](); });
   }
   function yoq() { fl.innerHTML = '<p class="msg">' + T('none') + '</p><p class="msg"><a class="ib" href="../">' + T('shelf') + '</a></p>'; }
-  /* "Asl bet": shu bo'limning asl PDF beti o'qish zalida ochiladi (faqat muallif hisobida) */
-  var ab = D.createElement('button'), AS = null; ab.className = 'ib'; ab.type = 'button'; ab.id = 'asl'; ab.hidden = true; ab.textContent = { uz: 'Asl bet', en: 'Original', ru: 'Оригинал', zh: '原页' }[lg] || 'Asl bet'; $('#v').parentNode.insertBefore(ab, $('#v'));
-  ab.onclick = function () { location.href = '../#asl=' + id + '/' + (cur && AS.b[cur - 1] || 1); };
-  function aslbet() { var my = id; AS = null; ab.hidden = true; if (window.QUTI && QUTI.asl) QUTI.asl().then(function (j) { if (my === id && j && j.a[my]) { AS = j.a[my]; ab.hidden = false; } }).catch(function () { }); }
-  if (window.QUTI && QUTI.ozgardi) QUTI.ozgardi(function (m) { if (m) aslbet(); else ab.hidden = true; });
-  function yopiq(go) {   // o'z kitobimiz emas: muallifning yopiq to'plamidan so'raladi. Nomi sahifa sarlavhasiga (statistikaga) chiqmaydi
+  function aslbet() { var my = id; AS = null; if (window.QUTI && QUTI.asl) QUTI.asl().then(function (j) { if (my === id && j && j.a[my]) { AS = j.a[my]; if (S.length) { holat(); fit(pg); } } }).catch(function () { }); }
+  if (window.QUTI && QUTI.ozgardi) QUTI.ozgardi(function (m) { if (m) aslbet(); else { AS = null; qs.hidden = true; } });
+  function yopiq(go) { yp = true;   // o'z kitobimiz emas: muallifning yopiq to'plamidan so'raladi. Nomi sahifa sarlavhasiga (statistikaga) chiqmaydi
     D.title = 'Eduhakimov'; $('#nm').textContent = $('#sec').textContent = ''; if (!window.QUTI || !/^[a-z0-9]{1,12}$/.test(id)) return yoq(); aslbet();
     och('', '', '', go, function () { var my = id; return QUTI.kitob(id, function (n, j) { var m = $('.msg', fl); if (my === id && m) m.textContent = T('load') + ' ' + n + ' / ' + j; }).then(function (k) { return k && { nm: k.m.n, man: k.m.m, cov: 'data:image/webp;base64,' + k.m.w, L: YO[k.m.f](k.d, k.rasm) }; }); });
   }
   function och(nm, cov, man, go, olib) {
     $('#nm').textContent = nm; st = load('eh.kitob.' + id, {}); st.a = st.a || {}; st.h = st.h || {}; st.c = st.c || {}; fl.innerHTML = '<p class="msg">' + T('load') + '</p>';
-    var my = id; olib().then(function (L) { if (my !== id) return; if (!L) return yoq(); if (L.L) { nm = L.nm; man = L.man; cov = L.cov; L = L.L; $('#nm').textContent = nm; } S = [{ no: '', t: nm, h: function () { return '<img class="cov" src="' + cov + '" alt=""><h1>' + esc(nm) + '</h1>' + (man ? '<p class="sub">' + esc(man) + '</p>' : '') + '<ol class="toc">' + toc(-1) + '</ol>'; } }].concat(L); var same = go === null || go === st.s; show(go === null ? st.s || 0 : go, same ? st.p || 0 : 0); (D.fonts && D.fonts.ready || Promise.resolve()).then(function () { fit(pg); }); })
+    var my = id; olib().then(function (L) { if (my !== id) return; if (!L) return yoq(); if (L.L) { nm = L.nm; man = L.man; cov = L.cov; L = L.L; $('#nm').textContent = nm; } S = [{ no: '', t: nm, h: function () { return '<img class="cov" src="' + cov + '" alt=""><h1>' + esc(nm) + '</h1>' + (man ? '<p class="sub">' + esc(man) + '</p>' : '') + '<ol class="toc">' + toc(-1) + '</ol>'; } }].concat(L); var same = go === null || go === st.s; show(go === null ? st.s || 0 : go, same && !bkut ? st.p || 0 : 0); (D.fonts && D.fonts.ready || Promise.resolve()).then(function () { fit(pg); if (bkut) pnga(bkut); bkut = 0; }); })
       .catch(function (e) { console.error(e); fl.innerHTML = '<p class="msg">' + T('err') + '</p><p class="msg"><button type="button" class="ib" id="ag">' + T('again') + '</button></p>'; $('#ag').onclick = function () { id = ''; start(); }; });
   }
   if (window.QUTI) QUTI.ozgardi(function () { if (!Object.prototype.hasOwnProperty.call(B, id)) location.reload(); });   // hisob almashdi
