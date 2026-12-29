@@ -16,7 +16,7 @@
   function ish(m, f) { return baza().then(function (d) { return new Promise(function (ok, yoq) { var t = d.transaction('q', m), q = f(t.objectStore('q')); t.oncomplete = function () { ok(q.result); }; t.onerror = t.onabort = function () { yoq(t.error); }; }); }); }
   function ol(k) { return ish('readonly', function (s) { return s.get(k); }).catch(function () { return null; }); }
   function qoy(k, v) { return ish('readwrite', function (s) { return s.put(v, k); }).then(function () { bel('bor', '1'); }).catch(function () { /* joy yo'q yoki maxfiy rejim: internetdan o'qiladi */ }); }
-  function ochir() { return ish('readwrite', function (s) { return s.clear(); }).then(function () { bel('bor', ''); }); }
+  function ochir() { if (window.KZ_AUDIO) KZ_AUDIO.tozala().catch(function () { }); return ish('readwrite', function (s) { return s.clear(); }).then(function () { bel('bor', ''); }); }
   /* --- hisob --- */
   var hal, kim = new Promise(function (ok) {   // true: muallif; false: kirmagan yoki boshqa hisob; null: aniqlab bo'lmadi (internet yo'q)
     function hukm(v) { if (hal === undefined) { hal = v; ok(v === null ? null : v === 2); return true; } return false; }   // 2: muallif, 1: boshqa hisob, 0: kirmagan
@@ -168,7 +168,7 @@
     b.appendChild(el('span', '', (KO[l] || KO.uz)[n])); if (f.call) { b.type = 'button'; b.onclick = f; } else b.href = f; return b;
   }
   function top(id) {   // xx-12: ko'p faylli to'plamning 12-fayli
-    if (!ASL) return null; var x = ASL.j.k.filter(function (k) { return k.id === id; })[0], m = /^([a-z0-9]+)-(\d+)$/.exec(id), a = ASL.j.a[id], u = 'kitob/#' + id + '/'; if (x) return { n: x.n, p: x.p, jav: x.j };
+    if (!ASL) return null; var x = ASL.j.k.filter(function (k) { return k.id === id; })[0], m = /^([a-z0-9]+)-(\d+)$/.exec(id), a = ASL.j.a[id], u = 'kitob/#' + id + '/'; if (x) return { n: x.n, p: x.p, jav: x.j, au: x.au };
     if (a) return { n: a.n, p: a.p, jav: a.j, el: { u: u, k: id, b: a.b } }; a = m && ASL.j.a[m[1]]; return a && a.f && a.f[m[2] - 1] ? { n: a.n + ' ' + m[2], p: a.f[m[2] - 1], el: { u: 'kitob/#' + m[1] + '/', k: m[1], b: [], s: +m[2] } } : null;
   }
   function kartalar(g, l) {
@@ -186,7 +186,7 @@
     if (!ASL.f[x.p[0]]) bor(0, x.p[1]);
     fayl(x.p, 'application/pdf', bor, tox).then(function (f) {
       if (tox.t) return; if (hal === 0 || hal === 1) return yop();
-      return zal().then(function (Z) { return Z.och({ id: id, n: x.n, f: f, bet: bet, qayt: qayt, jav: x.jav, el: x.el, ok: function () { yop(); bormi(); } }); });
+      return zal().then(function (Z) { return Z.och({ id: id, n: x.n, f: f, bet: bet, qayt: qayt, jav: x.jav, el: x.el, au: x.au, ok: function () { yop(); bormi(); } }); });
     }).catch(function (e) { if (tox.t) return; tox.t = 1; console.error(e.message); if (!d.open) d.showModal(); h.textContent = L.x; b.hidden = s.hidden = z.hidden = true; t.textContent = L.q; t.onclick = function () { d.remove(); och(id, bet, qayt); }; d.oncancel = function () { d.remove(); if (qayt) location.replace(qayt); }; });
   }
   function zal() { return new Promise(function (ok, yoq) { var n = 0; (function k() { if (window.__kz && __kz.och) ok(__kz); else if (++n > 150) yoq(new Error('zal')); else setTimeout(k, 100); })(); }); }

@@ -4,7 +4,7 @@
    - Hech qachon ochilmagan sahifa: offline.html (unda saqlangan sahifalar ro'yxati bor).
    Audio, video, PDF va katta ma'lumot fayllari saqlanmaydi. O'z sw.js i bor bo'limlar (tez-yozish, lingvix) bunga kirmaydi.
    Kesh nomini o'zgartirsangiz, eskisi o'chadi. Boshqa bo'limlarning keshiga tegilmaydi (nomi "hb-" bilan boshlanmaydi). */
-var V = "hb-offline-v7", SAHIFA = "hb-sahifa-v2", FAYL = "hb-fayl-v2", BIZ = [V, SAHIFA, FAYL];
+var V = "hb-offline-v7", SAHIFA = "hb-sahifa-v2", FAYL = "hb-fayl-v2", PDFJS = "hb-pdfjs-4.10.38", BIZ = [V, SAHIFA, FAYL, PDFJS];
 var ASOS = ["/offline.html", "/kochish.js", "/fonts/fonts.css", "/fonts/manrope-latin.woff2"];
 var SAHIFA_SONI = 80, FAYL_SONI = 400, KUT = 8000;
 
@@ -71,8 +71,18 @@ function fayl(e, ozgarmas) {
   return tarmoq().catch(function () { return caches.open(FAYL).then(function (c) { return c.match(k); }).then(function (r) { return r || Response.error(); }); });
 }
 
+/* O'qish zali kitobni pdf.js bilan chizadi: manzilida versiyasi bor, o'zgarmaydi. Bir marta olingani saqlanadi, kitob internetsiz ham ochiladi */
+function pdfjs(e) {
+  return caches.open(PDFJS).then(function (c) {
+    return c.match(e.request.url).then(function (r) {
+      return r || fetch(e.request).then(function (r) { if (r.status === 200 && r.type === "cors") { e.waitUntil(c.put(e.request.url, r.clone()).catch(function () { /* joy qolmagan */ })); } return r; });
+    });
+  });
+}
+
 self.addEventListener("fetch", function (e) {
   var r = e.request, u = new URL(r.url);
+  if (r.method === "GET" && r.url.indexOf("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/") === 0 && !r.headers.get("range")) { e.respondWith(pdfjs(e)); return; }
   if (r.method !== "GET" || u.origin !== location.origin || r.headers.get("range")) { return; }
   if (u.pathname.indexOf("/__/") === 0) { return; }   // Google kirish oynasi: keshlanmaydi
   if (r.mode === "navigate") { e.respondWith(sahifa(e)); return; }
