@@ -54,7 +54,7 @@ if (location.protocol === "http:" && /(^|\.)eduhakimov\.uz$/.test(location.hostn
   function toza(r) {
     r.querySelectorAll('a[href]').forEach(function (a) {
       var h = a.getAttribute('href'); if (/^(blob|data|#)/.test(h)) return;
-      if (a.origin === location.origin && (/\.(pdf|epub|djvu)(\?|#|$)/i.test(h) || (a.hasAttribute('download') && (M.test(h) || a.matches('.dl'))))) a.classList.add('eh-yoq');
+      if (!a.hasAttribute('data-erkin') && a.origin === location.origin && (/\.(pdf|epub|djvu)(\?|#|$)/i.test(h) || (a.hasAttribute('download') && (M.test(h) || a.matches('.dl'))))) a.classList.add('eh-yoq');
     });
     r.querySelectorAll('button').forEach(function (b) { if (/(^|\s)([\w-]*-cp|cp|l\d+-copy)(\s|$)/.test(b.className) || b.getAttribute('data-a') === 'nusxa' || (b.hasAttribute('data-copy') && !/natija|result|результат|结果/i.test(b.textContent))) b.classList.add('eh-yoq'); });
     r.querySelectorAll('video,audio').forEach(function (v) { v.setAttribute('controlslist', 'nodownload'); if (v.tagName === 'VIDEO') v.disablePictureInPicture = true; });

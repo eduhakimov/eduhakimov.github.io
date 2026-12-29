@@ -158,7 +158,7 @@
   }
   function band() {   // odam yozyapti, tinglayapti yoki oyna ochiq: xalaqit bermaymiz
     var a = document.activeElement;
-    return document.visibilityState !== 'visible' || document.fullscreenElement || document.pointerLockElement || ijro() || document.querySelector('dialog[open],[aria-modal="true"]') ||
+    return document.visibilityState !== 'visible' || window.TAKLIF || document.fullscreenElement || document.pointerLockElement || ijro() || document.querySelector('dialog[open],[aria-modal="true"]') ||
       (a && (/^(INPUT|TEXTAREA|SELECT|IFRAME)$/.test(a.tagName) || a.isContentEditable));
   }
   function urin(n) { if (!kerak()) return; if (!window.SSO || !SSO.signIn || band()) { if (n < 6) setTimeout(function () { urin(n + 1); }, 20000); return; } korsat(); }

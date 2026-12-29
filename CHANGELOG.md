@@ -1,5 +1,11 @@
 # O'zgarishlar tarixi
 
+## 2026-12-29
+- Yangi: Neon oyna (`/neon-oyna/`), Chrome uchun yangi oyna kengaytmasi: 25 fon, 8 yorliq uslubi, taymer, vazifalar, yozuvlar, ob-havo, kun so'zi, ingliz tili vidjeti (280 savol, 519 so'z), brauzer ramkasi rangi; telefon uchun 2 ta ekran foni. Sahifa 4 tilda.
+- Bosh sahifada yangi yil dasturxoniga taklif banneri (`taklif.js`): 9 soniya, kuniga bir marta, 5-yanvargacha.
+- Sayt o'z manzilida: eduhakimov.uz. Eski havolalar o'zi yo'naltiriladi.
+- Yangi yil dasturxoni va shousi (`/yangi-yil/`).
+
 ## 2026-12-25
 - Matndagi xato haqida xabar: matnni belgilab Ctrl+Enter (telefonda chiqadigan tugma), hamma saytda, 4 tilda. Skript: `xato-xabari.js`, ro'yxat: `/boshqaruv/xatolar/` (faqat muallif).
 - Tezlik: shriftlar Google'dan emas, saytning o'zidan yuklanadi (190 ga yaqin sahifa); fasl animatsiyasi sahifa ochilgandan keyin boshlanadi va telefonda yengil ishlaydi.
