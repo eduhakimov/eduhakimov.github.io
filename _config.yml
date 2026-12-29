@@ -1,0 +1,2 @@
+# Jekyll "_" bilan boshlangan papkalarni chiqarmaydi; "__" Google kirish oynasining yordamchi sahifalari (eduhakimov.uz/__/auth/handler)
+include: ["__"]

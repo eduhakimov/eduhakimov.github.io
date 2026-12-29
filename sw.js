@@ -4,7 +4,7 @@
    - Hech qachon ochilmagan sahifa: offline.html (unda saqlangan sahifalar ro'yxati bor).
    Audio, video, PDF va katta ma'lumot fayllari saqlanmaydi. O'z sw.js i bor bo'limlar (tez-yozish, lingvix) bunga kirmaydi.
    Kesh nomini o'zgartirsangiz, eskisi o'chadi. Boshqa bo'limlarning keshiga tegilmaydi (nomi "hb-" bilan boshlanmaydi). */
-var V = "hb-offline-v6", SAHIFA = "hb-sahifa-v2", FAYL = "hb-fayl-v2", BIZ = [V, SAHIFA, FAYL];
+var V = "hb-offline-v7", SAHIFA = "hb-sahifa-v2", FAYL = "hb-fayl-v2", BIZ = [V, SAHIFA, FAYL];
 var ASOS = ["/offline.html", "/kochish.js", "/fonts/fonts.css", "/fonts/manrope-latin.woff2"];
 var SAHIFA_SONI = 80, FAYL_SONI = 400, KUT = 8000;
 
@@ -74,6 +74,7 @@ function fayl(e, ozgarmas) {
 self.addEventListener("fetch", function (e) {
   var r = e.request, u = new URL(r.url);
   if (r.method !== "GET" || u.origin !== location.origin || r.headers.get("range")) { return; }
+  if (u.pathname.indexOf("/__/") === 0) { return; }   // Google kirish oynasi: keshlanmaydi
   if (r.mode === "navigate") { e.respondWith(sahifa(e)); return; }
   if (/^\/fonts\/.*\.woff2$/.test(u.pathname)) { e.respondWith(fayl(e, true)); return; }
   if (/^\/lingvix-listening\/daraja\//.test(u.pathname)) { e.respondWith(fayl(e, true)); return; }   // manzilida ?v= bor: yangilansa, manzili ham yangilanadi
