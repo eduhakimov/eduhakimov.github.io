@@ -1,7 +1,7 @@
 # O'zgarishlar tarixi
 
 ## 2026-12-29
-- Yangi: Neon oyna (`/neon-oyna/`), Chrome uchun yangi oyna kengaytmasi: 25 fon, 8 yorliq uslubi, taymer, vazifalar, yozuvlar, ob-havo, kun so'zi, ingliz tili vidjeti (280 savol, 519 so'z), brauzer ramkasi rangi; telefon uchun 2 ta ekran foni. Sahifa 4 tilda.
+- Yangi: Neon oyna (`/neon-oyna/`), Chrome uchun yangi oyna kengaytmasi: 25 fon, 8 yorliq uslubi, taymer, vazifalar, yozuvlar, ob-havo, kun so'zi, ingliz tili vidjeti (280 savol, 519 so'z), bitta rang bilan neon va brauzer ramkasi birga o'zgaradi; telefon uchun 2 ta ekran foni. Sahifa 4 tilda.
 - Bosh sahifada yangi yil dasturxoniga taklif banneri (`taklif.js`): 9 soniya, kuniga bir marta, 5-yanvargacha.
 - Sayt o'z manzilida: eduhakimov.uz. Eski havolalar o'zi yo'naltiriladi.
 - Yangi yil dasturxoni va shousi (`/yangi-yil/`).
