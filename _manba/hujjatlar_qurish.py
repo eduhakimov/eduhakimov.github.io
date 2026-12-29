@@ -79,7 +79,7 @@ UI = {
 
 def yangila(s, slug, exe):
     """Eski tarqatish usuli (GitHub, Releases, ZIP, PyInstaller, ochiq kod) haqidagi gaplarni hozirgi holatga keltiradi."""
-    sahifa = "https://eduhakimov.github.io/ishlar/d-%s.html" % slug
+    sahifa = "https://eduhakimov.uz/ishlar/d-%s.html" % slug
     yuk = ("Dastur sahifasini oching (%s) va “Yuklab olish” tugmasini bosing: " % sahifa)
     if slug in IKKI:      # o'rnatgichi ham, o'rnatmasdan ishlatiladigan fayli ham bor
         yuk = yuk.replace("Yuklab olish", "O‘rnatmasdan ishlatish")

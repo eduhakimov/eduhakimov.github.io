@@ -11,7 +11,7 @@ from xml.sax.saxutils import escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PARENT = os.path.dirname(ROOT)
-HOST = "https://eduhakimov.github.io"
+HOST = "https://eduhakimov.uz"
 
 SKIP_DIRS = {"scripts", "node_modules", "audio", "panel", "eski", "i18n", "data", "logo", "qidiruv", "pc", "img"}
 SKIP_SIBLINGS = {"eduhakimov.github.io", "eduhakimov.github.io-ru", "lingvix-reading-qoralama", "oquv-materiallar",

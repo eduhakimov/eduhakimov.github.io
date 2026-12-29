@@ -73,7 +73,7 @@ def himoya_kodi(nom, url, joy="left"):
 (function () {
   var NOM = %(nom)s, ASL = %(url)s, MUALLIF = %(muallif)s;
   var host = location.hostname;
-  var ruxsat = host === "eduhakimov.github.io" || host === "localhost" || host === "127.0.0.1";
+  var ruxsat = host === "eduhakimov.uz" || host === "eduhakimov.github.io" || host === "localhost" || host === "127.0.0.1";
   try { if (window.top !== window.self) { window.top.location = window.self.location.href; } } catch (e) { }
   function maydon(t) { return t && t.closest && t.closest("input,textarea,select,[contenteditable]"); }
   document.addEventListener("contextmenu", function (e) { if (!maydon(e.target)) { e.preventDefault(); } });
@@ -93,7 +93,7 @@ def himoya_kodi(nom, url, joy="left"):
     var u;
     try { u = new URL(a.getAttribute("href"), location.href); } catch (x) { return; }
     if ((u.protocol === "http:" || u.protocol === "https:") &&
-        u.hostname !== "eduhakimov.github.io" && u.hostname !== location.hostname) {
+        u.hostname !== "eduhakimov.uz" && u.hostname !== "eduhakimov.github.io" && u.hostname !== location.hostname) {
       a.target = "_blank";
       if (!/(^|\s)noopener(\s|$)/.test(a.rel || "")) { a.rel = ((a.rel || "") + " noopener").trim(); }
     }
@@ -110,7 +110,7 @@ def himoya_kodi(nom, url, joy="left"):
     }
     var a = document.createElement("a");
     a.className = "eh-mualliflik";
-    a.href = "https://eduhakimov.github.io/";
+    a.href = "https://eduhakimov.uz/";
     a.title = "Muallif: " + MUALLIF + ". Barcha huquqlar himoyalangan. Bosh sahifaga qaytish: eduhakimov.github.io";
     a.textContent = "\u00a9 2026 Hakimov B.M. \u00b7 Bosh sahifa";
     document.body.appendChild(a);
@@ -266,7 +266,7 @@ def yoz(yol, matn):
 
 
 def qur(i):
-    url = f"https://eduhakimov.github.io/{i['slug']}/"
+    url = f"https://eduhakimov.uz/{i['slug']}/"
     papka = os.path.join(SAYTLAR, i["slug"])
     os.makedirs(papka, exist_ok=True)
     with open(i["manba"], encoding="utf-8") as f:

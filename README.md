@@ -1,6 +1,6 @@
-# eduhakimov.github.io
+# eduhakimov.uz
 
-Sayt: https://eduhakimov.github.io
+Sayt: https://eduhakimov.uz
 
 ## Boshqaruv qo'llanmasi
 

@@ -1,4 +1,4 @@
-/* eduhakimov.github.io — foydalanish vaqti hisobi va "Google bilan kirish" eslatmasi. (c) Hakimov B.M.
+/* eduhakimov.uz — foydalanish vaqti hisobi va "Google bilan kirish" eslatmasi. (c) Hakimov B.M.
    eh-uy.js orqali hamma saytga ulanadi. Odamlar uchun tushuntirish: /maxfiylik/ ; natija: /statistika/ (faqat muallif).
 
    Nima sanaladi: sahifa ko'rinib turgan VA oxirgi 90 soniyada harakat bo'lgan (yoki video/audio ijro etilayotgan) vaqt.
@@ -133,7 +133,7 @@
     zh: { h: '请使用 Google 登录', p: '您目前以匿名身份浏览本站。现在我们请所有用户使用 Google 登录：', a: ['学习成绩保存在您自己的账号中', '可在手机或其他电脑上继续', '学习活动会以您的姓名统计，仅网站作者可见'], g: '使用 Google 登录', k: '以后再说', x: '关闭', m: '收集哪些信息？', q: '本站统计使用时长', z: '登录失败，请检查网络后重试。' }
   };
   function til() { var l = (document.documentElement.lang || '').slice(0, 2).toLowerCase(); if (!T[l]) l = ol('eduhakimov.lang'); return T[l] ? l : 'uz'; }
-  var MAX = 'https://eduhakimov.github.io/maxfiylik/'; if (MAHALLIY) MAX = '/maxfiylik/';
+  var MAX = 'https://eduhakimov.uz/maxfiylik/'; if (MAHALLIY) MAX = '/maxfiylik/';
 
   /* ---------- sahifa oxiridagi ochiq yozuv ---------- */
   function izoh() {

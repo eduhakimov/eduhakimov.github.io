@@ -10,7 +10,7 @@ import re, json, html, os, glob, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "_manba", "word-darslik", "_qismlar")
 OUT = os.path.join(ROOT, "word")
-SITE = "https://eduhakimov.github.io"
+SITE = "https://eduhakimov.uz"
 
 DARAJALAR = [
     (1, "Foydalanuvchi", "Interfeys, fayllar, matn, jadval va rasmlar bilan ishonchli ishlash.", ["a1", "a2", "a3"]),

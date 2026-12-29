@@ -1,4 +1,4 @@
-/* eduhakimov.github.io — rasm ko'rgich.
+/* eduhakimov.uz — rasm ko'rgich.
    Rasmga olib boradigan har qanday havola (<a href="...webp|png|jpg">) sahifa ichida ochiladi: oldingi/keyingi, pastki tasma,
    kattalashtirish, yopish. Yonma-yon turgan havolalar bitta to'plam bo'ladi, sahifaga hech narsa yozish shart emas.
    mavzu.js uni birinchi bosishda o'zi yuklaydi. */

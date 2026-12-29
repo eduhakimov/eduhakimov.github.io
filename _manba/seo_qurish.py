@@ -14,7 +14,7 @@ from urllib.parse import unquote, quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PARENT = os.path.dirname(ROOT)
-HOST = "https://eduhakimov.github.io/"
+HOST = "https://eduhakimov.uz/"
 RASM = HOST + "logo/og-bosh.png"
 TILLAR = ("uz", "en", "ru", "zh")
 TEGMA = ("ishlar/", "maxfiylik/", "statistika/", "lingvix-vocabulary/", "hujjat-ustasi/")

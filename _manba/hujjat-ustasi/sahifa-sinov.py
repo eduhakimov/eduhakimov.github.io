@@ -1,4 +1,4 @@
-"""Hujjat sahifalari sinovi: python -X utf8 sahifa-sinov.py <rasm papkasi> [--asos https://eduhakimov.github.io/]"""
+"""Hujjat sahifalari sinovi: python -X utf8 sahifa-sinov.py <rasm papkasi> [--asos https://eduhakimov.uz/]"""
 import sys, threading, functools, http.server, pathlib, json, re
 from playwright.sync_api import sync_playwright
 R = pathlib.Path(__file__).resolve().parents[2]; O = pathlib.Path(sys.argv[1]); O.mkdir(parents=True, exist_ok=True)
@@ -11,7 +11,7 @@ def tek(s, n):
     if not s: xato.append(n); print('XATO', n)
 M = {'title': {}, 'desc': {}, 'h1': {}}; manzil = {x['m'] for x in L}; kirish = {m: 0 for m in manzil}
 for x in L:
-    s = (R / 'hujjat-ustasi' / x['m'] / 'index.html').read_text(encoding='utf-8'); u = 'https://eduhakimov.github.io/hujjat-ustasi/' + x['m'] + '/'
+    s = (R / 'hujjat-ustasi' / x['m'] / 'index.html').read_text(encoding='utf-8'); u = 'https://eduhakimov.uz/hujjat-ustasi/' + x['m'] + '/'
     for k, q in (('title', r'<title>(.*?)</title>'), ('desc', r'name="description" content="(.*?)"'), ('h1', r'<h1>(.*?)</h1>')):
         v = re.search(q, s)[1]; tek(v not in M[k], f'{k} takror: {v}'); M[k][v] = 1
     tek(f'rel="canonical" href="{u}"' in s, 'canonical ' + x['m']); tek(json.loads(re.search(r'ld\+json">(.*?)</script>', s)[1])['itemListElement'][2]['item'] == u, 'json-ld ' + x['m'])

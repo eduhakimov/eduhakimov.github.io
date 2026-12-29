@@ -535,7 +535,7 @@ E = lambda s: html.escape(s, quote=True)
 BOSH = """<!doctype html>
 <html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} | Word darslik | Hakimov B.M.</title><meta name="description" content="{desc}">
-<link rel="canonical" href="https://eduhakimov.github.io/word/hujjatlar/{fayl_nomi}">
+<link rel="canonical" href="https://eduhakimov.uz/word/hujjatlar/{fayl_nomi}">
 <link rel="icon" href="../panel/belgi-32.png">
 
 <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/fonts/fonts.css">

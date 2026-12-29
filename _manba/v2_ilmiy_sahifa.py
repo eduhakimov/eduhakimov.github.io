@@ -60,7 +60,7 @@ html = ('<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="
         '<title data-i18n="ilm.title">Ilmiy ishlar – Hakimov Bahtiyorjon Muzaffar o\'g\'li | Andijon davlat universiteti</title>\n'
         '<meta name="description" data-i18n-attr="content:ilm.desc" content="Hakimov B.M. ilmiy ishlarining to\'liq ro\'yxati: 47 ta maqola va tezis, o\'quv qo\'llanma va dasturiy mahsulot guvohnomalari.">\n'
         '<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o\'g\'li"><meta name="copyright" content="(c) Hakimov B.M. Barcha huquqlar himoyalangan">\n'
-        '<link rel="canonical" href="https://eduhakimov.github.io/ilmiy-ishlar/"><meta property="og:image" content="https://eduhakimov.github.io/photo.jpg">\n'
+        '<link rel="canonical" href="https://eduhakimov.uz/ilmiy-ishlar/"><meta property="og:image" content="https://eduhakimov.uz/photo.jpg">\n'
         + TEMA_HEAD +
         '<style>.w{max-width:1040px;margin:0 auto;padding:44px 20px 64px}h1{margin:0 0 10px;font:800 clamp(30px,4.6vw,52px)/1.02 var(--fd);letter-spacing:-.03em}'
         '.sub{color:var(--mut);margin:0 0 26px;font-size:15.5px;line-height:1.6;max-width:760px}.pub{margin-bottom:16px}'

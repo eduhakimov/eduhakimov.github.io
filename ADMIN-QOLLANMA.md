@@ -3,7 +3,7 @@
 Bu fayl yangi Claude sessiyasi (boshqa hisob, boshqa kompyuter) saytni noldan, to'liq administrator sifatida davom ettirishi uchun. Foydalanuvchi yangi Claude'ga "ADMIN-QOLLANMA.md ni o'qib chiq va saytni to'liq tekshir" deydi. Repo ochiq, shuning uchun bu yerda parol, token yoki maxfiy kalit YO'Q va yozilmaydi.
 
 ## 1. Egasi va ish qoidalari
-- Egasi: Bahtiyorjon Hakimov (ADU o'qituvchisi). Sayt: https://eduhakimov.github.io (GitHub Pages, repo: `eduhakimov/eduhakimov.github.io`, shoxobcha `main`).
+- Egasi: Bahtiyorjon Hakimov (ADU o'qituvchisi). Sayt: https://eduhakimov.uz (GitHub Pages, repo: `eduhakimov/eduhakimov.github.io`, shoxobcha `main`).
 - Sayt ishlari faqat **eduhakimov@gmail.com** hisobi bilan bajariladi (GitHub, Google, YouTube).
 - Foydalanuvchi bilan **o'zbekcha**, "siz" deb, emojisiz gaplash. Bajarilgan ishni qisqa, aniq va halol hisobot qil: tekshirmagan narsangni "tekshirdim" dema.
 - Dizayn: tungi (dark) rejim, minimalistik, zamonaviy, gradientli; rang, shrift va joylashuvga alohida e'tibor. Topshirishdan oldin natijani brauzerda o'zing ko'rib tekshir.

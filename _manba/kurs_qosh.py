@@ -10,7 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = os.path.join(ROOT, "index.html")
 s = io.open(P, encoding="utf-8").read()
 for k in json.load(io.open(sys.argv[1], encoding="utf-8")):
-    url = "https://eduhakimov.github.io/%s/" % k["slug"]
+    url = "https://eduhakimov.uz/%s/" % k["slug"]
     if url in s:
         continue
     n, m, d = k["uz"]
@@ -30,7 +30,7 @@ for k in json.load(io.open(sys.argv[1], encoding="utf-8")):
             io.open(q, "w", encoding="utf-8", newline="\n").write(t)
 # darsliklar soni (faqat "Interaktiv darsliklar" bo'limidagi havolali kartochkalar)
 i = s.index('<section class="sec" id="darsliklar">'); j = s.index("</section>", i)
-n = s[i:j].count('<a class="kc" href="https://eduhakimov.github.io/')
+n = s[i:j].count('<a class="kc" href="https://eduhakimov.uz/')
 s = re.sub(r'<div><b>\d+</b><span data-i18n="idx.st.courses">', '<div><b>%d</b><span data-i18n="idx.st.courses">' % n, s, count=1)
 io.open(P, "w", encoding="utf-8", newline="\n").write(s)
 for c in (["_manba/v2_kurs_ikon.py"], ["_manba/i18n_qurish.py"], ["_manba/i18n_tekshir.py"]):

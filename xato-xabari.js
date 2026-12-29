@@ -1,4 +1,4 @@
-/* eduhakimov.github.io — matndagi xato haqida muallifga xabar berish. (c) Hakimov B.M.
+/* eduhakimov.uz — matndagi xato haqida muallifga xabar berish. (c) Hakimov B.M.
    eh-uy.js orqali hamma saytga ulanadi. Kompyuterda: matnni belgilab, Ctrl+Enter. Telefonda: belgilangach chiqadigan tugma.
    Sahifa oxirida qisqa eslatma ham turadi (bosilsa, oyna belgilanmagan holda ochiladi).
    Yoziladi (Firestore xatolar/{id}): sahifa manzili va nomi, belgilangan matn, uning atrofi, izoh, til, vaqt. Ism, email va qurilma raqami yozilmaydi.
@@ -190,7 +190,7 @@
     SSO.baza(':runQuery', { structuredQuery: { select: { fields: [{ fieldPath: 't' }] }, from: [{ collectionId: 'xatolar' }], where: { fieldFilter: { field: { fieldPath: 't' }, op: 'GREATER_THAN', value: { integerValue: String(o.k || 0) } } }, limit: 50 } }).then(function (a) {
       o.v = Date.now(); try { localStorage.setItem('__ehxa', JSON.stringify(o)); } catch (e) { }
       var n = a.filter(function (z) { return z.document; }).length; if (!n) return;
-      var b = el('a', '', n + (n === 50 ? '+ ' : ' ') + L().ya + ' · ' + L().oc); b.href = 'https://eduhakimov.github.io/boshqaruv/xatolar/'; b.id = 'eh-xato-m';
+      var b = el('a', '', n + (n === 50 ? '+ ' : ' ') + L().ya + ' · ' + L().oc); b.href = 'https://eduhakimov.uz/boshqaruv/xatolar/'; b.id = 'eh-xato-m';
       b.style.cssText = 'position:fixed;right:16px;top:84px;z-index:2147482980;max-width:calc(100vw - 32px);padding:14px 20px;border-radius:14px;background:linear-gradient(120deg,#ff6a2b,#ff9a4d);color:#1a0c05;font:700 15px/1.3 Manrope,system-ui,sans-serif;text-decoration:none;box-shadow:0 14px 34px -12px rgba(0,0,0,.6)';
       D.body.appendChild(b); setTimeout(function () { b.remove(); }, 12000);
     }).catch(function () { /* qoida hali yo'q yoki aloqa yo'q */ });

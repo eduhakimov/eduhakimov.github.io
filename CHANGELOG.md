@@ -29,7 +29,7 @@
 - Bosh sahifa: Google qidiruvi uchun kengaytirilgan profil (sarlavha, tavsif, JSON-LD, "Profil" bo'limi: kim, hozir nima qilmoqda, maqsad), barcha tarmoq havolalari sameAs'da; tarmoq va dasturlar uchun rasmiy logotiplar.
 
 ## 2026-12-10
-- Yangi loyiha: Tez yozish (klaviatura trenajyori: lotin, yangi alifbo, kirill) — alohida sayt eduhakimov.github.io/tez-yozish/, bosh sahifa va Ishlarim'da karta.
+- Yangi loyiha: Tez yozish (klaviatura trenajyori: lotin, yangi alifbo, kirill) — alohida sayt eduhakimov.uz/tez-yozish/, bosh sahifa va Ishlarim'da karta.
 - Lingvix: Day 32 ustoz ro'yxati (38 so'z).
 
 ## 2026-12-07
@@ -151,7 +151,7 @@
 - 2026-11-28 `fc095d0` Interaktiv darsliklar: Biznes jarayonlarini loyihalash va dasturlash
 - 2026-11-28 `e1aec98` sitemap: ilmiy-ishlar sahifasi qo'shildi
 - 2026-11-28 `8b851e4` Ilmiy ishlar alohida sahifaga, bosh sahifada umumlashma; interaktiv darsliklar ixcham ro'yxat
-- 2026-11-28 `51e527c` Lingvix Listening v1.0: ilova eduhakimov.github.io/lingvix-listening/ da
+- 2026-11-28 `51e527c` Lingvix Listening v1.0: ilova eduhakimov.uz/lingvix-listening/ da
 - 2026-11-28 `89fa7ba` Yuqori menyu bir qatorda; rasm atrofidagi belgilar yuqori panelga tegmaydi
 - 2026-11-28 `2157f57` Ingliz tili o'rganamiz: Lingvix, Lingvix Listening, Grammatika Metro
 - 2026-11-28 `7bca564` Rasm atrofida 7 ta dastur: Illustrator, Photoshop, Claude, After Effects, Word, Gemini, Figma - doira bo'ylab teng, yumaloq logolar

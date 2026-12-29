@@ -12,7 +12,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from listening_oqituvchi import APP, malumot  # noqa: E402
 
-URL = "https://eduhakimov.github.io/lingvix-listening/javoblar/"
+URL = "https://eduhakimov.uz/lingvix-listening/javoblar/"
 HA_YOQ = {"A": "YES", "B": "NO"}
 
 

@@ -52,7 +52,7 @@
     if (e === (SSO.user && SSO.user.email || '').toLowerCase()) { xabar('rx', 'Bu sizning hisobingiz: sizda hamma huquq bor.', 'xa'); return; }
     b.disabled = true; xabar('rx', 'Saqlanmoqda…');
     SSO.baza('/rollar/' + encodeURIComponent(e), { fields: { r: { stringValue: 'ustoz' }, n: { stringValue: n }, t: { integerValue: String(Date.now()) } } }, 'PATCH').then(function () {
-      $('em').value = $('is').value = ''; xabar('rx', e + " endi o'qituvchi. Unga eduhakimov.github.io/lingvix-listening/oqituvchi/ manzilini yuboring.", 'ok'); return oqi().catch(function () { });
+      $('em').value = $('is').value = ''; xabar('rx', e + " endi o'qituvchi. Unga eduhakimov.uz/lingvix-listening/oqituvchi/ manzilini yuboring.", 'ok'); return oqi().catch(function () { });
     }, function (x) { xabar('rx', xato(x), 'xa'); }).then(function () { b.disabled = false; });
   };
 

@@ -14,7 +14,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP = os.path.join(REPO, "lingvix-listening")
 KALIT = os.path.join(os.path.dirname(REPO), "lingvix-oqituvchi-kalit.txt")
 SHABLON = os.path.join(REPO, "_manba", "listening_oqituvchi.html")
-URL = "https://eduhakimov.github.io/lingvix-listening/oqituvchi/"
+URL = "https://eduhakimov.uz/lingvix-listening/oqituvchi/"
 NOMI = {"Pre-A1": "Starters", "A1": "Elementary", "A2": "Pre-intermediate",
         "B1": "Intermediate", "B2": "Upper-intermediate"}
 

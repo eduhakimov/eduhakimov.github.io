@@ -1,7 +1,7 @@
 // Har hujjatga alohida statik sahifa: node _manba/hujjat-ustasi/sahifa-yasa.js [--sinov]
 // Manba: shablonlar.js, katalog.js, ilmiy.js, manba.js va sahifa-matn.txt. Yasalgan sahifalarni qo'lda o'zgartirmang.
 // Yozadi: hujjat-ustasi/<manzil>/index.html, hujjat-ustasi/manzil.js, index.html dagi ro'yxat, sitemap-asosiy.xml, royxat.json (ichki qidiruv uchun).
-const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..', '..'), K = path.join(R, 'hujjat-ustasi'), HOST = 'https://eduhakimov.github.io/hujjat-ustasi/';
+const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..', '..'), K = path.join(R, 'hujjat-ustasi'), HOST = 'https://eduhakimov.uz/hujjat-ustasi/';
 for (const f of ['til', 'docx', 'shablonlar', 'manba', 'katalog', 'ilmiy', 'cv', 'cv-namuna']) require(path.join(K, f + '.js'));
 const e = s => String(s).replace(/[\ue000\ue001]/g, '').replace(/\ue002/g, '').replace(/\u2011/g, '-').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const bugun = new Date(Date.now() + 5 * 36e5).toISOString().slice(0, 10), kunS = s => s.split('-').reverse().join('.');
@@ -68,7 +68,7 @@ function sahifa(x) {
   const { k, man } = x, s = k.s, N = namuna(k), url = HOST + x.manzil + '/', bol = HU.BOLIM.find(b => b[0] === k.b)[1], app = '../#' + (s.galereya ? 'cv' : hash(k)), rasmiy = man.some(m => m.maqom === 'rasmiy');
   const sar = x.nom + (/word/i.test(x.nom) ? '' : x.nom.length < 46 ? ', Word shablon' : ' | Word');
   const tav = qisqa(k.q + ' ' + (/shablon/i.test(k.q) ? '' : "To'ldirilgan namuna matni" + (rasmiy ? ', qonuniy asosi' : ', yozilish tartibi') + ' va Word shablon.'), 158);
-  const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Eduhakimov', 'https://eduhakimov.github.io/'], ['Hujjat ustasi', HOST], [x.nom, url]].map((q, i) => ({ '@type': 'ListItem', position: i + 1, name: q[0], item: q[1] })) };
+  const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Eduhakimov', 'https://eduhakimov.uz/'], ['Hujjat ustasi', HOST], [x.nom, url]].map((q, i) => ({ '@type': 'ListItem', position: i + 1, name: q[0], item: q[1] })) };
   const qism = s.qism.map(q => ({ q, M: q.maydon.filter(m => (!m.v || m.v.includes(k.v)) && !m.hosila && m.tur !== 'rasm') })).filter(z => z.M.length);
   return `<!doctype html>
 <!-- Yasalgan sahifa: _manba/hujjat-ustasi/sahifa-yasa.js -->
@@ -80,7 +80,7 @@ function sahifa(x) {
 <meta name="description" content="${e(tav)}">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o'g'li">
 <link rel="canonical" href="${url}">
-<meta property="og:type" content="article"><meta property="og:site_name" content="Eduhakimov"><meta property="og:title" content="${e(x.nom)}"><meta property="og:description" content="${e(tav)}"><meta property="og:url" content="${url}"><meta property="og:image" content="https://eduhakimov.github.io/logo/og-bosh.png">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Eduhakimov"><meta property="og:title" content="${e(x.nom)}"><meta property="og:description" content="${e(tav)}"><meta property="og:url" content="${url}"><meta property="og:image" content="https://eduhakimov.uz/logo/og-bosh.png">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/<\//g, '<\\/')}</script>
 ${BOSH}
 <link rel="icon" href="/favicon.ico" sizes="any">

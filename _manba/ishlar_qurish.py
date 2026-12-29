@@ -3,7 +3,7 @@
 import html, json, os, re, sys
 
 OUT = sys.argv[1]  # .../eduhakimov.github.io/ishlar
-BASE = "https://eduhakimov.github.io/ishlar/"
+BASE = "https://eduhakimov.uz/ishlar/"
 GH = "https://github.com/eduhakimov/"
 MUALLIF = "Hakimov Bahtiyorjon Muzaffar o'g'li"
 TG = "https://t.me/IT_yangi_qadam"
@@ -13,11 +13,11 @@ e = html.escape
 ISHLAR = [
  # ---------------- Ta'lim platformalari
  dict(bolim="talim", slug="savodxonlik", nom="Kompyuter savodxonligi: 72 interaktiv dars", turi="ochiq",
-      havola="https://eduhakimov.github.io/savodxonlik/", repo=GH+"savodxonlik",
+      havola="https://eduhakimov.uz/savodxonlik/", repo=GH+"savodxonlik",
       qisqa="9 modul, 72 interaktiv dars: kompyuter qurilmalaridan Excel tahlilida yakuniy loyihagacha. Darslar videosi YouTube'da.",
       teg=["HTML", "JavaScript", "Interaktiv dars"]),
  dict(bolim="talim", slug="kompyuter-servis-laboratoriyasi", nom="Kompyuter servis laboratoriyasi", turi="ochiq",
-      havola="https://eduhakimov.github.io/servis-laboratoriya/", repo=GH+"servis-laboratoriya",
+      havola="https://eduhakimov.uz/servis-laboratoriya/", repo=GH+"servis-laboratoriya",
       qisqa="Kompyuter qurilmalari va ularga xizmat ko'rsatishni o'rgatadigan oflayn o'quv platformasi, 480 dan ortiq qurilmadan iborat 3D atlas bilan.",
       teg=["HTML", "Three.js", "3D", "Oflayn"],
       nima="Bitta HTML fayldan iborat o'quv platformasi: internet va o'rnatish talab qilinmaydi, brauzerda ochiladi. Kompyuter tuzilishi, qismlari, yig'ish va nosozliklarni topishni bosqichma-bosqich o'rgatadi.",
@@ -30,11 +30,11 @@ ISHLAR = [
                  ("Uch darajali ta'lim", "Bitta mavzu boshlovchi, o'rta va ilg'or o'quvchi uchun alohida chuqurlikda yoritiladi.")],
       holat="7.38 versiya. Darslarda ishlatilmoqda.", sabab="o'quv materiali"),
  dict(bolim="talim", slug="grammatika-metro", nom="Grammatika Metro", turi="ochiq",
-      havola="https://eduhakimov.github.io/grammatika-metro/", repo=GH+"grammatika-metro",
+      havola="https://eduhakimov.uz/grammatika-metro/", repo=GH+"grammatika-metro",
       qisqa="Ingliz tili grammatikasini o'zbek tilida bekatma-bekat o'rgatadigan platforma: 14 yo'nalish, 43 dars, 231 mashq.",
       teg=["HTML", "JavaScript", "Ingliz tili"]),
  dict(bolim="talim", slug="lingvix", nom="Lingvix Vocabulary: test va lug'at platformasi", turi="ochiq",
-      havola="https://eduhakimov.github.io/lingvix-vocabulary/", repo=GH+"eduhakimov.github.io",
+      havola="https://eduhakimov.uz/lingvix-vocabulary/", repo=GH+"eduhakimov.github.io",
       qisqa="Ingliz tili test va lug'at platformasi: 46 kunlik kurs, grammatika va lug'at kitoblari bo'yicha 2200 dan ortiq test, daraja aniqlash, transkripsiya va talaffuz.",
       teg=["HTML", "JavaScript", "Ingliz tili", "Oflayn"],
       nima="Guruhlarda ingliz tili o'qitish uchun veb-platforma. Talaba ro'yxatdan o'tadi, o'qituvchi tasdiqlaydi va guruhlarga vazifa beradi. Talabalar tayyorlanish va topshirish rejimlarida ishlaydi, o'qituvchi natijalar va yo'qlamani yuritadi.",
@@ -48,7 +48,7 @@ ISHLAR = [
                  ("Konteynerda joylash", "Dockerfile orqali Railway, Render yoki istalgan VPS'ga joylanadi; migratsiya va kontent importi o'zi bajariladi.")],
       holat="Ishlab chiqilmoqda.", sabab="o'quv materiali va test savollari himoyasi"),
  dict(bolim="talim", slug="lingvix-listening", nom="Lingvix Listening", turi="ochiq",
-      havola="https://eduhakimov.github.io/lingvix-listening/", repo=GH+"eduhakimov.github.io",
+      havola="https://eduhakimov.uz/lingvix-listening/", repo=GH+"eduhakimov.github.io",
       qisqa="Pre-A1 dan B2 gacha 266 ta tinglab tushunish testi: audio, savollar, javoblarni tekshirish va audioskript.",
       teg=["HTML", "Audio", "Ingliz tili"],
       nima="Ingliz tilida tinglab tushunishni mashq qilish uchun oflayn ilovalar to'plami. Har bir daraja (Pre-A1, A1, A2, B1, B2) alohida ilova bo'lib, audio va topshiriqlar ichiga joylangan.",
@@ -59,11 +59,11 @@ ISHLAR = [
                  ("Katta media bilan oflayn ishlash", "Audio fayllar ilova ichiga joylangan, shuning uchun ilova yuklab olingach internet kerak bo'lmaydi.")],
       holat="Tayyor ilovalar mavjud.", sabab="audio materiallar mualliflik huquqi"),
  dict(bolim="talim", slug="tez-yozish", nom="Tez yozish (klaviatura trenajyori)", turi="ochiq",
-      havola="https://eduhakimov.github.io/tez-yozish/", repo=GH+"tez-yozish",
+      havola="https://eduhakimov.uz/tez-yozish/", repo=GH+"tez-yozish",
       qisqa="O'zbek tilida tez va xatosiz yozish trenajyori: lotin, yangi alifbo va kirill tartiblari, bosqichma-bosqich darslar, yulduzlar, vaqtli sinov, erkin matn va xatolar tahlili.",
       teg=["HTML", "JavaScript", "Interaktiv dars"]),
  dict(bolim="talim", slug="lingvix-reading", nom="Lingvix Reading", turi="ochiq",
-      havola="https://eduhakimov.github.io/lingvix-reading/", repo=GH+"ielts-reading-arxiv",
+      havola="https://eduhakimov.uz/lingvix-reading/", repo=GH+"ielts-reading-arxiv",
       qisqa="Ingliz tilida o'qib tushunish testi: mualliflik matni, o'zbekcha tarjima, maslahatlar, dalil gapni ko'rsatish va so'z kartochkalari.",
       teg=["HTML", "JavaScript", "Ingliz tili"]),
  dict(bolim="talim", slug="test-master", nom="Test Master", turi="yopiq",
@@ -83,7 +83,7 @@ ISHLAR = [
 
  # ---------------- Animatsiya, grafika, 3D
  dict(bolim="grafika", slug="galereya", nom="Grafik dizayn galereyasi", turi="ochiq",
-      havola="https://eduhakimov.github.io/galereya/", repo=GH+"eduhakimov.github.io",
+      havola="https://eduhakimov.uz/galereya/", repo=GH+"eduhakimov.github.io",
       qisqa="Fan posterlari seriyasi, tabriknomalar, brosyura, poster va sertifikat dizaynlaridan tanlangan ishlar.",
       teg=["Illustrator", "Photoshop", "Poster"]),
  dict(bolim="grafika", slug="ziyoanim-ik", nom="ZiyoAnim IK: After Effects uchun animatsiya moduli", turi="yopiq",
@@ -133,7 +133,7 @@ ISHLAR = [
                  ("Ochiq modellar", "3D modellar CC BY 4.0 litsenziyali ochiq manbalardan olingan, mualliflari ko'rsatilgan.")],
       holat="0.3 versiya, ishlab chiqilmoqda.", sabab="ishlab chiqilmoqda"),
  dict(bolim="oyin", slug="kompyuter-ustasi-3d", nom="Kompyuter ustasi 3D", turi="ochiq",
-      havola="https://eduhakimov.github.io/kompyuter-ustasi-3d/", repo=GH+"kompyuter-ustasi-3d",
+      havola="https://eduhakimov.uz/kompyuter-ustasi-3d/", repo=GH+"kompyuter-ustasi-3d",
       qisqa="Kompyuter ta'mirlash ustasi rolida 3D simulyator. Brauzerda ishlaydigan demo.",
       teg=["HTML", "WebGL", "3D", "Simulyator"],
       nima="O'yinchi kompyuter ustasi bo'lib, qurilmalarni ochadi, nosozlikni topadi va tuzatadi. Dizayn qurilmalarning o'zidan olingan: tekstolit yashili, oltin kontaktlar, qalay kulrangi.",
@@ -164,7 +164,7 @@ ISHLAR = [
 
  # ---------------- 2026-11-26 Telegram tahlilidan qo'shilganlar
  dict(bolim="talim", slug="test-markazi", nom="Test markazi", turi="ochiq",
-      havola="https://eduhakimov.github.io/testlar/", repo=GH+"eduhakimov.github.io",
+      havola="https://eduhakimov.uz/testlar/", repo=GH+"eduhakimov.github.io",
       qisqa="Ma'lumotlar bazasi, IT asoslari, kiberxavfsizlik, elektronika va sxemotexnika bo'yicha mashq va imtihon rejimli onlayn testlar.",
       teg=["HTML", "JavaScript", "Test"]),
  dict(bolim="talim", slug="interaktiv-trenajyorlar", nom="Interaktiv trenajyorlar to'plami", turi="yopiq",
@@ -359,7 +359,7 @@ def bosh(L, tkey, title, ttr, dkey, desc, dtr, url, extra=""):
     L.add(dkey, desc, dtr)  # atribut qiymati: xom matn
     return f"""<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-i18n="{tkey}">{e(title)}</title><meta name="description" data-i18n-attr="content:{dkey}" content="{e(desc)}"><meta name="author" content="{e(MUALLIF)}">
-<link rel="canonical" href="{url}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="https://eduhakimov.github.io/photo.jpg">
+<link rel="canonical" href="{url}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="https://eduhakimov.uz/photo.jpg">
 {TEMA_HEAD}{extra}<style>{CSS}</style></head><body>
 {TOP}<div class="w">
 """
@@ -407,7 +407,7 @@ yopiq = len(ISHLAR) - ochiq
 n = len(ISHLAR)
 L = Lugat()
 ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Hakimov B.M. – loyihalar va ishlar",
-      "url": BASE, "author": {"@type": "Person", "name": "Bahtiyorjon Hakimov", "url": "https://eduhakimov.github.io/"},
+      "url": BASE, "author": {"@type": "Person", "name": "Bahtiyorjon Hakimov", "url": "https://eduhakimov.uz/"},
       "hasPart": [{"@type": "CreativeWork", "name": i["nom"], "url": i["havola"] if i["turi"] == "ochiq" else BASE + i["slug"] + ".html"} for i in ISHLAR]}
 s = bosh(L, "ish.title", "Ishlarim – Hakimov Bahtiyorjon | loyihalar, platformalar, o'yinlar", S("ish.title"),
          "ish.desc", f"Hakimov Bahtiyorjon Muzaffar o'g'lining {n} ta loyihasi: ta'lim platformalari, After Effects animatsiya moduli, 3D modellar, o'yinlar va dasturlar.",
@@ -455,7 +455,7 @@ for i in ISHLAR:
     url = BASE + sl + ".html"
     ld = {"@context": "https://schema.org", "@type": "SoftwareApplication" if i["bolim"] != "grafika" or "ziyoanim" in sl else "CreativeWork",
           "name": i["nom"], "description": i["qisqa"], "url": url, "inLanguage": "uz",
-          "author": {"@type": "Person", "name": "Bahtiyorjon Hakimov", "url": "https://eduhakimov.github.io/"},
+          "author": {"@type": "Person", "name": "Bahtiyorjon Hakimov", "url": "https://eduhakimov.uz/"},
           "keywords": ", ".join(i["teg"])}
     s = bosh(L, "p.title", f'{i["nom"]} – Hakimov B.M.', {l: tt[l]["nom"] + " – Hakimov B.M." for l in TL},
              "p.desc", i["qisqa"], {l: tt[l]["qisqa"] for l in TL}, url,
@@ -568,11 +568,11 @@ XALQARO = [
 TIL = [("Ingliz tili, B2", "Ibrat Academy · Yoshlar ishlari agentligi, 27.08.2024"),
        ("Rus tili, B2", "Ibrat Academy · Yoshlar ishlari agentligi, 27.08.2024")]
 JAMI = sum(len(k) for _, k in XALQARO)
-YB = "https://eduhakimov.github.io/yutuqlar/"
+YB = "https://eduhakimov.uz/yutuqlar/"
 YO = os.path.join(os.path.dirname(os.path.abspath(OUT)), "yutuqlar")
 os.makedirs(YO, exist_ok=True)
 ld = {"@context": "https://schema.org", "@type": "ProfilePage", "url": YB,
-      "mainEntity": {"@type": "Person", "name": "Bahtiyorjon Hakimov", "url": "https://eduhakimov.github.io/",
+      "mainEntity": {"@type": "Person", "name": "Bahtiyorjon Hakimov", "url": "https://eduhakimov.uz/",
                      "hasCredential": [dict({"@type": "EducationalOccupationalCredential", "name": k,
                                              "recognizedBy": {"@type": "Organization", "name": t}},
                                             **({"url": CV + c} if c else {}))

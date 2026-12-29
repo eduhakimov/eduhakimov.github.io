@@ -38,7 +38,7 @@ def kartalar(sahifa, sinf, asos):
         d = re.search(r'class="kd"[^>]*data-i18n="([^"]+)">(.*?)</span>', ich, re.S) or re.search(r'<p[^>]*data-i18n="([^"]+)"[^>]*>(.*?)</p>', ich, re.S)
         if not url.startswith("http"):
             url = "/" + asos + url
-        out.append((url.replace("https://eduhakimov.github.io", ""), matn(n.group(2)), matn(d.group(2))[:140] if d else "",
+        out.append((url.replace("https://eduhakimov.uz", ""), matn(n.group(2)), matn(d.group(2))[:140] if d else "",
                     n.group(1), d.group(1) if d else ""))
     return out
 

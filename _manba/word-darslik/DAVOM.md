@@ -62,7 +62,7 @@ Keyingi qadam: yetishmaydigan mavzularni shu ro'yxat bo'yicha qo'shish (masalan 
 e4 17→23 qo'shildi (maydonlar F9, mundarija, imlo tili, avto-til, tahrirlarni qabul/rad, iPad tahrir). Yakuniy fayllar (`00-reja`, `1-…4-`, manbalar, ochiq-savollar) bu turdan keyin QAYTA YIG'ILMADI: word-sahifa sessiyasi ishlayotgan edi. Tugagach `python yig.py` ishga tushiring.
 Hali kerak: a2 20→30, b1 17→25, c2 28→30, c3 27→30, e3 23→35, e4 23→30. Eslatma: WebSearch ko'pincha forum (Q&A) beradi; rasmiy slug'larni f.py bilan to'g'ridan-to'g'ri sinash yaxshiroq. Kontekst to'lib ketgani uchun yangi sessiyada davom eting.
 
-## SAYT HOLATI (2026-12-15) — jonli: https://eduhakimov.github.io/word/
+## SAYT HOLATI (2026-12-15) — jonli: https://eduhakimov.uz/word/
 - Qurish: `python _manba/word_qurish.py` (sayt ildizidan) — `_qismlar/*.md` + `yorliqlar.md` dan `word/*.html`, `word/qidiruv.json` hosil qiladi. Dizayn: `word/word.css`, `word/word.js`.
 - 1-bosqich: TUGAL qismlar jonli — a1, a3, b2, b3, c1, e1, e2 + yorliqlar (337 bo'lim, 67 sahifa). Bosh sahifadagi Word kartochkasi `word/` ga olib boradi.
 - "Tez orada" ko'rsatilganlar: a2, b1, c2, c3, e3, e4.

@@ -219,7 +219,7 @@ def sahifalar(OUT, g):
               "description": d["qisqa"]["uz"], "url": url, "operatingSystem": "Windows 10, Windows 11",
               "applicationCategory": "DesktopApplication", "softwareVersion": d["versiya"],
               "inLanguage": ["uz", "ru", "en"],
-              "author": {"@type": "Person", "name": "Bahtiyorjon Hakimov", "url": "https://eduhakimov.github.io/"}}
+              "author": {"@type": "Person", "name": "Bahtiyorjon Hakimov", "url": "https://eduhakimov.uz/"}}
         if dl:
             ld["downloadUrl"] = fayl
         html = g["bosh"](L, "p.title", d["nom"]["uz"] + " – Hakimov B.M.",

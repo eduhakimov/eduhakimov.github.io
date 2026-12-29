@@ -29,7 +29,7 @@ FAYLLAR = [("Lingvix-Listening-Starters-A1-B1.html", "lingvix-listening-starters
            ("Lingvix-Listening-A2.html", "lingvix-listening-a2"),
            ("Lingvix-Listening-B2.html", "lingvix-listening-b2")]
 CHIQ = os.path.join(SAYTLAR, "eduhakimov.github.io", "lingvix-listening")
-URL = "https://eduhakimov.github.io/lingvix-listening/"
+URL = "https://eduhakimov.uz/lingvix-listening/"
 NOM = "Lingvix Listening"
 DARAJALAR = ["Pre-A1", "A1", "A2", "B1", "B2"]
 ID_RE = re.compile(r"^[A-Za-z0-9._-]+$")
@@ -168,7 +168,7 @@ def main():
             '<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o\'g\'li">'
             '<meta http-equiv="refresh" content="0; url=%s"><link rel="canonical" href="%s">'
             '<p>%s darajasi audio fayllari. Ilova: <a href="%s">%s</a></p>'
-            '<p>&copy; 2026 Hakimov B.M. &middot; <a href="https://eduhakimov.github.io/">Bosh sahifa</a></p></html>\n'
+            '<p>&copy; 2026 Hakimov B.M. &middot; <a href="https://eduhakimov.uz/">Bosh sahifa</a></p></html>\n'
             % (NOM, daraja, URL, URL, daraja, URL, URL))
         yoz(os.path.join(papka, "LICENSE.txt"), litsenziya("%s (%s audio)" % (NOM, daraja), URL, UCHINCHI))
         yoz(os.path.join(papka, "README.md"),

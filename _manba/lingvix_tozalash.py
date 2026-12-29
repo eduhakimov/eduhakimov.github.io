@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ilovalar_qurish import himoyala, litsenziya, FONTS  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-URL = "https://eduhakimov.github.io/lingvix-vocabulary/"
+URL = "https://eduhakimov.uz/lingvix-vocabulary/"
 NOM = "Lingvix Vocabulary"
 
 MANBALAR = [

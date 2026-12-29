@@ -125,6 +125,6 @@ if __name__ == "__main__":
         s = s.replace('<footer class="foot">', '<footer class="foot">' + SOC, 1)
     # JSON-LD: pochta
     if '"email"' not in s:
-        s = s.replace('"url": "https://eduhakimov.github.io/", "identifier"', '"url": "https://eduhakimov.github.io/", "email": "mailto:%s", "identifier"' % POCHTA, 1)
+        s = s.replace('"url": "https://eduhakimov.uz/", "identifier"', '"url": "https://eduhakimov.uz/", "email": "mailto:%s", "identifier"' % POCHTA, 1)
     io.open(P, "w", encoding="utf-8", newline="\n").write(s)
     print("ok")

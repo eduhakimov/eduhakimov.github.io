@@ -64,7 +64,7 @@ T = {
 T.pop("full2"); T["full"] = T["full"]
 FS = ("To'liq ekran (F)", "Full screen (F)", "Полный экран (F)", "全屏 (F)")
 T["quota"] = T["full"]; T["full"] = FS
-B = "https://eduhakimov.github.io/"
+B = "https://eduhakimov.uz/"
 idx = io.open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
 DARS = [["Lingvix Vocabulary", B + "lingvix-vocabulary/"], ["Lingvix Listening", B + "lingvix-listening/"], ["Grammatika Metro", B + "grammatika-metro/"], ["Tez yozish", B + "tez-yozish/"], ["Word", B + "word/"]]
 sec = idx[idx.index('id="darsliklar"'):]; sec = sec[:sec.index("</section>")]

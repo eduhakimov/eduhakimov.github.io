@@ -1,7 +1,7 @@
 import json,re,warnings;warnings.filterwarnings('ignore')
 import pymupdf
 from playwright.sync_api import sync_playwright
-R="https://eduhakimov.github.io/lingvix-reading/"
+R="https://eduhakimov.uz/lingvix-reading/"
 out=[]
 with sync_playwright() as p:
     b=p.chromium.launch(channel='chrome');g=b.new_page();g.goto('http://127.0.0.1:8799/lingvix-reading/');g.wait_for_timeout(1500)
@@ -25,5 +25,5 @@ json.dump({"kitob":out,"test":I},open('eduhakimov.github.io/kutubxona/bog.json',
 j=json.load(open('eduhakimov.github.io/kutubxona/bog.json',encoding='utf-8'))
 for k in j['kitob'][1:]:
     for i,l in enumerate(k['l']): l[1]=re.sub(r'(#ht\d)/\d+',r'\1/%d'%i,l[1])
-j['mavzu']=[{"re":"enterprise\\D*%d"%n,"l":[[u['n'].replace(' — ','. '),"https://eduhakimov.github.io/grammatika-metro/#enterprise/%d/%d/0"%(n,i)] for i,u in enumerate(json.load(open(f'grammatika-metro/enterprise-{n}.json',encoding='utf-8'))['u'])]} for n in(1,2,3,4)]
+j['mavzu']=[{"re":"enterprise\\D*%d"%n,"l":[[u['n'].replace(' — ','. '),"https://eduhakimov.uz/grammatika-metro/#enterprise/%d/%d/0"%(n,i)] for i,u in enumerate(json.load(open(f'grammatika-metro/enterprise-{n}.json',encoding='utf-8'))['u'])]} for n in(1,2,3,4)]
 json.dump(j,open('eduhakimov.github.io/kutubxona/bog.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))

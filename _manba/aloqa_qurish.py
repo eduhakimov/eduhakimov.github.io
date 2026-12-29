@@ -4,7 +4,7 @@
 import html, io, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-URL = "https://eduhakimov.github.io/aloqa/"
+URL = "https://eduhakimov.uz/aloqa/"
 POCHTA = "eduhakimov@gmail.com"
 
 # kalit: (uz, en, ru, zh)
@@ -46,7 +46,7 @@ def main():
     header = re.search(r'<header class="top">.*?</header>', xarita, re.S).group(0)
     tavsif = "Eduhakimov sayti muallifi Bahtiyorjon Hakimov bilan bog'lanish: pochta, Telegram, YouTube va GitHub. Xato haqida qanday yozish kerakligi ham shu yerda."
     ld = {"@context": "https://schema.org", "@type": "ContactPage", "url": URL, "name": "Aloqa", "inLanguage": "uz",
-          "mainEntity": {"@type": "Person", "name": "Bahtiyorjon Hakimov", "url": "https://eduhakimov.github.io/haqida/", "email": POCHTA}}
+          "mainEntity": {"@type": "Person", "name": "Bahtiyorjon Hakimov", "url": "https://eduhakimov.uz/haqida/", "email": POCHTA}}
     o = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>'
     kanal = "".join(f'<a href="{h}" rel="me noopener"><b>{n}</b>{k(t)}{o}</a>' for n, h, t in (
         ("Telegram", "https://t.me/GrafikDizayn_Hakimov", "tg"),
@@ -56,7 +56,7 @@ def main():
 <title data-i18n="al.title">{M["title"][0]}</title>
 <meta name="description" content="{html.escape(tavsif)}">
 <link rel="canonical" href="{URL}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Eduhakimov"><meta property="og:title" content="{M["title"][0]}"><meta property="og:description" content="{html.escape(tavsif)}"><meta property="og:url" content="{URL}"><meta property="og:image" content="https://eduhakimov.github.io/logo/og-bosh.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Eduhakimov"><meta property="og:title" content="{M["title"][0]}"><meta property="og:description" content="{html.escape(tavsif)}"><meta property="og:url" content="{URL}"><meta property="og:image" content="https://eduhakimov.uz/logo/og-bosh.png">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <script>try{{var t=localStorage.getItem('eduhakimov.theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);var r=localStorage.getItem('eduhakimov.rang');if(r)document.documentElement.setAttribute('data-rang',r)}}catch(e){{}}</script>
 <link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/dizayn.css?v=24">

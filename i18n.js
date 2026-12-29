@@ -1,4 +1,4 @@
-/* eduhakimov.github.io — til almashtirgich: UZ · EN · RU · 中文.
+/* eduhakimov.uz — til almashtirgich: UZ · EN · RU · 中文.
    Tashqi kutubxonasiz; file:// va GitHub Pages'da ishlaydi.
    Ishlatish:
      <el data-i18n="kalit">o'zbekcha matn</el>                 -> innerHTML almashadi

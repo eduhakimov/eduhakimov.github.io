@@ -11,7 +11,7 @@ import importlib.util
 _sp = importlib.util.spec_from_file_location("ik", os.path.join(ROOT, "_manba", "v2_ikonlar.py"))
 ik = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(ik)
 
-G = "https://eduhakimov.github.io/grafika/"
+G = "https://eduhakimov.uz/grafika/"
 DARS = [  # (yo'l, i18n kalit, o'zbekcha nom)
     ("1_Maruza_darslari/08_Adobe_Illustrator_dasturiga_kirish_va_uning_interfeysi.html", "l1", "8-ma'ruza. Adobe Illustrator dasturiga kirish va uning interfeysi"),
     ("1_Maruza_darslari/09_Adobe_Illustrator_dasturida_qurilmalar_qatori_hamda_ular_bil.html", "l2", "9-ma'ruza. Adobe Illustrator dasturida qurilmalar qatori hamda ular bilan ishlash"),

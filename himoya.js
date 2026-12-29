@@ -2,6 +2,7 @@
    Yopiq: nusxalash, o'ng tugma, sudrab olish, sahifani saqlash va chop etish, dars PDF va media fayllarini yuklash, nusxa tugmalari.
    Ochiq: o'qish, matnni belgilash, yozish, o'zi yozgan matnni nusxalash, "Natijani nusxalash", amaliy ish fayllari.
    Skrinshot cheklanmaydi (muallif qarori, 2026-12-24). */
+if (location.protocol === "http:" && /(^|\.)eduhakimov\.uz$/.test(location.hostname)) { location.replace("https:" + location.href.slice(5)); }
 (function () {
   'use strict';
   if (window.EH_HIMOYA || document.querySelector('script[src*="office.js"]')) return;

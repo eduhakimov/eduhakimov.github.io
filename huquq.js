@@ -5,15 +5,15 @@
   "use strict";
   if (window.__ehHuquq) { return; } window.__ehHuquq = 1;
   try { if (window.top !== window.self) { return; } } catch (e) { return; }
-  var HUQUQ = "https://eduhakimov.github.io/huquq/";
+  var HUQUQ = "https://eduhakimov.uz/huquq/";
   var T = {
-    uz: ["© 2026 Bahtiyorjon Hakimov. Materiallar muallif mulki: tijoriy maqsadda foydalanish va ulardan daromad olish taqiqlanadi. Boshqa joyda ishlatsangiz, muallif va manbani (eduhakimov.github.io) ko'rsatish shart.", "Foydalanish shartlari"],
-    en: ["© 2026 Bahtiyorjon Hakimov. These materials belong to the author: commercial use and earning income from them are prohibited. If you use them elsewhere, you must credit the author and the source (eduhakimov.github.io).", "Terms of use"],
-    ru: ["© 2026 Bahtiyorjon Hakimov. Материалы принадлежат автору: коммерческое использование и получение дохода от них запрещены. При использовании в других местах обязательно указывайте автора и источник (eduhakimov.github.io).", "Условия использования"],
+    uz: ["© 2026 Bahtiyorjon Hakimov. Materiallar muallif mulki: tijoriy maqsadda foydalanish va ulardan daromad olish taqiqlanadi. Boshqa joyda ishlatsangiz, muallif va manbani (eduhakimov.uz) ko'rsatish shart.", "Foydalanish shartlari"],
+    en: ["© 2026 Bahtiyorjon Hakimov. These materials belong to the author: commercial use and earning income from them are prohibited. If you use them elsewhere, you must credit the author and the source (eduhakimov.uz).", "Terms of use"],
+    ru: ["© 2026 Bahtiyorjon Hakimov. Материалы принадлежат автору: коммерческое использование и получение дохода от них запрещены. При использовании в других местах обязательно указывайте автора и источник (eduhakimov.uz).", "Условия использования"],
     zh: ["© 2026 Bahtiyorjon Hakimov。本站资料归作者所有：禁止商业使用及以此牟利。如在其他地方使用，必须注明作者和来源（eduhakimov.github.io）。", "使用条款"]
   };
   /* PASTKI QISM: butun saytda bitta, shu faylda. Havola qo'shish yoki o'zgartirish uchun faqat USTUN ni tahrirlang. */
-  var A = "https://eduhakimov.github.io";
+  var A = "https://eduhakimov.uz";
   if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { A = ""; HUQUQ = "/huquq/"; }
   var J = { uz: 0, en: 1, ru: 2, zh: 3 };
   var USTUN = [
@@ -60,11 +60,11 @@
     var gap = [];
     [].forEach.call(document.querySelectorAll("footer,.foot2"), function (e) {
       if (e.closest("pre,code,[contenteditable],iframe") || e.id === "eh-huquq" || e.classList.contains("credit")) { return; }
-      var t = e.textContent, bizniki = e.matches('.foot,.foot2,.pg,[data-i18n="foot.rights"],[data-i18n="gal.foot"]') || /^\s*©.*Hakimov/.test(t) || (e.querySelector('a[href="https://eduhakimov.github.io/"]') && !e.closest("article"));
+      var t = e.textContent, bizniki = e.matches('.foot,.foot2,.pg,[data-i18n="foot.rights"],[data-i18n="gal.foot"]') || /^\s*©.*Hakimov/.test(t) || (e.querySelector('a[href="https://eduhakimov.uz/"],a[href="https://eduhakimov.github.io/"]') && !e.closest("article"));
       if (!bizniki) { return; }
       var h = "";
       if (!e.matches("[data-i18n]") && !e.querySelector('[data-i18n="foot.rights"]')) {
-        var c = e.cloneNode(true); [].forEach.call(c.querySelectorAll('a[rel="author"],a[href="https://eduhakimov.github.io/"]'), function (q) { q.remove(); });
+        var c = e.cloneNode(true); [].forEach.call(c.querySelectorAll('a[rel="author"],a[href="https://eduhakimov.uz/"],a[href="https://eduhakimov.github.io/"]'), function (q) { q.remove(); });
         var ich = c.innerHTML.replace(/<\/span>\s*<span/g, "</span> · <span").replace(/<br\s*\/?>\s*$/, "").replace(/(\s·\s*)+$/, "");
         h = /©/.test(t) ? ich.split(/ · |<br\s*\/?>/).filter(function (q) { return !/©|Barcha huquqlar/.test(q) && q.trim(); }).join(" · ") : ich;
       }

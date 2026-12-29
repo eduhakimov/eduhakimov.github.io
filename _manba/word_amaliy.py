@@ -10,7 +10,7 @@ import io, os, re, json, html
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORD = os.path.join(ROOT, "word")
 OUT = os.path.join(WORD, "amaliy")
-SITE = "https://eduhakimov.github.io"
+SITE = "https://eduhakimov.uz"
 V = "13"
 
 

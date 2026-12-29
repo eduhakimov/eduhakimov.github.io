@@ -14,7 +14,7 @@ ROOT = os.path.dirname(HERE)
 R = lambda p: io.open(os.path.join(ROOT, p), encoding="utf-8", newline="").read()
 LANGS = ("uz", "en", "ru", "zh")
 D = {l: {} for l in LANGS}
-B = "https://eduhakimov.github.io/"
+B = "https://eduhakimov.uz/"
 
 M = {
  "title": ("Barcha sahifalar | Eduhakimov", "All pages | Eduhakimov", "Все страницы | Eduhakimov", "全部页面 | Eduhakimov"),

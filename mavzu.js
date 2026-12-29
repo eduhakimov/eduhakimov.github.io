@@ -1,6 +1,7 @@
-/* eduhakimov.github.io — yorug' / qorong'i rejim almashtirgich.
+/* eduhakimov.uz — yorug' / qorong'i rejim almashtirgich.
    <button class="tema" data-tema> bosilganda <html data-theme> almashadi va localStorage'da saqlanadi.
    Sahifa ochilishida miltillamasligi uchun <head>'da qisqa skript data-theme'ni oldindan qo'yadi. */
+if (location.protocol === "http:" && /(^|\.)eduhakimov\.uz$/.test(location.hostname)) { location.replace("https:" + location.href.slice(5)); }
 (function () {
   'use strict';
   var KEY = 'eduhakimov.theme', root = document.documentElement;

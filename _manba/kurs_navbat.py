@@ -13,12 +13,12 @@ idx = io.open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
 
 def jonli(slug):
     try:
-        return urllib.request.urlopen("https://eduhakimov.github.io/%s/" % slug, timeout=15).status == 200
+        return urllib.request.urlopen("https://eduhakimov.uz/%s/" % slug, timeout=15).status == 200
     except Exception:
         return False
 
 
-yangi = [k for k in N if "https://eduhakimov.github.io/%s/" % k["slug"] not in idx and jonli(k["slug"])]
+yangi = [k for k in N if "https://eduhakimov.uz/%s/" % k["slug"] not in idx and jonli(k["slug"])]
 if not yangi:
     print("yangi jonli kurs yo'q"); sys.exit(0)
 tmp = os.path.join(tempfile.gettempdir(), "kurs_navbat_tmp.json")
@@ -35,7 +35,7 @@ rp = os.path.join(PROFIL, "README.md"); r = io.open(rp, encoding="utf-8").read()
 qator = ""
 for k in yangi:
     if k["slug"] not in r:
-        qator += '\n- Interactive course **"%s"** (%s) — [eduhakimov.github.io/%s](https://eduhakimov.github.io/%s/)' % (k["readme"][0], k["readme"][1], k["slug"], k["slug"])
+        qator += '\n- Interactive course **"%s"** (%s) — [eduhakimov.github.io/%s](https://eduhakimov.uz/%s/)' % (k["readme"][0], k["readme"][1], k["slug"], k["slug"])
 if qator:
     oxirgi = r.rfind("- Interactive course")
     e = r.index("\n", oxirgi) if "\n" in r[oxirgi:] else len(r)

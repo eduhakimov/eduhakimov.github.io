@@ -1,5 +1,6 @@
 /* Yagona "Bosh sahifa" tugmasi: barcha saytlar va ilovalarda bir xil ko'rinish va joy. (c) Hakimov B.M.
-   Manba: eduhakimov.github.io/eh-uy.js. Bitta fayl: o'zgartirsangiz, hamma saytda birdan yangilanadi. */
+   Manba: eduhakimov.uz/eh-uy.js. Bitta fayl: o'zgartirsangiz, hamma saytda birdan yangilanadi. */
+if (location.protocol === "http:" && /(^|\.)eduhakimov\.uz$/.test(location.hostname)) { location.replace("https:" + location.href.slice(5)); }
 (function () {
   "use strict";
   if (window.__ehUy) { return; } window.__ehUy = 1;
@@ -16,7 +17,7 @@
     (document.head || document.documentElement).appendChild(st);
   })();
   var H = location.hostname, P = location.pathname.replace(/index\.html$/, "");
-  var UY = "https://eduhakimov.github.io/";
+  var UY = "https://eduhakimov.uz/";
   var ASOSIY = (H === "eduhakimov.github.io" || H === "eduhakimov.uz") && (P === "/" || P === "");
   /* Kirishlar soni (GoatCounter ochiq hisoblagichi): sahifa oxirida kichik yozuv. Ruxsat berilmagan bo'lsa, ko'rinmaydi. */
   var SON = { uz: ["Sahifa ko'rilishi", "Barcha saytlar"], en: ["Page views", "All sites"], ru: ["Просмотров страницы", "Все сайты"], zh: ["本页浏览", "全站"] };
@@ -35,10 +36,10 @@
   }
   if (document.readyState === "complete") { setTimeout(hisob, 1200); } else { window.addEventListener("load", function () { setTimeout(hisob, 1200); }); }
   var M = {
-    uz: ["Bosh sahifa", "Muallif sayti: eduhakimov.github.io"],
-    en: ["Home", "Author's site: eduhakimov.github.io"],
-    ru: ["На главную", "Сайт автора: eduhakimov.github.io"],
-    zh: ["首页", "作者网站：eduhakimov.github.io"]
+    uz: ["Bosh sahifa", "Muallif sayti: eduhakimov.uz"],
+    en: ["Home", "Author's site: eduhakimov.uz"],
+    ru: ["На главную", "Сайт автора: eduhakimov.uz"],
+    zh: ["首页", "作者网站：eduhakimov.uz"]
   };
   function til() {   // yozuvlar ochiq turgan sahifaning tilida
     var l = (document.documentElement.getAttribute("lang") || "").slice(0, 2).toLowerCase();
@@ -220,7 +221,7 @@
     if (!F[k.rf]) {
       css += v(s, "--f-body:Manrope,system-ui,sans-serif;--fb:Manrope,system-ui,sans-serif;--f-display:Unbounded,Manrope,system-ui,sans-serif");
       if (!document.getElementById("eh-f-bir")) {
-        var l = document.createElement("link"); l.id = "eh-f-bir"; l.rel = "stylesheet"; l.href = "https://eduhakimov.github.io/fonts/fonts.css"; document.head.appendChild(l);
+        var l = document.createElement("link"); l.id = "eh-f-bir"; l.rel = "stylesheet"; l.href = "https://eduhakimov.uz/fonts/fonts.css"; document.head.appendChild(l);
       }
     }
     if (oila === "savod") {   // boshqa nomdagi o'zgaruvchilar va o'z fon qatlami (.atmo); modul ranglari o'rniga umumiy rang
@@ -269,7 +270,7 @@
       css += v("--onacc:" + (tun ? "#140a05" : "#ffffff"));
       if (!F[k.rf]) { css += v("--body:Manrope,system-ui,sans-serif;--disp:Unbounded,Manrope,system-ui,sans-serif"); }
     }
-    if (!F[k.rf] && !document.getElementById("eh-f-bir")) { var l = document.createElement("link"); l.id = "eh-f-bir"; l.rel = "stylesheet"; l.href = "https://eduhakimov.github.io/fonts/fonts.css"; document.head.appendChild(l); }
+    if (!F[k.rf] && !document.getElementById("eh-f-bir")) { var l = document.createElement("link"); l.id = "eh-f-bir"; l.rel = "stylesheet"; l.href = "https://eduhakimov.uz/fonts/fonts.css"; document.head.appendChild(l); }
     return css;
   }
   // ilovalarda fon rangi body'ning o'zida qoladi, naqsh uning ustidagi qatlamga chiziladi
@@ -565,35 +566,35 @@
 (function () {
   if (window.__ehFaslYuk) { return; } window.__ehFaslYuk = 1;
   try { if (window.top !== window.self) { return; } } catch (e) { return; }
-  var s = document.createElement("script"); s.src = "https://eduhakimov.github.io/eh-fasl.js"; s.defer = true; document.head.appendChild(s);
+  var s = document.createElement("script"); s.src = (location.protocol==="file:"?"https://eduhakimov.uz":"")+"/eh-fasl.js"; s.defer = true; document.head.appendChild(s);
 })();
 
 /* yagona kirish (Google) va progressni bulutga saqlash: sso.js */
 (function () {
   if (window.SSO || window.__ehSsoYuk) { return; } window.__ehSsoYuk = 1;
   try { if (window.top !== window.self) { return; } } catch (e) { return; }
-  var s = document.createElement("script"); s.src = "https://eduhakimov.github.io/sso.js"; s.async = true; document.head.appendChild(s);
+  var s = document.createElement("script"); s.src = (location.protocol==="file:"?"https://eduhakimov.uz":"")+"/sso.js"; s.async = true; document.head.appendChild(s);
 })();
 
 /* yagona pastki qism: huquq.js (mavzu.js ham ulaydi, ikki marta chizilmaydi) */
 (function () {
   if (window.__ehHuquq) { return; }
   try { if (window.top !== window.self) { return; } } catch (e) { return; }
-  var s = document.createElement("script"); s.src = "https://eduhakimov.github.io/huquq.js"; s.async = true; document.head.appendChild(s);
+  var s = document.createElement("script"); s.src = (location.protocol==="file:"?"https://eduhakimov.uz":"")+"/huquq.js"; s.async = true; document.head.appendChild(s);
 })();
 
 /* foydalanish vaqti hisobi va kirish eslatmasi: kuzatuv.js (tushuntirish: /maxfiylik/) */
 (function () {
   if (window.__ehKuz || window.__ehKuzYuk) { return; } window.__ehKuzYuk = 1;
   try { if (window.top !== window.self) { return; } } catch (e) { return; }
-  var s = document.createElement("script"); s.src = "https://eduhakimov.github.io/kuzatuv.js"; s.async = true; document.head.appendChild(s);
+  var s = document.createElement("script"); s.src = (location.protocol==="file:"?"https://eduhakimov.uz":"")+"/kuzatuv.js"; s.async = true; document.head.appendChild(s);
 })();
 
 /* matndagi xato haqida xabar (belgilab, Ctrl+Enter): xato-xabari.js */
 (function () {
   if (window.__ehXato || window.__ehXatoYuk) { return; } window.__ehXatoYuk = 1;
   try { if (window.top !== window.self) { return; } } catch (e) { return; }
-  var s = document.createElement("script"); s.src = "https://eduhakimov.github.io/xato-xabari.js"; s.async = true; document.head.appendChild(s);
+  var s = document.createElement("script"); s.src = (location.protocol==="file:"?"https://eduhakimov.uz":"")+"/xato-xabari.js"; s.async = true; document.head.appendChild(s);
 })();
 
 
@@ -640,7 +641,7 @@
   qo();   // darhol: tugmalar yig'ilgan holda paydo bo'ladi (sakramaydi)
   if (document.body) { qur(); } else { document.addEventListener("DOMContentLoaded", qur); }
 })();
-;(function(){var s=document.createElement('script');s.src='https://eduhakimov.github.io/himoya.js';document.head.appendChild(s);})(); /* kontent himoyasi */
+;(function(){var s=document.createElement('script');s.src=(location.protocol==="file:"?"https://eduhakimov.uz":"")+"/himoya.js";document.head.appendChild(s);})(); /* kontent himoyasi */
 /* Internetsiz ochilish: xizmat ishchisi (sw.js) saytning har sahifasidan ro'yxatdan o'tadi, faqat bosh sahifadan emas */
 (function () {
   if (!/^eduhakimov\.(github\.io|uz)$/.test(location.hostname) || !("serviceWorker" in navigator)) { return; }
@@ -651,7 +652,7 @@
 /* Yangi domen (eduhakimov.uz). Kurslarning o'z hisoblagichi faqat github.io da ishlaydi, shuning uchun yangi manzilda shu yer ulaydi.
    KOCHDI: domen ulangan kuni true qilinadi. O'z sw.js i bor bo'limlar (tez-yozish, lingvix) eski manzilda keshdan ochilsa ham, natijalar shu orqali ko'chadi. */
 (function () {
-  var KOCHDI = false, H = location.hostname;
+  var KOCHDI = true, H = location.hostname;
   try { if (window.top !== window.self) { return; } } catch (e) { return; }
   function ula(u, f) { var s = document.createElement("script"); s.async = true; s.src = u; if (f) { f(s); } document.head.appendChild(s); }
   if (KOCHDI && H === "eduhakimov.github.io") { ula("https://eduhakimov.github.io/kochish.js"); return; }

@@ -118,7 +118,7 @@
       t(20, y0, 3, 0, 's', 0.5, T.qoralama);
       for (i = 0; y0 + 9 * (i + 1) < y1; i++) l(20, y0 + 3 + 9 * i, 190, y0 + 3 + 9 * i, 0.12, 0.82);
     }
-    t(105, 283.4, 2.5, 0, 'm', 0.5, 'eduhakimov.github.io/varaq-tekshirgich');
+    t(105, 283.4, 2.5, 0, 'm', 0.5, 'eduhakimov.uz/varaq-tekshirgich');
     return P;
   }
 

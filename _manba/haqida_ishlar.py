@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 LANGS = ("uz", "en", "ru", "zh")
 D = {l: {} for l in LANGS}
-B = "https://eduhakimov.github.io/"
+B = "https://eduhakimov.uz/"
 E = lambda s: html.escape(s, quote=False)
 
 # katta kartochkalar: rasm, havola, kalit (ishlar sahifasidagi c.<kalit>) yoki shu yerdagi 4 tilli matn

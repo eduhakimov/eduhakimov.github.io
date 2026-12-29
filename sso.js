@@ -1,8 +1,8 @@
-/* eduhakimov.github.io — YAGONA KIRISH (SSO) va progress sinxronizatsiyasi.
-   Barcha saytlar bitta origin (https://eduhakimov.github.io) da, shuning uchun Firebase Auth sessiyasi hammasida umumiy:
+/* eduhakimov.uz — YAGONA KIRISH (SSO) va progress sinxronizatsiyasi.
+   Barcha saytlar bitta origin (https://eduhakimov.uz) da, shuning uchun Firebase Auth sessiyasi hammasida umumiy:
    bir marta Google bilan kirsangiz, har bir saytda tanilasiz.
 
-   Ulash (har bir sayt):  <script src="https://eduhakimov.github.io/sso.js" async></script>
+   Ulash (har bir sayt):  <script src="https://eduhakimov.uz/sso.js" async></script>
 
    API:
      SSO.user                     joriy foydalanuvchi ({uid,name,email,photo}) yoki null
