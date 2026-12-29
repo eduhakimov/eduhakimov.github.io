@@ -1,6 +1,6 @@
 /* Dasturxonni ichida yurib ko'rish (three.js). Tepadan ko'rinadigan buyumlar yerda yotadi, qolganlari tik turadi va doim sizga qaraydi. */
 import * as T from '../three.js';
-const M = .01;   // 100 birlik = 1 metr
+const M = .005;   // 2 birlik = 1 sm
 const yukla = (s) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = s; });
 async function b64(u) { const r = await fetch(u), b = await r.blob(); return new Promise((ok) => { const f = new FileReader(); f.onload = () => ok(f.result); f.readAsDataURL(b); }); }
 export async function och(d) {
