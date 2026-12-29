@@ -5,7 +5,8 @@
 (function () {
   "use strict";
   var ESKI = "eduhakimov.github.io", YANGI = "https://eduhakimov.uz";
-  if (location.hostname !== ESKI || window.__ehKoch || (window.chrome && window.chrome.webview)) { return; }   // Windows ilovasi eski manzilni ichida ushlab turadi: u yerda ko'chirilmaydi window.__ehKoch = 1;
+  if (location.hostname !== ESKI || window.__ehKoch || (window.chrome && window.chrome.webview)) { return; }   // Windows ilovasi eski manzilni ichida ushlab turadi: u yerda ko'chirilmaydi
+  window.__ehKoch = 1;
   var LS = null, CHEK = 1400000, yol = location.pathname + location.search + location.hash;
   try { LS = window.localStorage; } catch (e) { }
   function oddiy() { location.replace(YANGI + yol); }

@@ -4,7 +4,7 @@
    - Hech qachon ochilmagan sahifa: offline.html (unda saqlangan sahifalar ro'yxati bor).
    Audio, video, PDF va katta ma'lumot fayllari saqlanmaydi. O'z sw.js i bor bo'limlar (tez-yozish, lingvix) bunga kirmaydi.
    Kesh nomini o'zgartirsangiz, eskisi o'chadi. Boshqa bo'limlarning keshiga tegilmaydi (nomi "hb-" bilan boshlanmaydi). */
-var V = "hb-offline-v4", SAHIFA = "hb-sahifa-v2", FAYL = "hb-fayl-v2", BIZ = [V, SAHIFA, FAYL];
+var V = "hb-offline-v5", SAHIFA = "hb-sahifa-v2", FAYL = "hb-fayl-v2", BIZ = [V, SAHIFA, FAYL];
 var ASOS = ["/offline.html", "/kochish.js", "/fonts/fonts.css", "/fonts/manrope-latin.woff2"];
 var SAHIFA_SONI = 80, FAYL_SONI = 400, KUT = 8000;
 
