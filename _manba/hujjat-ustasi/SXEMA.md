@@ -239,3 +239,29 @@ Manba (faqat o'qildi): `D:\4. Loyihalar\2. Dasturlar\Yangi dasturiy loyihalar\` 
 - Keyin `python _manba/qidiruv_qurish.py`, `python _manba/qidiruv_matn.py`, sinov: `python sahifa-sinov.py <papka> [--asos https://eduhakimov.github.io/]`.
 - Sahifalar faqat o'zbekcha, hreflang yo'q; boshqa tilda `#` li ustaxona taklif qilinadi.
 - Hamma yuklash `ilova.js` dagi `ol(format)` dan o'tadi.
+
+## 17. Ajratish va qidiruv (2026-12-29)
+
+- `saralash.js`: hujjat turi, kim uchun, sinonimlar, `HU.KOP` (ko'p kerak bo'ladiganlar) va `HU.izla`. Har hujjatning belgisi FAQAT shu yerdagi `BELGI` da: `id: 'tur kim kim'`. Yangi hujjatga satr shart, `node saralash-sinov.js` tekshiradi (belgilar va 40 ga yaqin qidiruv misoli).
+- Qidiruv kirill, tutuq belgisi, x/h va qo'sh harfni tenglashtiradi. Avval aniq moslik; topilmasa 1-2 harf xatosi bilan yaqini, bu ekranda aytiladi.
+- Tanlov manzilda: `?b=ish&t=ariza&k=xodim&s=...`, galereyada `cv-rasm`, `cv-ustun`, `cv-kasb`. Oxirgi ochilganlar `__hu-oxirgi` da, faqat hujjat nomi.
+- Bo'limda 4 ta (telefonda 2 ta) karta, qolgani "Hammasini ko'rish". Telefonda filtr bitta qator va pastki panel.
+
+## 18. CV dizaynlari (2026-12-29)
+
+| Fayl | Vazifasi |
+|---|---|
+| `cv.js` | 15 dizayn, rang, shrift, bo'lim nomlari (uz, en, ru), CV maydonlari, motivatsion xat |
+| `cv-namuna.js` | galereyadagi to'qima odamlar |
+| `cv-ilova.js` | galereya (`#cv`), dizayn tanlash, taklif, tayyorlik, iboralar, bo'lim tartibi, sig'dirish |
+
+- Hamma dizayn bitta `rezyume` shablonining varianti: `#rezyume/ats`. Shuning uchun ma'lumot almashganda yo'qolmaydi. `a` = foydalanuvchi tuzatgan qolip, o'zgartirilmaydi (faqat yangi bo'limlar to'ldirilsa oxiriga qo'shiladi).
+- Dizayn sozlamasi qoralamadagi `d._` da: `rang, shrift, til, tartib, yashir, sig`. Hujjat matni emas.
+- Uslub: model `sahifa.uslub` beradi, `docx.js` faqat shularni `styles.xml` ga yozadi. Rangli fon `model.fon` (kolontitulda, matn ortida; ustma-ust qo'yilmaydi), yon ustun `model.suzuvchi` (varaqqa bog'langan jadval). Matn qutisi yo'q. Bo'sh katak ham abzas talab qiladi, aks holda Word faylni ochmaydi.
+- Yon ustunga sig'magan bo'lim asosiy ustunga o'zi o'tadi (`yonUstun`).
+- Sig'dirish: `POGONA` da 7 pog'ona, eng yirigidan boshlab bet soni eng kam bo'lgani olinadi (`sigdir`, 0,45 sm zaxira bilan). `bet: 2` dizaynlar maydalashtirilmaydi.
+- Ish joyi satri: `Lavozim,<U+2060> Joy; davr; natijalar` (natijalar `\n` bilan). Eski uch bo'lakli qoralama ham ochiladi.
+- Yangi dizayn: `cv.js` da `dizayn({...})`, `cv-namuna.js` da `shaxs`, `i18n/hujjat-ustasi.js` da nom va izoh, keyin `cv-sinov.py`.
+- Sinov: `python cv-sinov.py <papka>`: 15 dizayn x 5 holat sahifadan yuklanadi, Word'da ochiladi, bet soni solishtiriladi, yonma-yon rasm chiqadi. `cv-yasa.js` brauzersiz tez yasaydi, `kor.py` sahifani rasmga oladi.
+- PDF: `huquq.js` pastki qismi `display:block!important` bo'lgani uchun birinchi bet bo'lib chiqardi (hamma hujjatda), `uslub.css` dagi `#eh-huquq` qoidasi buni yopadi. Olib tashlamang.
+- Kuzatuv: `cv-kuzatuv.md`. Pinterest kirish so'ragani uchun ko'rilmagan.

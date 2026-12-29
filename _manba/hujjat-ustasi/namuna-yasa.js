@@ -1,6 +1,6 @@
 // Har shablon, variant va chegaraviy holat uchun .docx yasaydi: node namuna-yasa.js <papka>
 const fs = require('fs'), path = require('path'), K = path.join(__dirname, '..', '..', 'hujjat-ustasi');
-for (const f of ['til', 'docx', 'shablonlar', 'manba', 'katalog', 'ilmiy']) require(path.join(K, f + '.js'));
+for (const f of ['til', 'docx', 'shablonlar', 'manba', 'katalog', 'ilmiy', 'cv', 'cv-namuna', 'saralash']) require(path.join(K, f + '.js'));
 const out = process.argv[2]; fs.mkdirSync(out, { recursive: true });
 const UZUN = "Abdurahmonova-Mirzaxo'jayeva Sharofatxon Abdumalikjon qizi", YOMON = `A <b>&amp; "C" & D's 😀 \u0007 ]]>`;
 const royxat = [];

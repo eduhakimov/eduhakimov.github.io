@@ -44,6 +44,7 @@
  "rezyume": "cv-rezyume",
  "obyektivka": "malumotnoma-obyektivka",
  "tavsiyanoma": "tavsiyanoma",
+ "motivatsiya": "motivatsion-xat",
  "fhdyo": "takroriy-guvohnoma-arizasi",
  "aliment": "aliment-arizasi",
  "ajrashish": "ajrashish-davo-arizasi",

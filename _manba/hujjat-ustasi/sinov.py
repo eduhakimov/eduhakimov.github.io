@@ -36,7 +36,7 @@ for r in R:
     doc = z.read("word/document.xml").decode("utf-8")
     for ab in re.findall(r"<w:p>.*?</w:p>", doc, re.S):
         t = "".join(re.findall(r"<w:t[ >][^<]*", ab))
-        bor("<w:t" in ab or "<w:tab/>" in ab or '"Oxiri"' in ab or '"Katak' in ab or '"Jad' in ab or '"Kichik' in ab or '"Orta"' in ab, f, "bo'sh abzas")   # imzo chizig'i: faqat tab
+        bor("<w:t" in ab or "<w:tab/>" in ab or '"Oxiri"' in ab or '"KOx"' in ab or '<w:drawing>' in ab or '"Katak' in ab or '"Jad' in ab or '"Kichik' in ab or '"Orta"' in ab, f, "bo'sh abzas")   # imzo chizig'i: faqat tab
         bor('<w:pStyle w:val="' in ab, f, "uslubsiz abzas")
         ichki = re.sub(r"<w:sectPr>.*?</w:sectPr>", "", ab)
         bor(not re.search(r"<w:(jc|ind|spacing|sz|b)[ /]", ichki), f, "qo'lda berilgan format")

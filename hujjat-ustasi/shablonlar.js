@@ -290,7 +290,8 @@
   /* bor: foydalanuvchi yozganlari, ular belgilanmaydi */
   function shablon(sh, v, bor, xira, qolda) {
     var r = {};
-    maydonlar(sh, v).forEach(function (m) { if (!m.hosila) r[m.id] = bor && !bosh(bor[m.id]) ? bor[m.id] : bor && m.bugun ? bugun() : xira ? xiraQ(m, v) : qolip(m); });
+    if (bor) r._ = bor._;
+    maydonlar(sh, v).forEach(function (m) { if (!m.hosila) r[m.id] = bor && !bosh(bor[m.id]) ? bor[m.id] : bor && bor._ && bor._.qisqa && !m.majburiy ? null : bor && m.bugun ? bugun() : xira ? xiraQ(m, v) : qolip(m.qolipV && m.qolipV[v] ? bilan(m, { qolip: m.qolipV[v] }) : m); });
     return tayyorla(sh, v, r, qolda);
   }
 
@@ -299,10 +300,10 @@
     if (/^[^\ue000]*\ue001/.test(s)) s = '\ue000' + s;
     return /\ue000[^\ue001]*$/.test(s) ? s + '\ue001' : s;
   }
-  function imlo(s) { return T.tutuq(butun(s)).replace(/"([^"\n]*)"/g, '\u201c$1\u201d').replace(/\u00ab([^\u00bb\n]*)\u00bb/g, '\u201c$1\u201d').replace(/(\d)-(?=[a-z])/g, '$1\u2011').replace(/(\b\d{1,4})-(?=\d{1,4}\b)/g, /https?:|\+\d/.test(s) ? '$1-' : '$1\u2011'); }
+  function imlo(s) { return T.tutuq(butun(s)).replace(/\u2060/g, '').replace(/"([^"\n]*)"/g, '\u201c$1\u201d').replace(/\u00ab([^\u00bb\n]*)\u00bb/g, '\u201c$1\u201d').replace(/(\d)-(?=[a-z])/g, '$1\u2011').replace(/(\b\d{1,4})-(?=\d{1,4}\b)/g, /https?:|\+\d/.test(s) ? '$1-' : '$1\u2011'); }
   function tayyorla(sh, v, raw, qolda) {
     var d = {}, xato = {}, yoq = {}, M = maydonlar(sh, v);
-    raw = raw || {}; qolda = qolda || {};
+    raw = raw || {}; qolda = qolda || {}; d._ = raw._ || {};   /* _: dizayn sozlamalari (cv.js), hujjat matni emas */
     M.forEach(function (m) {
       if (m.hosila) return;
       var x = raw[m.id];
@@ -317,7 +318,7 @@
     var model = sh.tuz(d, v);
     model.nom = model.nom || sh.nom + (d.fish ? ': ' + d.fish : '');
     function tozala(q) { if (q.boshi) q.boshi = imlo(q.boshi); if (q.matn) q.matn = imlo(q.matn); }
-    model.blok.forEach(function (q) { if (q.qator) q.qator.forEach(function (s) { s.forEach(function (k) { tozala(k); (k.satr || []).forEach(tozala); }); }); tozala(q); });
+    (model.suzuvchi || []).concat(model.blok).forEach(function (q) { if (q.qator) q.qator.forEach(function (s) { s.forEach(function (k) { tozala(k); (k.satr || []).forEach(tozala); }); }); tozala(q); });
     if (model.joy) model.joy = T.tutuq(model.joy);
     return { d: d, model: model, xato: xato, yoq: yoq };
   }

@@ -2,13 +2,13 @@
 // Manba: shablonlar.js, katalog.js, ilmiy.js, manba.js va sahifa-matn.txt. Yasalgan sahifalarni qo'lda o'zgartirmang.
 // Yozadi: hujjat-ustasi/<manzil>/index.html, hujjat-ustasi/manzil.js, index.html dagi ro'yxat, sitemap-asosiy.xml, royxat.json (ichki qidiruv uchun).
 const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..', '..'), K = path.join(R, 'hujjat-ustasi'), HOST = 'https://eduhakimov.github.io/hujjat-ustasi/';
-for (const f of ['til', 'docx', 'shablonlar', 'manba', 'katalog', 'ilmiy']) require(path.join(K, f + '.js'));
+for (const f of ['til', 'docx', 'shablonlar', 'manba', 'katalog', 'ilmiy', 'cv', 'cv-namuna']) require(path.join(K, f + '.js'));
 const e = s => String(s).replace(/[\ue000\ue001]/g, '').replace(/\ue002/g, '').replace(/\u2011/g, '-').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const bugun = new Date(Date.now() + 5 * 36e5).toISOString().slice(0, 10), kunS = s => s.split('-').reverse().join('.');
 /* namunadagi sanalar har yasashda o'zgarib, 95 sahifa bekorga yangilanmasin: kun qotirilgan */
 { const D = Date, T0 = D.parse('2026-12-25T07:00:00Z'); globalThis.Date = class extends D { constructor(...a) { if (a.length) super(...a); else super(T0); } static now() { return T0; } }; }
 const NEGA = {}; HU.SHABLON.forEach(z => z.qism.forEach(q => { NEGA[q.nega] = (NEGA[q.nega] || 0) + 1; }));   /* ko'p hujjatda takrorlanadigan izoh sahifaga chiqmaydi */
-const kalit = k => k.s.id + (k.s.variant.length > 1 || ['titul', 'referat', 'malumotnoma'].includes(k.s.id) ? '/' + k.v : ''), hash = k => k.s.id + (k.s.variant.length > 1 ? '/' + k.v : '');
+const kalit = k => k.s.id + (k.s.variant.length > 1 && !k.s.galereya || ['titul', 'referat', 'malumotnoma'].includes(k.s.id) ? '/' + k.v : ''), hash = k => k.s.id + (k.s.variant.length > 1 && !k.s.galereya ? '/' + k.v : '');
 const MATN = {};
 fs.readFileSync(path.join(__dirname, 'sahifa-matn.txt'), 'utf8').split(/\r?\n/).filter(x => x && x[0] !== '#').forEach(x => { const q = x.split(' | '); if (q.length !== 5) throw new Error('ustun soni: ' + x); MATN[q[0]] = { manzil: q[1], nom: q[2], kimga: q[3], esda: q[4] }; });
 const imlo = s => s.replace(/([oOgG])'/g, '$1‘').replace(/'/g, '’').replace(/"([^"]*)"/g, '“$1”');   /* hujjat matni: o‘, g‘, tutuq ’ */
@@ -65,7 +65,7 @@ const HEAD = fs.readFileSync(path.join(K, 'index.html'), 'utf8').match(/<header 
 const MAQ = { rasmiy: 'Rasmiy talab', qollanma: "Qo'llanma", amaliyot: 'Amaliyot', kafedra: 'Kafedradan aniqlang' };
 function qisqa(s, n) { if (s.length <= n) return s; s = s.slice(0, n + 1); return s.slice(0, s.lastIndexOf(' ')).replace(/[,.:;]$/, '') + '...'; }
 function sahifa(x) {
-  const { k, man } = x, s = k.s, N = namuna(k), url = HOST + x.manzil + '/', bol = HU.BOLIM.find(b => b[0] === k.b)[1], app = '../#' + hash(k), rasmiy = man.some(m => m.maqom === 'rasmiy');
+  const { k, man } = x, s = k.s, N = namuna(k), url = HOST + x.manzil + '/', bol = HU.BOLIM.find(b => b[0] === k.b)[1], app = '../#' + (s.galereya ? 'cv' : hash(k)), rasmiy = man.some(m => m.maqom === 'rasmiy');
   const sar = x.nom + (/word/i.test(x.nom) ? '' : x.nom.length < 46 ? ', Word shablon' : ' | Word');
   const tav = qisqa(k.q + ' ' + (/shablon/i.test(k.q) ? '' : "To'ldirilgan namuna matni" + (rasmiy ? ', qonuniy asosi' : ', yozilish tartibi') + ' va Word shablon.'), 158);
   const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Eduhakimov', 'https://eduhakimov.github.io/'], ['Hujjat ustasi', HOST], [x.nom, url]].map((q, i) => ({ '@type': 'ListItem', position: i + 1, name: q[0], item: q[1] })) };
@@ -93,7 +93,7 @@ ${HEAD}
 <p class="hs-til" id="til" hidden><a href="../#${e(hash(k))}"></a></p>
 <div class="hs-bosh"><h1>${e(x.nom)}</h1><p>${e(k.q)}</p>
 <div class="hs-t"><a class="hs-asosiy" href="${e(app)}">To'ldirish</a><a class="hs-ikki" href="../?ol=1#${e(hash(k))}">Bo'sh shablonni olish</a></div><p class="hs-iz">Word, PDF yoki Google Docs. Bepul, yozganlaringiz faqat qurilmangizda qoladi.</p></div>
-${s.ogoh ? `<p class="hs-ogoh"><b>Diqqat.</b> ${e(s.ogoh)}</p>\n` : ''}<div class="hs-g">
+${s.galereya ? `<section class="hs-w"><h2>${HU.CV.DIZAYN.length} ta tayyor dizayn</h2><dl>\n${HU.CV.DIZAYN.map(z => `<div><dt>${e(z.nom)}</dt><dd>${e(z.q)}</dd></div>`).join('\n')}\n</dl></section>\n` : ''}${s.ogoh ? `<p class="hs-ogoh"><b>Diqqat.</b> ${e(s.ogoh)}</p>\n` : ''}<div class="hs-g">
 <div class="hs-m">
 <section><h2>Kimga beriladi</h2><p>${e(x.kimga)}</p></section>
 <section><h2>Nimaga e'tibor berish kerak</h2><p>${e(x.esda)}</p></section>

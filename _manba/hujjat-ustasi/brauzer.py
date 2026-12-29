@@ -35,7 +35,7 @@ def toldir(p, L):
         e.select_option(q) if e.evaluate('e=>e.tagName') == 'SELECT' else e.fill(q)
 
 with sync_playwright() as pw:
-    b = pw.chromium.launch(channel='chrome')
+    b = pw.chromium.launch(channel='chrome', args=['--mute-audio'])
     # 1. bitta hujjatning to'liq yo'li, kompyuter va telefonda
     for eni, boyi, tel in ((1280, 860, False), (390, 844, True)):
         c, p = oyna(b, eni, boyi, tel); p.goto(ASOS + '#ariza', wait_until='load'); p.wait_for_timeout(900)
@@ -62,15 +62,15 @@ with sync_playwright() as pw:
     for rang in ('dark', 'light'):
         for eni in (360, 390, 768, 1024, 1280, 1460):
             c, p = oyna(b, eni, 860, eni < 800, rang)
-            for h in ('', '#ilmiy-ishlar', '#maqola'):
+            for h in ('', '#ilmiy-ishlar', '#maqola', '#cv', '#rezyume/yon'):
                 p.goto('about:blank'); p.goto(ASOS + h, wait_until='load'); p.wait_for_timeout(500)
-                tek(p.evaluate('''document.documentElement.scrollWidth<=innerWidth&&![...document.querySelectorAll("main *")].some(e=>{const r=e.getBoundingClientRect();return r.width&&r.right>innerWidth+1&&!e.closest(".hu-kbol,.hu-dasta,.hu-kv,.hu-yash")})'''), f'{rang} {eni} {h or "katalog"}: siljish yo\'q')
+                tek(p.evaluate('''document.documentElement.scrollWidth<=innerWidth&&![...document.querySelectorAll("main *")].some(e=>{const r=e.getBoundingClientRect();return r.width&&r.right>innerWidth+1&&!e.closest(".hu-kbol,.hu-dasta,.hu-kv,.hu-yash,.hu-cvq,.hu-cvtr")})'''), f'{rang} {eni} {h or "katalog"}: siljish yo\'q')
                 if eni in (360, 1280): p.screenshot(path=OUT / f'{rang}-{eni}-{h[1:] or "katalog"}.png')
             kichik = p.evaluate("[...document.querySelectorAll('main button,main a,main summary')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&r.height&&r.height<43.5}).map(e=>e.textContent.trim().slice(0,30))")
             tek(not kichik, f'{rang} {eni}: tugmalar 44 px {kichik[:4]}'); toza(p, f'{rang} {eni}'); c.close()
     # 3. hamma hujjat: kartochkadan shablon va namuna, Word va PDF
     c, p = oyna(b, 1280, 860); p.goto(ASOS, wait_until='load'); p.wait_for_timeout(600)
-    K = p.evaluate("HU.KATALOG.map(k=>k.s.id+(k.s.variant.length>1?'/'+k.v:''))"); print(len(K), 'hujjat')
+    K = p.evaluate("HU.KATALOG.map(k=>k.s.id+(k.s.variant.length>1&&!k.s.galereya?'/'+k.v:''))"); p.evaluate("document.querySelectorAll('.hu-yana:not([hidden])').forEach(b=>b.click())"); print(len(K), 'hujjat')
     if not TEZ:
         for i, k in enumerate(K):
             f = k.replace('/', '+'); kn = p.locator(f'.hu-ka:has(a[data-h="#{k}"]) button')
@@ -84,5 +84,29 @@ with sync_playwright() as pw:
         c, p = oyna(b, 1280, 860); p.add_init_script(f"try{{localStorage.setItem('eduhakimov.til','{til}');localStorage.setItem('eduhakimov.lang','{til}')}}catch(e){{}}"); p.goto(ASOS + '#tavsiyanoma', wait_until='load'); p.wait_for_timeout(900)
         if p.evaluate('I18N.lang()') != til: p.evaluate(f"I18N.set&&I18N.set('{til}')"); p.wait_for_timeout(900)
         tek(p.evaluate('I18N.lang()') == til and p.inner_text('#hnom') != 'Tavsiyanoma', f'{til}: tarjima {p.inner_text("#hnom")}'); p.screenshot(path=OUT / f'til-{til}.png'); toza(p, til); c.close()
+    # 5. ajratish, qidiruv, CV yo'li: kompyuter va telefonda
+    for eni, tel in ((1280, False), (360, True)):
+        c, p = oyna(b, eni, 800, tel); p.goto(ASOS, wait_until='load'); p.wait_for_timeout(700); son = lambda: p.locator('.hu-ka:visible').count(); N = p.evaluate('HU.KATALOG.length')
+        tek(p.evaluate('document.documentElement.scrollHeight') < (11000 if tel else 9000), f"{eni}: ro'yxat yig'iq, balandlik {p.evaluate('document.documentElement.scrollHeight')}")
+        if tel: tek(p.evaluate("new Set([...document.querySelectorAll('#filtr>*')].filter(e=>e.offsetParent).map(e=>e.offsetTop)).size") <= 2, f'{eni}: filtr 2 qatordan oshmaydi')
+        def tanla(f, x):
+            if tel or f != 'b': p.click(f'[data-fq={f}] .hu-fb'); p.wait_for_timeout(150); p.click(f'#fp-{f} [data-x={x}]')
+            else: p.click(f'#kbol [data-x={x}]')
+            p.wait_for_timeout(150)
+        p.click('[data-fq=t] .hu-fb'); p.wait_for_timeout(200); p.screenshot(path=OUT / f'filtr-{eni}.png'); tek(p.evaluate("document.activeElement.closest('.hu-fp')!==null"), f'{eni}: panel ochildi, fokus ichida'); p.keyboard.press('Escape'); tek(p.locator('#fp-t').is_hidden(), f'{eni}: Esc yopadi')
+        tanla('b', 'ish'); a = son(); tanla('t', 'ariza'); b2 = son(); tanla('k', 'otaona'); d2 = son(); tek(a == 15 and 0 < b2 < a and d2 == 1, f'{eni}: uch filtr birga: {a} > {b2} > {d2}')
+        tek(all(x in p.url for x in ('b=ish', 't=ariza', 'k=otaona')), f'{eni}: tanlov manzilda'); tek(p.evaluate("[...document.querySelectorAll('#fp-t [data-x]')].every(b=>b.disabled===(b.querySelector('i').textContent==='0'&&b.getAttribute('aria-pressed')!=='true'))"), f"{eni}: natijasiz tugma bosilmaydi")
+        p.reload(wait_until='load'); p.wait_for_timeout(700); tek(son() == 1, f'{eni}: ulashilgan manzil shu tanlovni ochadi'); p.click('#ftoza'); p.wait_for_timeout(150); tek('b=' not in p.url and p.locator('#tez').is_visible(), f'{eni}: Tozalash')
+        for s, k in (('резюме', 'rezyume'), ('tlixat', 'tilxat-qarz'), ('ўқиш', 'tiklash'), ('dogovor', 'ijara')): p.fill('#kizla', s); p.wait_for_timeout(260); tek(p.locator(f'.hu-ka:visible a[data-h="#{k}"]').count() == 1, f'{eni}: qidiruv {s} -> {k}')
+        p.fill('#kizla', 'zzzz'); p.wait_for_timeout(260); tek(p.locator('#kyoq').is_visible(), f'{eni}: topilmasa yo\'l ko\'rsatadi'); p.fill('#kizla', ''); p.wait_for_timeout(260)
+        p.click('#cvt'); p.wait_for_timeout(900); D = p.evaluate('HU.CV.DIZAYN.length'); tek(p.locator('.hu-cvk:visible').count() == D and D >= 13, f'{eni}: galereyada {D} dizayn'); p.click('[data-k=rasm][data-z="1"]'); tek(p.locator('.hu-cvk:visible').count() == p.evaluate('HU.CV.DIZAYN.filter(x=>x.rasm).length') and 'cv-rasm=1' in p.url, f'{eni}: rasmli filtri')
+        p.click('[data-k=rasm][data-z=""]'); p.click('[data-v=talaba] a'); p.wait_for_timeout(900); toldir(p, [('fish', 'Karimov Anvar Salimovich'), ('kasb', 'Dasturchi'), ('ozi', "Uch yildan beri veb-saytlar yozaman. Tez ishlaydigan sahifalar qilaman."), ('ishlagan', 'Dasturchi, katta'), ('ishlagan-0-1', 'Raqam; Soft'), ('ishlagan-0-2', '2023-2026-yillar'), ('ishlagan-0-3', 'Sahifa 3 baravar tez ochiladi\nSinov yozdim'), ('oqigan', 'Zarafshon universiteti')]); p.wait_for_timeout(900)
+        x = p.evaluate("JSON.parse(localStorage.getItem('__hu-qoralama-rezyume'))"); tek(x['v'] == 'talaba' and x['d']['ishlagan'][0].startswith('Dasturchi, katta,\u2060 Raqam, Soft; 2023'), f"{eni}: ish joyi saqlandi")
+        tek(p.locator('.hu-mj3 b').first.inner_text() in ('IT mutaxassis', 'Oddiy'), f"{eni}: kasbga mos taklif: {p.locator('.hu-mj3 b').all_inner_texts()}"); tek(p.locator('.hu-tay li').count() > 0, f'{eni}: tayyorlik ro\'yxati')
+        p.locator('.hu-mj3 button').first.click(); p.wait_for_timeout(700); tek(p.input_value('#m-ishlagan') == 'Dasturchi, katta' and p.input_value('#m-ishlagan-0-1') == 'Raqam, Soft', f'{eni}: dizayn almashdi, yozilgani turibdi ({p.url.split("#")[1]})')
+        p.click('.hu-cs.rang button:nth-child(3)'); p.wait_for_timeout(300); p.locator('.hu-trq summary').click(); p.locator('.hu-tr li').nth(1).locator('[data-y="-1"]').click(); p.wait_for_timeout(300); y = p.evaluate("JSON.parse(localStorage.getItem('__hu-qoralama-rezyume')).d._"); tek(y['rang'] == 'olcha' and y['tartib'].index('ish') < y['tartib'].index('ozi'), f'{eni}: rang va bo\'lim tartibi')
+        p.locator('.hu-tr li').nth(1).locator('input').uncheck(); p.wait_for_timeout(500); p.click('.hu-seg [data-oyna=varaq]') if tel else None; p.wait_for_timeout(400); t = p.locator('.hu-dasta').inner_text(); tek('Uch yildan beri' not in t and 'Raqam, Soft' in t, f"{eni}: belgisi olingan bo'lim chiqmaydi"); p.screenshot(path=OUT / f'cv-{eni}.png')
+        tek(p.evaluate('document.documentElement.scrollWidth<=innerWidth'), f'{eni}: CV oynasida siljish yo\'q'); k = p.evaluate("[...document.querySelectorAll('main button,main a,main summary')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&r.height&&r.height<43.5}).map(e=>e.className+e.textContent.trim().slice(0,30))"); tek(not k, f'{eni}: CV tugmalari 44 px {k[:4]}')
+        p.click('#ol'); d = olish(p, 'toliq', 'word'); tek(d.suggested_filename == 'CV-rezyume-Karimov.docx', f'{eni}: CV fayli {d.suggested_filename}'); toza(p, f'{eni} CV'); c.close()
     b.close()
 srv.shutdown(); print('XATOLAR:', len(xato)); sys.exit(bool(xato))
