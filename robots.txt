@@ -20,6 +20,7 @@ Sitemap: https://eduhakimov.uz/figma/sitemap.xml
 Sitemap: https://eduhakimov.uz/grafika/sitemap.xml
 Sitemap: https://eduhakimov.uz/indesign/sitemap.xml
 Sitemap: https://eduhakimov.uz/innovatsiya-loyiha/sitemap.xml
+Sitemap: https://eduhakimov.uz/interfeys-dizayni/sitemap.xml
 Sitemap: https://eduhakimov.uz/iqtisodiyotda-akt/sitemap.xml
 Sitemap: https://eduhakimov.uz/kompyuter-tashkil-etish/sitemap.xml
 Sitemap: https://eduhakimov.uz/malumotlar-analitikasi/sitemap.xml
@@ -27,7 +28,6 @@ Sitemap: https://eduhakimov.uz/malumotlar-bazasi/sitemap.xml
 Sitemap: https://eduhakimov.uz/mashinali-oqitish/sitemap.xml
 Sitemap: https://eduhakimov.uz/mikrokontroller/sitemap.xml
 Sitemap: https://eduhakimov.uz/mobil-ilovalar/sitemap.xml
-Sitemap: https://eduhakimov.uz/interfeys-dizayni/sitemap.xml
 Sitemap: https://eduhakimov.uz/neyron-tarmoqlar/sitemap.xml
 Sitemap: https://eduhakimov.uz/operatsion-tizimlar/sitemap.xml
 Sitemap: https://eduhakimov.uz/oyd/sitemap.xml
