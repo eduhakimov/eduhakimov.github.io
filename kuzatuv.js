@@ -15,7 +15,7 @@
   try { if (window.top !== window.self) return; } catch (e) { return; }
   var FAQAT = !!(document.currentScript && document.currentScript.hasAttribute('data-faqat-hisob'));   // qobiqsiz sahifa (kitob o'qigich): faqat hisob, yozuv va eslatmasiz
   var MAHALLIY = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-  if (!MAHALLIY && location.hostname !== 'eduhakimov.github.io') return;
+  if (!MAHALLIY && !/^eduhakimov\.(github\.io|uz)$/.test(location.hostname)) return;
   if (/bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent) && !MAHALLIY) return;
 
   var KEY = '__ehk', OFF = '__ehk:off', QADAM = 5000, HARAKATSIZ = 90000, YOZISH = 300000, YOPISH = 120000, KUTISH = 3600000;

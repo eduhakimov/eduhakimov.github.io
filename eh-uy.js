@@ -17,7 +17,7 @@
   })();
   var H = location.hostname, P = location.pathname.replace(/index\.html$/, "");
   var UY = "https://eduhakimov.github.io/";
-  var ASOSIY = H === "eduhakimov.github.io" && (P === "/" || P === "");
+  var ASOSIY = (H === "eduhakimov.github.io" || H === "eduhakimov.uz") && (P === "/" || P === "");
   /* Kirishlar soni (GoatCounter ochiq hisoblagichi): sahifa oxirida kichik yozuv. Ruxsat berilmagan bo'lsa, ko'rinmaydi. */
   var SON = { uz: ["Sahifa ko'rilishi", "Barcha saytlar"], en: ["Page views", "All sites"], ru: ["Просмотров страницы", "Все сайты"], zh: ["本页浏览", "全站"] };
   function hisob() {
@@ -643,7 +643,19 @@
 ;(function(){var s=document.createElement('script');s.src='https://eduhakimov.github.io/himoya.js';document.head.appendChild(s);})(); /* kontent himoyasi */
 /* Internetsiz ochilish: xizmat ishchisi (sw.js) saytning har sahifasidan ro'yxatdan o'tadi, faqat bosh sahifadan emas */
 (function () {
-  if (location.hostname !== "eduhakimov.github.io" || !("serviceWorker" in navigator)) { return; }
+  if (!/^eduhakimov\.(github\.io|uz)$/.test(location.hostname) || !("serviceWorker" in navigator)) { return; }
   function yoz() { navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(function () { }); }
   if (document.readyState === "complete") { yoz(); } else { window.addEventListener("load", yoz); }
+})();
+
+/* Yangi domen (eduhakimov.uz). Kurslarning o'z hisoblagichi faqat github.io da ishlaydi, shuning uchun yangi manzilda shu yer ulaydi.
+   KOCHDI: domen ulangan kuni true qilinadi. O'z sw.js i bor bo'limlar (tez-yozish, lingvix) eski manzilda keshdan ochilsa ham, natijalar shu orqali ko'chadi. */
+(function () {
+  var KOCHDI = false, H = location.hostname;
+  try { if (window.top !== window.self) { return; } } catch (e) { return; }
+  function ula(u, f) { var s = document.createElement("script"); s.async = true; s.src = u; if (f) { f(s); } document.head.appendChild(s); }
+  if (KOCHDI && H === "eduhakimov.github.io") { ula("https://eduhakimov.github.io/kochish.js"); return; }
+  if (H !== "eduhakimov.uz") { return; }
+  function gc() { if (!document.querySelector("script[data-goatcounter]")) { ula("https://gc.zgo.at/count.js", function (s) { s.setAttribute("data-goatcounter", "https://eduhakimov.goatcounter.com/count"); }); } }
+  if (document.readyState === "complete") { gc(); } else { window.addEventListener("load", gc); }
 })();

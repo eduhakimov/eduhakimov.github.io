@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="qobiq" content="yoq">
+<title>Yangi manzil | Eduhakimov</title>
+<style>html,body{height:100%;margin:0}body{display:grid;place-items:center;background:radial-gradient(90% 70% at 50% 0,#2a1710,#0d0e12 65%);color:#f4f1ec;font:500 17px/1.5 Manrope,system-ui,sans-serif;text-align:center}p{margin:0 24px}a{color:#ff9a5c}</style></head>
+<body><p id="m">Natijalaringiz yangi manzilga ko'chirilmoqda</p><noscript><p><a href="/">Bosh sahifaga o'tish</a></p></noscript>
+<script>
+/* Eski manzildan kelgan natijalarni qabul qiladi (jo'natuvchi: /kochish.js). Faqat eski saytdan kelgan bo'lsa yozadi, bor yozuvni almashtirmaydi. */
+(function () {
+  "use strict";
+  var ESKI = "https://eduhakimov.github.io/", h = location.hash.slice(1), y = "/", d = "", r = "";
+  h.split("&").forEach(function (x) { if (x.slice(0, 2) === "y=") { try { y = decodeURIComponent(x.slice(2)); } catch (e) { } } if (x.slice(0, 2) === "d=") { d = x.slice(2); } });
+  try { r = new URL(document.referrer).origin + "/"; } catch (e) { }
+  try { var m = new URL(y, location.origin); y = m.origin === location.origin && !/^\/kochish\//.test(m.pathname) ? m.pathname + m.search + m.hash : "/"; } catch (e) { y = "/"; }
+  function ket() { location.replace(y); }
+  if (!d || r !== ESKI || !window.DecompressionStream) { ket(); return; }
+  try {
+    var s = atob(d.replace(/-/g, "+").replace(/_/g, "/")), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) { u[i] = s.charCodeAt(i); }
+    new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).json().then(function (q) {
+      q.forEach(function (x) { if (typeof x[0] === "string" && typeof x[1] === "string" && !/^(firebase:|sso:|__ehkoch)/.test(x[0]) && localStorage.getItem(x[0]) === null) { try { localStorage.setItem(x[0], x[1]); } catch (e) { } } });
+    }).then(ket, ket);
+  } catch (e) { ket(); }
+})();
+</script></body></html>

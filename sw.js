@@ -4,8 +4,8 @@
    - Hech qachon ochilmagan sahifa: offline.html (unda saqlangan sahifalar ro'yxati bor).
    Audio, video, PDF va katta ma'lumot fayllari saqlanmaydi. O'z sw.js i bor bo'limlar (tez-yozish, lingvix) bunga kirmaydi.
    Kesh nomini o'zgartirsangiz, eskisi o'chadi. Boshqa bo'limlarning keshiga tegilmaydi (nomi "hb-" bilan boshlanmaydi). */
-var V = "hb-offline-v2", SAHIFA = "hb-sahifa-v2", FAYL = "hb-fayl-v2", BIZ = [V, SAHIFA, FAYL];
-var ASOS = ["/offline.html", "/fonts/fonts.css", "/fonts/manrope-latin.woff2"];
+var V = "hb-offline-v3", SAHIFA = "hb-sahifa-v2", FAYL = "hb-fayl-v2", BIZ = [V, SAHIFA, FAYL];
+var ASOS = ["/offline.html", "/kochish.js", "/fonts/fonts.css", "/fonts/manrope-latin.woff2"];
 var SAHIFA_SONI = 80, FAYL_SONI = 400, KUT = 8000;
 
 function asosiyni() {
@@ -34,6 +34,18 @@ self.addEventListener("activate", function (e) {
   }).then(function () { return self.clients.claim(); }));
 });
 
+/* Sayt yangi domenga o'tgan bo'lsa, GitHub eski manzilning hamma sahifasini yo'naltiradi. Shunda yo'naltirish o'rniga kochish.js ishlaydi:
+   brauzerdagi natijalarni yangi manzilga olib o'tadi. Oddiy yo'naltirish (/kurs -> /kurs/) bundan sinov so'rovi bilan ajratiladi. */
+function kochganmi(r) {
+  if (r.type !== "opaqueredirect" || location.hostname !== "eduhakimov.github.io") { return r; }
+  return fetch("/offline.html", { redirect: "manual", cache: "no-store" }).then(function (x) {
+    if (x.type !== "opaqueredirect") { return r; }
+    return caches.match("/kochish.js").then(function (k) { return k ? k.text() : ""; }).then(function (k) {
+      return k ? new Response('<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Eduhakimov</title><body style="background:#0d0e12"><script>' + k + "</" + "script>", { headers: { "content-type": "text/html; charset=utf-8" } }) : r;
+    });
+  }).catch(function () { return r; });
+}
+
 function sahifa(e) {
   var k = kalit(e.request.url);
   // no-cache: brauzerning o'z keshi (GitHub 10 daqiqa beradi) chetlab o'tiladi, o'zgarmagan sahifaga 304 keladi
@@ -41,7 +53,7 @@ function sahifa(e) {
     if (r.ok && r.type === "basic" && k.indexOf("/offline.html") < 0 && !r.redirected && /text\/html/.test(r.headers.get("content-type") || "")) {
       e.waitUntil(Promise.all([saqla(SAHIFA, k, r.clone(), SAHIFA_SONI), asosiyni().catch(function () { })]));
     }
-    return r;
+    return kochganmi(r);
   });
   // aloqa juda sekin bo'lsa va nusxa bor bo'lsa, 8 soniyadan keyin nusxa ko'rsatiladi
   var sekin = new Promise(function (ok) { setTimeout(function () { topSahifa(k).then(function (r) { if (r) { ok(r); } }); }, KUT); });
