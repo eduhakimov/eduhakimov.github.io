@@ -3,7 +3,7 @@
    Kirish saytniki bilan bitta: saytga kirgan odam bu yerda qayta kirmaydi. */
 window.Bayram = (function () {
   'use strict';
-  var CFG = { apiKey: 'AIzaSyBmRa4x8RlKfgkxCEF96f3ryeZOHPeInRU', authDomain: 'tez-yozish.firebaseapp.com', projectId: 'tez-yozish', appId: '1:561448053482:web:6c62a90c57a264aa984593',
+  var CFG = { apiKey: 'AIzaSyBmRa4x8RlKfgkxCEF96f3ryeZOHPeInRU', authDomain: (typeof location !== 'undefined' && location.hostname === 'eduhakimov.uz' && !(window.chrome && window.chrome.webview)) ? 'eduhakimov.uz' : 'tez-yozish.firebaseapp.com', projectId: 'tez-yozish', appId: '1:561448053482:web:6c62a90c57a264aa984593',
     databaseURL: 'https://tez-yozish-default-rtdb.europe-west1.firebasedatabase.app' };
   var CDN = 'https://www.gstatic.com/firebasejs/11.0.2/', D, db, uid = null, farq = 0, va = null, uzgar = [];
   var sinov = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);

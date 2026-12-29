@@ -23,7 +23,7 @@
   'use strict';
   if (window.SSO) return;
 
-  var CFG = { apiKey: 'AIzaSyBmRa4x8RlKfgkxCEF96f3ryeZOHPeInRU', authDomain: 'tez-yozish.firebaseapp.com', projectId: 'tez-yozish', appId: '1:561448053482:web:6c62a90c57a264aa984593' };
+  var CFG = { apiKey: 'AIzaSyBmRa4x8RlKfgkxCEF96f3ryeZOHPeInRU', authDomain: (typeof location !== 'undefined' && location.hostname === 'eduhakimov.uz' && !(window.chrome && window.chrome.webview)) ? 'eduhakimov.uz' : 'tez-yozish.firebaseapp.com', projectId: 'tez-yozish', appId: '1:561448053482:web:6c62a90c57a264aa984593' };
   var V = '11.0.2', CDN = 'https://www.gstatic.com/firebasejs/' + V + '/';
   var LS = window.localStorage;
   var rawSet = Storage.prototype.setItem, rawGet = Storage.prototype.getItem;
