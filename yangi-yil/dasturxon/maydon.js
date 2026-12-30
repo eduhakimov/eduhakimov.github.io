@@ -35,6 +35,7 @@
   var SUPA = 16;
   function supaHisob() { var b = {}, i, l = []; Object.keys(SP).forEach(function (k) { b[k] = 1; }); Object.keys(TJ).forEach(function (u) { b[TJ[u].j] = 1; }); JT.forEach(function (t) { b[t.j] = 1; }); Object.keys(D.narsa).forEach(function (k) { var n = D.narsa[k], z; if (n.y < 3500 || Math.abs(n.x) > 4600) return; for (z = 0; z < SUPA; z++) { var q = Zamin.supaQ(z); if (n.x > q[0] && n.x < q[0] + q[2] && n.y > q[1] && n.y < q[1] + q[3]) b['sp' + (z + 1)] = 1; } }); var bosh = 0; for (i = 0; i < SUPA; i++) if (b['sp' + (i + 1)]) l.push(i); else if (!bosh) { bosh = 1; l.push(i); } if (l.join() === Zamin.supa.join()) return false; Zamin.supa = l; D.zamin(); return true; }
   var AR = {}, JL = []; function joyi(id) { return JL.find(function (j) { return j.id === id; }); }
+  D.supaNomi = function (id) { return SP[id] ? SP[id].nom : ''; };
   function rol(j, k) { return ROL[j.tur].find(function (r) { return r[0] === k; }) || ROL[j.tur][ROL[j.tur].length - 1]; }
   function nomi(j) { return SP[j.id] ? SP[j.id].nom : j.nom; }
   function ism(u) { return u === D.men ? 'Siz' : (D.mehmon[u] || {}).ism || 'Mehmon'; }

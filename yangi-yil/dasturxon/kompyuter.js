@@ -46,6 +46,7 @@
     });
     var ishda = {}; Object.keys(S).forEach(function (n) { ishda[S[n].m] = 1; }); Object.keys(KU).forEach(function (m) { if (!ishda[m]) { URL.revokeObjectURL(KU[m]); delete KU[m]; } });
   }
+  D.pcRoyxat = function () { return S; };
   D.pcSurildi = function () { chiz(); };
 
   function boshStol(z) { var a = z === 'kz2' ? [26, 50] : [1, 25], i; for (i = a[0]; i <= a[1]; i++) if (!S[i]) return i; for (i = 1; i <= SON; i++) if (!S[i]) return i; return 0; }
