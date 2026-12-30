@@ -23,6 +23,8 @@
   function guruh() { var g = { eshit: [], jimda: [], tosiq: [], eski: [] }; Object.keys(D.mehmon).forEach(function (u) { if (!D.mehmon[u].onlayn) return; var k = ['eshit', 'jimda', 'tosiq'].find(function (n) { return (yurak[n] || {})[u]; }); g[k || 'eski'].push(u); }); return g; }
   function holatim() { if (!D.men || !D.mehmon[D.men]) return; var st = null; try { st = yt && tayyor && yt.getPlayerState(); } catch (e) { } var n = !yoqiq || !ovozi ? 'jimda' : $('mq-e') && !$('mq-e').hidden ? 'tosiq' : 'eshit'; if (n === 'eshit' && h && h.ijro && !tugadi() && !tv() && st !== 1 && st !== 3) return; if (n === holatEdi) return; holatEdi = n; var o = {}; ['eshit', 'jimda', 'tosiq'].forEach(function (k) { o[D.P + '/yurak/' + k + '/' + D.men] = k === n ? true : null; }); B.yangila(o).catch(function () { holatEdi = 0; }); }
   function nomlari(l) { return l.map(function (u) { return u === D.men ? 'Siz' : esc(ism(u)); }).join(', '); }
+  /* brauzer ovozni birinchi bosishgacha to'sadi: sahifaning istalgan joyi bosilsa, musiqa o'zi boshlanadi */
+  ['pointerup', 'keyup'].forEach(function (n) { addEventListener(n, function () { if (!yt || !tayyor || !h || !h.ijro || !yoqiq || toxtat || tv() || tugadi()) return; var s; try { s = yt.getPlayerState(); } catch (e) { return; } if (s === 1 || s === 3) return; tosiq = Date.now(); jim = Date.now() + 1500; try { ovozQoy(); yt.seekTo(joyi(), true); yt.playVideo(); } catch (e) { } }, true); });
   function shKal() { return h ? 's' + h.n + '-' + h.v : ''; }
   function shOvoz() { return Object.keys(yurak[shKal()] || {}).filter(function (u) { return D.mehmon[u]; }); }
   function shKerak() { var n = Object.keys(D.mehmon).filter(function (u) { return D.mehmon[u].onlayn; }).length; return Math.max(2, Math.ceil(n / 2)); }
