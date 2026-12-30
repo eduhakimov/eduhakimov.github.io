@@ -1,6 +1,9 @@
 # O'zgarishlar tarixi
 
 ## 2026-12-30
+- Yangi: Kulolchilik ustaxonasi (`/kulolchilik/`): 3D charxda idish yasash, Rishton, G'ijduvon, Xorazm va Samarqand uslubidagi naqshlar, sir, xumdon, javon va do'stga yuborish.
+- Kompyuter grafikasi: 2- va 3-amaliy darsga yuklab olinadigan materiallar (4 tilda).
+- `himoya.js`: saytning o'z havolasini nusxalashga ruxsat ("Do'stga yuborish" tugmalari).
 - Yangi: Zarhal globus (`/zarhal-globus/`): 3D globusda borgan davlatlar zarhal bilan belgilanadi. 195 davlat, O'zbekistonning 14 hududi, topish o'yini, yillar, plakat, do'st bilan solishtirish.
 - Yangi: Sokin klaviatura (`/sokin-klaviatura/`): dam olish uchun 3D klaviaturani sochib terish va sokin kuy ostida yozish. 7 klaviatura, 4 xil haqiqiy klavish tovushi, nafas mashqi.
 

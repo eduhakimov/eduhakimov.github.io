@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="uz" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kulolchilik ustaxonasi: o'z idishingizni yasang | Eduhakimov</title>
+<meta name="description" content="3D kulolchilik ustaxonasi: charxda loyga shakl bering, Rishton, G'ijduvon, Xorazm yoki Samarqand uslubida naqsh chizing, sir berib xumdonda pishiring. Bepul, o'zbek tilida, telefonda ham ishlaydi.">
+<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o'g'li">
+<link rel="canonical" href="https://eduhakimov.uz/kulolchilik/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Eduhakimov"><meta property="og:title" content="Kulolchilik ustaxonasi"><meta property="og:description" content="Charxda idish yasang, naqshlang va xumdonda pishiring.">
+<meta property="og:url" content="https://eduhakimov.uz/kulolchilik/"><meta property="og:image" content="https://eduhakimov.uz/kulolchilik/muqova.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0d1516">
+<link rel="icon" href="belgi.svg" type="image/svg+xml"><link rel="modulepreload" href="../yangi-yil/three.js"><link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="uslub.css?v=1">
+</head><body data-b="charx">
+<canvas id="gl" aria-label="Uch o'lchamli kulolchilik ustaxonasi"></canvas><div id="tun" aria-hidden="true"></div>
+<header><a class="logo" href="../" title="Eduhakimov bosh sahifasi"><img src="belgi.svg" alt="" width="36" height="36"><span>Kulolchilik ustaxonasi</span></a>
+<ol id="yol" aria-label="Bosqichlar"><li data-b="charx">Shakl</li><li data-b="naqsh">Naqsh</li><li data-b="sir">Sir</li><li data-b="xumdon">Olov</li></ol>
+<nav><button type="button" id="t-jav" title="Javonim"><svg viewBox="0 0 24 24"><path d="M3 11h18M3 20h18M5 11V6h4v5M12 11V4h3l1 7M6 20l1-5h5l1 5M16 20v-6h3v6"/></svg><span>Javonim</span><b id="son" hidden></b></button><button type="button" id="t-bil" title="Hunar haqida"><svg viewBox="0 0 24 24"><path d="M12 6.500C10 5 7 4.500 3.500 5v13.500c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500V20"/></svg><span>Hunar haqida</span></button><button type="button" id="t-tov" title="Tovush" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/></svg></button></nav></header>
+<section id="soz" hidden aria-label="Tovush"><label>Kuy<input type="range" id="r-kuy" min="0" max="100"></label><label>Ustaxona<input type="range" id="r-ish" min="0" max="100"></label></section>
+<p id="hol" role="status"></p>
+<main id="pan">
+<section data-p="charx"><div class="qator" id="shak" role="radiogroup" aria-label="Idish turi"></div><div class="amal"><div class="sg" id="qol" role="group" aria-label="Asbob"><button type="button" data-v="q">Qo'l</button><button type="button" data-v="s">Silliqlash</button></div><button type="button" class="tug" id="das">Dasta: yo'q</button><button type="button" class="tug" id="ozi">O'zi yasasin</button><button type="button" class="tug" id="qay">Qaytadan</button><button type="button" class="bosh" id="keyin1">Quritib pishirish</button></div></section>
+<section data-p="naqsh" hidden><div class="guruh"><h2>Tayyor bezak</h2><div class="to4" id="mak"></div></div>
+<div class="guruh"><div class="sg" id="asb" role="group" aria-label="Chizish usuli"><button type="button" data-v="m">Naqsh</button><button type="button" data-v="b">Mo'yqalam</button><button type="button" data-v="h">Halqa</button></div><div class="qator" id="nqs" role="radiogroup" aria-label="Naqsh turi"></div><div class="qator rang" id="rng" role="radiogroup" aria-label="Bo'yoq"></div></div>
+<div class="guruh sur"><label><span>O'lcham</span><input type="range" id="r-olc" min="0" max="100" value="45"></label><label id="l-tak"><span>Takror</span><input type="range" id="r-tak" min="1" max="16" value="8"></label></div>
+<div class="guruh"><h2>Asos</h2><div class="qator rang" id="aso" role="radiogroup" aria-label="Asos rangi"></div></div>
+<div class="amal"><button type="button" class="tug" id="ort">Orqaga</button><button type="button" class="tug" id="toz">Tozalash</button><button type="button" class="bosh" id="keyin2">Sir berish</button></div></section>
+<section data-p="sir" hidden><div class="qator" id="sirs" role="radiogroup" aria-label="Sir turi"></div><div class="amal"><button type="button" class="tug" id="orq3">Naqshga qaytish</button><button type="button" class="bosh" id="keyin3">Xumdonga qo'yish</button></div></section>
+<section data-p="xumdon" hidden><div class="harorat"><div><b id="grad">20 °C</b><span id="vaqt"></span></div><div class="shkala"><i id="zona"></i><i id="nuq"></i></div></div><div class="amal"><button type="button" class="bosh" id="otin">Olovni oshirish</button><button type="button" class="tug" id="usta">Usta o'zi pishirsin</button></div></section>
+<section data-p="tayyor" hidden><label class="nom">Idishingiz nomi<input id="nomi" maxlength="28" autocomplete="off" placeholder="Masalan: Onamga sovg'a"></label><div class="amal"><button type="button" class="bosh" id="jqoy">Javonga qo'yish</button><button type="button" class="tug" id="sur">Suratini olish</button><button type="button" class="tug" id="ulash">Do'stga yuborish</button><button type="button" class="tug" id="yan">Yangi idish</button></div></section>
+</main>
+<dialog id="jav" aria-labelledby="jh"><div class="dh"><h2 id="jh">Javonim</h2><button type="button" class="yop" aria-label="Yopish">×</button></div><div id="jr"></div></dialog>
+<dialog id="bil" aria-labelledby="bh"><div class="dh"><h2 id="bh">Hunar haqida</h2><button type="button" class="yop" aria-label="Yopish">×</button></div><div class="bt">
+<h3>Loydan sopolgacha</h3><p>Loy charxda shaklga keladi, quriydi va birinchi marta pishiriladi. Buyumga oq asos (angob) beriladi, ustiga naqsh chiziladi, sir quyiladi va u xumdonga ikkinchi marta kiradi. Sir olovda eriydi: xira suyuqlik shishadek tiniq bo'lib chiqadi. Bu yerda ham tartib shunday.</p>
+<h3>Rishton</h3><p>Farg'ona vodiysidagi eng qadimgi sirli sopol markazlaridan biri. Ko'k va firuza ranglar, qo'lda chizilgan gul va mevalar bilan taniladi. Ishqor siri cho'l o'simligi kuli va maydalangan kvarsdan tayyorlanadi, tarkibida qo'rg'oshin yo'q.</p>
+<h3>G'ijduvon</h3><p>To'q yashil yoki jigarrang asos ustida sariq, yashil, ko'k va qizg'ish naqshlar.</p>
+<h3>Xorazm</h3><p>Girih, ya'ni bir-biriga ulanib ketadigan geometrik naqsh. Ishqor siri unga salqin firuza tus beradi.</p>
+<h3>Samarqand</h3><p>Tarixda oq asos ustidagi jigarrang va qizil yozuvlar hamda qizg'ish tusli sir bilan mashhur bo'lgan. Bu yerda yozuv o'rniga o'simlik va geometrik naqshlar olingan.</p>
+<h3>Ranglar va ramzlar</h3><p>Kobalt to'q ko'k, mis yashil-ko'k, temir jigarrang beradi. Anor to'kinlik, qalampir yomon ko'zdan asrash, baliq poklik ramzi deb qaraladi.</p>
+<p class="kich">Naqshlar an'anadan ilhomlanib qayta chizilgan, aniq bir ustaning ishidan ko'chirilmagan. Harorat va vaqt o'yin uchun qisqartirilgan. Manbalar: <a href="https://folkways.today/uzbek-ceramics-history-techniques/" target="_blank" rel="noopener">Folkways</a>, <a href="https://uzum.uz/media/uz/rishton-keramikasi-boyicha-qollanma-noyob-mahsulotlarni-oddiy-suvenirlardan-qanday-ajratish-mumkin/" target="_blank" rel="noopener">Uzum Media</a>. Muallif: <a href="../haqida/">Bahtiyorjon Hakimov</a>. <a href="../maxfiylik/">Maxfiylik</a></p></div></dialog>
+<p id="yuk" role="status">Ustaxona ochilmoqda</p><noscript><p id="yuk">Sahifa ishlashi uchun JavaScript kerak.</p></noscript>
+<script src="tovush.js?v=1"></script><script type="module" src="ilova.js?v=1"></script><script src="../himoya.js" defer></script><script src="../kuzatuv.js" data-faqat-hisob defer></script>
+</body></html>

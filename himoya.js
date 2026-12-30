@@ -39,7 +39,7 @@ if (location.protocol === "http:" && /(^|\.)eduhakimov\.uz$/.test(location.hostn
   window.addEventListener('click', function (e) { last = e.target && e.target.closest ? e.target : null; lastT = Date.now(); }, true);
   var C = navigator.clipboard, w = C && C.writeText && C.writeText.bind(C);
   if (w) try {
-    C.writeText = function (s) { if (natija() || yoz(D.activeElement) || /^[^\s@]+@[^\s@]+$/.test(s)) return w(s); xabar(); return Promise.reject(new Error('nusxalash yopiq')); };
+    C.writeText = function (s) { if (natija() || yoz(D.activeElement) || /^[^\s@]+@[^\s@]+$/.test(s) || (String(s).indexOf(location.origin + '/') === 0 && !/\s/.test(s))) return w(s); xabar(); return Promise.reject(new Error('nusxalash yopiq')); };
     C.write = function () { xabar(); return Promise.reject(new Error('nusxalash yopiq')); };
   } catch (e) { /* eski brauzer */ }
   /* klavishlar: saqlash, chop etish, manba. Sahifadagi mashqlar tugmani baribir ko'radi. */
