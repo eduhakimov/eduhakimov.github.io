@@ -10,6 +10,7 @@
   function berk(u) { return (D.cheklov[u] || {}).b; }
 
   /* suratga olinadigan joylar: [kalit, nomi, izoh, x, y, eni, bo'yi, ko'zlangan kenglik (px)] */
+  function TL(s) { return window.Til ? Til.t(s) : s; }
   function joylar() {
     var n = D.uzun(), W = n * 240, l = [['panorama', 'Dasturxon panoramasi', 'Boshidan oxirigacha', -W / 2 - 420, -560, W + 840, 1120, 12000]], i, q, son = Math.max(2, Math.ceil((W + 200) / 980)), e = 1060, q0 = -W / 2 - 130, qad = son > 1 ? (W + 260 - e) / (son - 1) : 0;
     for (i = 0; i < son; i++) l.push(['yaqin-' + (i + 1), 'Yaqindan, ' + (i + 1) + '-qism', 'Taomlar va narsalar', q0 + i * qad, -331, e, 662, 5000]);
@@ -48,7 +49,7 @@
     /* mehmonlar o'z o'rnida */
     var U = Object.keys(D.mehmon).filter(function (u) { return !berk(u); }), son = 0;
     for (var i = 0; i < U.length; i++) { var m = D.mehmon[U[i]], o = (D.joyi && D.joyi(U[i])) || chetOrin(m); if (!ichida(o.x, o.y, 60)) continue; son++; var im = m.rasm ? await ras(m.rasm) : Um.BELGI.indexOf(m.belgi) >= 0 ? await ras('../rasm/' + m.belgi + '.webp') : null, r = 46 * k, a = m.rasm ? r : r * .74; g.save(); g.beginPath(); g.arc(X(o.x), Y(o.y), r, 0, 7); g.fillStyle = m.rang || '#e8463f'; g.shadowColor = '#0007'; g.shadowBlur = 6 * k; g.fill(); g.shadowColor = 'transparent'; g.save(); g.clip(); if (im) g.drawImage(im, X(o.x) - a, Y(o.y) - a, a * 2, a * 2); g.restore(); g.lineWidth = 5 * k; g.strokeStyle = o.b || '#f7f2e6'; g.stroke(); g.restore(); belgi(g, m.ism, X(o.x), Y(o.y) + r * 1.22, 17 * k); }
-    if (pas) { g.fillStyle = '#0d1236'; g.fillRect(0, H, W, pas); g.textBaseline = 'middle'; g.fillStyle = '#f7f2e6'; g.font = '700 ' + pas * .4 + 'px Unbounded,Manrope,sans-serif'; g.textAlign = 'left'; g.fillText(j[1], pas * .5, H + pas * .53, W * .52); g.textAlign = 'right'; g.fillStyle = '#f6b93b'; g.font = '700 ' + pas * .32 + 'px Manrope,sans-serif'; g.fillText((D.info.nom || '') + ', Yangi yil 2027', W - pas * .5, H + pas * .53, W * .4); }
+    if (pas) { g.fillStyle = '#0d1236'; g.fillRect(0, H, W, pas); g.textBaseline = 'middle'; g.fillStyle = '#f7f2e6'; g.font = '700 ' + pas * .4 + 'px Unbounded,Manrope,sans-serif'; g.textAlign = 'left'; g.fillText(TL(j[1]), pas * .5, H + pas * .53, W * .52); g.textAlign = 'right'; g.fillStyle = '#f6b93b'; g.font = '700 ' + pas * .32 + 'px Manrope,sans-serif'; g.fillText((D.info.nom || '') + ', ' + TL('Yangi yil') + ' 2027', W - pas * .5, H + pas * .53, W * .4); }
     c.son = son; c.soni = l.length; return c;
   }
   function belgi(g, t, x, y, f) { if (!t || f < 3) return; g.save(); g.font = '800 ' + f + 'px Manrope,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; var w = g.measureText(t).width + f * 1.1, h = f * 1.5; g.fillStyle = '#f7f2e6'; g.beginPath(); g.roundRect(x - w / 2, y - h / 2, w, h, h / 2); g.fill(); g.fillStyle = '#1a1433'; g.fillText(t, x, y + f * .05); g.restore(); }

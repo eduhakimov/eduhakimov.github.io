@@ -1,6 +1,7 @@
 # O'zgarishlar tarixi
 
 ## 2026-12-30
+- Yangi yil dasturxoni endi uch tilda: o'zbekcha, inglizcha, ruscha. Chet eldagi mehmonga brauzer tiliga qarab o'zi ochiladi, tilni kirish oynasida va "Yana" bo'limida almashtirsa bo'ladi.
 - Yangi yil dasturxoni: Suratxona. Har bir joyning alohida tiniq surati, dasturxon panoramasi, hammasi bitta ZIP (internetsiz ochiladigan sahifa va egasi uchun ma'lumot nusxasi). Dasturxonni o'chirish endi nomini yozib tasdiqlanadi.
 - Sokin klaviatura: qismlar bittalab qo'lda joylanadi, noto'g'ri qo'yilganini chiqarib olish mumkin, stol yorug', uyalar shabloni bor. Yangi to'plam: 9 o'lcham, 17 switch yozuvi, 14 rang.
 - Yangi yil dasturxoni: 50 o'rinli kompyuter zali (tepadan ko'rinishda 49 qismdan yig'ish), gulxon davrasi, o'zi ko'payadigan mehmon supalari, "Qo'shish" bo'limlari katta kataklarda.
