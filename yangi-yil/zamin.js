@@ -3,6 +3,8 @@ window.Zamin = (function () {
   'use strict';
   var Q = 480, B = 300;   // bir bo'lak dasturxon
   var im = function (n, x, y, w, h, g) { return '<image href="' + Zamin.yol + n + '?2" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" preserveAspectRatio="none"' + (g ? ' transform="' + g + '"' : '') + '/>'; };
+  /* avtoturargoh: mashina joylari yotiq */
+  var turar = function (x, y, w, h) { return im('avtoturargoh.webp', -h / 2, -w / 2, h, w, 'translate(' + (x + w / 2) + ' ' + (y + h / 2) + ') rotate(90)'); };
   var r = function (x, y, w, h, f, q) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + f + '" ' + (q || '') + '/>'; };
   var t = function (x, y, s, m) { return '<text x="' + x + '" y="' + y + '" font-family="Unbounded,Manrope,sans-serif" font-weight="700" font-size="' + s + '" fill="#f7f2e6" fill-opacity=".62">' + m + '</text>'; };
   var tur = ['korpacha-atlas.webp', 'korpacha-adras.webp', 'korpacha-lola.webp'];
@@ -84,7 +86,7 @@ window.Zamin = (function () {
     for (i = x0 + 300, j = 0; i < x1 - 700; i += 640, j++) if (Math.abs(i + 200 - kx) > 480) s += dar(i, c[1] + 200 + (j * 5 % 3) * 120, 400 + (j % 3) * 60, (j * 2) % 3);
     // katta stadion, avtoturargoh
     var q = J[0]; s += yoz(q) + soya(q[1], q[2], q[3], q[4]) + im('futbol-maydon.webp', q[1], q[2], q[3], q[4]);
-    q = J[1]; s += yoz(q); [[0, 0], [1, 0], [0, 1], [1, 1]].forEach(function (p) { s += im('avtoturargoh.webp', q[1] + p[0] * 2520, q[2] + p[1] * 1570, 2480, 1540); });
+    q = J[1]; s += yoz(q); [0, 1].forEach(function (p) { s += turar(q[1] + p * 2520, q[2], 2480, 3110); });
     // mehmon supalari: har birida o'z gilami, ustiga kim xohlasa dasturxon yozadi
     q = J[2]; s += yoz(q); for (i = 0; i < 4; i++) { var X = q[1] + i * 2200; s += soya(X, q[2], 2100, q[4], 26) + r(X, q[2], 2100, q[4], '#7a5233', 'rx="26"') + r(X, q[2], 2100, q[4], 'url(#pol)', 'rx="26"') + '<g transform="translate(' + (X + 1050) + ' ' + (q[2] + 1250) + ')">' + r(-900, -1080, 1800, 2160, '#000', 'fill-opacity=".3" rx="8"') + [0, 1, 2, 3].map(function (k) { return im(['sozana-qizil.webp', 'gilam-kashta.webp', 'sozana-sariq.webp'][(k + i + (k >> 1)) % 3], -900 + (k % 2) * 900, -1080 + (k >> 1) * 1080, 895, 1075); }).join('') + im('dasturxon-asl.webp', -480, -150, 960, 300, 'rotate(90)') + [0, 1].map(function (k) { return im(tur[(i + k) % 3], -480, -86, 960, 172, 'translate(' + (k ? 250 : -250) + ' 0) rotate(' + (k ? 90 : -90) + ')'); }).join('') + '</g>'; }
     // archazor
@@ -97,7 +99,7 @@ window.Zamin = (function () {
   }
   function hovli(n, bosh, keng) {
     var W = n * Q, L = -W / 2 - 900, R = W / 2 + 700, LP = keng ? Math.max(L, -1860) : L, s = keng ? mahalla(n, bosh) : r(L - 2300, -2500, R - L + 4100, 5600, '#dfeaf6', 'rx="160"') + r(L - 2300, -2500, R - L + 4100, 5600, 'url(#qor)', 'rx="160"');
-    s += im('avtoturargoh.webp', LP - 2000, -1000, 1800, 1120) + im('avtoturargoh.webp', LP - 2000, 200, 1800, 1120) + (keng ? '' : im('yol.webp', L - 2300, -1500, R - L + 4100, 300));
+    s += turar(LP - 2000, -1000, 1800, 2320) + (keng ? '' : im('yol.webp', L - 2300, -1500, R - L + 4100, 300));
     s += im('hovuz-bog.webp', R + 250, -760, 1150, 940) + im('muz.webp', R + 200, 420, 1250, 812);
     s += im('futbol-maydon.webp', -2050, 1250, 1950, 1256) + im('basketbol-maydon.webp', 200, 1300, 1750, 972);
     [[-1500, -2100], [-900, -2200], [-200, -2080], [500, -2230], [1200, -2100], [1800, -2200], [-2300, 2200], [2250, 1500], [2300, 2300], [L - 700, 1500], [R + 460, -1180]].forEach(function (p, i) { s += im(['daraxt-yashil.webp', 'buta.webp', 'daraxt-yashil.webp'][i % 3], p[0], p[1], 330, 330) + '<circle cx="' + (p[0] + 150) + '" cy="' + (p[1] + 140) + '" r="105" fill="url(#qdog)"/>'; });
