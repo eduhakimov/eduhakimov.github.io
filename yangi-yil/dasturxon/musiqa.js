@@ -20,7 +20,8 @@
   function ajrat(s) {
     var o = { v: [], p: [] }; String(s).split(/[\s,]+/).forEach(function (u) {
       if (!/^https:\/\/((www|m|music)\.)?(youtube\.com|youtu\.be)\//.test(u)) return; var p = u.match(/[?&]list=([\w-]{12,60})/), v = u.match(/(?:[?&]v=|youtu\.be\/|\/shorts\/|\/live\/|\/embed\/)([\w-]{11})(?![\w-])/);
-      if (p && !/^(RD|WL|LL)/.test(p[1])) o.p.push(p[1]); else if (v) o.v.push(v[1]); }); return o;
+      if (v && !o.b) o.b = v[1]; /* YouTube Mix (RD...) ham ochiladi; Mix ichidan olingan bitta qo'shiq havolasi bitta qo'shiq bo'lib qoladi */
+      if (p && !/^(WL|LL)/.test(p[1]) && !(v && /^RD/.test(p[1]))) o.p.push(p[1]); else if (v) o.v.push(v[1]); }); return o;
   }
   function nomi(v) {
     if (nomlar[v]) return nomlar[v]; if (nomlar[v] === undefined) { nomlar[v] = ''; fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + v)).then(function (r) { return r.json(); }).then(function (j) { nomlar[v] = B.toza(j.title, 120); clearTimeout(nomi.t); nomi.t = setTimeout(nomQoy, 120); }).catch(function () { }); } return '';
@@ -84,7 +85,7 @@
   function saqla(L) { return B.qoy(M() + '/pl', L.length ? { l: L.slice(0, CHEK).join(','), kim: D.men, t: B.ST } : null); }
   async function qosh(matn, birdan) {
     var a = ajrat(matn), L = a.v; if (!a.v.length && !a.p.length) throw new Error('YouTube havolasini qo\'ying: bitta qo\'shiq, bir nechta havola yoki pleylist.');
-    for (var i = 0; i < a.p.length; i++) { Um.xabar('Pleylist ochilmoqda…', 9000); L = L.concat(await pleylist(a.p[i])); }
+    for (var i = 0; i < a.p.length; i++) { Um.xabar('Pleylist ochilmoqda…', 9000); try { L = L.concat(await pleylist(a.p[i])); } catch (x) { var bosh = a.p[i].match(/^RD([\w-]{11})$/); if (!bosh) throw x; L.push(bosh[1]); } }
     var E = royxat(), Y = L.filter(function (v, i) { return E.indexOf(v) < 0 && L.indexOf(v) === i; }), jami = E.concat(Y); if (Y.length) await saqla(jami);
     var bor = Math.min(jami.length, CHEK) - E.length; if (birdan || !h) { var k = jami.indexOf(L[0]); if (k >= 0 && k < CHEK) await qoy({ v: L[0], i: k }); }
     Um.xabar(Y.length ? bor + ' ta qo\'shiq qo\'shildi' + (bor < Y.length ? '. Ro\'yxatga ' + CHEK + ' tagacha sig\'adi.' : '') : 'Bular ro\'yxatda bor edi');
@@ -106,7 +107,7 @@
     T.innerHTML = x; T.scrollTop = jt; if ($('mq-l')) $('mq-l').value = eski; if ($('mq-z')) $('mq-z').value = eski; if ($('mq-y')) $('mq-y').onchange = function () { yoq(this.checked); };
     function ish(b, p) { b.disabled = true; return p.catch(function (e) { e.code ? D.xato(e) : Um.xabar(e.message, 5000); return 'x'; }).then(function (r) { b.disabled = false; return r; }); }
     if ($('mq-f')) $('mq-f').onsubmit = function (e) { e.preventDefault(); if (bandmi) return Um.xabar('Oldingi havola hali ochilmoqda…'); bandmi = true; var b = e.submitter || this.querySelector('button'); ish(b, qosh($('mq-l').value, b.dataset.hz !== undefined)).then(function (r) { bandmi = false; if (r !== 'x') { if ($('mq-l')) $('mq-l').value = ''; chiz(); } }); };
-    if ($('mq-s')) $('mq-s').onsubmit = function (e) { e.preventDefault(); var v = ajrat($('mq-z').value).v[0], k = narsam(), m = nav[D.men] || {}, i = [1, 2, 3].find(function (n) { return !m[n]; }); if (!v) return Um.xabar('YouTube\'dagi bitta qo\'shiq havolasini qo\'ying.'); if (k.length < KERAK || !i) return chiz(); ish(this.querySelector('button'), B.qoy(M() + '/nav/' + D.men + '/' + i, { v: v, t: B.ST, a: k[0], b: k[1], c: k[2], d: k[3], e: k[4] })).then(function (r) { if (r === 'x') return; if ($('mq-z')) $('mq-z').value = ''; D.jur && D.jur('qoshiq', nomlar[v] || v); Um.xabar(h ? 'Buyurtma navbatga tushdi' : 'Buyurtma navbatda. DJ musiqani yoqqach chalinadi.'); chiz(); }); };
+    if ($('mq-s')) $('mq-s').onsubmit = function (e) { e.preventDefault(); var v = ajrat($('mq-z').value).b, k = narsam(), m = nav[D.men] || {}, i = [1, 2, 3].find(function (n) { return !m[n]; }); if (!v) return Um.xabar('YouTube\'dagi bitta qo\'shiq havolasini qo\'ying.'); if (k.length < KERAK || !i) return chiz(); ish(this.querySelector('button'), B.qoy(M() + '/nav/' + D.men + '/' + i, { v: v, t: B.ST, a: k[0], b: k[1], c: k[2], d: k[3], e: k[4] })).then(function (r) { if (r === 'x') return; if ($('mq-z')) $('mq-z').value = ''; D.jur && D.jur('qoshiq', nomlar[v] || v); Um.xabar(h ? 'Buyurtma navbatga tushdi' : 'Buyurtma navbatda. DJ musiqani yoqqach chalinadi.'); chiz(); }); };
     T.onclick = function (e) {
       var b = e.target.closest('button'); if (!b) return; var d = b.dataset, i, p = null;
       if (d.q === 'ij') p = qoy(Object.assign(oz(), h.ijro ? { ijro: false, s: Math.round(joyi() * 10) / 10 } : { s: h.s })); if (d.q === 'ke') p = otkaz(); if (d.q === 'na') { D.yonYop(); $('dok').querySelector('[data-d=qosh]').click(); return; }

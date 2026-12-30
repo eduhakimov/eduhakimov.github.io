@@ -7,7 +7,7 @@ window.Bayram = (function () {
     databaseURL: 'https://tez-yozish-default-rtdb.europe-west1.firebasedatabase.app' };
   var CDN = 'https://www.gstatic.com/firebasejs/11.0.2/', D, db, uid = null, farq = 0, va = null, uzgar = [];
   var sinov = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-  var ismi = '';
+  var ismi = '', surat = '';
   /* ---------- Google eshigi ---------- */
   function eshik(A, au) {
     return new Promise(function (ok) {
@@ -40,7 +40,7 @@ window.Bayram = (function () {
       if (sinov) { A.connectAuthEmulator(au, 'http://127.0.0.1:9099', { disableWarnings: true }); D.connectDatabaseEmulator(db, '127.0.0.1', 9000); }
       await au.authStateReady();
       if (!au.currentUser || au.currentUser.isAnonymous) await eshik(A, au);
-      uid = au.currentUser.uid; ismi = au.currentUser.displayName || '';
+      uid = au.currentUser.uid; ismi = au.currentUser.displayName || ''; surat = au.currentUser.photoURL || '';
       await kochir(m, uid).catch(function (e) { console.warn(e); });
       D.onValue(D.ref(db, '.info/serverTimeOffset'), function (s) { farq = s.val() || 0; });
       var birinchi = true;
@@ -52,7 +52,9 @@ window.Bayram = (function () {
   }
   var r = function (p) { return D.ref(db, p); };
   return {
-    ulan: ulan, sinov: sinov, ismi: function () { return ismi; }, uid: function () { return uid; }, vaqt: function () { return Date.now() + farq; }, get ST() { return D.serverTimestamp(); },
+    ulan: ulan, sinov: sinov, ismi: function () { return ismi; },
+    /* Google hisobidagi surat: faqat odam o'zi bosganda olinadi */
+    surat: function () { return /^https:\/\/[a-z0-9]+\.googleusercontent\.com\//.test(surat) ? surat.replace(/=s\d+(-c)?$/, '=s320-c') : ''; }, uid: function () { return uid; }, vaqt: function () { return Date.now() + farq; }, get ST() { return D.serverTimestamp(); },
     qoy: function (p, v) { return D.set(r(p), v); },
     yangila: function (o) { return D.update(D.ref(db), o); },
     ol: function (p) { return D.get(r(p)).then(function (s) { return s.val(); }); },
