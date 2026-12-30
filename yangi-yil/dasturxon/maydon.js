@@ -60,7 +60,7 @@
     if (e.dataset.h !== h) { e.dataset.h = h; e.innerHTML = h; }
   }
   /* dasturxondagi tugma yoki tayyorlangan joy bosildi */
-  D.mjBos = function (el) { var t = el.dataset.jt !== undefined && JT[+el.dataset.jt]; if (!t) return och(el.dataset.mj); hoz = t.j; yur(joyi(t.j), 'n', 'joy', t.x, t.y).then(function () { Um.xabar(t.u === D.men ? 'O\'tirdingiz' : ism(t.u) + ' tayyorlagan joyga o\'tirdingiz'); }, D.xato); };
+  D.mjBos = function (el) { if (el.dataset.mj === 'el' || el.dataset.mj === 'tl') { D.yonOch(el.dataset.mj === 'el' ? 'elon' : 'tilak'); return D.dok(); } var t = el.dataset.jt !== undefined && JT[+el.dataset.jt]; if (!t) return och(el.dataset.mj); hoz = t.j; yur(joyi(t.j), 'n', 'joy', t.x, t.y).then(function () { Um.xabar(t.u === D.men ? 'O\'tirdingiz' : ism(t.u) + ' tayyorlagan joyga o\'tirdingiz'); }, D.xato); };
   function qarat(j) { var tor = innerWidth < 760, p = D.ochiq() ? 1 : 0, w = innerWidth - (tor ? 20 : p ? 480 : 160), h = tor ? innerHeight * (p ? .38 : 1) - (p ? 110 : 250) : innerHeight - 210, s = Math.min(w / j.q[2], h / (j.q[3] * 1.14)); D.uch(j.q[0] + j.q[2] / 2 + (p && !tor ? 200 / s : 0), j.q[1] + j.q[3] / 2 + (p && tor ? (innerHeight / 2 - 100 - h / 2) / s : 0), s); }
   function och(id) { hoz = id || (TJ[D.men] || {}).j || hoz; JL = joylar(); if (!joyi(hoz)) return; if (TJ[D.men] && TJ[D.men].j === hoz && TJ[D.men].t !== 'n') jamoa = TJ[D.men].t; $('kat').hidden = true; D.yonOch('maydon'); qarat(joyi(hoz)); }
   D.maydonOch = och;
