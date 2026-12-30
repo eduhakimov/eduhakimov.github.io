@@ -1,5 +1,9 @@
 # O'zgarishlar tarixi
 
+## 2026-12-30
+- Yangi: Zarhal globus (`/zarhal-globus/`): 3D globusda borgan davlatlar zarhal bilan belgilanadi. 195 davlat, O'zbekistonning 14 hududi, topish o'yini, yillar, plakat, do'st bilan solishtirish.
+- Yangi: Sokin klaviatura (`/sokin-klaviatura/`): dam olish uchun 3D klaviaturani sochib terish va sokin kuy ostida yozish. 7 klaviatura, 4 xil haqiqiy klavish tovushi, nafas mashqi.
+
 ## 2026-12-29
 - Yangi: Neon oyna (`/neon-oyna/`), Chrome uchun yangi oyna kengaytmasi: 25 fon, 8 yorliq uslubi, taymer, vazifalar, yozuvlar, ob-havo, kun so'zi, ingliz tili vidjeti (280 savol, 519 so'z), bitta rang bilan neon va brauzer ramkasi birga o'zgaradi; telefon uchun 2 ta ekran foni. Sahifa 4 tilda.
 - Bosh sahifada yangi yil dasturxoniga taklif banneri (`taklif.js`): 9 soniya, kuniga bir marta, 5-yanvargacha.
