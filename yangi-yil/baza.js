@@ -75,7 +75,7 @@ window.Bayram = (function () {
       i.onload = function () { var w = i.naturalWidth, h = i.naturalHeight, m = Math.min(w, h), k = Math.min(1, tomon / (kvadrat ? m : Math.max(w, h))), c = document.createElement('canvas');
         c.width = Math.round((kvadrat ? m : w) * k); c.height = Math.round((kvadrat ? m : h) * k);
         var x = c.getContext('2d'); if (kvadrat) x.drawImage(i, (w - m) / 2, (h - m) / 2, m, m, 0, 0, c.width, c.height); else x.drawImage(i, 0, 0, c.width, c.height);
-        URL.revokeObjectURL(u); var q = .86, d; do { d = c.toDataURL('image/webp', q); if (d.indexOf('data:image/webp') && !kvadrat) { d = c.toDataURL('image/png'); if (d.length > chek) d = c.toDataURL('image/jpeg', q); } q -= .14; } while (d.length > chek && q > .2);
+        URL.revokeObjectURL(u); var q = .86, d; do { d = c.toDataURL('image/webp', q); if (d.indexOf('data:image/webp') && !kvadrat) { d = c.toDataURL('image/png'); if (d.length > chek) d = c.toDataURL('image/jpeg', q); } q -= .14; if (d.length > chek && q <= .3 && c.width > 160) { /* mayda detalli surat (qor, o't) sig'masa, o'lchami ham kichrayadi */ var c2 = document.createElement('canvas'); c2.width = Math.round(c.width * .8); c2.height = Math.round(c.height * .8); c2.getContext('2d').drawImage(c, 0, 0, c2.width, c2.height); c = c2; q = .72; } } while (d.length > chek && q > .2);
         d.length > chek ? yoq(new Error('Rasm juda katta, kichikrog\'ini tanlang.')) : ok({ d: d, w: c.width, h: c.height }); };
       i.src = u; }); }
   };

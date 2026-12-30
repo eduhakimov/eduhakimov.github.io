@@ -2,7 +2,7 @@
 window.Zamin = (function () {
   'use strict';
   var Q = 480, B = 300;   // bir bo'lak dasturxon
-  var im = function (n, x, y, w, h, g) { return '<image href="' + Zamin.yol + n + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" preserveAspectRatio="none"' + (g ? ' transform="' + g + '"' : '') + '/>'; };
+  var im = function (n, x, y, w, h, g) { return '<image href="' + Zamin.yol + n + '?2" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" preserveAspectRatio="none"' + (g ? ' transform="' + g + '"' : '') + '/>'; };
   var r = function (x, y, w, h, f, q) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + f + '" ' + (q || '') + '/>'; };
   var t = function (x, y, s, m) { return '<text x="' + x + '" y="' + y + '" font-family="Unbounded,Manrope,sans-serif" font-weight="700" font-size="' + s + '" fill="#f7f2e6" fill-opacity=".62">' + m + '</text>'; };
   var tur = ['korpacha-atlas.webp', 'korpacha-adras.webp', 'korpacha-lola.webp'];
@@ -32,21 +32,53 @@ window.Zamin = (function () {
       + 'M' + (x + W) + ' ' + y + 'V' + (y + 560) + 'M' + (x + W) + ' ' + (y + H - 560) + 'V' + (y + H);
     return s + '<path d="' + dev + '" ' + D + '/><path d="M' + (x + W) + ' ' + y + 'h520v' + H + 'h-520" ' + D.replace('22', '10') + ' stroke-dasharray="60 14"/>';
   }
-  function ochiq(n) { var c = chegara('ochiq', n); return r(c[0], c[1], c[2], c[3], '#2a1d15', 'rx="26"') + r(c[0], c[1], c[2], c[3], 'url(#pol)', 'rx="26"') + gilam(n * Q + 500, 900); }
-  function hovli(n) {
+  /* Devor bilan o'ralgan hovli: dasturxon ko'chada emas, uyning o'zida turadi. Faqat orqa ko'rinish:
+     hech narsa saqlanmaydi, mehmonlar qo'ygan narsalar joyidan qo'zg'almaydi, bezak esa ular turgan joyga qo'yilmaydi. */
+  var AY = 820, AB = 1050, DV = 74;
+  function ayvon(n, bosh) {
+    var W = n * Q / 2, X = W + AY, Y = AB, sx = -W - 420, sw = 2 * W + 840, i, s = '', qo = function (nm, x, y, w, h, g) { if (bosh && !bosh(x, y, w, h)) return; s += im(nm, x, y, w, h, g); };
+    s += r(-X + 10, -Y + 22, 2 * X, 2 * Y, '#000', 'fill-opacity=".45" rx="22"') + r(-X, -Y, 2 * X, 2 * Y, 'url(#gisht)') + r(-X, -Y, 2 * X, 2 * Y, '#0b1034', 'fill-opacity=".34"');
+    // qor uyumlari devor tagida
+    s += '<g fill="url(#qor)" opacity=".94"><path d="M' + -X + ' ' + -Y + 'H' + X + 'v250q-120 70 -330 20t-420 10t-' + (X * .5) + ' -40t-' + (X * .4) + ' 30T' + -X + ' ' + (-Y + 300) + 'z"/><path d="M' + -X + ' ' + Y + 'H' + X + 'v-250q-200 -60 -420 -10T' + (260) + ' ' + (Y - 170) + 'v170zM' + -X + ' ' + Y + 'v-280q190 -50 380 0T' + -260 + ' ' + (Y - 180) + 'v180z"/></g>';
+    // supa soyasi, iliq yorug'lik
+    s += '<ellipse cx="0" cy="0" rx="' + (W + 820) + '" ry="900" fill="url(#iliq)"/>' + r(sx + 12, -540, sw, 1130, '#000', 'fill-opacity=".5" rx="26"');
+    // devor va cherepitsa
+    var d = function (x, y, w, h, b) { return r(x, y, w, h, b ? 'url(#tom2)' : 'url(#tom)') + (b ? r(x + w / 2 - 5, y, 10, h, '#3b1a10') : r(x, y + h / 2 - 5, w, 10, '#3b1a10')); };
+    s += d(-X - DV, -Y - DV, 2 * X + 2 * DV, DV) + d(-X - DV, Y, X + DV - 190, DV) + d(190, Y, X + DV - 190, DV) + d(-X - DV, -Y, DV, 2 * Y, 1) + d(X, -Y, DV, 2 * Y, 1);
+    s += r(-X, -Y, 2 * X, 26, '#000', 'fill-opacity=".38"') + r(-X, -Y, 22, 2 * Y, '#000', 'fill-opacity=".34"');
+    // darvoza yo'lagi
+    s += r(-190, Y - 6, 26, DV + 12, '#5a3720', 'rx="5"') + r(164, Y - 6, 26, DV + 12, '#5a3720', 'rx="5"');
+    qo('foto/gilam-eski.webp', -105, 640, 210, 340);
+    // daraxt va butalar: tepadan olingan haqiqiy suratlar
+    [[-X + 60, -Y + 60, 380, 0], [X - 440, -Y + 60, 380, 1], [-X + 70, Y - 420, 340, 1], [X - 420, Y - 430, 350, 0], [-X + 430, -Y + 40, 210, 1], [X - 660, -Y + 40, 210, 1], [-X + 30, -150, 250, 1], [X - 280, -130, 250, 1]].forEach(function (p) { if (bosh && !bosh(p[0], p[1], p[2], p[2])) return; s += '<circle cx="' + (p[0] + p[2] / 2 + 16) + '" cy="' + (p[1] + p[2] / 2 + 22) + '" r="' + p[2] * .47 + '" fill="#000" fill-opacity=".36"/>' + im(p[3] ? 'buta.webp' : 'daraxt-yashil.webp', p[0], p[1], p[2], p[2]) + '<circle cx="' + (p[0] + p[2] * .46) + '" cy="' + (p[1] + p[2] * .42) + '" r="' + p[2] * .3 + '" fill="url(#qdog)"/>'; });
+    var ar = function (x) { if (bosh && !bosh(x, -Y + 70, 360, 360)) return; s += '<circle cx="' + (x + 196) + '" cy="' + (-Y + 274) + '" r="172" fill="#000" fill-opacity=".4"/>' + im('archa-tepadan.webp', x, -Y + 70, 360, 360); };
+    ar(-W * .5 - 180); ar(W * .5 - 180); qo('sovga-atlas.webp', -W * .5 + 190, -Y + 330, 104, 65, 'rotate(12 ' + (-W * .5 + 242) + ' ' + (-Y + 362) + ')'); qo('sovga-sozana.webp', -W * .5 + 176, -Y + 236, 64, 77); qo('sovga-adras.webp', W * .5 - 262, -Y + 330, 76, 76, 'rotate(-14 ' + (W * .5 - 224) + ' ' + (-Y + 368) + ')'); qo('sovga-buxoro.webp', W * .5 + 186, -Y + 340, 92, 77);
+    qo('oq-kreslo.webp', -X + 430, Y - 330, 170, 214); qo('oq-kreslo.webp', X - 600, Y - 330, 170, 214, 'translate(' + (2 * X - 1030) + ' 0) scale(-1 1)');
+    [['rezina-shippak', -260, 584, 62, 54], ['rezina-shippak', 190, 584, 62, 54]].forEach(function (p) { qo('foto/' + p[0] + '.webp', p[1], p[2], p[3], p[4]); });
+    qo('mato-shippak.webp', -350, 584, 56, 63); qo('mato-shippak.webp', 280, 584, 56, 63);
+    qo('foto/mushuk-uxlagan.webp', W + 280, 400, 100, 92);
+    // chiroq iplari: devordan devorga
+    var rang = ['#ffd27a', '#ff8d5c', '#ffe7ae', '#ff6f91', '#9fe0ff'], ip = function (a, b, os, k) { var o = '<path d="M' + a[0] + ' ' + a[1] + 'Q' + (a[0] + b[0]) / 2 + ' ' + ((a[1] + b[1]) / 2 + os) + ' ' + b[0] + ' ' + b[1] + '" fill="none" stroke="#120d1c" stroke-opacity=".8" stroke-width="4"/>', j, z, x, y, m = k + n; for (j = 1; j < m; j++) { z = j / m; x = (1 - z) * (1 - z) * a[0] + 2 * z * (1 - z) * (a[0] + b[0]) / 2 + z * z * b[0]; y = (1 - z) * (1 - z) * a[1] + 2 * z * (1 - z) * ((a[1] + b[1]) / 2 + os) + z * z * b[1]; var c = rang[j % 5]; o += '<circle cx="' + x + '" cy="' + (y + 6) + '" r="46" fill="' + c + '" fill-opacity=".13"/><circle cx="' + x + '" cy="' + (y + 6) + '" r="24" fill="' + c + '" fill-opacity=".26"/><circle cx="' + x + '" cy="' + (y + 6) + '" r="9.500" fill="#fff6dd"/>'; } return o; };
+    s += ip([-X, -Y + 470], [0, -Y], 60, 9) + ip([0, -Y], [X, -Y + 470], 60, 9) + ip([-X, Y - 470], [-190, Y], 40, 7) + ip([190, Y], [X, Y - 470], 40, 7) + ip([-X, -Y + 470], [-X, Y - 470], 0, 7) + ip([X, -Y + 470], [X, Y - 470], 0, 7);
+    return s;
+  }
+  function ochiq(n, bosh) { var c = chegara('ochiq', n); return ayvon(n, bosh) + r(c[0], c[1], c[2], c[3], '#2a1d15', 'rx="26"') + r(c[0], c[1], c[2], c[3], 'url(#pol)', 'rx="26"') + gilam(n * Q + 500, 900); }
+  function hovli(n, bosh) {
     var W = n * Q, L = -W / 2 - 900, R = W / 2 + 700, s = r(L - 2300, -2500, R - L + 4100, 5600, '#dfeaf6', 'rx="160"') + r(L - 2300, -2500, R - L + 4100, 5600, 'url(#qor)', 'rx="160"');
-    s += r(-W / 2 - 420, -560, W + 840, 1120, '#7a5233', 'rx="26"') + r(-W / 2 - 420, -560, W + 840, 1120, 'url(#pol)', 'rx="26"') + gilam(W + 660, 960);
     s += im('avtoturargoh.webp', L - 2000, -1000, 1800, 1120) + im('avtoturargoh.webp', L - 2000, 200, 1800, 1120) + im('yol.webp', L - 2300, -1500, R - L + 4100, 300);
     s += im('hovuz-bog.webp', R + 250, -760, 1150, 940) + im('muz.webp', R + 200, 420, 1250, 812);
     s += im('futbol-maydon.webp', -2050, 1250, 1950, 1256) + im('basketbol-maydon.webp', 200, 1300, 1750, 972);
-    [[-1500, -2100], [-900, -2200], [-200, -2080], [500, -2230], [1200, -2100], [1800, -2200], [-2300, 2200], [2250, 1500], [2300, 2300], [L + 150, 900], [R + 80, -1080]].forEach(function (p, i) { s += im(['daraxt-yashil.webp', 'buta.webp', 'daraxt-yashil.webp'][i % 3], p[0], p[1], 330, 330) + '<circle cx="' + (p[0] + 150) + '" cy="' + (p[1] + 140) + '" r="105" fill="url(#qdog)"/>'; });
+    [[-1500, -2100], [-900, -2200], [-200, -2080], [500, -2230], [1200, -2100], [1800, -2200], [-2300, 2200], [2250, 1500], [2300, 2300], [L - 700, 1500], [R + 460, -1180]].forEach(function (p, i) { s += im(['daraxt-yashil.webp', 'buta.webp', 'daraxt-yashil.webp'][i % 3], p[0], p[1], 330, 330) + '<circle cx="' + (p[0] + 150) + '" cy="' + (p[1] + 140) + '" r="105" fill="url(#qdog)"/>'; });
+    s += ayvon(n, bosh) + r(-W / 2 - 420, -560, W + 840, 1120, '#7a5233', 'rx="26"') + r(-W / 2 - 420, -560, W + 840, 1120, 'url(#pol)', 'rx="26"') + gilam(W + 660, 960);
     return s + '<g style="mix-blend-mode:multiply">' + t(L - 1960, -1050, 60, '').replace('#f7f2e6', '#26304f') + '</g>';
   }
-  var DEF = '<defs><pattern id="pol" width="520" height="520" patternUnits="userSpaceOnUse"><image href="' + '../rasm/pol.webp' + '" width="521" height="521" opacity=".82"/></pattern><pattern id="kafel" width="90" height="90" patternUnits="userSpaceOnUse"><path d="M0 0H90V90" stroke="#fff" stroke-opacity=".13" stroke-width="3" fill="none"/></pattern><radialGradient id="qdog"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".55" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><pattern id="qor" width="1300" height="1300" patternUnits="userSpaceOnUse"><image href="../rasm/qor-yer.webp" width="1302" height="1302"/></pattern></defs>';
+  var DEF = '<defs><pattern id="gisht" width="420" height="420" patternUnits="userSpaceOnUse"><image href="../rasm/gisht-yolak.webp" width="421" height="421"/></pattern><pattern id="tom" width="300" height="300" patternUnits="userSpaceOnUse"><image href="../rasm/tom-cherepitsa.webp" width="301" height="301"/></pattern><pattern id="tom2" width="300" height="300" patternUnits="userSpaceOnUse" patternTransform="rotate(90)"><image href="../rasm/tom-cherepitsa.webp" width="301" height="301"/></pattern><radialGradient id="iliq"><stop offset="0" stop-color="#ffb35c" stop-opacity=".5"/><stop offset=".7" stop-color="#ff9d4a" stop-opacity=".2"/><stop offset="1" stop-color="#ff9d4a" stop-opacity="0"/></radialGradient><pattern id="pol" width="520" height="520" patternUnits="userSpaceOnUse"><image href="' + '../rasm/pol.webp' + '" width="521" height="521" opacity=".82"/></pattern><pattern id="kafel" width="90" height="90" patternUnits="userSpaceOnUse"><path d="M0 0H90V90" stroke="#fff" stroke-opacity=".13" stroke-width="3" fill="none"/></pattern><radialGradient id="qdog"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".55" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><pattern id="qor" width="1300" height="1300" patternUnits="userSpaceOnUse"><image href="../rasm/qor-yer.webp" width="1302" height="1302"/></pattern></defs>';
   function chegara(fon, n) { var W = n * Q; if (fon === 'uy') { var w = Math.max(W + 760, 2700); return [-w / 2 - 40, -1820, w + 620, 4200 - 560]; } if (fon === 'hovli') return [-W / 2 - 3200, -2500, W + 5700, 5600]; return [-W / 2 - 420, -560, W + 840, 1120]; }
   return {
     yol: '../rasm/', Q: Q, B: B, chegara: chegara,
-    svg: function (fon, n) { var c = chegara(fon, n); return { c: c, s: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + c.join(' ') + '" width="' + c[2] + '" height="' + c[3] + '">' + DEF + (fon === 'uy' ? uy(n) : fon === 'hovli' ? hovli(n) : ochiq(n)) + dasturxon(n) + '</svg>' }; },
+    /* fon chizilgan maydon: 'ochiq' da supaning o'zidan kattaroq, chunki atrofida hovli bor */
+    atrof: function (fon, n) { if (fon === 'uy' || fon === 'hovli') return chegara(fon, n); var X = n * Q / 2 + AY + DV + 20; return [-X, -AB - DV - 20, 2 * X, 2 * (AB + DV + 20) + 10]; },
+    svg: function (fon, n, bosh) { var c = this.atrof(fon, n); return { c: c, s: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + c.join(' ') + '" width="' + c[2] + '" height="' + c[3] + '">' + DEF + (fon === 'uy' ? uy(n) : fon === 'hovli' ? hovli(n, bosh) : ochiq(n, bosh)) + dasturxon(n) + '</svg>' }; },
     /* o'rinlar: har ko'rpachada uch kishi, chetlarda bittadan */
     orinlar: function (n) { var o = [], i, j, x0 = -n * Q / 2; var tart = []; for (i = 0; i < n; i++) tart.push(i); tart.sort(function (a, b) { return Math.abs(a - (n - 1) / 2) - Math.abs(b - (n - 1) / 2); }); tart.forEach(function (i) { for (j = 0; j < 3; j++) { o.push([x0 + i * Q + 90 + j * 150, -B / 2 - 104]); o.push([x0 + i * Q + 90 + j * 150, B / 2 + 96]); } }); o.push([x0 - 100, 0], [-x0 + 100, 0]); return o; }
   };
