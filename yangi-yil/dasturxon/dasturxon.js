@@ -10,7 +10,7 @@
   function xato(e) { console.warn(e); Um.xabar(Um.xatoMatn(e)); }
 
   /* ---------- kirish ---------- */
-  function fonRasm(f) { return Zamin.svg(f, 4).s.replace(/<text.*?<\/text>/g, '').replace(/^(<svg[^>]*?) width="[\d.]+" height="[\d.]+"/, '$1').replace(/id="(pol|kafel|qdog|qor|gisht|tom2?|iliq)"/g, 'id="' + f + '$1"').replace(/url\(#(pol|kafel|qdog|qor|gisht|tom2?|iliq)\)/g, 'url(#' + f + '$1)'); }
+  function fonRasm(f) { return Zamin.svg(f, 4).s.replace(/<text.*?<\/text>/g, '').replace(/^(<svg[^>]*?) width="[\d.]+" height="[\d.]+"/, '$1').replace(/id="(pol|kafel|qdog|qor|gisht|tom2?|iliq|yolq|yolt|deka)"/g, 'id="' + f + '$1"').replace(/url\(#(pol|kafel|qdog|qor|gisht|tom2?|iliq|yolq|yolt|deka)\)/g, 'url(#' + f + '$1)'); }
   function yarat() {
     var k = document.querySelector('.kk'), fon = 'ochiq';
     /* avval ochilgan dasturxonlar: boshidan yozmasdan davom etish uchun */
@@ -50,11 +50,11 @@
 
   /* ---------- zamin va kamera ---------- */
   /* mehmon ko'paysa dasturxon hammada o'zi uzayadi; juft qadam bilan, shunda o'tirganlarning joyi siljimaydi */
-  function uzun() { var n = info.uzun || 4, k = Object.keys(mehmon).length; while (n * 6 < k + 1 && n < 40) n += 2; return n; }
+  function uzun() { var n = info.uzun || 4, k = Object.keys(mehmon).length; /* o'rinlarning choragi doim bo'sh tursin */ while (n * 4.5 < k && n < 40) n += 2; return n; }
   var zk = '';
   /* bezak faqat bo'sh joyga chiziladi: mehmon qo'ygan narsa ostida qolib ketmaydi */
   function bosh(x, y, w, h) { return !Object.keys(narsa).some(function (k) { var n = narsa[k], q = n.w / 2; return n.x + q > x && n.x - q < x + w && n.y + q > y && n.y - q < y + h; }); }
-  function zamin() { var tashqi = Object.keys(narsa).filter(function (k) { var n = narsa[k], c = Zamin.chegara('ochiq', uzun()), q = n.w / 2; return n.x - q < c[0] || n.x + q > c[0] + c[2] || n.y - q < c[1] || n.y + q > c[1] + c[3]; }).map(function (k) { var n = narsa[k]; return Math.round(n.x / 40) + '.' + Math.round(n.y / 40) + '.' + Math.round(n.w / 40); }).sort().join(), k = (info.fon || 'ochiq') + uzun() + tashqi; if (k !== zk) { zk = k; var z = Zamin.svg(info.fon || 'ochiq', uzun(), bosh); $('zamin').innerHTML = z.s; var s = $('zamin').firstChild; s.style.left = z.c[0] + 'px'; s.style.top = z.c[1] + 'px'; } $('nom').querySelector('b').textContent = info.nom || ''; taxta(); if ($('tepa').hidden) hammasi(true); }
+  function zamin() { var tashqi = Object.keys(narsa).filter(function (k) { var n = narsa[k], c = Zamin.chegara('ochiq', uzun()), q = n.w / 2; return n.x - q < c[0] || n.x + q > c[0] + c[2] || n.y - q < c[1] || n.y + q > c[1] + c[3]; }).map(function (k) { var n = narsa[k]; return Math.round(n.x / 40) + '.' + Math.round(n.y / 40) + '.' + Math.round(n.w / 40); }).sort().join(), k = (info.fon || 'ochiq') + uzun() + tashqi; if (k !== zk) { zk = k; var z = Zamin.svg(info.fon || 'ochiq', uzun(), bosh, true); $('zamin').innerHTML = z.s; $('joy').hidden = !Zamin.joylar(info.fon || 'ochiq', uzun()).length; var s = $('zamin').firstChild; s.style.left = z.c[0] + 'px'; s.style.top = z.c[1] + 'px'; } $('nom').querySelector('b').textContent = info.nom || ''; taxta(); if ($('tepa').hidden) hammasi(true); }
   function qoll() { $('olam').style.transform = 'translate(' + (innerWidth / 2 - kam.x * kam.s) + 'px,' + (innerHeight / 2 - kam.y * kam.s) + 'px) scale(' + kam.s + ')'; $('olam').style.setProperty('--ks', Math.min(200, 1 / kam.s)); document.querySelector('[data-m="0"]').textContent = (kam.s < .1 ? Math.round(kam.s * 1000) / 10 : Math.round(kam.s * 100)) + '%'; chizgich(); }
   /* masshtab chizg'ichi: 2 birlik = 1 sm */
   function chizgich() { var e = $('chizgich'); if (!e) return; var sm = 110 / kam.s / 2, k = Math.pow(10, Math.floor(Math.log10(sm))), a = [5, 2, 1].find(function (q) { return q * k <= sm; }) * k; e.style.width = a * 2 * kam.s + 'px'; e.textContent = a >= 100 ? a / 100 + ' m' : a >= 1 ? a + ' sm' : Math.round(a * 10) + ' mm'; }
@@ -269,7 +269,9 @@
     else if (e.key === 'Delete' || e.key === 'Backspace') amal('ol'); else if (e.key === '+' || e.key === '=') zum(1.2, innerWidth / 2, innerHeight / 2); else if (e.key === '-') zum(1 / 1.2, innerWidth / 2, innerHeight / 2); else if (e.key === '0') hammasi();
     else if (/^Arrow/.test(e.key)) { var d = (e.shiftKey ? 40 : 8) / (kam.s > 1 ? kam.s : 1), dx = e.key === 'ArrowLeft' ? -d : e.key === 'ArrowRight' ? d : 0, dy = e.key === 'ArrowUp' ? -d : e.key === 'ArrowDown' ? d : 0; var mm = meniki(); if (mm.length) { e.preventDefault(); guruh(mm.map(function (k) { var s = sof(narsa[k]), y = sof(narsa[k]); y.x += dx; y.y += dy; return [k, y, s]; })); } else { var kk = 6 / Math.min(1, kam.s); kam.x += dx * kk; kam.y += dy * kk; qoll(); } }
   });
-  addEventListener('resize', qoll); $('masshtab').onclick = function (e) { var ub = e.target.closest('[data-h]'); if (ub) return usul(ub.dataset.h); var m = e.target.dataset.m; m === '0' ? (Math.abs(kam.x) + Math.abs(kam.y) < 2 && !this.h ? (hammaNarsa(), this.h = 1) : (hammasi(), this.h = 0)) : m && zum(m === '+' ? 1.5 : 1 / 1.5, innerWidth / 2, innerHeight / 2); };
+  $('joylar').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; $('joylar').hidden = true; var j = +b.dataset.j; if (j < 0) return hammasi(); var q = Zamin.joylar(info.fon || 'ochiq', uzun())[j], tor = innerWidth < 760; uch(q[1] + q[3] / 2, q[2] + q[4] / 2, Math.min((innerWidth - (tor ? 24 : 160)) / q[3], (innerHeight - (tor ? 250 : 210)) / q[4])); };
+  S.addEventListener('pointerdown', function () { $('joylar').hidden = true; }, true);
+  addEventListener('resize', qoll); $('masshtab').onclick = function (e) { if (e.target.closest('#joy')) { var jq = $('joylar'); jq.innerHTML = '<button type="button" data-j="-1">Dasturxon</button>' + Zamin.joylar(info.fon || 'ochiq', uzun()).map(function (q, i) { return '<button type="button" data-j="' + i + '">' + esc(q[0]) + '</button>'; }).join(''); jq.hidden = !jq.hidden; return; } var ub = e.target.closest('[data-h]'); if (ub) return usul(ub.dataset.h); var m = e.target.dataset.m; m === '0' ? (Math.abs(kam.x) + Math.abs(kam.y) < 2 && !this.h ? (hammaNarsa(), this.h = 1) : (hammasi(), this.h = 0)) : m && zum(m === '+' ? 1.5 : 1 / 1.5, innerWidth / 2, innerHeight / 2); };
 
   /* ---------- dok va katalog ---------- */
   function dok() {
