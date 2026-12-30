@@ -19,7 +19,7 @@
   T.t = function (s) { if (!s || !/[A-Za-z\u2665\u2661]/.test(s)) return s; if (KESH.has(s)) return KESH.get(s); var v = bir(norm(s), 0), r = v === null ? s : /^\s*/.exec(s)[0] + v + /\s*$/.exec(s)[0]; if (KESH.size > 4000) KESH.clear(); KESH.set(s, r); return r; };
   T.lugat = function (l, n) { l.split('\n').forEach(function (r) { var a = r.split('|'); if (a.length === 3) M.set(a[0], a[i + 1]); }); n.forEach(function (r) { N.push([r[0], r[i + 1]]); }); if (window.GURUH) GURUH.forEach(function (g) { g[1] = T.t(g[1]); }); if (window.BUYUM) BUYUM.forEach(function (b) { b[1] = T.t(b[1]); }); };
   /* mehmonlarning o'z so'zlari: chat, tilak, e'lon, ism, yozuv */
-  var ASL = '[data-asl],script,style,textarea,.n.matn,.gp,.xb,.kimga';
+  var ASL = '[data-asl],script,style,textarea,.n.matn,.gp:not(.v),.xb,.kimga';
   function asl(e) { return !!(e && e.closest && e.closest(ASL)); }
   var AT = ['title', 'aria-label', 'placeholder', 'data-ad', 'alt'];
   function atr(e) { for (var j = 0; j < AT.length; j++) { var v = e.getAttribute(AT[j]); if (v) { var y = T.t(v); if (y !== v) e.setAttribute(AT[j], y); } } }
