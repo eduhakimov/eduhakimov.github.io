@@ -383,3 +383,20 @@ a{color:var(--acct)}
 body>.foot{width:min(1040px,calc(100% - 40px));margin-inline:auto}
 @media (max-width:760px){.stats:not(.raqam) div:nth-child(3),.stats:not(.raqam) div:nth-child(5){border-left:1px solid var(--line)}}
 .shots a{cursor:zoom-in}
+
+/* rasmli ilova kartalari: haqiqiy oyna surati, nom va bitta qator izoh */
+.kurslar.rasmli{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.kurslar.rasmli.uch{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kurslar.rasmli .kc.rkt,.kurslar.rasmli .kc.rkt:last-child:nth-child(odd){grid-column:auto;display:block;min-height:0;padding:0 0 16px}
+.kurslar.rasmli .kc.rkt.rkt-k{grid-column:span 2}
+.kc.rkt::before,.kc.rkt::after{display:none}
+.rkt-r{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;margin-bottom:9px;background:var(--card2);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.rkt-k .rkt-r{aspect-ratio:16/9}
+.kc.rkt:hover .rkt-r{transform:scale(1.035)}
+.kc.rkt>b,.kc.rkt>.km,.kc.rkt>.kd{display:block;position:relative;margin:0 16px}.kc.rkt>.km{padding-top:4px}.kc.rkt>.kd{padding-top:7px}
+.kc.rkt>b{font-size:16px}.rkt-k.kc>b{font-size:20px}
+.kc.rkt>.km{color:var(--mut);font-weight:500}
+.kc.rkt>.kd,.kc.rkt>.kt{display:none}.kc.rkt.rkt-k>.kd{display:block;padding:7px 0 0;border:0;background:none;box-shadow:none;max-width:none}.rkt-k.kc>.km{color:var(--acct);font-weight:600}
+.kc.rkt:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media (max-width:1000px){.kurslar.rasmli:not(.uch){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.kurslar.rasmli,.kurslar.rasmli.uch{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.kurslar.rasmli.uch .kc.rkt:last-child:nth-child(odd){grid-column:1/-1}.kc.rkt>b,.kc.rkt>.km,.kc.rkt>.kd{margin:0 12px}.kc.rkt>b{font-size:14px}.kc.rkt>.km{font-size:11.5px}.rkt-k.kc>b{font-size:18px}.kurslar.rasmli .kc.rkt{padding-bottom:13px}}
+@media (prefers-reduced-motion:reduce){.kc.rkt:hover .rkt-r{transform:none}}

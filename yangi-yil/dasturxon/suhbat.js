@@ -80,6 +80,9 @@
     $('gaplar').onclick = function (e) { var b = e.target.closest('[data-gx]'); if (b) B.qoy(P() + '/gap/' + b.dataset.gx, null).catch(D.xato); };
     $('gf').onsubmit = function (e) { e.preventDefault(); yoz2($('gm')); };
   };
+  /* aytgan gapi bir necha soniya suratining tepasida turadi */
+  function pufak(u, m) { var e = $('o-' + u), p; if (!e) return; p = e.querySelector('.puf'); if (p) p.remove(); p = document.createElement('div'); p.className = 'puf'; p.textContent = m.length > 90 ? m.slice(0, 88) + '…' : m; e.appendChild(p); setTimeout(function () { p.remove(); }, 6000 + Math.min(4000, m.length * 50)); }
+  D.gapir = function (i) { yoz2(i); };
   function yoz2(i) { var m = B.toza(i.value, 300); if (!m) return; i.value = ''; B.qoy(P() + '/gap/' + B.navbatKalit(), { u: D.men, m: m, t: B.ST }).catch(function (e) { if (!i.value) i.value = m; D.xato(e); }); }
 
 
@@ -87,7 +90,7 @@
     var q = document.createElement('div'); q.id = 'efir'; q.hidden = true; q.innerHTML = '<div id="efir-r"></div><div id="efir-b"></div><div id="ovozlar" hidden></div>'; document.body.appendChild(q); $('efir-b').onclick = function (e) { var b = e.target.closest('[data-s]'); if (b) tugma(b.dataset.s); };
     B.och(P() + '/efir', function (v) { var old = Object.keys(efir).length; efir = v || {}; if (ich && !efir[D.men]) yoz(); if (ich && Object.keys(efir).sort(function (a, b) { return efir[a].t - efir[b].t; }).indexOf(D.men) >= CHEK) { chiq(); Um.xabar('Suhbatda joy to\'lib qoldi.'); } moslash(); chiz(); D.sanoq.efir = Object.keys(efir).length; if (old !== D.sanoq.efir) { if (!ich && old === 0 && !D.chizQ) Um.xabar(ism(Object.keys(efir)[0]) + ' suhbat boshladi: pastdagi "Suhbat" ni oching'); panel(); } });
     B.bola('aloqa/' + D.X + '/' + D.men, function (t, k, v) { if (t !== 'q') return; B.qoy('aloqa/' + D.X + '/' + D.men + '/' + k, null).catch(function () { }); try { var o = JSON.parse(v.d), u = v.f; navbat = navbat.then(function () { return qabul(u, o); }).catch(function (e) { console.warn('qabul', e); }); } catch (e) { } });
-    if (!D.gapsiz) B.oxirgi(P() + '/gap', 80, function (v) { var eski = gap; gap = v || {}; if (!birinchi) Object.keys(gap).forEach(function (k) { if (!eski[k] && gap[k].u !== D.men && D.ochiq() !== 'suhbat' && !(D.cheklov[gap[k].u] || {}).b) { D.sanoq.suhbat = (+D.sanoq.suhbat || 0) + 1; Um.xabar(ism(gap[k].u) + ': ' + gap[k].m.slice(0, 80)); } }); birinchi = false; gapChiz(); D.dok(); });
+    if (!D.gapsiz) B.oxirgi(P() + '/gap', 80, function (v) { var eski = gap; gap = v || {}; if (!birinchi) Object.keys(gap).forEach(function (k) { if (!eski[k] && gap[k].u !== D.men && D.ochiq() !== 'suhbat' && !(D.cheklov[gap[k].u] || {}).b) { D.sanoq.suhbat = (+D.sanoq.suhbat || 0) + 1; Um.xabar(ism(gap[k].u) + ': ' + gap[k].m.slice(0, 80)); } }); if (!birinchi) Object.keys(gap).forEach(function (k) { if (!eski[k] && !(D.cheklov[gap[k].u] || {}).b) pufak(gap[k].u, gap[k].m); }); birinchi = false; gapChiz(); D.dok(); });
     B.aloqa(function (b) { if (b && ich) { B.uzilsa(P() + '/efir/' + D.men, null); yoz(); } });
   });
   var navbat = Promise.resolve(); D.tugat.push(chiq); addEventListener('pagehide', chiq);

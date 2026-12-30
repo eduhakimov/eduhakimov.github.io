@@ -1,6 +1,8 @@
 # O'zgarishlar tarixi
 
 ## 2026-12-30
+- Yangi yil dasturxoni: 50 o'rinli kompyuter zali (tepadan ko'rinishda 49 qismdan yig'ish), gulxon davrasi, o'zi ko'payadigan mehmon supalari, "Qo'shish" bo'limlari katta kataklarda.
+- Bosh sahifa: ingliz tili, ilovalar va vositalar kartalari endi haqiqiy oyna surati bilan.
 - Yangi: Kulolchilik ustaxonasi (`/kulolchilik/`): 3D charxda idish yasash, Rishton, G'ijduvon, Xorazm va Samarqand uslubidagi naqshlar, sir, xumdon, javon va do'stga yuborish.
 - Kompyuter grafikasi: 2- va 3-amaliy darsga yuklab olinadigan materiallar (4 tilda).
 - `himoya.js`: saytning o'z havolasini nusxalashga ruxsat ("Do'stga yuborish" tugmalari).
