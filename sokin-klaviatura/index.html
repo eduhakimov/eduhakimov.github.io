@@ -1,25 +1,27 @@
 <!doctype html>
 <html lang="uz" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sokin klaviatura: tering, yozing, tin oling | Eduhakimov</title>
-<meta name="description" content="Charchaganda ochiladigan 3D sahifa: klaviaturani sochib yuborasiz, svitch va qopqoqlarini shoshilmay terasiz, keyin sokin kuy ostida yozasiz. Yetti xil klaviatura, haqiqiy klavish tovushlari. Bepul, o'zbek tilida.">
+<meta name="description" content="Charchaganda ochiladigan 3D sahifa: klaviaturani sochib yuborasiz, svitch va qopqoqlarini bittalab qo'lda terasiz, keyin sokin kuy ostida yozasiz. 9 o'lcham, 17 xil switch ovozi, 14 rang. Bepul, o'zbek tilida.">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o'g'li">
 <link rel="canonical" href="https://eduhakimov.uz/sokin-klaviatura/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Eduhakimov"><meta property="og:title" content="Sokin klaviatura"><meta property="og:description" content="Klaviaturani sochib yuboring, keyin sokin kuy ostida shoshilmay tering.">
 <meta property="og:url" content="https://eduhakimov.uz/sokin-klaviatura/"><meta property="og:image" content="https://eduhakimov.uz/sokin-klaviatura/muqova.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#120e12">
-<link rel="icon" href="belgi.svg" type="image/svg+xml"><link rel="modulepreload" href="../yangi-yil/three.js"><link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="uslub.css?v=1">
+<link rel="icon" href="belgi.svg" type="image/svg+xml"><link rel="modulepreload" href="../yangi-yil/three.js"><link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="uslub.css?v=2">
 </head><body>
 <canvas id="gl" aria-label="Uch o'lchamli klaviatura"></canvas><div id="tun" aria-hidden="true"></div>
 <header><a class="logo" href="../" title="Eduhakimov bosh sahifasi"><img src="belgi.svg" alt="" width="34" height="34"><span>Sokin klaviatura</span></a><div><button type="button" id="naf" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.500"/><circle cx="12" cy="12" r="8.500" stroke-dasharray="3 3.670"/></svg>Nafas</button><button type="button" id="tov" aria-expanded="false" aria-controls="soz"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/></svg>Tovush</button></div></header>
 <section id="soz" hidden aria-label="Tovush sozlamalari">
 <label>Kuy<input type="range" id="r-m" min="0" max="100"></label><label>Klavishlar<input type="range" id="r-k" min="0" max="100"></label><label>Tashqari<input type="range" id="r-a" min="0" max="100"></label>
 <div class="sg" id="muh" role="group" aria-label="Tashqaridagi tovush"><button type="button" data-v="yomgir">Yomg'ir</button><button type="button" data-v="chirildoq">Chirildoq</button><button type="button" data-v="jim">Jim</button></div>
-<div class="sg" id="svt" role="group" aria-label="Klavish tovushi"><button type="button" data-v="-1">O'ziniki</button><button type="button" data-v="0">Mayin</button><button type="button" data-v="1">Qirrali</button><button type="button" data-v="2">Chertki</button><button type="button" data-v="3">To'q</button></div>
 <label class="tg"><input type="checkbox" id="noh"><i></i>Har tugma nota chalsin</label>
 <p>Muallif: <a href="../haqida/">Bahtiyorjon Hakimov</a>. Klavish va yomg'ir yozuvlari: Freesound, CC0. <a href="../maxfiylik/">Maxfiylik</a></p></section>
 <div id="boshi"><h1>Bir oz tin oling</h1><p>Klaviaturani sochib yuboring va shoshilmay tering. Yoki shunchaki yozing.</p></div>
 <div id="xat" aria-hidden="true"></div><div id="hal" hidden><i></i><b></b></div>
-<footer><div id="ish" hidden><p id="ay" role="status"></p><div class="yo"><i id="yi"></i></div><div class="qt"><div class="sg" id="usul" role="group" aria-label="Terish usuli"><button type="button" data-v="s">Sidirib</button><button type="button" data-v="b">Bittalab</button></div><button type="button" class="tug" id="ozi">O'zi tersin</button><button type="button" class="tug" id="bek">To'xtatish</button></div></div>
+<footer><div id="ish" hidden><p id="ay" role="status"></p><div class="yo"><i id="yi"></i></div><div class="qt"><button type="button" class="tug" id="ozi">Qolganini o'zi tersin</button><button type="button" class="tug" id="bek">To'xtatish</button></div></div>
 <div id="tan"><div id="tx" role="radiogroup" aria-label="Klaviatura"></div><button type="button" id="soch">Sochib yuborish</button></div></footer>
+<section id="tp" role="dialog" aria-label="Klaviatura to'plami" hidden><div class="tp-h"><div><h2>O'z klaviaturangiz</h2><p id="tp-n" role="status"></p></div><button type="button" id="tp-y" aria-label="Yopish"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div id="tp-b" class="sg" role="tablist"><button type="button" role="tab" data-b="o" aria-selected="true">O'lcham</button><button type="button" role="tab" data-b="s">Switch va ovoz</button><button type="button" role="tab" data-b="r">Rang</button></div>
+<div id="tp-r"></div><div class="tp-p"><button type="button" class="tug" id="tp-x">Tasodifiy</button><button type="button" id="tp-t">Sochib, terishni boshlash</button></div></section>
 <p id="yuk" role="status">Stol tayyorlanmoqda</p><noscript><p id="yuk">Sahifa ishlashi uchun JavaScript kerak.</p></noscript>
-<script src="tovush.js?v=1"></script><script type="module" src="ilova.js?v=1"></script><script src="../himoya.js" defer></script><script src="../kuzatuv.js" data-faqat-hisob defer></script>
+<script src="tovush.js?v=2"></script><script type="module" src="ilova.js?v=2"></script><script src="../himoya.js" defer></script><script src="../kuzatuv.js" data-faqat-hisob defer></script>
 </body></html>

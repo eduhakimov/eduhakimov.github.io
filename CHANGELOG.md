@@ -1,6 +1,7 @@
 # O'zgarishlar tarixi
 
 ## 2026-12-30
+- Sokin klaviatura: qismlar bittalab qo'lda joylanadi, noto'g'ri qo'yilganini chiqarib olish mumkin, stol yorug', uyalar shabloni bor. Yangi to'plam: 9 o'lcham, 17 switch yozuvi, 14 rang.
 - Yangi yil dasturxoni: 50 o'rinli kompyuter zali (tepadan ko'rinishda 49 qismdan yig'ish), gulxon davrasi, o'zi ko'payadigan mehmon supalari, "Qo'shish" bo'limlari katta kataklarda.
 - Bosh sahifa: ingliz tili, ilovalar va vositalar kartalari endi haqiqiy oyna surati bilan.
 - Yangi: Kulolchilik ustaxonasi (`/kulolchilik/`): 3D charxda idish yasash, Rishton, G'ijduvon, Xorazm va Samarqand uslubidagi naqshlar, sir, xumdon, javon va do'stga yuborish.
