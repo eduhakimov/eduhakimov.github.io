@@ -71,6 +71,9 @@ window.Zamin = (function () {
     var e = Math.max(0, (n - 4) * Q / 2);
     return [['Katta stadion', -10700 - e, -700, 5000, 3420], ['Katta avtoturargoh', -10700 - e, 3500, 5000, 3110], ['Mehmon supalari', -4300, 3500, 8700, 2500], ['Archazor', -4300, 6350, 8700, 1900], ['Muz maydoni', 5300 + e, 3500, 5200, 3380], ['Suv bog\'i', 6900 + e, -900, 3700, 3900], ['Uylar', -10700 - e, -5600, 21400 + 2 * e, 3000]];
   }
+  /* uylar va archazor o'rinlari: chizish va egallash (maydon.js) uchun bitta manba */
+  function uylar(n) { var J = joylar(n), c = atrof('hovli', n, 1), x1 = c[0] + c[2], kx = J[0][1] + 5230, l = [], i, j; for (i = J[6][1] + 100, j = 0; i < x1 - 1500; i += 2150, j++) { if (i < kx + 380 && i + 1700 > kx - 80) i = kx + 420; var w = 1500 + (j % 3) * 110, h = 1050 + (j * 7 % 4) * 70; if (i + w > x1 - 200) break; l.push([i, -4300 + (j % 2) * 260, w, h]); } return l; }
+  function archalar(n) { var q = joylar(n)[3], l = [], i; for (i = 0; i < 26; i++) l.push([q[1] + (i % 13) * 670 + ((i * 37) % 5) * 26, q[2] + (i / 13 | 0) * 900 + ((i * 53) % 7) * 46, 430 + (i * 29 % 4) * 45, i % 4 === 1 ? 1 : i % 4 === 3 ? 2 : 0]); return l; }
   function mahalla(n, bosh) {
     var J = joylar(n), c = atrof('hovli', n, 1), x0 = c[0], x1 = c[0] + c[2], s = '', i, j, kx = J[0][1] + 5000 + 230;
     var yoz = function (q) { return '<text x="' + (q[1] + 10) + '" y="' + (q[2] - 60) + '" font-family="Unbounded,Manrope,sans-serif" font-weight="800" font-size="170" letter-spacing="-4" fill="#26304f" fill-opacity=".8">' + q[0] + '</text>'; };
@@ -80,9 +83,9 @@ window.Zamin = (function () {
     // ko'chalar: biri hovli tepasidan, biri chapdan
     s += r(x0, -1500, c[2], 300, 'url(#yolq)') + '<g transform="translate(' + kx + ' 0) rotate(90)">' + r(c[1], -300, c[3], 300, 'url(#yolt)') + '</g>' + r(kx, -1500, 300, 300, '#5b5d63');
     // uylar: tomi, qori va mo'risi bilan
-    for (i = J[6][1] + 100, j = 0; i < x1 - 1500; i += 2150, j++) { if (i < kx + 380 && i + 1700 > kx - 80) { i = kx + 420; } var w = 1500 + (j % 3) * 110, h = 1050 + (j * 7 % 4) * 70, y = -4300 + (j % 2) * 260; if (i + w > x1 - 200) break;
+    uylar(n).forEach(function (u, j) { var i = u[0], y = u[1], w = u[2], h = u[3];
       s += soya(i, y, w, h, 10) + r(i, y, w, h, 'url(#tom)') + r(i, y, w, h / 2, '#fff', 'fill-opacity=".16"') + r(i, y + h / 2 - 9, w, 18, '#3b1a10') + '<path d="M' + i + ' ' + y + 'h' + w + 'v' + h * .2 + 'q' + -w * .2 + ' 70 ' + -w * .45 + ' 10t' + -w * .55 + ' 30z" fill="#eef4fb" fill-opacity=".93"/>' + r(i + w * .7, y + h * .6, 110, 110, '#7a3b28', 'stroke="#2b120b" stroke-width="12"') + r(i + w * .7 + 28, y + h * .6 + 28, 54, 54, '#140b0a')
-        + r(i + w / 2 - 80, y + h, 160, -1500 - y - h, 'url(#gisht)') + dar(i - 60, y + h + 180, 420, j % 3) + dar(i + w - 420, y + h + 230, 360, (j + 1) % 3); }
+        + r(i + w / 2 - 80, y + h, 160, -1500 - y - h, 'url(#gisht)') + dar(i - 60, y + h + 180, 420, j % 3) + dar(i + w - 420, y + h + 230, 360, (j + 1) % 3); });
     for (i = x0 + 300, j = 0; i < x1 - 700; i += 640, j++) if (Math.abs(i + 200 - kx) > 480) s += dar(i, c[1] + 200 + (j * 5 % 3) * 120, 400 + (j % 3) * 60, (j * 2) % 3);
     // katta stadion, avtoturargoh
     var q = J[0]; s += yoz(q) + soya(q[1], q[2], q[3], q[4]) + im('futbol-maydon.webp', q[1], q[2], q[3], q[4]);
@@ -90,7 +93,7 @@ window.Zamin = (function () {
     // mehmon supalari: har birida o'z gilami, ustiga kim xohlasa dasturxon yozadi
     q = J[2]; s += yoz(q); for (i = 0; i < 4; i++) { var X = q[1] + i * 2200; s += soya(X, q[2], 2100, q[4], 26) + r(X, q[2], 2100, q[4], '#7a5233', 'rx="26"') + r(X, q[2], 2100, q[4], 'url(#pol)', 'rx="26"') + '<g transform="translate(' + (X + 1050) + ' ' + (q[2] + 1250) + ')">' + r(-900, -1080, 1800, 2160, '#000', 'fill-opacity=".3" rx="8"') + [0, 1, 2, 3].map(function (k) { return im(['sozana-qizil.webp', 'gilam-kashta.webp', 'sozana-sariq.webp'][(k + i + (k >> 1)) % 3], -900 + (k % 2) * 900, -1080 + (k >> 1) * 1080, 895, 1075); }).join('') + im('dasturxon-asl.webp', -480, -150, 960, 300, 'rotate(90)') + [0, 1].map(function (k) { return im(tur[(i + k) % 3], -480, -86, 960, 172, 'translate(' + (k ? 250 : -250) + ' 0) rotate(' + (k ? 90 : -90) + ')'); }).join('') + '</g>'; }
     // archazor
-    q = J[3]; s += yoz(q); for (i = 0; i < 26; i++) s += dar(q[1] + (i % 13) * 670 + ((i * 37) % 5) * 26, q[2] + (i / 13 | 0) * 900 + ((i * 53) % 7) * 46, 430 + (i * 29 % 4) * 45, i % 4 === 1 ? 1 : i % 4 === 3 ? 2 : 0);
+    q = J[3]; s += yoz(q); archalar(n).forEach(function (a) { s += dar(a[0], a[1], a[2], a[3]); });
     // muz maydoni
     q = J[4]; s += yoz(q) + soya(q[1], q[2], q[3], q[4], 700) + im('muz.webp', q[1], q[2], q[3], q[4]);
     // suv bog'i
@@ -98,7 +101,7 @@ window.Zamin = (function () {
     return s;
   }
   function hovli(n, bosh, keng) {
-    var W = n * Q, L = -W / 2 - 900, R = W / 2 + 700, LP = keng ? Math.max(L, -1860) : L, s = keng ? mahalla(n, bosh) : r(L - 2300, -2500, R - L + 4100, 5600, '#dfeaf6', 'rx="160"') + r(L - 2300, -2500, R - L + 4100, 5600, 'url(#qor)', 'rx="160"');
+    var W = n * Q, L = -W / 2 - 900, R = W / 2 + 700, LP = L, s = keng ? mahalla(n, bosh) : r(L - 2300, -2500, R - L + 4100, 5600, '#dfeaf6', 'rx="160"') + r(L - 2300, -2500, R - L + 4100, 5600, 'url(#qor)', 'rx="160"');
     s += turar(LP - 2000, -1000, 1800, 2320) + (keng ? '' : im('yol.webp', L - 2300, -1500, R - L + 4100, 300));
     s += im('hovuz-bog.webp', R + 250, -760, 1150, 940) + im('muz.webp', R + 200, 420, 1250, 812);
     s += im('futbol-maydon.webp', -2050, 1250, 1950, 1256) + im('basketbol-maydon.webp', 200, 1300, 1750, 972);
@@ -112,7 +115,7 @@ window.Zamin = (function () {
   return {
     /* "Joylar" ro'yxati: nomi va ko'rinadigan maydoni */
     joylar: function (fon, n) { if (fon !== 'hovli') return []; var c = atrof('hovli', n, 1); return [['Hovlimiz', -n * Q / 2 - 900, -1130, n * Q + 1800, 2270], ['Butun mahalla'].concat(c)].concat(joylar(n)); },
-    yol: '../rasm/', Q: Q, B: B, chegara: chegara,
+    uylar: uylar, archalar: archalar, yol: '../rasm/', Q: Q, B: B, chegara: chegara,
     /* fon chizilgan maydon: 'ochiq' da supaning o'zidan kattaroq, chunki atrofida hovli bor */
     atrof: atrof,
     svg: function (fon, n, bosh, keng) { var c = atrof(fon, n, keng); return { c: c, s: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + c.join(' ') + '" width="' + c[2] + '" height="' + c[3] + '">' + DEF + (fon === 'uy' ? uy(n) : fon === 'hovli' ? hovli(n, bosh, keng) : ochiq(n, bosh)) + dasturxon(n) + '</svg>' }; },
