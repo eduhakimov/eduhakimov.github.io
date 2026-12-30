@@ -56,6 +56,8 @@ window.Bayram = (function () {
     /* Google hisobidagi surat: faqat odam o'zi bosganda olinadi */
     surat: function () { return /^https:\/\/[a-z0-9]+\.googleusercontent\.com\//.test(surat) ? surat.replace(/=s\d+(-c)?$/, '=s320-c') : ''; }, uid: function () { return uid; }, vaqt: function () { return Date.now() + farq; }, get ST() { return D.serverTimestamp(); },
     qoy: function (p, v) { return D.set(r(p), v); },
+    /* bir vaqtda bir necha kishi o'zgartirsa ham hech kimniki yo'qolmaydi */
+    almash: function (p, f) { return D.runTransaction(r(p), f, { applyLocally: false }).then(function (z) { return z.committed; }); },
     yangila: function (o) { return D.update(D.ref(db), o); },
     ol: function (p) { return D.get(r(p)).then(function (s) { return s.val(); }); },
     och: function (p, f, x) { return D.onValue(r(p), function (s) { f(s.val()); }, x || function (e) { console.warn(p, e.code || e.message); }); },
