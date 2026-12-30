@@ -70,43 +70,24 @@
   function panel() { if (D.ochiq() === 'suhbat') D.yonChiz(); D.dok(); }
   function gapL() { return Object.keys(gap).sort(function (a, b) { return gap[a].t - gap[b].t; }); }
   function gapChiz() {
-    chatChiz(); gapQoy($('gaplar'));
-  }
-  function gapQoy(e) {
-    if (!e) return; var past = e.scrollHeight - e.scrollTop - e.clientHeight < 60 || !e.dataset.b, old = '', cl = D.cheklov; e.dataset.b = 1;
+    var e = $('gaplar'); if (!e) return; var past = e.scrollHeight - e.scrollTop - e.clientHeight < 60 || !e.dataset.b, old = '', cl = D.cheklov; e.dataset.b = 1;
     e.innerHTML = gapL().filter(function (k) { return !((cl[gap[k].u] || {}).b) || gap[k].u === D.men || D.egasi; }).map(function (k) { var g = gap[k], m = g.u === D.men, y = g.u !== old; old = g.u; var d = new Date(g.t); return '<div class="gp' + (m ? ' m' : '') + '">' + (y && !m ? '<b style="color:' + (/^#[0-9a-f]{6}$/.test((D.mehmon[g.u] || {}).rang) ? 'color-mix(in srgb,' + D.mehmon[g.u].rang + ' 45%,#fff)' : '#fff') + '">' + esc(ism(g.u)) + '</b>' : '') + '<span>' + esc(g.m) + '</span><small>' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + (m || D.egasi ? ' <button type="button" data-gx="' + k + '">O\'chirish</button>' : '') + '</small></div>'; }).join('') || '<p style="text-align:center;margin:26px 0">Hali hech kim yozmadi. Birinchi bo\'lib salom bering.</p>'; if (past) e.scrollTop = 1e6;
   }
   D.oyna.suhbat = function (T) {
-    var n = Object.keys(efir).length, v = $('gm') ? $('gm').value : '', f = document.activeElement && document.activeElement.id === 'gm'; korildi = Date.now(); D.sanoq.suhbat = 0; if (chYangi) { chYangi = 0; chatChiz(); }
+    var n = Object.keys(efir).length, v = $('gm') ? $('gm').value : '', f = document.activeElement && document.activeElement.id === 'gm'; korildi = Date.now(); D.sanoq.suhbat = 0;
     T.innerHTML = '<div class="sq1">' + (ich ? '<p>Siz suhbatdasiz. Kamera va ovoz tugmalari ekranning chap tomonida.</p><button class="tg k" data-c="chiq">Suhbatdan chiqish</button>' : '<p>' + (n ? n + ' kishi gaplashyapti: ' + Object.keys(efir).map(function (u) { return esc(ism(u)); }).join(', ') + '.' : 'Dasturxon ustida jonli gaplashing, ' + CHEK + ' kishigacha.') + '</p><div><button class="tg a" data-c="ovoz">Ovoz bilan kirish</button><button class="tg k" data-c="kam">Kamera bilan</button></div><p class="kch">Ovoz va tasvir to\'g\'ridan-to\'g\'ri qurilmalar orasida ketadi, hech qayerda saqlanmaydi. Buning uchun suhbatdoshlar qurilmasi bir-birining internet manzilini biladi: faqat tanishlaringiz bilan gaplashing.</p>') + '</div><div id="gaplar"></div><form id="gf"><input class="mx" id="gm" maxlength="300" placeholder="Xabar yozing" autocomplete="off"><button class="tg a">Yuborish</button></form>';
     T.classList.add('gpt'); $('gm').value = v; if (f) $('gm').focus(); gapChiz(); T.querySelector('.sq1').onclick = function (e) { var b = e.target.closest('[data-c]'); if (!b) return; if (b.dataset.c === 'chiq') chiq(); else { b.disabled = true; kir(b.dataset.c === 'kam').then(function () { b.disabled = false; if (innerWidth < 760 && ich) D.yonYop(); }); } };
     $('gaplar').onclick = function (e) { var b = e.target.closest('[data-gx]'); if (b) B.qoy(P() + '/gap/' + b.dataset.gx, null).catch(D.xato); };
     $('gf').onsubmit = function (e) { e.preventDefault(); yoz2($('gm')); };
   };
   function yoz2(i) { var m = B.toza(i.value, 300); if (!m) return; i.value = ''; B.qoy(P() + '/gap/' + B.navbatKalit(), { u: D.men, m: m, t: B.ST }).catch(function (e) { if (!i.value) i.value = m; D.xato(e); }); }
-  /* ekranda doim turadigan chat: kompyuterda oyna, yig'ilganda va telefonda oxirgi xabar qatori */
-  var chYig = Um.x('chyig') === null ? innerWidth < 1100 : Um.x('chyig') === '1', chYangi = 0;
-  function tor() { return innerWidth < 760; }
-  function chOchiq() { return !tor() && !chYig && $('ch') && getComputedStyle($('ch')).display !== 'none'; }
-  function chatChiz() {
-    if (!D.men || D.gapsiz) return; var e = $('ch');
-    if (!e) {
-      e = document.createElement('section'); e.id = 'ch'; e.setAttribute('aria-label', 'Chat'); e.innerHTML = '<div class="ch-n"><b>Chat</b><button type="button" id="ch-k" aria-label="Chatni yig\'ish">−</button></div><div id="ch-g"></div><form><input class="mx" id="ch-i" maxlength="300" placeholder="Xabar yozing" autocomplete="off" aria-label="Xabar"><button class="tg a" aria-label="Yuborish"><svg class="svg"><path d="M4 12l16-7-6 15-3-6z"/></svg></button></form><button type="button" id="ch-q"></button>'; document.body.appendChild(e);
-      e.querySelector('form').onsubmit = function (x) { x.preventDefault(); yoz2($('ch-i')); }; $('ch-k').onclick = function () { chYig = true; Um.x('chyig', '1'); chatChiz(); };
-      $('ch-q').onclick = function () { chYangi = 0; if (tor()) return D.yonOch('suhbat'); chYig = false; Um.x('chyig', '0'); D.sanoq.suhbat = 0; D.dok(); chatChiz(); $('ch-g').scrollTop = 1e6; $('ch-i').focus(); };
-      $('ch-g').onclick = function (x) { var b = x.target.closest('[data-gx]'); if (b) B.qoy(P() + '/gap/' + b.dataset.gx, null).catch(D.xato); }; addEventListener('resize', chatChiz);
-      var n = e.querySelector('.ch-n'), a = null; n.onpointerdown = function (x) { if (x.target.closest('button')) return; var r = e.getBoundingClientRect(); a = [x.clientX - r.left, x.clientY - r.top]; n.setPointerCapture(x.pointerId); }; n.onpointermove = function (x) { if (!a) return; e.style.left = Math.max(6, Math.min(innerWidth - e.offsetWidth - 6, x.clientX - a[0])) + 'px'; e.style.top = Math.max(6, Math.min(innerHeight - e.offsetHeight - 6, x.clientY - a[1])) + 'px'; e.style.right = e.style.bottom = 'auto'; }; n.onpointerup = n.onpointercancel = function () { a = null; };
-    }
-    var y = tor() || chYig; if (y) e.style.cssText = ''; e.classList.toggle('yig', y); if (!y) return gapQoy($('ch-g'));
-    var l = gapL().filter(function (k) { return !(D.cheklov[gap[k].u] || {}).b; }), g = gap[l[l.length - 1]]; $('ch-q').innerHTML = '<svg class="svg"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg><span>' + (g ? '<b>' + esc(ism(g.u)) + '</b> ' + esc(g.m) : 'Chatga yozing') + '</span>' + (chYangi ? '<em>' + chYangi + '</em>' : '');
-  }
 
 
   D.boshla.push(function () {
     var q = document.createElement('div'); q.id = 'efir'; q.hidden = true; q.innerHTML = '<div id="efir-r"></div><div id="efir-b"></div><div id="ovozlar" hidden></div>'; document.body.appendChild(q); $('efir-b').onclick = function (e) { var b = e.target.closest('[data-s]'); if (b) tugma(b.dataset.s); };
     B.och(P() + '/efir', function (v) { var old = Object.keys(efir).length; efir = v || {}; if (ich && !efir[D.men]) yoz(); if (ich && Object.keys(efir).sort(function (a, b) { return efir[a].t - efir[b].t; }).indexOf(D.men) >= CHEK) { chiq(); Um.xabar('Suhbatda joy to\'lib qoldi.'); } moslash(); chiz(); D.sanoq.efir = Object.keys(efir).length; if (old !== D.sanoq.efir) { if (!ich && old === 0 && !D.chizQ) Um.xabar(ism(Object.keys(efir)[0]) + ' suhbat boshladi: pastdagi "Suhbat" ni oching'); panel(); } });
     B.bola('aloqa/' + D.X + '/' + D.men, function (t, k, v) { if (t !== 'q') return; B.qoy('aloqa/' + D.X + '/' + D.men + '/' + k, null).catch(function () { }); try { var o = JSON.parse(v.d), u = v.f; navbat = navbat.then(function () { return qabul(u, o); }).catch(function (e) { console.warn('qabul', e); }); } catch (e) { } });
-    if (!D.gapsiz) B.oxirgi(P() + '/gap', 80, function (v) { var eski = gap; gap = v || {}; if (!birinchi) Object.keys(gap).forEach(function (k) { if (!eski[k] && gap[k].u !== D.men && D.ochiq() !== 'suhbat' && !(D.cheklov[gap[k].u] || {}).b && !chOchiq()) { chYangi++; D.sanoq.suhbat = (+D.sanoq.suhbat || 0) + 1; } }); birinchi = false; gapChiz(); D.dok(); });
+    if (!D.gapsiz) B.oxirgi(P() + '/gap', 80, function (v) { var eski = gap; gap = v || {}; if (!birinchi) Object.keys(gap).forEach(function (k) { if (!eski[k] && gap[k].u !== D.men && D.ochiq() !== 'suhbat' && !(D.cheklov[gap[k].u] || {}).b) { D.sanoq.suhbat = (+D.sanoq.suhbat || 0) + 1; Um.xabar(ism(gap[k].u) + ': ' + gap[k].m.slice(0, 80)); } }); birinchi = false; gapChiz(); D.dok(); });
     B.aloqa(function (b) { if (b && ich) { B.uzilsa(P() + '/efir/' + D.men, null); yoz(); } });
   });
   var navbat = Promise.resolve(); D.tugat.push(chiq); addEventListener('pagehide', chiq);
