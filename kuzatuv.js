@@ -24,7 +24,7 @@
   var KEYIN = [3, 7, 30];       // "Keyinroq" bosilgach necha kun jim turadi (1-, 2-, 3- va keyingi safar)
   var API = 'https://firestore.googleapis.com/v1/projects/tez-yozish/databases/(default)/documents', KALIT = 'AIzaSyBmRa4x8RlKfgkxCEF96f3ryeZOHPeInRU';
   if (MAHALLIY) { API = ''; try { API = localStorage.getItem('__ehk:sinov') || ''; } catch (e) { } }   // mahalliy sinov jonli bazaga yozmaydi
-  var PATH = location.pathname, HISOBSIZ = /^\/(statistika|maxfiylik|ovoz-(?:berish|tinglash))(\/|$)/.test(PATH);
+  var PATH = location.pathname, HISOBSIZ = /^\/(statistika|maxfiylik|ovozla|ovoz-(?:berish|tinglash))(\/|$)/.test(PATH);
 
   /* ---------- qurilmadagi holat ---------- */
   function ol(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }

@@ -1,0 +1,76 @@
+{
+ "shakl": 2,
+ "turi": "sinov",
+ "loyiha": "Ukun loyihasi",
+ "nom": "Ovoz sinovi",
+ "izoh": "Qadimiy sayohat ertagi qahramonlarini o'zbekcha ovozlashtiramiz. O'zingizga yoqqan rolni tanlab, beshta qisqa gap yozib yuboring. Har rolga eng mos ovoz tanlanadi.",
+ "eslatma": "Bu daromadsiz loyiha: bolalikdagi ertaklar xotirasi uchun qilinyapti.",
+ "rollar": [
+  {"nom": "Ukun", "belgi": "alanga", "tavsif": "Maymunlar podshosi. Chaqqon, kinoyachi, o'ziga ishongan, do'sti uchun jonini beradi.", "ohang": "O'rtadan balandroq, tez va jarangdor. Kulgisi qo'qqisdan chiqadi.", "gaplar": [
+   {"his": "oddiy", "uz": "Shoshilmanglar, avval tepaga chiqib, atrofni bir ko'rib kelay."},
+   {"his": "jahl", "uz": "Bas! Ustozimga qo'l tekkizgan odam endi men bilan gaplashadi!"},
+   {"his": "kulgi", "uz": "Ha-ha-ha! Shu cho'p bilan meni qo'rqitmoqchimisan?"},
+   {"his": "qorquv", "uz": "Shoshma... Bu iz bizniki emas. Kimdir orqamizdan yuribdi."},
+   {"his": "xitob", "uz": "Hoy, tog' egasi! Chiq, eshigingda mehmon turibdi!"}]},
+  {"nom": "Baszye", "belgi": "kosa", "tavsif": "Semiz, ochko'z va dangasa, lekin ko'ngli oq. Hammadan ko'p nolib yuradi.", "ohang": "Yo'g'on, biroz burundan. So'zni cho'zib, erinib gapiradi.", "gaplar": [
+   {"his": "oddiy", "uz": "Yo'l uzoq, qorin och. Kelinglar, bir piyola choy ichib olaylik."},
+   {"his": "jahl", "uz": "Nega yukni doim men ko'taraman? Mening ham belim bor!"},
+   {"his": "kulgi", "uz": "Hi-hi, qozonda ikkita somsa qolibdi. Hech kimga aytmayman!"},
+   {"his": "qorquv", "uz": "Voy onajon, butaning orqasida ko'z yaltiradi! Siz oldin boring, men keyin..."},
+   {"his": "xitob", "uz": "Ovqat tayyor! Kech qolgan odam qozon yuvadi!"}]},
+  {"nom": "Ustoz (Tan rohib)", "belgi": "kitob", "tavsif": "Yosh rohib. Yumshoq, sabrli va odobli, yomonga ham yaxshilik tilaydi.", "ohang": "O'rtacha balandlikda, ravon, shoshilmasdan. Jahli chiqqanda ham baqirmaydi.", "gaplar": [
+   {"his": "oddiy", "uz": "Bugun shu qishloqda tunaymiz, ertaga quyosh bilan yo'lga chiqamiz."},
+   {"his": "jahl", "uz": "Yetar. Begunoh odamni ranjitgan kishi menga shogird emas."},
+   {"his": "kulgi", "uz": "Ikkalangiz ham haqsiz. Shuning uchun idishni ham ikkalangiz yuvasiz."},
+   {"his": "qorquv", "uz": "Kim bor u yerda? Shogirdlarim, eshityapsizlarmi?"},
+   {"his": "xitob", "uz": "To'xtanglar! Avval gapini eshitaylik, keyin hukm chiqaramiz!"}]},
+  {"nom": "Sha", "belgi": "tog", "tavsif": "Kamgap, og'ir-bosiq, ishonchli. Akalarining janjalini tinchitadi.", "ohang": "Past va vazmin. Qisqa gapiradi, ovozini kam ko'taradi.", "gaplar": [
+   {"his": "oddiy", "uz": "Otni sug'ordim, yukni bog'ladim. Yo'lga chiqsak bo'ladi."},
+   {"his": "jahl", "uz": "Bir qadam ham yaqinlashma. Ikkinchi marta aytmayman."},
+   {"his": "kulgi", "uz": "Akalarim yana tortishyapti. Demak, hammasi joyida."},
+   {"his": "qorquv", "uz": "Suv birdan tinib qoldi... Bu yaxshilik alomati emas."},
+   {"his": "xitob", "uz": "Arqonni mahkam ushlang! Hozir tortib olaman!"}]},
+  {"nom": "Qizlar va ayollar", "belgi": "gul", "tavsif": "Qishloq qizi, malika, ba'zan odam qiyofasiga kirgan maxluq. Bir ovozda ham mehr, ham sir bor.", "ohang": "Tiniq va mayin. Yolg'on gapirganda yanada shirinroq.", "gaplar": [
+   {"his": "oddiy", "uz": "Yo'lovchi, charchagan ko'rinasiz. Bulog'imizning suvi shirin, ichib keting."},
+   {"his": "jahl", "uz": "Meni aldadingiz! Endi eshigimizga qadam bosmang!"},
+   {"his": "kulgi", "uz": "Voy, shunday katta pahlavon ham sichqondan qo'rqadimi?"},
+   {"his": "qorquv", "uz": "Iltimos, meni bu yerda yolg'iz qoldirmang. Chirog'im o'chyapti..."},
+   {"his": "xitob", "uz": "Yordam beringlar! Ukam suvga tushib ketdi!"}]},
+  {"nom": "Budda", "belgi": "quyosh", "tavsif": "Osmondagi eng ulug' ustoz. Hech narsaga shoshilmaydi, hammasini oldindan biladi.", "ohang": "Juda past va keng. So'zlar orasida tanaffus bor.", "gaplar": [
+   {"his": "oddiy", "uz": "Daryo dengizga shoshmaydi, lekin baribir yetib boradi."},
+   {"his": "qatiy", "uz": "Kuching tog'ni qo'zg'atdi, ammo nafsingni yengolmadi."},
+   {"his": "kulgi", "uz": "Kaftimdagi chumoli ham dunyoni aylanib chiqdim deb o'ylaydi."},
+   {"his": "gam", "uz": "Bu yo'lning oxirida ko'p ko'z yoshi ko'ryapman."},
+   {"his": "xitob", "uz": "Uyg'on! Izlaganing yo'l oxirida emas, o'z qalbingda!"}]},
+  {"nom": "Guanin", "belgi": "tomchi", "tavsif": "Mehribon ilohiy ayol. Adashganlarga yo'l ko'rsatadi, lekin yolg'onni kechirmaydi.", "ohang": "Iliq, sokin va tiniq. Buyruq bermasdan ham o'ziga bo'ysundiradi.", "gaplar": [
+   {"his": "oddiy", "uz": "Men seni jazolagani emas, yo'l ko'rsatgani keldim."},
+   {"his": "qatiy", "uz": "Bergan so'zingni unutdingmi? Uni bajarmaguningcha orqaga yo'l yo'q."},
+   {"his": "kulgi", "uz": "Sho'xliging o'sha-o'sha. Lekin qalbing ancha ulg'ayibdi."},
+   {"his": "shubha", "uz": "Shamol yo'nalishini o'zgartirdi... Kimdir sehr ishlatyapti."},
+   {"his": "xitob", "uz": "Ko'zingni och! Oldingdagi ko'prik emas, tuzoq!"}]},
+  {"nom": "Keksa kishi", "belgi": "daraxt", "tavsif": "Qishloq oqsoqoli yoki tog' qo'riqchisi. Ko'p ko'rgan, gapga chechan chol.", "ohang": "Xirilloq va biroz titroq. Sekin, nafas olib gapiradi.", "gaplar": [
+   {"his": "oddiy", "uz": "Yetmish yildan beri shu dovonda yashayman, bolam, bunday qorni ko'rmaganman."},
+   {"his": "jahl", "uz": "Soqolimni hurmat qil, nodon! Otangni ham men katta qilganman!"},
+   {"his": "kulgi", "uz": "Yoshligimda men ham sizlardek chopardim. Endi menga hassam yetib yuribdi."},
+   {"his": "qorquv", "uz": "Kechasi ko'prikdan o'tmanglar... U yerdan hali hech kim qaytmagan."},
+   {"his": "xitob", "uz": "Hoy, odamlar! Darvozani yopinglar, to'fon kelyapti!"}]},
+  {"nom": "Bola", "belgi": "varrak", "tavsif": "Shogird bola yoki kichkina maxluqcha. Qiziquvchan, sho'x, gapni oxirigacha eshitmaydi.", "ohang": "Ingichka va tez. Kattalar ham bola ovozida yozishi mumkin.", "gaplar": [
+   {"his": "oddiy", "uz": "Amaki, otingizning ismi nima? Silab ko'rsam bo'ladimi?"},
+   {"his": "jahl", "uz": "Men kichkina emasman! O'zim ham qila olaman!"},
+   {"his": "kulgi", "uz": "Tutolmaysiz, tutolmaysiz! Mana, men bu yoqdaman!"},
+   {"his": "qorquv", "uz": "Bobo, tashqarida kimdir eshikni tirnayapti..."},
+   {"his": "xitob", "uz": "Kelishyapti! Hamma yashirinsin, ular kelishyapti!"}]},
+  {"nom": "Yovuz maxluq", "belgi": "koz", "tavsif": "G'or egasi, tog' hukmdori. Kibrli, ayyor va kuchiga mag'rur.", "ohang": "Bo'g'iq va past. So'z oxirini cho'zib, zavq bilan gapiradi.", "gaplar": [
+   {"his": "ayyor", "uz": "Xush kelibsiz, aziz mehmonlar. Kechki ovqat aynan sizlarni kutib turgan edi."},
+   {"his": "jahl", "uz": "Kim mening g'orimga so'ramasdan kirdi? Topib keltiringlar!"},
+   {"his": "kulgi", "uz": "Ha-ha-ha! Bu zanjirni uch yuz yildan beri hech kim uzolmagan!"},
+   {"his": "qorquv", "uz": "Yo'q... Bu tayoqni men taniyman. Eshikni berkitinglar, tez!"},
+   {"his": "xitob", "uz": "Askarlarim! Nog'orani chalinglar, ovga chiqamiz!"}]},
+  {"nom": "Hikoyachi", "belgi": "pat", "tavsif": "Voqeani boshlab beradi va qismlarni bir-biriga bog'laydi.", "ohang": "Iliq va aniq, bolalarga kitob o'qiyotgandek. O'ynamaydi, hikoya qiladi.", "gaplar": [
+   {"his": "oddiy", "uz": "Qadim zamonda, bulutlar tog'dan pastda suzadigan yurtda bir tosh yorildi."},
+   {"his": "quvonch", "uz": "O'sha kuni qishloqda tong otguncha qo'shiq tinmadi."},
+   {"his": "hayrat", "uz": "G'orning ichida esa hech kim kutmagan narsa turardi."},
+   {"his": "qorquv", "uz": "Tun cho'kdi. O'rmonda bitta shox qarsilladi, keyin yana bitta."},
+   {"his": "xitob", "uz": "Va shu payt osmon ikkiga bo'lindi!"}]}
+ ]
+}
