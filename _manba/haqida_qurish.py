@@ -105,7 +105,7 @@ T = {
  "k.tools": ("Software I use", "Программы, с которыми работаю", "我使用的软件"),
  "pr.x": ("At the university he has also done practical work in graphic design, mobile photography, video editing and the information service.", "В университете также занимался практической работой по графическому дизайну, мобилографии, видеомонтажу и в информационной службе.", "在大学期间还从事过平面设计、手机摄影、视频剪辑和信息服务方面的实践工作。"),
  "w1": ("Research", "Научные работы", "科研成果"), "w1d": ("Papers, abstracts, a textbook and certificates of registration", "Статьи, тезисы, учебное пособие и свидетельства", "论文、摘要、教材和登记证书"),
- "w2": ("Projects and apps", "Проекты и программы", "项目与程序"), "w2d": ("24 projects and 42 desktop apps", "24 проекта и 42 программы для компьютера", "24 个项目和 42 个桌面程序"),
+ "w2": ("Projects and apps", "Проекты и программы", "项目与程序"), "w2d": ("24 projects and 41 desktop apps", "24 проекта и 41 программа для компьютера", "24 个项目和 41 个桌面程序"),
  "w3": ("Achievements", "Достижения", "成就"), "w3d": ("45 international certificates, a scholarship and contests", "45 международных сертификатов, стипендия и конкурсы", "45 份国际证书、奖学金和竞赛"),
  "w4": ("Gallery", "Галерея", "作品集"), "w4d": ("Posters, banners and other graphic design work", "Постеры, баннеры и другие работы по графическому дизайну", "海报、横幅及其他平面设计作品"),
  "w5": ("Logos and emblems", "Логотипы и эмблемы", "标志与徽章"), "w5d": ("Marks created for organisations and projects", "Знаки для организаций и проектов", "为机构和项目设计的标识"),
