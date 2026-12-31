@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dublyaj studiyasi | Eduhakimov</title>
+<meta name="description" content="Sahna faylini oching, rolingizni tanlang va gaplarni o'z ovozingizda yozing. Hammasi faqat brauzeringizda qoladi.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0912">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../../dizayn.css"><link rel="stylesheet" href="uslub.css?v=1">
+</head>
+<body class="db-b">
+<header class="top"><div class="wrap"><a class="logo" href="../../"><i>BH</i><span>Eduhakimov</span></a><button id="uyga" class="db-kich" type="button" hidden>Sahnalar</button></div></header>
+<main class="wrap db">
+
+<section id="kirish">
+  <div class="db-hero">
+    <div class="db-hero-m">
+      <h1>Dublyaj studiyasi</h1>
+      <p class="db-p">Do'stingiz yuborgan sahna faylini oching, rolingizni tanlang va gaplarni o'z ovozingizda yozing.</p>
+      <div id="ichki" class="db-ogoh" hidden><p><b>Sahifa Telegram ichida ochilgan.</b> Bu yerda mikrofon ishlamasligi mumkin. Havolani nusxalab, Chrome yoki Safari'da oching.</p><button id="nus" type="button">Havolani nusxalash</button></div>
+      <label id="tashla" class="db-tashla">
+        <input id="fayl" type="file" multiple accept=".zip,.json,video/*,application/zip,application/json">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 16v-5M9.5 13 12 10.5l2.5 2.5"/></svg>
+        <b>Sahna faylini ochish</b>
+        <span>.zip fayl yoki video bilan gaplar fayli (.json)</span>
+      </label>
+      <p id="kx" class="db-x" role="alert"></p>
+      <button id="namuna" class="db-ikkinchi" type="button">Avval namunada sinab ko'rish</button>
+    </div>
+    <div class="db-toqin" id="toqin" aria-hidden="true"></div>
+  </div>
+  <div id="saqqut" hidden><h2>Boshlangan sahnalar</h2><div id="saq" class="db-saq"></div></div>
+  <div class="db-uch">
+    <p><b>Quloqchin taqing</b>Asl ovoz mikrofonga qaytib kirmasin.</p>
+    <p><b>Tinch xona toping</b>Ventilyator va televizorni o'chiring.</p>
+    <p><b>Hech narsa yuborilmaydi</b>Video va ovozingiz shu qurilmada qoladi, faylni o'zingiz yuborasiz.</p>
+  </div>
+</section>
+
+<section id="rol" hidden>
+  <div class="db-ikki">
+    <div>
+      <h1 id="rn"></h1>
+      <p id="ri" class="db-p"></p>
+      <div class="db-video"><video id="v0" playsinline preload="auto"></video><button id="v0b" class="db-pley" type="button" aria-label="Sahnani ko'rish"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></button><div id="v0m" class="db-tag"></div></div>
+      <p id="litsen" class="db-m"></p>
+    </div>
+    <div class="db-panel">
+      <label class="db-ism">Ismingiz<input id="ism" maxlength="40" autocomplete="given-name" placeholder="Masalan: Saidmuhammad"></label>
+      <h2>Kimni ovozlaysiz?</h2>
+      <div id="rollar" class="db-rollar" role="group" aria-label="Rollar"></div>
+      <p id="rx" class="db-x" role="alert"></p>
+      <button id="bosh" class="db-asos" type="button">Studiyaga kirish</button>
+    </div>
+  </div>
+</section>
+
+<section id="studiya" hidden>
+  <div class="db-st">
+    <div class="db-chap">
+      <div class="db-video" id="ekran"><video id="v" playsinline preload="auto"></video>
+        <div id="sanoq" class="db-sanoq" aria-live="assertive"></div>
+        <div id="rek" class="db-rek" hidden><i></i><span id="rekv">0,0</span></div>
+      </div>
+      <div class="db-gap"><div class="db-gapt"><span id="kim" class="db-kim"></span><span id="his" class="db-his"></span><span id="vaq" class="db-vaq"></span></div>
+        <p id="matn" class="db-matn"></p><p id="asl" class="db-asl" lang="zh"></p></div>
+      <div class="db-lenta">
+        <div class="db-kan" id="kan"><canvas id="cv"></canvas>
+          <div id="ta" class="db-tut" role="slider" tabindex="0" aria-label="Boshidan kesish" hidden></div>
+          <div id="tz" class="db-tut z" role="slider" tabindex="0" aria-label="Oxiridan kesish" hidden></div>
+        </div>
+        <div class="db-olch"><div class="db-sath" title="Kiruvchi ovoz darajasi"><i id="sath"></i><b id="chuq"></b></div><span id="kes" class="db-kes">Baland</span></div>
+      </div>
+      <p id="holat" class="db-holat" role="status" aria-live="polite"></p>
+      <div class="db-tug">
+        <button id="old" class="db-yon" type="button" aria-label="Oldingi gap"><svg viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></svg></button>
+        <button id="aslb" class="db-ish" type="button"><svg viewBox="0 0 24 24"><path d="M4 10v4h3.5L12 18V6L7.5 10z"/><path d="M15.5 9.200a4 4 0 0 1 0 5.600M18 6.700a7.5 7.5 0 0 1 0 10.600"/></svg><span>Asli</span></button>
+        <button id="yoz" class="db-yoz" type="button"><i></i><span>Yozish</span></button>
+        <button id="tin" class="db-ish" type="button" disabled><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg><span>Ko'rish</span></button>
+        <button id="key" class="db-yon" type="button" aria-label="Keyingi gap"><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></button>
+      </div>
+      <div id="dubl" class="db-dubl" aria-label="Dubllar"></div>
+    </div>
+    <aside class="db-ong">
+      <div class="db-ongt"><b id="son"></b><button id="soz" class="db-kich" type="button" aria-expanded="false" aria-controls="sozq">Sozlama</button></div>
+      <div class="db-chiz"><i id="chiz"></i></div>
+      <div id="sozq" class="db-sozq" hidden>
+        <label>Mikrofon<select id="mik"><option value="">Asosiy mikrofon</option></select></label>
+        <label class="db-bel"><input type="checkbox" id="shov"><span>Shovqinni bosish<small>Faqat shovqinli xonada yoqing</small></span></label>
+        <label class="db-bel"><input type="checkbox" id="avto"><span>Avtomatik balandlik<small>Ovozingiz juda past chiqsa</small></span></label>
+        <label class="db-bel"><input type="checkbox" id="quloq"><span>Yozayotganda asl ovoz<small>Faqat quloqchin bilan</small></span></label>
+        <label class="db-bel"><input type="checkbox" id="chiq"><span>Sanoqda chiq etgan ovoz<small>Faqat quloqchin bilan</small></span></label>
+        <label>Ovoz kechiksa: <output id="kecho">0 ms</output><input type="range" id="kech" min="-200" max="400" step="10" value="0"></label>
+      </div>
+      <ol id="royxat" class="db-royxat"></ol>
+      <div class="db-ongp"><button id="hammasi" class="db-ikkinchi" type="button">Sahnani ovozim bilan ko'rish</button><button id="tugat" class="db-asos" type="button">Yig'ish va yuborish</button></div>
+    </aside>
+  </div>
+</section>
+
+<section id="yakun" hidden>
+  <div class="db-ikki">
+    <div>
+      <h1 id="yh"></h1><p id="yp" class="db-p"></p>
+      <button id="zip" class="db-asos" type="button">ZIP faylni tayyorlash</button>
+      <p id="zx" class="db-x yax" role="status"></p>
+      <div class="db-past"><button id="qayt" class="db-ikkinchi" type="button">Studiyaga qaytish</button><button id="ochir" class="db-ikkinchi" type="button">Bu qurilmadan o'chirish</button></div>
+    </div>
+    <div class="db-panel"><h2>Qanday yuborasiz</h2><ol class="db-qad"><li>Tugmani bosing: barcha yozuvingiz bitta ZIP fayl bo'ladi.</li><li>Uni Telegram'da sahnani yuborgan do'stingizga <b>fayl</b> qilib jo'nating, ovozli xabar qilib emas.</li><li>Do'stingiz «keldi» demaguncha yozuvlarni o'chirmang.</li></ol><div id="yetmas"></div></div>
+  </div>
+</section>
+<noscript><p>Bu sahifa JavaScript bilan ishlaydi.</p></noscript>
+</main>
+<script src="../../i18n.js"></script><script src="../../mavzu.js"></script>
+<script src="ilova.js?v=1"></script>
+</body>
+</html>

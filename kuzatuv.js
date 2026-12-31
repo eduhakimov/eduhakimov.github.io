@@ -150,7 +150,7 @@
 
   /* ---------- eslatma ---------- */
   /* To'liq ekranli o'yin, sahna va test ilovalarida umuman chiqmaydi */
-  var JIM = /^\/(statistika|boshqaruv|maxfiylik|testlar|test-master|tez-yozish|afsun-arena|bobur-izidan|naqsh-ustasi|tirik-andijon|kompyuter-ustasi-3d|servis-laboratoriya|hujjat-ustasi|ovoz-berish|ovoz-tinglash)(\/|$)/;
+  var JIM = /^\/(statistika|boshqaruv|maxfiylik|testlar|test-master|tez-yozish|afsun-arena|bobur-izidan|naqsh-ustasi|tirik-andijon|kompyuter-ustasi-3d|servis-laboratoriya|hujjat-ustasi|ovoz-berish|ovoz-tinglash|ovozla)(\/|$)/;
   var karta = null;
   function kerak() {
     if (JIM.test(PATH) || (window.SSO && SSO.user) || ol('sso:hint')) return false;
