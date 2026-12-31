@@ -30,16 +30,16 @@ LANGS = ("en", "ru", "zh")
 # Interfeys yozuvlari (uz, en, ru, zh)
 UI = {
     "dst.h2": ("Desktop dasturlar", "Desktop software", "Настольные программы", "桌面软件"),
-    "dst.sub": ("Windows 10 va 11 uchun {n} ta dastur. Hammasi internetsiz, o‘zbek, rus va ingliz tillarida ishlaydi. "
+    "dst.sub": ("Windows 10 va 11 uchun {n} ta dastur. Hammasi internetsiz ishlaydi, deyarli hammasi o‘zbek, rus va ingliz tillarida. "
                 "Aksariyati uchun ilmiy maqola, foydalanish qo‘llanmasi va uslubiy ko‘rsatma tayyorlangan. {o} tasini yuklab olish mumkin, {y} tasining tavsifi "
                 "berilgan.",
-                "{n} applications for Windows 10 and 11. All of them work offline, in Uzbek, Russian and English. "
+                "{n} applications for Windows 10 and 11. All of them work offline, almost all in Uzbek, Russian and English. "
                 "Most come with a research article, a user guide and teaching guidelines. "
                 "{o} can be downloaded; for {y} a description is given.",
-                "{n} программ для Windows 10 и 11. Все работают без интернета, на узбекском, русском и английском "
+                "{n} программ для Windows 10 и 11. Все работают без интернета, почти все на узбекском, русском и английском "
                 "языках. Для большинства подготовлены научная статья, руководство пользователя и "
                 "методические указания. {o} можно скачать, для {y} приведено описание.",
-                "适用于 Windows 10 和 11 的 {n} 款软件。全部可离线运行，支持乌兹别克语、俄语和英语界面。"
+                "适用于 Windows 10 和 11 的 {n} 款软件。全部可离线运行，几乎都支持乌兹别克语、俄语和英语界面。"
                 "大多数软件配有学术论文、用户手册和教学指导。其中 {o} 款可下载，{y} 款提供介绍。"),
     "dst.ver": ("Versiya {v}", "Version {v}", "Версия {v}", "版本 {v}"),
     "dst.req": ("Windows 10 (1809+) yoki 11 · internet talab qilinmaydi · o‘zbek, rus, ingliz tillari",
@@ -50,6 +50,10 @@ UI = {
                  "Windows 10 (1809+) or 11 · internet needed only during installation (speech model download) · Uzbek, Russian, English",
                  "Windows 10 (1809+) или 11 · интернет нужен только при установке (загрузка речевой модели) · узбекский, русский, английский",
                  "Windows 10（1809 及以上）或 11 · 仅安装时需要联网（下载语音模型） · 乌兹别克语、俄语、英语"),
+    "dst.requ": ("Windows 10 (1809+) yoki 11 · internet talab qilinmaydi · interfeysi o‘zbek tilida",
+                 "Windows 10 (1809+) or 11 · no internet required · interface in Uzbek",
+                 "Windows 10 (1809+) или 11 · интернет не требуется · интерфейс на узбекском языке",
+                 "Windows 10（1809 及以上）或 11 · 无需联网 · 乌兹别克语界面"),
     "dst.reqb": ("Windows 10 (1809+) yoki 11 · bot Discord serverlariga ulanishi uchun internet kerak · o‘zbek, rus, ingliz tillari",
                  "Windows 10 (1809+) or 11 · the bot needs internet to connect to Discord · Uzbek, Russian, English",
                  "Windows 10 (1809+) или 11 · боту нужен интернет для подключения к Discord · узбекский, русский, английский",
@@ -218,7 +222,7 @@ def sahifalar(OUT, g):
         ld = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": d["nom"]["uz"],
               "description": d["qisqa"]["uz"], "url": url, "operatingSystem": "Windows 10, Windows 11",
               "applicationCategory": "DesktopApplication", "softwareVersion": d["versiya"],
-              "inLanguage": ["uz", "ru", "en"],
+              "inLanguage": ["uz"] if d.get("til") == "uz" else ["uz", "ru", "en"],
               "author": {"@type": "Person", "name": "Bahtiyorjon Hakimov", "url": "https://eduhakimov.uz/"}}
         if dl:
             ld["downloadUrl"] = fayl
@@ -234,7 +238,7 @@ def sahifalar(OUT, g):
         html += nav + '<a href="%s">Telegram</a></nav>\n' % g["TG"]
         ver_uz, ver_tr = _ui("dst.ver", v=d["versiya"])
         html += ('<div class="bs">' + _kat_badge(L, d) + _open_badge(L, d)
-                 + L.el("span", "d.ver", ver_uz, ver_tr) + "<span>Windows 10 · 11</span><span>UZ · RU · EN</span>"
+                 + L.el("span", "d.ver", ver_uz, ver_tr) + "<span>Windows 10 · 11</span><span>%s</span>" % ("UZ" if d.get("til") == "uz" else "UZ · RU · EN")
                  + "</div>")
         html += (L.el("h1", "p.nom", d["nom"]["uz"], {l: d["nom"][l] for l in LANGS})
                  + L.el("p", "p.qisqa", d["qisqa"]["uz"], {l: d["qisqa"][l] for l in LANGS}, attrs=' class="sub"'))
@@ -244,7 +248,7 @@ def sahifalar(OUT, g):
                         + _el(L, "a", "dst.btn.port", ' class="btn s" href="%s"' % e(fayl)) if d.get("orn_fayl") else
                         _el(L, "a", "dst.btn.dl", ' class="btn p" href="%s"' % e(fayl)))
                      + _el(L, "a", "dst.btn.gh", ' class="btn s" href="%s"' % e(sah)) + "</div>")
-        html += _el(L, "p", "dst.reqm" if d.get("model") else "dst.reqb" if s == "discord-bot-panel" else "dst.req", ' class="t"') + "\n"
+        html += _el(L, "p", "dst.reqm" if d.get("model") else "dst.reqb" if s == "discord-bot-panel" else "dst.requ" if d.get("til") == "uz" else "dst.req", ' class="t"') + "\n"
         html += (L.el("h2", "p.h.nima", "Bu nima", g["S"]("p.h.nima"))
                  + L.el("p", "p.nima", d["nima"]["uz"], {l: d["nima"][l] for l in LANGS}) + "\n")
         if d.get("kerak"):
